@@ -16,3 +16,7 @@
 .mo-pdf-scroll p{padding:12px;overflow-wrap:anywhere}
 .mo-pdf.pdf-dark .mo-pdf-scroll{background:#080809;color:#eee}
 .mo-pdf.pdf-dark canvas{filter:invert(1) hue-rotate(180deg)}
+
+/* R05 — área de leitura e controles de toque. */
+.mo-pdf-head{padding:10px 14px;gap:10px;background:#141416}.mo-pdf-head strong{line-height:1.4}.mo-pdf-tools{background:#1b1b1e;padding:8px 10px;gap:7px}.mo-pdf-tools button{min-height:44px;border-radius:8px}.mo-pdf-tools input{min-height:44px;width:64px;font-size:16px}.mo-pdf-scroll{padding:10px;scrollbar-color:#6b6b73 transparent}.mo-pdf-scroll canvas{box-shadow:0 2px 12px #0003}.mo-pdf-tools button:disabled{opacity:.45}.mo-pdf-tools button:focus-visible{outline:2px solid #ffc400;outline-offset:2px}
+@media(max-width:640px){.mo-pdf-head{padding:8px 10px}.mo-pdf-tools{gap:5px;padding:6px}.mo-pdf-tools button{padding:6px 8px;font-size:12px}.mo-pdf-scroll{padding:6px}}
