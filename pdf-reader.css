@@ -1,0 +1,18 @@
+
+/* Leitor integrado ao Núcleo de Estudo */
+.mo-pdf{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:#17171a;color:#f5f5f5;overflow:hidden}
+.mo-pdf[open]{display:flex;flex-direction:column}
+.mo-pdf::backdrop{background:#090909}
+.mo-pdf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #333;flex:none}
+.mo-pdf-head strong{min-width:0;overflow-wrap:anywhere;font-size:14px}
+.mo-pdf-head button{white-space:nowrap}
+.mo-pdf-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid #333;flex:none;font-size:12px}
+.mo-pdf-tools button{border:1px solid #3b3b40;border-radius:6px;background:#242426;color:#f5f5f5;min-height:38px;padding:6px 10px}
+.mo-pdf-tools button[aria-pressed=true]{border-color:#ffc400;color:#ffc400}
+.mo-pdf-tools label{display:flex;align-items:center;gap:4px}
+.mo-pdf-tools input{width:58px;padding:6px}
+.mo-pdf-scroll{flex:1;min-height:0;overflow:auto;background:#d9d9dc;padding:12px;color:#161616;overscroll-behavior:contain}
+.mo-pdf-scroll canvas{display:block;margin:0 auto;background:#fff;max-width:none}
+.mo-pdf-scroll p{padding:12px;overflow-wrap:anywhere}
+.mo-pdf.pdf-dark .mo-pdf-scroll{background:#080809;color:#eee}
+.mo-pdf.pdf-dark canvas{filter:invert(1) hue-rotate(180deg)}
