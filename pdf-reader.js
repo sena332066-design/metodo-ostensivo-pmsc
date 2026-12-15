@@ -11,15 +11,16 @@ async function engine(){
  return library;
 }
 function isPDF(f){return /\.pdf$/i.test(f.name||'');}
-function close(){
+function close(notify=true){
  const s=current;if(!s)return;current=null;
  s.dialog.remove();document.body.style.overflow=s.overflow;
  if(s.render)s.render.cancel();
  if(s.task)Promise.resolve(s.task.destroy()).catch(()=>{});
  if(s.focus?.isConnected)s.focus.focus();
+ if(notify)document.dispatchEvent(new Event('mo:pdfclose'));
 }
 async function open(f,fetchBlob,download){
- close();
+ close(false);
  const d=document.createElement('dialog');d.className='mo-pdf';d.setAttribute('aria-label','Leitor de PDF');
  d.innerHTML='<div class="mo-pdf-head"><strong>'+esc(f.title||f.name)+'</strong><button type="button" data-act="close" class="subtle" aria-label="Fechar leitor">Fechar ×</button></div>'+
  '<div class="mo-pdf-tools"><button data-act="prev" aria-label="Página anterior" disabled>‹</button><label>Página <input type="number" min="1" value="1" data-page disabled aria-label="Número da página"></label><span data-total>/ …</span><button data-act="next" aria-label="Próxima página" disabled>›</button><button data-act="minus" aria-label="Reduzir zoom" disabled>−</button><button data-act="fit" disabled>Ajustar</button><button data-act="plus" aria-label="Aumentar zoom" disabled>+</button><button data-act="theme" aria-pressed="false">Modo escuro</button><button data-act="download">Baixar</button></div>'+

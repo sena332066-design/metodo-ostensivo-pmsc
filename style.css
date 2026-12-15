@@ -114,3 +114,14 @@ input:not([type=radio]):not([type=checkbox]):focus,select:focus{box-shadow:inset
 
 /* R15: nomes completos, acesso contextual à teoria; SDO 1.1 preservado. */
 .mco-wheel .mco-label{font-size:10px}.mco-wheel .mco-label-tight{font-size:9.2px;letter-spacing:-.12px}.mco-wheel .mco-number{font-size:9.5px}.mco-subject .mco-theory{width:100%;margin-top:4px;min-height:44px}.mco-subject .mco-theory:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}#studyMaterials{scroll-margin-top:16px}
+
+/* R16 — navegação e cabeçalho compacto; preserva SDO 1.1. */
+.app-toolbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.app-toolbar h1{font-size:clamp(17px,4.8vw,25px);line-height:1.18;letter-spacing:-.025em;overflow-wrap:normal;text-align:center;margin:0;min-width:0}
+.app-icon{display:grid;place-items:center;padding:0;width:44px;height:44px;min-height:44px;flex:none;line-height:1;font-size:22px}
+.app-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app-toolbar .app-icon:disabled{opacity:.3;box-shadow:none;background:transparent;border-color:transparent}
+.settings-dialog{max-width:400px}.settings-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.settings-dialog #logout{width:100%;margin-top:4px;color:var(--red)}
+@media(min-width:641px){.app-toolbar{grid-template-columns:44px 1fr 44px;gap:4px}.app-toolbar h1{font-size:17px}.app-toolbar .app-icon{width:36px;height:44px}.app-toolbar{grid-template-columns:36px minmax(0,1fr) 36px}aside>.brand{margin-bottom:20px}}
+@media(max-width:640px){aside>.brand{margin-bottom:9px}.app-toolbar{margin:0 0 8px;padding:0 0 9px}.app-toolbar h1{font-size:clamp(19px,5.3vw,24px)}main{padding-top:14px}}
