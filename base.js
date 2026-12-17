@@ -322,7 +322,7 @@ window.MO_BASE = [
   {
     "id": "#065",
     "disciplina": "Legislação Institucional",
-    "assunto": "Portaria nº 009/2001 — Regulamento do Processo Administrativo Disciplinar"
+    "assunto": "Portaria nº 408/PMSC/2024 — Regulamento de Processo Administrativo Disciplinar da PMSC (RPAD — 2ª edição)"
   },
   {
     "id": "#066",
