@@ -42,20 +42,20 @@ function login(msg=''){root.innerHTML=head('Acesso privado')+`<form id="lf" clas
 async function home(){
  root.innerHTML=head('Carregando…');
  try{
-  const [qs,rec,ref,cal,vul,st]=await Promise.all([
+  const [qs,rec,ref,cal,vul,st,nec]=await Promise.all([
    client.from('mo_questions').select('id,subject,tipo,n,banco,tag').order('subject').order('tipo').order('n'),
    client.from('mo_recuperacao').select('*'),client.from('mo_reforco_pendente').select('*'),
    client.from('mo_calibracao').select('*'),client.from('mo_vulnerability').select('*'),
-   client.from('mo_state').select('records').maybeSingle()]);
-  D={qs:ok_(qs),rec:ok_(rec),ref:ok_(ref),cal:ok_(cal),vul:ok_(vul),records:(ok_(st)||{}).records||[]}
+   client.from('mo_state').select('records').maybeSingle(),client.from('mo_reforco_necessidade').select('*')]);
+  D={qs:ok_(qs),rec:ok_(rec),ref:ok_(ref),cal:ok_(cal),vul:ok_(vul),records:(ok_(st)||{}).records||[],nec:ok_(nec)}
  }catch(e){root.innerHTML=head('')+`<div class="notice">${esc(e.message)}</div>`;return}
- const recP=D.rec.filter(r=>r.banco==='principal'&&r.pendente),refP=D.ref.length+D.rec.filter(r=>r.banco==='reforco'&&r.pendente).length;
+ const recP=D.rec.filter(r=>r.pendente),refP=D.nec.reduce((s,x)=>s+x.necessidades,0),refQ=D.ref.length;
  D.recP=recP;D.refP=refP;
- const lockRec=recP.length>=LIMIT,lockRef=refP>=LIMIT,locked=lockRec||lockRef;
+ const lockRec=recP.length>=LIMIT,lockRef=refP>=LIMIT&&refQ>0,locked=lockRec||lockRef;
  const draft=JSON.parse(localStorage.getItem(draftKey())||'null');
  const bank=(t,n,desc)=>`<section class="card"><div class="eyebrow">${t}</div><div class="oq-count ${n>=LIMIT?'red':n>=15?'yellow':''}">${n}<span class="muted" style="font-size:16px"> / ${LIMIT}</span></div><div class="oq-bar ${n>=LIMIT?'red':''}"><i style="width:${Math.min(100,100*n/LIMIT)}%"></i></div><p class="compact muted">${desc}</p></section>`;
  let h=head('Bancos, blocos e inteligência de erro')+(draft?`<div class="notice">Há um bloco em andamento (${draft.results.length}/${draft.qids.length}). <button class="primary" id="resume">Continuar bloco</button></div>`:'');
- h+=`<div class="oq-grid">${bank('Banco Recuperação',recP.length,'Questões que você errou ou acertou sem segurança e ainda precisam ser refeitas.')}${bank('Banco Reforço',refP,'Questões novas sobre as suas pegadinhas fracas, ainda não feitas.')}</div>`;
+ h+=`<div class="oq-grid">${bank('Banco Recuperação',recP.length,'Questões que você errou e ainda precisam ser refeitas.')}${bank('Banco Reforço',refP,`Acertos com dúvida e pegadinhas vulneráveis a treinar com questões novas. Questões disponíveis agora: ${refQ}.`)}</div>`;
  if(locked){h+=`<div class="oq-alert"><b>Ação obrigatória.</b> ${lockRec?'O Banco Recuperação':'O Banco Reforço'} chegou a ${LIMIT}. Faça o bloco abaixo para liberar novos blocos.<div class="file-actions"><button class="primary" id="mand">Fazer bloco obrigatório</button></div></div>`}
  else{
   const subs=[...new Set(D.qs.filter(q=>q.banco==='principal').map(q=>q.subject))];
@@ -81,9 +81,10 @@ async function priors(ids){
  const rows=ok_(await client.from('mo_attempts').select('question_id,p_k,p_f,p_g,created_at').in('question_id',ids).order('created_at',{ascending:false}));
  const m=new Map();rows.forEach(r=>{if(!m.has(r.question_id))m.set(r.question_id,{p:[r.p_k,r.p_f,r.p_g],at:r.created_at})});return m}
 async function startNormal(subject,tipo){
- const pend=D.rec.filter(r=>r.banco==='principal'&&r.pendente);
+ const pend=D.rec.filter(r=>r.pendente);
  const sameSub=pend.filter(r=>r.subject===subject),others=pend.filter(r=>r.subject!==subject);
  const ids=[...sameSub,...others].slice(0,4).map(r=>r.question_id);
+ D.ref.filter(r=>r.subject===subject).slice(0,3).forEach(r=>{if(!ids.includes(r.question_id))ids.push(r.question_id)});
  const cand=D.qs.filter(q=>q.banco==='principal'&&q.subject===subject&&q.tipo===tipo&&!ids.includes(q.id));
  const att=ok_(await client.from('mo_attempts').select('question_id,created_at').eq('subject',subject).order('created_at',{ascending:false}));
  const last=new Map();att.forEach(a=>{if(!last.has(a.question_id))last.set(a.question_id,a.created_at)});
@@ -92,7 +93,7 @@ async function startNormal(subject,tipo){
  if(!ids.length)return alert('Sem questões disponíveis.');
  begin(ids,'normal')}
 function startMandatory(which){
- const rows=which==='rec'?D.rec.filter(r=>r.banco==='principal'&&r.pendente).map(r=>r.question_id):[...D.ref.map(r=>r.question_id),...D.rec.filter(r=>r.banco==='reforco'&&r.pendente).map(r=>r.question_id)];
+ const rows=which==='rec'?D.rec.filter(r=>r.pendente).map(r=>r.question_id):D.ref.map(r=>r.question_id);
  begin(rows.slice(0,LIMIT),'obrigatorio-'+which)}
 async function begin(ids,kind){
  const [qs,pri]=await Promise.all([fetchQs(ids),priors(ids)]);
@@ -144,9 +145,9 @@ function advance(){
 // ---------- contra-ataque e homologação ----------
 function counter(){
  const ac=R.filter(r=>r.ok).length,cnt={},tags={},bySub={};
- R.forEach(r=>{cnt[r.diag]=(cnt[r.diag]||0)+1;if(r.diag!=='Domínio'&&r.tag)tags[r.tag]=(tags[r.tag]||0)+1;const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});r.ok?s.a++:s.e++});
- const ent=R.filter(r=>!r.ok||r.diag==='Acerto frágil');
- let h=head('Contra-ataque dos erros')+`<section class="card"><div class="eyebrow">Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p><h3 class="section">Perfil dos erros</h3><div class="tablewrap"><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v}</td></tr>`).join('')}</tbody></table></div><h3 class="section">Alvos do Banco Reforço</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="tag">${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class="section">Entram no Banco Recuperação (${ent.length})</h3>${ent.length?'<ul>'+ent.map(r=>`<li>Questão ${r.n} (art. ${esc(r.art||'')}) — ${esc(r.diag)}</li>`).join('')+'</ul>':'<p class="muted">Nenhuma.</p>'}<h3 class="section">Resultado que segue para o motor principal</h3><div class="tablewrap"><table><thead><tr><th>Assunto</th><th>Questões</th><th>Acertos</th><th>Erros</th><th>Revisão</th></tr></thead><tbody>${Object.entries(bySub).map(([k,v])=>`<tr><td><span class="id">${k}</span></td><td class="num">${v.a+v.e}</td><td class="num green">${v.a}</td><td class="num red">${v.e}</td><td class="num">+1</td></tr>`).join('')}</tbody></table></div><p class="compact muted">Só quantidade, acertos, erros e a revisão da bateria somam no desempenho. Confiança, causa e diagnóstico ficam aqui.</p><button class="primary" id="hom" style="margin-top:14px">Finalizar e homologar</button><div class="oq-msg" id="hm"></div></section>`;
+ R.forEach(r=>{cnt[r.diag]=(cnt[r.diag]||0)+1;if(r.ok&&r.diag==='Acerto frágil'&&r.tag)tags[r.tag]=(tags[r.tag]||0)+1;const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});r.ok?s.a++:s.e++});
+ const ent=R.filter(r=>!r.ok);
+ let h=head('Contra-ataque dos erros')+`<section class="card"><div class="eyebrow">Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p><h3 class="section">Perfil dos erros</h3><div class="tablewrap"><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v}</td></tr>`).join('')}</tbody></table></div><h3 class="section">Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="tag">${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class="section">Entram no Banco Recuperação (${ent.length})</h3>${ent.length?'<ul>'+ent.map(r=>`<li>Questão ${r.n} (art. ${esc(r.art||'')}) — ${esc(r.diag)}</li>`).join('')+'</ul>':'<p class="muted">Nenhuma.</p>'}<h3 class="section">Resultado que segue para o motor principal</h3><div class="tablewrap"><table><thead><tr><th>Assunto</th><th>Questões</th><th>Acertos</th><th>Erros</th><th>Revisão</th></tr></thead><tbody>${Object.entries(bySub).map(([k,v])=>`<tr><td><span class="id">${k}</span></td><td class="num">${v.a+v.e}</td><td class="num green">${v.a}</td><td class="num red">${v.e}</td><td class="num">+1</td></tr>`).join('')}</tbody></table></div><p class="compact muted">Só quantidade, acertos, erros e a revisão da bateria somam no desempenho. Confiança, causa e diagnóstico ficam aqui.</p><button class="primary" id="hom" style="margin-top:14px">Finalizar e homologar</button><div class="oq-msg" id="hm"></div></section>`;
  root.innerHTML=h;$('#hom').onclick=homologar}
 async function homologar(){
  const b=$('#hom'),m=$('#hm');b.disabled=true;m.textContent='Gravando…';
