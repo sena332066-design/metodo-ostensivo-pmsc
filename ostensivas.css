@@ -5,6 +5,7 @@
 .oq-shell .card{margin-bottom:14px}
 .oq-count{font-size:clamp(28px,4vw,40px);font-weight:720;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .oq-alert{border:1px solid #7a3236;background:#2a1618;color:#ffb3b6;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.oq-alert.warn{border-color:#8a700e;background:#292413;color:#f6df8a}
 .oq-alt{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0e0e10;margin:8px 0;box-shadow:inset 0 2px 5px #0005}
 .oq-mark{flex:0 0 42px;width:42px;height:42px;padding:0;border-radius:50%;border:2px solid #54461c;background:transparent;color:var(--yellow);font-weight:800}
 .oq-alt.sel{border-color:#8a700e;background:#292413}.oq-alt.sel .oq-mark{background:var(--yellow);color:#101010;border-color:var(--yellow)}
@@ -32,4 +33,8 @@
 .oq-an{background:#0e0e10;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;box-shadow:inset 0 2px 5px #0005}
 .oq-msg{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}.oq-ok{color:var(--green)}
 .oq-bar{height:7px;background:#343439;border-radius:9px;position:relative;margin:12px 0 8px}.oq-bar>i{display:block;height:100%;border-radius:9px;background:var(--yellow)}.oq-bar.red>i{background:var(--red)}
-@media(max-width:640px){.oq-grid{grid-template-columns:1fr}.oq-shell{padding:20px 12px 40px}.oq-alt{flex-wrap:nowrap;gap:8px}.oq-cut{flex:0 0 auto;padding:6px 9px;font-size:12px}}
+/* Estatísticas e gráficos */
+.oq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:8px;font-size:14px}.oq-stats span{display:flex;flex-direction:column;gap:2px}
+.oq-hb{display:grid;grid-template-columns:minmax(110px,1.3fr) 3fr 30px;gap:8px;align-items:center;font-size:13px;margin:7px 0}.oq-hb .oq-bar{margin:0}
+.oq-chart{width:100%;height:auto;display:block;margin-top:8px}
+@media(max-width:640px){.oq-grid{grid-template-columns:1fr}.oq-shell{padding:20px 12px 40px}.oq-alt{flex-wrap:nowrap;gap:8px}.oq-cut{flex:0 0 auto;padding:6px 9px;font-size:12px}.oq-hb{grid-template-columns:96px 1fr 26px}}
