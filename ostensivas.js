@@ -57,7 +57,7 @@ function login(msg=''){root.innerHTML=head('Acesso privado')+`<form id='lf' clas
 async function allAttempts(){
  const out=[];
  for(let from=0;;from+=1000){
-  const r=ok_(await client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at').order('created_at',{ascending:false}).range(from,from+999));
+  const r=ok_(await client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k').order('created_at',{ascending:false}).range(from,from+999));
   out.push(...r);if(r.length<1000)break}
  return out}
 function combos(subject){
@@ -90,17 +90,17 @@ async function home(){
   D={qs:ok_(qs),rec:ok_(rec),ref:ok_(ref),records:(ok_(st)||{}).records||[],nec:ok_(nec),att}
  }catch(e){root.innerHTML=head('')+`<div class='notice'>${esc(e.message)}</div>`;setBack(toPainel);return}
  const recP=D.rec.filter(r=>r.pendente),refP=D.nec.reduce((s,x)=>s+x.necessidades,0),refQ=D.ref.length;
- D.recP=recP;D.refP=refP;
+ D.recP=recP;D.refP=refP;D.st=stats();
  const lockRec=recP.length>=LIMIT,lockRef=refP>=LIMIT&&refQ>0,locked=lockRec||lockRef;
  const draft=JSON.parse(localStorage.getItem(draftKey())||'null');
  const bank=(t,n,desc)=>`<section class='card'><div class='eyebrow'>${t}</div><div class='oq-count ${n>=LIMIT?'red':n>=15?'yellow':''}'>${n}<span class='muted' style='font-size:16px'> / ${LIMIT}</span></div><div class='oq-bar ${n>=LIMIT?'red':''}'><i style='width:${Math.min(100,100*n/LIMIT)}%'></i></div><p class='compact muted'>${desc}</p></section>`;
- let h=head('Bancos, blocos e meta de acerto')+(draft?`<div class='notice'>Há um bloco em andamento (${draft.results.length}/${draft.qids.length}). <button class='primary' id='resume'>Continuar bloco</button></div>`:'');
+ let h=head('Bancos, blocos e meta de acerto')+(draft?`<div class='notice'>Há um bloco em andamento (${draft.results.length}/${draft.qids.length}). <button class='primary' id='resume'>Continuar bloco</button></div>`:'')+alerts(D.st);
  h+=`<div class='oq-grid'>${bank('Banco Recuperação',recP.length,'Questões que você errou e ainda precisam ser refeitas. Saem após acertos em 2 dias diferentes.')}${bank('Banco Reforço',refP,`Acertos com dúvida e pegadinhas vulneráveis a treinar com questões novas. Questões disponíveis agora: ${refQ}.`)}</div>`;
  if(locked){h+=`<div class='oq-alert'><b>Ação obrigatória.</b> ${lockRec?'O Banco Recuperação':'O Banco Reforço'} chegou a ${LIMIT}. Faça o bloco abaixo para liberar novos blocos.<div class='file-actions'><button class='primary' id='mand'>Fazer bloco obrigatório</button></div></div>`}
  else{
   const subs=[...new Set(D.qs.filter(q=>q.banco==='principal').map(q=>q.subject))];
   h+=`<section class='card stack'><h2>Novo bloco</h2>${subs.length?`<div class='field'><label for='ss'>Assunto</label><select id='ss'>${subs.map(s=>`<option value='${s}'>${s} — ${esc(TOPIC.get(s)?.assunto||'')}</option>`).join('')}</select></div><div class='field'><label for='bb'>Bateria</label><select id='bb'></select></div><div class='field'><label for='tt'>Tipo (a sequência é A, B, C; depois, a próxima bateria)</label><select id='tt'></select></div><button class='primary' id='go'>Iniciar bloco de até ${BLOCK} questões</button>`:'<p class="muted">Nenhuma questão cadastrada.</p>'}</section>`}
- h+=insights();root.innerHTML=h;setBack(toPainel);
+ h+=insights(D.st);root.innerHTML=h;setBack(toPainel);
  if($('#resume'))$('#resume').onclick=()=>resume(draft);
  if($('#mand'))$('#mand').onclick=()=>startMandatory(lockRec?'rec':'ref');
  if($('#ss')){
@@ -114,21 +114,53 @@ async function home(){
    fillTipo()};
   $('#ss').onchange=fillBat;$('#bb').onchange=fillTipo;fillBat();
   $('#go').onclick=()=>startNormal($('#ss').value,+$('#bb').value,$('#tt').value)}}
-function insights(){
- const bySub=new Map();
- D.att.forEach(a=>{
-  let s=bySub.get(a.subject);if(!s)bySub.set(a.subject,s={a:0,n:0,bl:new Map()});
-  s.n++;if(a.ok)s.a++;
-  let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at});
-  b.n++;if(a.ok)b.a++;if(a.created_at>b.t)b.t=a.created_at});
- const rows=[...bySub].map(([id,s])=>{
-  const bl=[...s.bl.values()].sort((x,y)=>x.t<y.t?1:-1),last=bl.slice(0,NBAT);
-  const rn=last.reduce((q,b)=>q+b.n,0),ra=last.reduce((q,b)=>q+b.a,0);
-  return{id,bruto:s.a/s.n,nb:bl.length,real:bl.length>=NBAT&&rn?ra/rn:null}});
+// ---------- estatísticas, alertas e gráficos ----------
+function stats(){
+ const pri=new Set(D.qs.filter(q=>q.banco==='principal').map(q=>q.id)),qm=new Map(D.qs.map(q=>[q.id,q]));
+ const seen=new Set(),last=new Map(),S=new Map(),BL=new Map(),errQ=new Map(),dg={},tg={},fk={};
+ const cut=Date.now()-30*864e5;let e30=0,fr30=0;
+ [...D.att].reverse().forEach(a=>{
+  const isP=pri.has(a.question_id),f=isP&&!seen.has(a.question_id),recent=new Date(a.created_at).getTime()>=cut;
+  seen.add(a.question_id);last.set(a.question_id,a);
+  let s=S.get(a.subject);if(!s)S.set(a.subject,s={fa:0,fn:0,ra:0,rn:0,bl:new Map()});
+  if(f){s.fn++;if(a.ok)s.fa++;let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at});b.n++;if(a.ok)b.a++;if(a.created_at>b.t)b.t=a.created_at}
+  else if(isP){s.rn++;if(a.ok)s.ra++}
+  let g=BL.get(a.block_id);if(!g)BL.set(a.block_id,g={a:0,n:0,t:a.created_at});g.n++;if(a.ok)g.a++;if(a.created_at>g.t)g.t=a.created_at;
+  if(!a.ok){errQ.set(a.question_id,(errQ.get(a.question_id)||0)+1);if(a.tag)tg[a.tag]=(tg[a.tag]||0)+1;if(a.diag==='Falso conhecimento'&&a.tag)fk[a.tag]=(fk[a.tag]||0)+1;if(recent&&a.diag){dg[a.diag]=(dg[a.diag]||0)+1;e30++}}
+  else if(recent&&a.diag==='Acerto frágil')fr30++});
+ const dom={},tot={};
+ D.qs.forEach(q=>{if(q.banco==='principal')tot[q.subject]=(tot[q.subject]||0)+1});
+ last.forEach(a=>{if(pri.has(a.question_id)&&a.ok&&a.p_k>=META)dom[a.subject]=(dom[a.subject]||0)+1});
+ const acc=l=>{const n=l.reduce((q,b)=>q+b.n,0);return n?l.reduce((q,b)=>q+b.a,0)/n:null};
+ const rows=[...S].map(([id,s])=>{
+  const bl=[...s.bl.values()].sort((x,y)=>x.t<y.t?1:-1),l3=bl.slice(0,3),p3=bl.slice(3,6);
+  const tr=(l3.length===3&&p3.length===3)?acc(l3)-acc(p3):null;
+  return{id,first:s.fn?s.fa/s.fn:null,nb:bl.length,real:bl.length>=NBAT?acc(bl.slice(0,NBAT)):null,rec:s.rn?s.ra/s.rn:null,tr,dom:dom[id]||0,tot:tot[id]||0}});
  rows.sort((x,y)=>((x.real===null)-(y.real===null))||((x.real??0)-(y.real??0))||x.id.localeCompare(y.id));
- const pct=v=>(100*v).toFixed(0)+'%',cls=v=>v>=META?'green':'red';
- let h=`<section class='card'><h2>Meta de ${100*META}% por assunto</h2><p class='compact muted'>Bruto: todas as questões já respondidas. Real: últimas ${NBAT} baterias do assunto, que só aparece quando o assunto tem ${NBAT} baterias.</p>`;
- h+=rows.length?rows.map(x=>`<div class='discipline'><div class='row'><span class='id'>${x.id}</span><span class='compact muted'>${Math.min(x.nb,NBAT)}/${NBAT} baterias</span></div><div class='strong'>${esc(TOPIC.get(x.id)?.assunto||'')}</div><div class='row'><span>Bruto <b class='num ${cls(x.bruto)}'>${pct(x.bruto)}</b></span><span>Real <b class='num ${x.real===null?'':cls(x.real)}'>${x.real===null?'—':pct(x.real)}</b></span></div></div>`).join(''):'<p class="muted section">Sem dados ainda.</p>';
+ return{rows,BL,errQ,dg,tg,fk,e30,fr30,qm}}
+function alerts(st){
+ const A=[],pc=v=>(100*v).toFixed(0)+'%';
+ Object.entries(st.fk).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]).slice(0,2).forEach(([k,v])=>A.push(['r',`Falso conhecimento recorrente no tema ${esc(k)} (${v} erros). Estude a fonte antes do próximo bloco.`]));
+ const sg=[...st.errQ].filter(([id,n])=>n>=3&&st.qm.has(id)).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ if(sg.length)A.push(['r',`Você insiste em errar: ${sg.map(([id,n])=>{const q=st.qm.get(id);return `${q.subject} nº ${q.n} (${n}×)`}).join(', ')}. Leia o artigo antes de refazer.`]);
+ st.rows.forEach(r=>{if(r.real!==null&&r.real<META){const down=r.tr!==null&&r.tr<=-0.03;A.push([down?'r':'y',`Assunto ${r.id} em ${pc(r.real)} nas últimas ${NBAT} baterias, abaixo da meta${down?' e em queda':''}.`])}});
+ if(st.fr30>=5)A.push(['y',`${st.fr30} acertos frágeis nos últimos 30 dias. Eles alimentam o Banco Reforço.`]);
+ if(st.e30>=8&&(st.dg['Desatenção']||0)/st.e30>0.25)A.push(['y',`Desatenção em ${pc(st.dg['Desatenção']/st.e30)} dos erros recentes. Sublinhe o comando antes de ler as alternativas.`]);
+ return A.map(([c,t])=>`<div class='oq-alert${c==='y'?' warn':''}'>${t}</div>`).join('')}
+function lineChart(st){
+ const pts=[...st.BL.values()].sort((x,y)=>x.t<y.t?-1:1).slice(-20);
+ if(pts.length<2)return `<p class='compact muted'>O gráfico aparece a partir de 2 blocos.</p>`;
+ const X=i=>30+i*(280/(pts.length-1)),Y=p=>10+(1-p)*90;
+ const poly=pts.map((b,i)=>X(i).toFixed(1)+','+Y(b.a/b.n).toFixed(1)).join(' ');
+ const dots=pts.map((b,i)=>`<circle cx='${X(i).toFixed(1)}' cy='${Y(b.a/b.n).toFixed(1)}' r='3.5' fill='${b.a/b.n>=META?'#2ecc71':'#ff4d4f'}'/>`).join('');
+ return `<svg class='oq-chart' viewBox='0 0 320 120' role='img' aria-label='Acerto por bloco'><line x1='30' x2='310' y1='${Y(META)}' y2='${Y(META)}' stroke='#ffc400' stroke-dasharray='4 3'/><text x='2' y='${Y(META)+3}' fill='#ffc400' font-size='9'>95%</text><text x='2' y='103' fill='#8f8f99' font-size='9'>0%</text><polyline points='${poly}' fill='none' stroke='#8f8f99' stroke-width='1.5'/>${dots}<text x='30' y='117' fill='#8f8f99' font-size='9'>${pts.length} blocos, do mais antigo ao mais recente</text></svg>`}
+const bars=o=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,6);if(!e.length)return `<p class='compact muted'>Sem erros no período.</p>`;const m=e[0][1];return e.map(([k,v])=>`<div class='oq-hb'><span>${esc(k)}</span><div class='oq-bar red'><i style='width:${100*v/m}%'></i></div><b class='num'>${v}</b></div>`).join('')};
+function insights(st){
+ const pct=v=>v===null?'—':(100*v).toFixed(0)+'%',cls=v=>v===null?'':v>=META?'green':'red';
+ const tr=t=>t===null?'—':t>=0.03?`<span class='green'>▲</span>`:t<=-0.03?`<span class='red'>▼</span>`:'▬';
+ let h=`<section class='card'><h2>Acerto por bloco</h2><p class='compact muted'>Últimos 20 blocos. A linha tracejada é a meta de ${100*META}%.</p>${lineChart(st)}</section><section class='card'><h2>Erros por diagnóstico</h2><p class='compact muted'>Últimos 30 dias.</p>${bars(st.dg)}</section><section class='card'><h2>Erros por tema</h2>${bars(st.tg)}</section>`;
+ h+=`<section class='card'><h2>Meta de ${100*META}% por assunto</h2><p class='compact muted'>1ª resposta: só a primeira vez que você responde cada questão, a mesma regra do desempenho principal. Real: últimas ${NBAT} baterias, só aparece com ${NBAT} baterias. Recuperação: acerto ao refazer erros. Dominadas: última resposta correta com p ≥ ${100*META}%.</p>`;
+ h+=st.rows.length?st.rows.map(x=>`<div class='discipline'><div class='row'><span class='id'>${x.id}</span><span class='compact muted'>${Math.min(x.nb,NBAT)}/${NBAT} baterias</span></div><div class='strong'>${esc(TOPIC.get(x.id)?.assunto||'')}</div><div class='oq-stats'><span>1ª resposta<b class='num ${cls(x.first)}'>${pct(x.first)}</b></span><span>Real<b class='num ${cls(x.real)}'>${pct(x.real)}</b></span><span>Recuperação<b class='num'>${pct(x.rec)}</b></span><span>Tendência<b class='num'>${tr(x.tr)}</b></span><span>Dominadas<b class='num'>${x.dom}/${x.tot}</b></span></div></div>`).join(''):`<p class='muted section'>Sem dados ainda.</p>`;
  return h+'</section>'}
 // ---------- montagem do bloco ----------
 async function fetchQs(ids){const qs=ok_(await client.from('mo_questions').select('*').in('id',ids));const m=new Map(qs.map(q=>[q.id,q]));return ids.map(i=>m.get(i)).filter(Boolean)}
