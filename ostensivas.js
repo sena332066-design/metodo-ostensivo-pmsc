@@ -9,6 +9,7 @@ const L='ABCDE',LIMIT=20,BLOCK=10,META=0.95,NBAT=10;
 const ok_=r=>{if(r.error)throw Error(r.error.message);return r.data};
 const uuid=()=>crypto.randomUUID();
 const today=()=>new Date().toLocaleDateString('sv-SE');
+const batOf=n=>Math.ceil(n/BLOCK);
 // ---------- Bayes ----------
 const P_OK=[0.93,0.05,0.20],P_CONF=[[0.05,0.25,0.70],[0,0.20,0.80],[0.60,0.35,0.05]],P_COMO=[[0.70,0.20,0.10,0],[0.55,0.15,0.30,0],[0,0.30,0.20,0.50]];
 const CONF=['chute','duvida','certeza'],COMO=['sabia','eliminei','reconheci','chutei'],PRIOR=[0.55,0.15,0.30],FORGET=0.02;
@@ -27,38 +28,52 @@ window.__oq={bayes,diagnose};
 // ---------- estado ----------
 let uid=null,D={},C=null,R=[],B=null;
 const draftKey=()=>'oq_draft_'+uid;
+const setBack=fn=>{const b=$('#back');if(b)b.onclick=fn};
+const toPainel=()=>{location.href='index.html'};
 async function boot(){
  const {data}=await client.auth.getSession();
  if(!data.session)return login();
  uid=data.session.user.id;await home()}
-function head(sub,right=''){return `<div class="oq-head"><div><div class="eyebrow">Método Ostensivo · BASE 179</div><h1>Questões Ostensivas</h1><p class="viewlabel">${sub}</p></div><div class="file-actions">${right}<a class="button" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Painel</a></div></div>`}
+function head(sub,right=''){return `<div class="oq-head"><div style="display:flex;gap:12px;align-items:flex-start"><button id="back" class="button" type="button" aria-label="Voltar" style="min-width:44px;font-size:20px;line-height:1">←</button><div><div class="eyebrow">Método Ostensivo · BASE 179</div><h1>Questões Ostensivas</h1><p class="viewlabel">${sub}</p></div></div><div class="file-actions">${right}<a class="button" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Painel</a></div></div>`}
 function login(msg=''){root.innerHTML=head('Acesso privado')+`<form id="lf" class="card stack" style="max-width:420px"><label for="em" class="muted">E-mail</label><input id="em" type="email" autocomplete="username" required><label for="pw" class="muted">Senha</label><input id="pw" type="password" autocomplete="current-password" required><button class="primary" type="submit">Entrar</button><p class="oq-msg">${esc(msg)}</p></form>`;
+ setBack(toPainel);
  $('#lf').onsubmit=async e=>{e.preventDefault();const r=await client.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});if(r.error)return login('Não foi possível entrar.');boot()}}
-// ---------- tentativas e próximo tipo ----------
+// ---------- tentativas, bateria e próximo tipo ----------
 async function allAttempts(){
  const out=[];
  for(let from=0;;from+=1000){
   const r=ok_(await client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at').order('created_at',{ascending:false}).range(from,from+999));
   out.push(...r);if(r.length<1000)break}
  return out}
-function tiposOf(subject){return [...new Set(D.qs.filter(q=>q.banco==='principal'&&q.subject===subject).map(q=>q.tipo))].sort()}
-function nextTipo(subject){
- const ts=tiposOf(subject);if(!ts.length)return null;
+function combos(subject){
+ const m=new Map();
+ D.qs.filter(q=>q.banco==='principal'&&q.subject===subject).forEach(q=>{const b=batOf(q.n);m.set(b+'|'+q.tipo,{b,t:q.tipo})});
+ return [...m.values()].sort((x,y)=>x.b-y.b||x.t.localeCompare(y.t))}
+function nextCombo(subject){
+ const cs=combos(subject);if(!cs.length)return null;
  const qm=new Map(D.qs.map(q=>[q.id,q]));
- const last=D.att.find(a=>{const q=qm.get(a.question_id);return q&&q.banco==='principal'&&q.subject===subject});
- if(!last)return ts[0];
- const i=ts.indexOf(qm.get(last.question_id).tipo);
- return ts[(i+1)%ts.length]}
+ const first=new Map();
+ D.att.forEach(a=>first.set(a.question_id,a.block_id));
+ const mine=D.att.filter(a=>{const q=qm.get(a.question_id);return a.subject===subject&&q&&q.banco==='principal'});
+ if(!mine.length)return cs[0];
+ const lastBlock=mine[0].block_id,inBlock=mine.filter(a=>a.block_id===lastBlock);
+ let pool=inBlock.filter(a=>first.get(a.question_id)===lastBlock);
+ if(!pool.length)pool=inBlock;
+ const cnt=new Map();
+ pool.forEach(a=>{const q=qm.get(a.question_id),k=batOf(q.n)+'|'+q.tipo;cnt.set(k,(cnt.get(k)||0)+1)});
+ const top=[...cnt.entries()].sort((x,y)=>y[1]-x[1])[0][0];
+ const i=cs.findIndex(c=>c.b+'|'+c.t===top);
+ return cs[(i+1)%cs.length]}
 // ---------- home ----------
 async function home(){
- root.innerHTML=head('Carregando…');
+ root.innerHTML=head('Carregando…');setBack(toPainel);
  try{
   const [qs,rec,ref,st,nec,att]=await Promise.all([
    client.from('mo_questions').select('id,subject,tipo,n,banco,tag').order('subject').order('tipo').order('n'),
    client.from('mo_recuperacao').select('*'),client.from('mo_reforco_pendente').select('*'),
    client.from('mo_state').select('records').maybeSingle(),client.from('mo_reforco_necessidade').select('*'),allAttempts()]);
   D={qs:ok_(qs),rec:ok_(rec),ref:ok_(ref),records:(ok_(st)||{}).records||[],nec:ok_(nec),att}
- }catch(e){root.innerHTML=head('')+`<div class="notice">${esc(e.message)}</div>`;return}
+ }catch(e){root.innerHTML=head('')+`<div class="notice">${esc(e.message)}</div>`;setBack(toPainel);return}
  const recP=D.rec.filter(r=>r.pendente),refP=D.nec.reduce((s,x)=>s+x.necessidades,0),refQ=D.ref.length;
  D.recP=recP;D.refP=refP;
  const lockRec=recP.length>=LIMIT,lockRef=refP>=LIMIT&&refQ>0,locked=lockRec||lockRef;
@@ -69,11 +84,21 @@ async function home(){
  if(locked){h+=`<div class="oq-alert"><b>Ação obrigatória.</b> ${lockRec?'O Banco Recuperação':'O Banco Reforço'} chegou a ${LIMIT}. Faça o bloco abaixo para liberar novos blocos.<div class="file-actions"><button class="primary" id="mand">Fazer bloco obrigatório</button></div></div>`}
  else{
   const subs=[...new Set(D.qs.filter(q=>q.banco==='principal').map(q=>q.subject))];
-  h+=`<section class="card stack"><h2>Novo bloco</h2>${subs.length?`<div class="field"><label for="ss">Assunto</label><select id="ss">${subs.map(s=>`<option value="${s}">${s} — ${esc(TOPIC.get(s)?.assunto||'')}</option>`).join('')}</select></div><div class="field"><label for="tt">Tipo (a sequência é A, B, C e volta ao A)</label><select id="tt"></select></div><button class="primary" id="go">Iniciar bloco de até ${BLOCK} questões</button>`:'<p class="muted">Nenhuma questão cadastrada.</p>'}</section>`}
- h+=insights();root.innerHTML=h;
+  h+=`<section class="card stack"><h2>Novo bloco</h2>${subs.length?`<div class="field"><label for="ss">Assunto</label><select id="ss">${subs.map(s=>`<option value="${s}">${s} — ${esc(TOPIC.get(s)?.assunto||'')}</option>`).join('')}</select></div><div class="field"><label for="bb">Bateria</label><select id="bb"></select></div><div class="field"><label for="tt">Tipo (a sequência é A, B, C; depois, a próxima bateria)</label><select id="tt"></select></div><button class="primary" id="go">Iniciar bloco de até ${BLOCK} questões</button>`:'<p class="muted">Nenhuma questão cadastrada.</p>'}</section>`}
+ h+=insights();root.innerHTML=h;setBack(toPainel);
  if($('#resume'))$('#resume').onclick=()=>resume(draft);
  if($('#mand'))$('#mand').onclick=()=>startMandatory(lockRec?'rec':'ref');
- if($('#ss')){const f=()=>{const s=$('#ss').value,nx=nextTipo(s);$('#tt').innerHTML=tiposOf(s).map(t=>`<option value="${t}"${t===nx?' selected':''}>Tipo ${t}${t===nx?' (próximo)':''}</option>`).join('')};$('#ss').onchange=f;f();$('#go').onclick=()=>startNormal($('#ss').value,$('#tt').value)}}
+ if($('#ss')){
+  const fillTipo=()=>{const s=$('#ss').value,b=+$('#bb').value,nx=nextCombo(s);
+   const ts=[...new Set(combos(s).filter(c=>c.b===b).map(c=>c.t))];
+   const pick=nx&&nx.b===b?nx.t:ts[0];
+   $('#tt').innerHTML=ts.map(t=>`<option value="${t}"${t===pick?' selected':''}>Tipo ${t}${nx&&nx.b===b&&t===nx.t?' (próximo)':''}</option>`).join('')};
+  const fillBat=()=>{const s=$('#ss').value,nx=nextCombo(s);
+   const bs=[...new Set(combos(s).map(c=>c.b))];
+   $('#bb').innerHTML=bs.map(b=>`<option value="${b}"${nx&&b===nx.b?' selected':''}>Bateria ${b}${nx&&b===nx.b?' (próxima)':''}</option>`).join('');
+   fillTipo()};
+  $('#ss').onchange=fillBat;$('#bb').onchange=fillTipo;fillBat();
+  $('#go').onclick=()=>startNormal($('#ss').value,+$('#bb').value,$('#tt').value)}}
 function insights(){
  const bySub=new Map();
  D.att.forEach(a=>{
@@ -95,12 +120,12 @@ async function fetchQs(ids){const qs=ok_(await client.from('mo_questions').selec
 async function priors(ids){
  const rows=ok_(await client.from('mo_attempts').select('question_id,p_k,p_f,p_g,created_at').in('question_id',ids).order('created_at',{ascending:false}));
  const m=new Map();rows.forEach(r=>{if(!m.has(r.question_id))m.set(r.question_id,{p:[r.p_k,r.p_f,r.p_g],at:r.created_at})});return m}
-async function startNormal(subject,tipo){
+async function startNormal(subject,bat,tipo){
  const pend=D.rec.filter(r=>r.pendente);
  const sameSub=pend.filter(r=>r.subject===subject),others=pend.filter(r=>r.subject!==subject);
  const ids=[...sameSub,...others].slice(0,4).map(r=>r.question_id);
  D.ref.filter(r=>r.subject===subject).slice(0,3).forEach(r=>{if(!ids.includes(r.question_id))ids.push(r.question_id)});
- const cand=D.qs.filter(q=>q.banco==='principal'&&q.subject===subject&&q.tipo===tipo&&!ids.includes(q.id));
+ const cand=D.qs.filter(q=>q.banco==='principal'&&q.subject===subject&&q.tipo===tipo&&batOf(q.n)===bat&&!ids.includes(q.id));
  const last=new Map();D.att.filter(a=>a.subject===subject).forEach(a=>{if(!last.has(a.question_id))last.set(a.question_id,a.created_at)});
  cand.sort((a,b)=>{const la=last.get(a.id),lb=last.get(b.id);if(!la&&!lb)return a.n-b.n;if(!la)return-1;if(!lb)return 1;return la<lb?-1:1});
  ids.push(...cand.slice(0,BLOCK-ids.length).map(q=>q.id));
@@ -121,11 +146,11 @@ const cmdOf=s=>/INCORRET|EXCETO|\bN[ÃA]O\b/.test(s)?'inc':'cor';
 function next(){
  const i=R.length;if(i>=B.qs.length)return counter();
  const q=B.qs[i];C={m:null,r:[],t0:Date.now(),done:false};
- let h=head(`Bloco · questão ${i+1} de ${B.qs.length}`)+`<section class="card"><div class="eyebrow">${q.subject} · Tipo ${q.tipo} · Questão ${q.n}</div><div style="line-height:1.6;margin:10px 0 14px">${txt(q.stem)}</div>`;
+ let h=head(`Bloco · questão ${i+1} de ${B.qs.length}`)+`<section class="card"><div class="eyebrow">${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div style="line-height:1.6;margin:10px 0 14px">${txt(q.stem)}</div>`;
  q.alts.forEach((a,j)=>{h+=`<div class="oq-alt" id="a${j}"><button class="oq-mark" data-m="${j}">${L[j]}</button><div class="oq-txt" data-m="${j}">${esc(a)}</div><button class="oq-cut subtle" data-r="${j}">✂ riscar</button></div>`});
  const opt=(n,v,t)=>`<label class="oq-opt"><input type="radio" name="${n}" value="${v}"> ${t}</label>`;
  h+=`<div id="pre"><fieldset class="oq-fs"><legend>1. Confiança</legend>${opt('conf',0,'Chute')}${opt('conf',1,'Dúvida')}${opt('conf',2,'Certeza')}</fieldset><fieldset class="oq-fs"><legend>2. Como você decidiu?</legend>${opt('como',0,'Sabia a regra')}${opt('como',1,'Eliminei riscando')}${opt('como',2,'Reconheci o termo')}${opt('como',3,'Chutei')}</fieldset><fieldset class="oq-fs"><legend>3. O que o comando pedia?</legend>${opt('cmd','cor','Assinalar a correta / as corretas')}${opt('cmd','inc','Assinalar a INCORRETA / EXCETO / NÃO')}${opt('cmd','nao','Não reparei')}</fieldset><button class="primary" id="resp" style="margin-top:16px">Responder</button><div class="oq-msg" id="msg"></div></div><div id="post"></div></section>`;
- root.innerHTML=h;
+ root.innerHTML=h;setBack(home);
  root.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>mk(+e.dataset.m));
  root.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>rs(+e.dataset.r));
  $('#resp').onclick=resp}
@@ -160,7 +185,7 @@ function counter(){
  R.forEach(r=>{cnt[r.diag]=(cnt[r.diag]||0)+1;if(r.ok&&r.diag==='Acerto frágil'&&r.tag)tags[r.tag]=(tags[r.tag]||0)+1;const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});r.ok?s.a++:s.e++});
  const ent=R.filter(r=>!r.ok);
  let h=head('Contra-ataque dos erros')+`<section class="card"><div class="eyebrow">Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p><h3 class="section">Perfil dos erros</h3><div class="tablewrap"><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v}</td></tr>`).join('')}</tbody></table></div><h3 class="section">Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="tag">${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class="section">Entram no Banco Recuperação (${ent.length})</h3>${ent.length?'<ul>'+ent.map(r=>`<li>Questão ${r.n} (art. ${esc(r.art||'')}) — ${esc(r.diag)}</li>`).join('')+'</ul>':'<p class="muted">Nenhuma.</p>'}<h3 class="section">Resultado que segue para o motor principal</h3><div class="tablewrap"><table><thead><tr><th>Assunto</th><th>Questões</th><th>Acertos</th><th>Erros</th><th>Revisão</th></tr></thead><tbody>${Object.entries(bySub).map(([k,v])=>`<tr><td><span class="id">${k}</span></td><td class="num">${v.a+v.e}</td><td class="num green">${v.a}</td><td class="num red">${v.e}</td><td class="num">+1</td></tr>`).join('')}</tbody></table></div><p class="compact muted">Só quantidade, acertos, erros e a revisão da bateria somam no desempenho. Confiança, causa e diagnóstico ficam aqui.</p><button class="primary" id="hom" style="margin-top:14px">Finalizar e homologar</button><div class="oq-msg" id="hm"></div></section>`;
- root.innerHTML=h;$('#hom').onclick=homologar}
+ root.innerHTML=h;setBack(home);$('#hom').onclick=homologar}
 async function homologar(){
  const b=$('#hom'),m=$('#hm');b.disabled=true;m.textContent='Gravando…';
  try{
@@ -170,5 +195,5 @@ async function homologar(){
   m.className='oq-msg oq-ok';m.textContent='Bloco homologado: tentativas gravadas e resultado somado ao desempenho.';
   b.textContent='Voltar';b.disabled=false;b.onclick=()=>home()
  }catch(e){b.disabled=false;m.className='oq-msg';m.textContent='Não foi possível homologar: '+e.message+(/duplicate|unique/i.test(e.message)?' (este bloco já foi homologado).':'. O bloco continua salvo; tente novamente.')}}
-boot().catch(e=>{root.innerHTML=head('')+`<div class="notice">${esc(e.message)}</div>`});
+boot().catch(e=>{root.innerHTML=head('')+`<div class="notice">${esc(e.message)}</div>`;setBack(toPainel)});
 })();
