@@ -1,0 +1,9 @@
+.oro-shell{max-width:760px;margin:0 auto;padding:16px}
+.oro-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.oro-head .brand{height:36px}
+#oroNav{display:flex;gap:8px;flex-wrap:wrap}
+.oro-list{display:grid;gap:8px}
+.oro-item{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;width:100%}
+.oro-lesson{line-height:1.7}
+.oro-lesson h2,.oro-lesson h3{margin-top:1.2em}
+.oro-badge{font-size:.8rem;opacity:.8}
