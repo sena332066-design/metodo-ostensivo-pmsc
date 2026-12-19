@@ -8,4 +8,7 @@ document.addEventListener('click',function(e){
  try{var u=new URL(document.referrer);ok=u.origin===location.origin&&u.pathname.indexOf('ostensivas')<0&&history.length>1}catch(_){}
  if(ok)history.back();else location.href='index.html';
 },true);
+var L='Iniciar bateria de questões';
+function label(){var g=document.getElementById('go');if(g&&g.textContent!==L)g.textContent=L}
+new MutationObserver(label).observe(document.documentElement,{childList:true,subtree:true});label();
 })();
