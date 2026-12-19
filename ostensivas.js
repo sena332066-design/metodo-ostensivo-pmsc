@@ -5,7 +5,7 @@ const client=supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publish
 const $=s=>document.querySelector(s),root=$('#oq');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=s=>esc(s).replace(/\n/g,'<br>');
-const L='ABCDE',LIMIT=20,THR=0.95,BLOCK=10;
+const L='ABCDE',LIMIT=20,BLOCK=10,META=0.95,NBAT=10;
 const ok_=r=>{if(r.error)throw Error(r.error.message);return r.data};
 const uuid=()=>crypto.randomUUID();
 const today=()=>new Date().toLocaleDateString('sv-SE');
@@ -23,11 +23,7 @@ function diagnose(ok,c,h,cmdOk,cause,prior){
  const w=[0,1,2].map(s=>prior[s]*lik(s,false,c,h));const s=w.indexOf(Math.max(...w));
  if(s===1)return'Falso conhecimento';if(s===0)return'Desatenção';
  return({confusao:'Confusão entre dispositivos',pressa:'Pressa',chute:'Chute'})[cause]||'Lacuna'}
-// Beta(a,b) CDF
-function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const v of c)s+=v/++y;return-t+Math.log(2.5066282746310005*s/x)}
-function betacf(x,a,b){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-9)break}return h}
-function betacdf(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(x,a,b)/a:1-bt*betacf(1-x,b,a)/b}
-window.__oq={bayes,diagnose,betacdf};
+window.__oq={bayes,diagnose};
 // ---------- estado ----------
 let uid=null,D={},C=null,R=[],B=null;
 const draftKey=()=>'oq_draft_'+uid;
@@ -38,43 +34,62 @@ async function boot(){
 function head(sub,right=''){return `<div class="oq-head"><div><div class="eyebrow">Método Ostensivo · BASE 179</div><h1>Questões Ostensivas</h1><p class="viewlabel">${sub}</p></div><div class="file-actions">${right}<a class="button" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Painel</a></div></div>`}
 function login(msg=''){root.innerHTML=head('Acesso privado')+`<form id="lf" class="card stack" style="max-width:420px"><label for="em" class="muted">E-mail</label><input id="em" type="email" autocomplete="username" required><label for="pw" class="muted">Senha</label><input id="pw" type="password" autocomplete="current-password" required><button class="primary" type="submit">Entrar</button><p class="oq-msg">${esc(msg)}</p></form>`;
  $('#lf').onsubmit=async e=>{e.preventDefault();const r=await client.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});if(r.error)return login('Não foi possível entrar.');boot()}}
+// ---------- tentativas e próximo tipo ----------
+async function allAttempts(){
+ const out=[];
+ for(let from=0;;from+=1000){
+  const r=ok_(await client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at').order('created_at',{ascending:false}).range(from,from+999));
+  out.push(...r);if(r.length<1000)break}
+ return out}
+function tiposOf(subject){return [...new Set(D.qs.filter(q=>q.banco==='principal'&&q.subject===subject).map(q=>q.tipo))].sort()}
+function nextTipo(subject){
+ const ts=tiposOf(subject);if(!ts.length)return null;
+ const qm=new Map(D.qs.map(q=>[q.id,q]));
+ const last=D.att.find(a=>{const q=qm.get(a.question_id);return q&&q.banco==='principal'&&q.subject===subject});
+ if(!last)return ts[0];
+ const i=ts.indexOf(qm.get(last.question_id).tipo);
+ return ts[(i+1)%ts.length]}
 // ---------- home ----------
 async function home(){
  root.innerHTML=head('Carregando…');
  try{
-  const [qs,rec,ref,cal,vul,st,nec]=await Promise.all([
+  const [qs,rec,ref,st,nec,att]=await Promise.all([
    client.from('mo_questions').select('id,subject,tipo,n,banco,tag').order('subject').order('tipo').order('n'),
    client.from('mo_recuperacao').select('*'),client.from('mo_reforco_pendente').select('*'),
-   client.from('mo_calibracao').select('*'),client.from('mo_vulnerability').select('*'),
-   client.from('mo_state').select('records').maybeSingle(),client.from('mo_reforco_necessidade').select('*')]);
-  D={qs:ok_(qs),rec:ok_(rec),ref:ok_(ref),cal:ok_(cal),vul:ok_(vul),records:(ok_(st)||{}).records||[],nec:ok_(nec)}
+   client.from('mo_state').select('records').maybeSingle(),client.from('mo_reforco_necessidade').select('*'),allAttempts()]);
+  D={qs:ok_(qs),rec:ok_(rec),ref:ok_(ref),records:(ok_(st)||{}).records||[],nec:ok_(nec),att}
  }catch(e){root.innerHTML=head('')+`<div class="notice">${esc(e.message)}</div>`;return}
  const recP=D.rec.filter(r=>r.pendente),refP=D.nec.reduce((s,x)=>s+x.necessidades,0),refQ=D.ref.length;
  D.recP=recP;D.refP=refP;
  const lockRec=recP.length>=LIMIT,lockRef=refP>=LIMIT&&refQ>0,locked=lockRec||lockRef;
  const draft=JSON.parse(localStorage.getItem(draftKey())||'null');
  const bank=(t,n,desc)=>`<section class="card"><div class="eyebrow">${t}</div><div class="oq-count ${n>=LIMIT?'red':n>=15?'yellow':''}">${n}<span class="muted" style="font-size:16px"> / ${LIMIT}</span></div><div class="oq-bar ${n>=LIMIT?'red':''}"><i style="width:${Math.min(100,100*n/LIMIT)}%"></i></div><p class="compact muted">${desc}</p></section>`;
- let h=head('Bancos, blocos e inteligência de erro')+(draft?`<div class="notice">Há um bloco em andamento (${draft.results.length}/${draft.qids.length}). <button class="primary" id="resume">Continuar bloco</button></div>`:'');
+ let h=head('Bancos, blocos e meta de acerto')+(draft?`<div class="notice">Há um bloco em andamento (${draft.results.length}/${draft.qids.length}). <button class="primary" id="resume">Continuar bloco</button></div>`:'');
  h+=`<div class="oq-grid">${bank('Banco Recuperação',recP.length,'Questões que você errou e ainda precisam ser refeitas.')}${bank('Banco Reforço',refP,`Acertos com dúvida e pegadinhas vulneráveis a treinar com questões novas. Questões disponíveis agora: ${refQ}.`)}</div>`;
  if(locked){h+=`<div class="oq-alert"><b>Ação obrigatória.</b> ${lockRec?'O Banco Recuperação':'O Banco Reforço'} chegou a ${LIMIT}. Faça o bloco abaixo para liberar novos blocos.<div class="file-actions"><button class="primary" id="mand">Fazer bloco obrigatório</button></div></div>`}
  else{
   const subs=[...new Set(D.qs.filter(q=>q.banco==='principal').map(q=>q.subject))];
-  h+=`<section class="card stack"><h2>Novo bloco</h2>${subs.length?`<div class="field"><label for="ss">Assunto</label><select id="ss">${subs.map(s=>`<option value="${s}">${s} — ${esc(TOPIC.get(s)?.assunto||'')}</option>`).join('')}</select></div><div class="field"><label for="tt">Tipo</label><select id="tt"></select></div><button class="primary" id="go">Iniciar bloco de até ${BLOCK} questões</button>`:'<p class="muted">Nenhuma questão cadastrada.</p>'}</section>`}
+  h+=`<section class="card stack"><h2>Novo bloco</h2>${subs.length?`<div class="field"><label for="ss">Assunto</label><select id="ss">${subs.map(s=>`<option value="${s}">${s} — ${esc(TOPIC.get(s)?.assunto||'')}</option>`).join('')}</select></div><div class="field"><label for="tt">Tipo (a sequência é A, B, C e volta ao A)</label><select id="tt"></select></div><button class="primary" id="go">Iniciar bloco de até ${BLOCK} questões</button>`:'<p class="muted">Nenhuma questão cadastrada.</p>'}</section>`}
  h+=insights();root.innerHTML=h;
  if($('#resume'))$('#resume').onclick=()=>resume(draft);
  if($('#mand'))$('#mand').onclick=()=>startMandatory(lockRec?'rec':'ref');
- if($('#ss')){const f=()=>{const ts=[...new Set(D.qs.filter(q=>q.banco==='principal'&&q.subject===$('#ss').value).map(q=>q.tipo))];$('#tt').innerHTML=ts.map(t=>`<option value="${t}">Tipo ${t}</option>`).join('')};$('#ss').onchange=f;f();$('#go').onclick=()=>startNormal($('#ss').value,$('#tt').value)}}
+ if($('#ss')){const f=()=>{const s=$('#ss').value,nx=nextTipo(s);$('#tt').innerHTML=tiposOf(s).map(t=>`<option value="${t}"${t===nx?' selected':''}>Tipo ${t}${t===nx?' (próximo)':''}</option>`).join('')};$('#ss').onchange=f;f();$('#go').onclick=()=>startNormal($('#ss').value,$('#tt').value)}}
 function insights(){
- const bySub={};D.records.forEach(r=>{const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});s.a+=r.a||0;s.e+=r.e||0});
- const al=Object.entries(bySub).map(([id,s])=>{const n=s.a+s.e,A=1+s.a,Bb=1+s.e,p=betacdf(0.80,A,Bb),m=A/(A+Bb),sd=Math.sqrt(A*Bb/((A+Bb)**2*(A+Bb+1)));return{id,n,p,m,lo:Math.max(0,m-1.96*sd),hi:Math.min(1,m+1.96*sd)}}).filter(x=>x.n>=20&&x.p>=0.90).sort((a,b)=>b.p-a.p).slice(0,5);
- let h=`<section class="card"><h2>Alerta bayesiano por assunto</h2><p class="compact muted">Aparece quando a probabilidade de o seu desempenho real estar abaixo de 80% chega a 90%, com pelo menos 20 questões.</p>`;
- h+=al.length?al.map(x=>`<div class="discipline"><div class="row"><span class="id">${x.id}</span><strong class="red num">${(100*x.p).toFixed(0)}% de chance de estar abaixo de 80%</strong></div><div class="strong">${esc(TOPIC.get(x.id)?.assunto||'')}</div><div class="compact muted">${x.n} questões · estimativa ${(100*x.m).toFixed(1)}% (IC95% ≈ ${(100*x.lo).toFixed(0)}–${(100*x.hi).toFixed(0)}%)</div></div>`).join(''):'<p class="muted section">Sem alertas.</p>';
- h+='</section>';
- const cm=Object.fromEntries(D.cal.map(c=>[c.conf,c]));
- h+=`<section class="card"><h2>Calibração da sua confiança</h2><p class="compact muted">Quanto você acerta em cada nível de confiança informado.</p><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['chute','duvida','certeza'].map(k=>{const c=cm[k];return `<div class="metric"><label>${{chute:'Chute',duvida:'Dúvida',certeza:'Certeza'}[k]}</label><strong>${c&&c.n?(100*c.acertos/c.n).toFixed(0)+'%':'—'}</strong><span class="compact muted">${c?c.n:0} respostas</span></div>`}).join('')}</div></section>`;
- const vu=D.vul.filter(v=>v.falhas>0&&v.tag).sort((a,b)=>b.falhas-a.falhas).slice(0,6);
- h+=`<section class="card"><h2>Mapa de pegadinhas</h2>${vu.length?vu.map(v=>`<div class="row discipline"><span><span class="id">${v.subject}</span> ${esc(v.tag)}</span><strong class="num">${v.falhas}/${v.total} falhas${v.falso_conhecimento?` · ${v.falso_conhecimento} falso conhecimento`:''}</strong></div>`).join(''):'<p class="muted section">Sem dados ainda.</p>'}</section>`;
- return h}
+ const bySub=new Map();
+ D.att.forEach(a=>{
+  let s=bySub.get(a.subject);if(!s)bySub.set(a.subject,s={a:0,n:0,bl:new Map()});
+  s.n++;if(a.ok)s.a++;
+  let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at});
+  b.n++;if(a.ok)b.a++;if(a.created_at>b.t)b.t=a.created_at});
+ const rows=[...bySub].map(([id,s])=>{
+  const bl=[...s.bl.values()].sort((x,y)=>x.t<y.t?1:-1),last=bl.slice(0,NBAT);
+  const rn=last.reduce((q,b)=>q+b.n,0),ra=last.reduce((q,b)=>q+b.a,0);
+  return{id,bruto:s.a/s.n,nb:bl.length,real:bl.length>=NBAT&&rn?ra/rn:null}});
+ rows.sort((x,y)=>((x.real===null)-(y.real===null))||((x.real??0)-(y.real??0))||x.id.localeCompare(y.id));
+ const pct=v=>(100*v).toFixed(0)+'%',cls=v=>v>=META?'green':'red';
+ let h=`<section class="card"><h2>Meta de ${100*META}% por assunto</h2><p class="compact muted">Bruto: todas as questões já respondidas. Real: últimas ${NBAT} baterias do assunto, que só aparece quando o assunto tem ${NBAT} baterias.</p>`;
+ h+=rows.length?rows.map(x=>`<div class="discipline"><div class="row"><span class="id">${x.id}</span><span class="compact muted">${Math.min(x.nb,NBAT)}/${NBAT} baterias</span></div><div class="strong">${esc(TOPIC.get(x.id)?.assunto||'')}</div><div class="row"><span>Bruto <b class="num ${cls(x.bruto)}">${pct(x.bruto)}</b></span><span>Real <b class="num ${x.real===null?'':cls(x.real)}">${x.real===null?'—':pct(x.real)}</b></span></div></div>`).join(''):'<p class="muted section">Sem dados ainda.</p>';
+ return h+'</section>'}
 // ---------- montagem do bloco ----------
 async function fetchQs(ids){const qs=ok_(await client.from('mo_questions').select('*').in('id',ids));const m=new Map(qs.map(q=>[q.id,q]));return ids.map(i=>m.get(i)).filter(Boolean)}
 async function priors(ids){
@@ -86,8 +101,7 @@ async function startNormal(subject,tipo){
  const ids=[...sameSub,...others].slice(0,4).map(r=>r.question_id);
  D.ref.filter(r=>r.subject===subject).slice(0,3).forEach(r=>{if(!ids.includes(r.question_id))ids.push(r.question_id)});
  const cand=D.qs.filter(q=>q.banco==='principal'&&q.subject===subject&&q.tipo===tipo&&!ids.includes(q.id));
- const att=ok_(await client.from('mo_attempts').select('question_id,created_at').eq('subject',subject).order('created_at',{ascending:false}));
- const last=new Map();att.forEach(a=>{if(!last.has(a.question_id))last.set(a.question_id,a.created_at)});
+ const last=new Map();D.att.filter(a=>a.subject===subject).forEach(a=>{if(!last.has(a.question_id))last.set(a.question_id,a.created_at)});
  cand.sort((a,b)=>{const la=last.get(a.id),lb=last.get(b.id);if(!la&&!lb)return a.n-b.n;if(!la)return-1;if(!lb)return 1;return la<lb?-1:1});
  ids.push(...cand.slice(0,BLOCK-ids.length).map(q=>q.id));
  if(!ids.length)return alert('Sem questões disponíveis.');
@@ -128,19 +142,17 @@ function resp(){
  const opt=(n,v,t)=>`<label class="oq-opt"><input type="radio" name="${n}" value="${v}"> ${t}</label>`;
  let h=`<div class="oq-com"><b>Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><div class="oq-an">`;
  if(C.ok)h+=`<b>Análise do acerto</b><fieldset class="oq-fs"><legend>Como você acertou?</legend>${opt('ac','artigo','Sabia o artigo')}${opt('ac','elim','Eliminei as outras')}${opt('ac','assoc','Acertei por associação')}</fieldset>`;
- else{h+=`<b>Análise do erro</b><fieldset class="oq-fs"><legend>A. Causa principal</legend>${opt('causa','lacuna','Não sabia o conteúdo')}${opt('causa','confusao','Sabia, mas confundi com outro artigo ou termo')}${opt('causa','leitura','Li errado o comando ou uma palavra')}${opt('causa','pegadinha','Caí na troca de termo, número, prazo ou autoridade')}${opt('causa','pressa','Pressa ou cansaço')}${opt('causa','chute','Chutei')}</fieldset><fieldset class="oq-fs"><legend>B. Por que você acreditou na alternativa ${L[C.m]}?</legend>${opt('why','lei','Parecia com o texto da lei')}${opt('why','visto','Já tinha visto assim')}${opt('why','familiar','A palavra me era familiar')}${opt('why','outro','Outro motivo')}</fieldset>`;
-  if(C.conf===2)h+=`<fieldset class="oq-fs"><legend>C. Você tinha certeza. Escreva em uma linha a regra que achava valer:</legend><textarea id="belief" rows="2" maxlength="500"></textarea></fieldset>`;
-  h+=`<fieldset class="oq-fs"><legend>${C.conf===2?'D':'C'}. Reescreva a regra correta, de memória, em uma frase:</legend><textarea id="rule" rows="2" maxlength="500"></textarea></fieldset>`}
+ else{h+=`<b>Análise do erro</b><fieldset class="oq-fs"><legend>A. Causa principal</legend>${opt('causa','lacuna','Não sabia o conteúdo')}${opt('causa','confusao','Sabia, mas confundi com outro artigo ou termo')}${opt('causa','leitura','Li errado o comando ou uma palavra')}${opt('causa','pegadinha','Caí na troca de termo, número, prazo ou autoridade')}${opt('causa','pressa','Pressa ou cansaço')}${opt('causa','chute','Chutei')}</fieldset><fieldset class="oq-fs"><legend>B. Por que você acreditou na alternativa ${L[C.m]}?</legend>${opt('why','lei','Parecia com o texto da lei')}${opt('why','visto','Já tinha visto assim')}${opt('why','familiar','A palavra me era familiar')}${opt('why','outro','Outro motivo')}</fieldset>`}
  h+=`<div class="oq-msg" id="msg2"></div><button class="primary" id="adv" style="margin-top:12px">${R.length+1<B.qs.length?'Avançar':'Concluir bloco'}</button></div>`;
  $('#post').innerHTML=h;$('#adv').onclick=advance;$('#post').scrollIntoView({behavior:'smooth'})}
 function advance(){
  const q=B.qs[R.length],m=$('#msg2');
  if(C.ok){C.hit=val('ac');if(!C.hit){m.textContent='Responda como você acertou.';return}}
- else{C.cause=val('causa');C.why=val('why');C.rule=($('#rule').value||'').trim();C.belief=$('#belief')?$('#belief').value.trim():'';
-  if(!C.cause||!C.why||C.rule.length<5||($('#belief')&&C.belief.length<5)){m.textContent='Complete a análise (textos com ao menos 5 caracteres).';return}}
+ else{C.cause=val('causa');C.why=val('why');
+  if(!C.cause||!C.why){m.textContent='Responda as duas perguntas da análise.';return}}
  const pr=B.pri.get(q.id),prior=pr?pr.p:PRIOR,gap=pr?Math.max(0,Math.round((Date.now()-new Date(pr.at))/864e5)):0;
  const diag=diagnose(C.ok,C.conf,C.como,C.cmdOk,C.cause,prior),post=bayes(prior,C.ok,C.conf,C.como,gap);
- R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:C.cmdOk,cause:C.ok?null:C.cause,why:C.ok?null:C.why,hit_how:C.ok?C.hit:null,belief:(C.belief||'').slice(0,500)||null,rule:(C.rule||'').slice(0,500)||null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag,p_k:post[0],p_f:post[1],p_g:post[2]});
+ R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:C.cmdOk,cause:C.ok?null:C.cause,why:C.ok?null:C.why,hit_how:C.ok?C.hit:null,belief:null,rule:null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag,p_k:post[0],p_f:post[1],p_g:post[2]});
  save();next()}
 // ---------- contra-ataque e homologação ----------
 function counter(){
