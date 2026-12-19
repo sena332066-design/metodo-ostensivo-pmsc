@@ -32,16 +32,16 @@ function diagnose(ok,pos,cmdOk,hit,cause,why){
 window.__oq={bayes,diagnose};
 const PRIO=['Falso conhecimento','Confusão entre dispositivos','Troca de termo (pegadinha)','Lacuna','Desatenção'];
 const ACOES={
- 'Falso conhecimento':'Prioridade máxima. Abra o artigo, copie o trecho exato e escreva em 1 frase a diferença entre ele e a alternativa que você marcou. Refaça amanhã.',
- 'Confusão entre dispositivos':'Monte uma tabela de 2 colunas com os dois artigos (o que você marcou x o correto), só com o que muda. Refaça amanhã.',
- 'Troca de termo (pegadinha)':'Grife no artigo o número, o prazo, a autoridade ou a palavra que foi trocada e refaça a questão agora.',
- 'Lacuna':'Releia o dispositivo, escreva a regra em 1 frase sem olhar e refaça hoje e amanhã.',
+ 'Falso conhecimento':'Prioridade máxima. Abra o artigo, copie o trecho exato e escreva em 1 frase a diferença entre ele e a alternativa que você marcou. A questão volta pela recuperação.',
+ 'Confusão entre dispositivos':'Monte uma tabela de 2 colunas com os dois artigos (o que você marcou x o correto), só com o que muda. A questão volta pela recuperação.',
+ 'Troca de termo (pegadinha)':'Grife no artigo o número, o prazo, a autoridade ou a palavra que foi trocada. A questão volta pela recuperação.',
+ 'Lacuna':'Releia o dispositivo e escreva a regra em 1 frase sem olhar. A questão volta pela recuperação.',
  'Desatenção':'Antes das alternativas, sublinhe o comando (EXCETO, INCORRETA, NÃO) e leia as alternativas com ele em mente.',
  'Acerto frágil':'Você acertou sem dominar. Explique por que cada alternativa errada está errada; a questão volta no reforço.'};
 const ORD=d=>{const i=PRIO.indexOf(d);return i<0?PRIO.length:i};
 const opt=(n,v,t)=>`<label class='oq-opt'><input type='radio' name='${n}' value='${v}'> ${t}</label>`;
 // ---------- estado ----------
-let uid=null,D={},C=null,R=[],B=null,RT={},RTQ=[];
+let uid=null,D={},C=null,R=[],B=null;
 const draftKey=()=>'oq_draft_'+uid;
 const setBack=fn=>{const b=$('#back');if(b)b.onclick=fn};
 const toPainel=()=>{location.href='index.html'};
@@ -151,10 +151,10 @@ function startMandatory(which){
  begin(rows.slice(0,LIMIT),'obrigatorio-'+which)}
 async function begin(ids,kind){
  const [qs,pri]=await Promise.all([fetchQs(ids),priors(ids)]);
- B={id:uuid(),kind,qs,pri,started:Date.now()};R=[];RT={};save();next()}
+ B={id:uuid(),kind,qs,pri,started:Date.now()};R=[];save();next()}
 async function resume(d){
  const [qs,pri]=await Promise.all([fetchQs(d.qids),priors(d.qids)]);
- B={id:d.blockId,kind:d.kind,qs,pri,started:d.started};R=d.results;RT={};next()}
+ B={id:d.blockId,kind:d.kind,qs,pri,started:d.started};R=d.results;next()}
 function save(){localStorage.setItem(draftKey(),JSON.stringify({blockId:B.id,kind:B.kind,qids:B.qs.map(q=>q.id),results:R,started:B.started}))}
 // ---------- fluxo da questão ----------
 const cmdOf=s=>/INCORRET|EXCETO|\bN[ÃA]O\b/.test(s)?'inc':'cor';
@@ -194,40 +194,30 @@ function advance(){
  const diag=diagnose(C.ok,C.pos,C.cmdOk,C.hit,C.cause,C.why),post=bayes(prior,C.ok,C.conf,como,gap);
  R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:C.cmdOk,cause:C.ok?null:C.cause,why:C.ok?null:C.why,hit_how:C.ok?C.hit:null,belief:null,rule:null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag,p_k:post[0],p_f:post[1],p_g:post[2]});
  save();next()}
-// ---------- contra-ataque, reteste e homologação ----------
+// ---------- contra-ataque e homologação ----------
 const altTxt=(q,j)=>`${L[j]}) ${esc(q.alts[j])}`;
 function counter(){
  const ac=R.filter(r=>r.ok).length,cnt={},tags={},bySub={};
- R.forEach(r=>{cnt[r.diag]=(cnt[r.diag]||0)+1;if(r.ok&&r.diag==='Acerto frágil'&&r.tag)tags[r.tag]=(tags[r.tag]||0)+1;const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});r.ok?s.a++:s.e++});
  const qm=new Map(B.qs.map(q=>[q.id,q]));
+ R.forEach(r=>{cnt[r.diag]=(cnt[r.diag]||0)+1;if(r.ok&&r.diag==='Acerto frágil'&&r.tag)tags[r.tag]=(tags[r.tag]||0)+1;
+  const q=qm.get(r.question_id);
+  if(q&&q.banco==='principal'&&!B.pri.has(r.question_id)){const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});r.ok?s.a++:s.e++}});
  const ent=R.filter(r=>!r.ok).sort((a,b)=>ORD(a.diag)-ORD(b.diag));
  const plan=PRIO.filter(d=>cnt[d]).map(d=>`<li><b>${esc(d)}</b> ×${cnt[d]}: ${esc(ACOES[d])}</li>`).join('')+(cnt['Acerto frágil']?`<li><b>Acerto frágil</b> ×${cnt['Acerto frágil']}: ${esc(ACOES['Acerto frágil'])}</li>`:'');
  const planHtml=plan?`<ol>${plan}${ent.length?'<li>Amanhã: as questões erradas voltam sozinhas pela recuperação. Acerte em 2 dias diferentes para liberá-las.</li>':''}</ol>`:'<p class="muted">Sem erros nem acertos frágeis neste bloco. Siga para o próximo bloco.</p>';
- const cards=ent.map(r=>{const q=qm.get(r.question_id),rt=RT[r.question_id];
-  return `<div class='discipline'><div class='row'><span class='id'>Questão ${r.n}</span><span class='tag'>${esc(r.diag)}</span></div><div class='compact' style='margin:8px 0'>${txt(q.stem)}</div><div class='compact'><b class='red'>Você marcou:</b> ${altTxt(q,r.chosen)}</div><div class='compact'><b class='green'>Gabarito:</b> ${altTxt(q,q.gab)}</div><div class='oq-com'>${txt(q.comment)}</div><p class='compact'><b>O que fazer:</b> ${esc(ACOES[r.diag]||ACOES['Lacuna'])}</p>${rt?`<p class='compact ${rt.ok?'green':'red'}'>Reteste agora: ${rt.ok?'acertou':'errou de novo'}.</p>`:''}</div>`}).join('');
- const h=head('Contra-ataque dos erros')+`<section class='card'><div class='eyebrow'>Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p>${ent.length?`<button class='primary' id='rt'>Refazer os ${ent.length} erro(s) agora</button><p class='compact muted'>Reteste sem pontuação: não grava tentativa nem libera a questão da recuperação.</p>`:''}<h3 class='section'>O que fazer agora</h3>${planHtml}<h3 class='section'>Erros do bloco (${ent.length})</h3>${cards||'<p class="muted">Nenhum.</p>'}<h3 class='section'>Perfil dos erros</h3><div class='tablewrap'><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class='num'>${v}</td></tr>`).join('')}</tbody></table></div><h3 class='section'>Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class='tag'>${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class='section'>Resultado que segue para o motor principal</h3><div class='tablewrap'><table><thead><tr><th>Assunto</th><th>Questões</th><th>Acertos</th><th>Erros</th><th>Revisão</th></tr></thead><tbody>${Object.entries(bySub).map(([k,v])=>`<tr><td><span class='id'>${k}</span></td><td class='num'>${v.a+v.e}</td><td class='num green'>${v.a}</td><td class='num red'>${v.e}</td><td class='num'>+1</td></tr>`).join('')}</tbody></table></div><p class='compact muted'>Só quantidade, acertos, erros e a revisão da bateria somam no desempenho. Confiança, causa e diagnóstico ficam aqui.</p><button class='primary' id='hom' style='margin-top:14px'>Finalizar e homologar</button><div class='oq-msg' id='hm'></div></section>`;
+ const cards=ent.map(r=>{const q=qm.get(r.question_id);
+  return `<div class='discipline'><div class='row'><span class='id'>Questão ${r.n}</span><span class='tag'>${esc(r.diag)}</span></div><div class='compact' style='margin:8px 0'>${txt(q.stem)}</div><div class='compact'><b class='red'>Você marcou:</b> ${altTxt(q,r.chosen)}</div><div class='compact'><b class='green'>Gabarito:</b> ${altTxt(q,q.gab)}</div><div class='oq-com'>${txt(q.comment)}</div><p class='compact'><b>O que fazer:</b> ${esc(ACOES[r.diag]||ACOES['Lacuna'])}</p></div>`}).join('');
+ const motor=Object.keys(bySub).length?`<div class='tablewrap'><table><thead><tr><th>Assunto</th><th>Questões novas</th><th>Acertos</th><th>Erros</th><th>Revisão</th></tr></thead><tbody>${Object.entries(bySub).map(([k,v])=>`<tr><td><span class='id'>${k}</span></td><td class='num'>${v.a+v.e}</td><td class='num green'>${v.a}</td><td class='num red'>${v.e}</td><td class='num'>+1</td></tr>`).join('')}</tbody></table></div>`:`<p class='compact muted'>Este bloco não tem questões novas do banco principal. As tentativas ficam gravadas na inteligência de erros, mas o desempenho principal não muda.</p>`;
+ const h=head('Contra-ataque dos erros')+`<section class='card'><div class='eyebrow'>Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p><h3 class='section'>O que fazer agora</h3>${planHtml}<h3 class='section'>Erros do bloco (${ent.length})</h3>${cards||'<p class="muted">Nenhum.</p>'}<h3 class='section'>Perfil dos erros</h3><div class='tablewrap'><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class='num'>${v}</td></tr>`).join('')}</tbody></table></div><h3 class='section'>Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class='tag'>${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class='section'>Resultado que segue para o motor principal</h3>${motor}<p class='compact muted'>Só a primeira resposta de cada questão do banco principal soma no desempenho, com a revisão da bateria. Refazer questões da recuperação não soma. Confiança, causa e diagnóstico ficam aqui.</p><button class='primary' id='hom' style='margin-top:14px'>Finalizar e homologar</button><div class='oq-msg' id='hm'></div></section>`;
  root.innerHTML=h;setBack(home);$('#hom').onclick=homologar;
- if($('#rt'))$('#rt').onclick=()=>{RTQ=ent.map(r=>r.question_id).reverse();runRetry(0)};
  window.scrollTo(0,0)}
-function runRetry(i){
- if(i>=RTQ.length)return counter();
- const q=B.qs.find(x=>x.id===RTQ[i]);let done=false;
- let h=head(`Reteste · ${i+1} de ${RTQ.length}`)+`<section class='card'><div class='eyebrow'>${q.subject} · Questão ${q.n} · reteste sem pontuação</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
- q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='r${j}'><button class='oq-mark' data-p='${j}'>${L[j]}</button><div class='oq-txt' data-p='${j}'>${esc(a)}</div></div>`});
- h+=`<div id='rpost'></div></section>`;
- root.innerHTML=h;setBack(counter);
- root.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{
-  if(done)return;done=true;const p=+e.dataset.p,ok=p===q.gab;RT[q.id]={ok};
-  q.alts.forEach((a,j)=>{const el=$('#r'+j);if(j===q.gab)el.classList.add('ok');else if(j===p)el.classList.add('bad')});
-  $('#rpost').innerHTML=`<div class='oq-com'><b>${ok?'Acertou':'Errou de novo'}. Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><button class='primary' id='rnext'>${i+1<RTQ.length?'Próxima':'Voltar ao contra-ataque'}</button>`;
-  $('#rnext').onclick=()=>runRetry(i+1);$('#rpost').scrollIntoView({behavior:'smooth'})})}
 async function homologar(){
  const b=$('#hom'),m=$('#hm');b.disabled=true;m.textContent='Gravando…';
  try{
   const payload=R.map(r=>({question_id:r.question_id,chosen:r.chosen,conf:r.conf,how:r.how,cmd_ok:r.cmd_ok,cause:r.cause,why:r.why,hit_how:r.hit_how,belief:r.belief,rule:r.rule,struck:r.struck,secs:r.secs,diag:r.diag,p_k:r.p_k,p_f:r.p_f,p_g:r.p_g}));
-  ok_(await client.rpc('mo_homologar_bloco',{p_block:B.id,p_attempts:payload,p_date:today()}));
+  const n=ok_(await client.rpc('mo_homologar_bloco',{p_block:B.id,p_attempts:payload,p_date:today()}));
   localStorage.removeItem(draftKey());
-  m.className='oq-msg oq-ok';m.textContent='Bloco homologado: tentativas gravadas e resultado somado ao desempenho.';
+  m.className='oq-msg oq-ok';m.textContent=n?'Bloco homologado: tentativas gravadas e questões novas somadas ao desempenho.':'Bloco homologado: tentativas gravadas. Sem questões novas, o desempenho principal não mudou.';
   b.textContent='Voltar';b.disabled=false;b.onclick=()=>home()
  }catch(e){b.disabled=false;m.className='oq-msg';m.textContent='Não foi possível homologar: '+e.message+(/duplicate|unique/i.test(e.message)?' (este bloco já foi homologado).':'. O bloco continua salvo; tente novamente.')}}
 boot().catch(e=>{root.innerHTML=head('')+`<div class='notice'>${esc(e.message)}</div>`;setBack(toPainel)});
