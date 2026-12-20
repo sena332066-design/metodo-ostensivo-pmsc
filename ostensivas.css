@@ -1,6 +1,7 @@
 /* Questões Ostensivas — usa os tokens do style.css da plataforma (--panel, --line, --yellow...). */
 .oq-shell{max-width:920px;margin:0 auto;padding:28px 16px 56px}
 .oq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.oq-head h1{font-weight:900;text-transform:uppercase;letter-spacing:.07em;line-height:1.08;font-size:clamp(24px,7vw,34px)}
 .oq-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .oq-shell .card{margin-bottom:14px}
 .oq-count{font-size:clamp(28px,4vw,40px);font-weight:720;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
