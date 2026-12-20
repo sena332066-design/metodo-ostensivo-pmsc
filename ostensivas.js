@@ -95,8 +95,8 @@ async function home(){
  const draft=JSON.parse(localStorage.getItem(draftKey())||'null');
  const bank=(t,n,desc)=>`<section class='card'><div class='eyebrow'>${t}</div><div class='oq-count ${n>=LIMIT?'red':n>=15?'yellow':''}'>${n}<span class='muted' style='font-size:16px'> / ${LIMIT}</span></div><div class='oq-bar ${n>=LIMIT?'red':''}'><i style='width:${Math.min(100,100*n/LIMIT)}%'></i></div><p class='compact muted'>${desc}</p></section>`;
  let h=head('Bancos, blocos e meta de acerto')+(draft?`<div class='notice'>Há um bloco em andamento (${draft.results.length}/${draft.qids.length}). <button class='primary' id='resume'>Continuar bloco</button></div>`:'')+alerts(D.st);
- h+=`<div class='oq-grid'>${bank('Banco Recuperação',recP.length,'Questões que você errou e ainda precisam ser refeitas. Saem após acertos em 2 dias diferentes.')}${bank('Banco Reforço',refP,`Acertos com dúvida e pegadinhas vulneráveis a treinar com questões novas. Questões disponíveis agora: ${refQ}.`)}</div>`;
- if(locked){h+=`<div class='oq-alert'><b>Ação obrigatória.</b> ${lockRec?'O Banco Recuperação':'O Banco Reforço'} chegou a ${LIMIT}. Faça o bloco abaixo para liberar novos blocos.<div class='file-actions'><button class='primary' id='mand'>Fazer bloco obrigatório</button></div></div>`}
+ h+=`<div class='oq-grid'>${bank('Banco Recuperação',recP.length,'Questões que você errou. Saem quando você acerta com certeza (p ≥ 95%). Com 20, o bloco obrigatório libera na hora.')}${bank('Banco Reforço',refP,`Acertos com dúvida e pegadinhas vulneráveis, treinados com questões novas. Com 20, o bloco obrigatório libera na hora. Questões disponíveis agora: ${refQ}.`)}</div>`;
+ if(locked){h+=`<div class='oq-alert'><b>Resolva agora.</b> ${lockRec?'O Banco Recuperação':'O Banco Reforço'} chegou a ${LIMIT}. Faça o bloco obrigatório; os blocos novos ficam bloqueados até lá.<div class='file-actions'><button class='primary' id='mand'>Fazer bloco obrigatório</button></div></div>`}
  else{
   const subs=[...new Set(D.qs.filter(q=>q.banco==='principal').map(q=>q.subject))];
   h+=`<section class='card stack'><h2>Novo bloco</h2>${subs.length?`<div class='field'><label for='ss'>Assunto</label><select id='ss'>${subs.map(s=>`<option value='${s}'>${s} — ${esc(TOPIC.get(s)?.assunto||'')}</option>`).join('')}</select></div><div class='field'><label for='bb'>Bateria</label><select id='bb'></select></div><div class='field'><label for='tt'>Tipo (a sequência é A, B, C; depois, a próxima bateria)</label><select id='tt'></select></div><button class='primary' id='go'>Iniciar bloco de até ${BLOCK} questões</button>`:'<p class="muted">Nenhuma questão cadastrada.</p>'}</section>`}
@@ -159,7 +159,7 @@ function insights(st){
  const pct=v=>v===null?'—':(100*v).toFixed(0)+'%',cls=v=>v===null?'':v>=META?'green':'red';
  const tr=t=>t===null?'—':t>=0.03?`<span class='green'>▲</span>`:t<=-0.03?`<span class='red'>▼</span>`:'▬';
  let h=`<section class='card'><h2>Acerto por bloco</h2><p class='compact muted'>Últimos 20 blocos. A linha tracejada é a meta de ${100*META}%.</p>${lineChart(st)}</section><section class='card'><h2>Erros por diagnóstico</h2><p class='compact muted'>Últimos 30 dias.</p>${bars(st.dg)}</section>`;
- h+=`<section class='card'><h2>Meta de ${100*META}% por assunto</h2><p class='compact muted'>1ª resposta: só a primeira vez que você responde cada questão, a mesma regra do desempenho principal. Real: últimas ${NBAT} baterias, só aparece com ${NBAT} baterias. Recuperação: acerto ao refazer erros. Dominadas: última resposta correta com p ≥ ${100*META}%.</p>`;
+ h+=`<section class='card'><h2>Meta de ${100*META}% por assunto</h2><p class='compact muted'>1ª resposta: só a primeira vez que você responde cada questão do banco principal. Real: últimas ${NBAT} baterias, só aparece com ${NBAT} baterias. Recuperação: acerto ao refazer erros. Dominadas: última resposta correta com p ≥ ${100*META}%.</p>`;
  h+=st.rows.length?st.rows.map(x=>`<div class='discipline'><div class='row'><span class='id'>${x.id}</span><span class='compact muted'>${Math.min(x.nb,NBAT)}/${NBAT} baterias</span></div><div class='strong'>${esc(TOPIC.get(x.id)?.assunto||'')}</div><div class='oq-stats'><span>1ª resposta<b class='num ${cls(x.first)}'>${pct(x.first)}</b></span><span>Real<b class='num ${cls(x.real)}'>${pct(x.real)}</b></span><span>Recuperação<b class='num'>${pct(x.rec)}</b></span><span>Tendência<b class='num'>${tr(x.tr)}</b></span><span>Dominadas<b class='num'>${x.dom}/${x.tot}</b></span></div></div>`).join(''):`<p class='muted section'>Sem dados ainda.</p>`;
  return h+'</section>'}
 // ---------- montagem do bloco ----------
@@ -168,14 +168,10 @@ async function priors(ids){
  const rows=ok_(await client.from('mo_attempts').select('question_id,p_k,p_f,p_g,created_at').in('question_id',ids).order('created_at',{ascending:false}));
  const m=new Map();rows.forEach(r=>{if(!m.has(r.question_id))m.set(r.question_id,{p:[r.p_k,r.p_f,r.p_g],at:r.created_at})});return m}
 async function startNormal(subject,bat,tipo){
- const pend=D.rec.filter(r=>r.pendente);
- const sameSub=pend.filter(r=>r.subject===subject),others=pend.filter(r=>r.subject!==subject);
- const ids=[...sameSub,...others].slice(0,4).map(r=>r.question_id);
- D.ref.filter(r=>r.subject===subject).slice(0,3).forEach(r=>{if(!ids.includes(r.question_id))ids.push(r.question_id)});
- const cand=D.qs.filter(q=>q.banco==='principal'&&q.subject===subject&&q.tipo===tipo&&batOf(q.n)===bat&&!ids.includes(q.id));
+ const cand=D.qs.filter(q=>q.banco==='principal'&&q.subject===subject&&q.tipo===tipo&&batOf(q.n)===bat);
  const last=new Map();D.att.filter(a=>a.subject===subject).forEach(a=>{if(!last.has(a.question_id))last.set(a.question_id,a.created_at)});
  cand.sort((a,b)=>{const la=last.get(a.id),lb=last.get(b.id);if(!la&&!lb)return a.n-b.n;if(!la)return-1;if(!lb)return 1;return la<lb?-1:1});
- ids.push(...cand.slice(0,BLOCK-ids.length).map(q=>q.id));
+ const ids=cand.slice(0,BLOCK).map(q=>q.id);
  if(!ids.length)return alert('Sem questões disponíveis.');
  begin(ids,'normal')}
 function startMandatory(which){
@@ -232,15 +228,14 @@ function counter(){
  const ac=R.filter(r=>r.ok).length,cnt={},tags={},bySub={};
  const qm=new Map(B.qs.map(q=>[q.id,q]));
  R.forEach(r=>{cnt[r.diag]=(cnt[r.diag]||0)+1;if(r.ok&&r.diag==='Acerto frágil'&&r.tag)tags[r.tag]=(tags[r.tag]||0)+1;
-  const q=qm.get(r.question_id);
-  if(q&&q.banco==='principal'&&!B.pri.has(r.question_id)){const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});r.ok?s.a++:s.e++}});
+  const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});r.ok?s.a++:s.e++});
  const ent=R.filter(r=>!r.ok).sort((a,b)=>ORD(a.diag)-ORD(b.diag));
  const plan=PRIO.filter(d=>cnt[d]).map(d=>`<li><b>${esc(d)}</b> ×${cnt[d]}: ${esc(ACOES[d])}</li>`).join('')+(cnt['Acerto frágil']?`<li><b>Acerto frágil</b> ×${cnt['Acerto frágil']}: ${esc(ACOES['Acerto frágil'])}</li>`:'');
- const planHtml=plan?`<ol>${plan}${ent.length?'<li>Amanhã: as questões erradas voltam sozinhas pela recuperação. Acerte em 2 dias diferentes para liberá-las.</li>':''}</ol>`:'<p class="muted">Sem erros nem acertos frágeis neste bloco. Siga para o próximo bloco.</p>';
+ const planHtml=plan?`<ol>${plan}${ent.length?'<li>As questões erradas entram no Banco Recuperação e saem quando você acertar com certeza (p ≥ 95%). Com 20 no banco, o bloco de recuperação vira obrigatório.</li>':''}</ol>`:'<p class="muted">Sem erros nem acertos frágeis neste bloco. Siga para o próximo bloco.</p>';
  const cards=ent.map(r=>{const q=qm.get(r.question_id);
   return `<div class='discipline'><div class='row'><span class='id'>Questão ${r.n}</span><span class='tag'>${esc(r.diag)}</span></div><div class='compact' style='margin:8px 0'>${txt(q.stem)}</div><div class='compact'><b class='red'>Você marcou:</b> ${altTxt(q,r.chosen)}</div><div class='compact'><b class='green'>Gabarito:</b> ${altTxt(q,q.gab)}</div><div class='oq-com'>${txt(q.comment)}</div><p class='compact'><b>O que fazer:</b> ${esc(ACOES[r.diag]||ACOES['Lacuna'])}</p></div>`}).join('');
- const motor=Object.keys(bySub).length?`<div class='tablewrap'><table><thead><tr><th>Assunto</th><th>Questões novas</th><th>Acertos</th><th>Erros</th><th>Revisão</th></tr></thead><tbody>${Object.entries(bySub).map(([k,v])=>`<tr><td><span class='id'>${k}</span></td><td class='num'>${v.a+v.e}</td><td class='num green'>${v.a}</td><td class='num red'>${v.e}</td><td class='num'>+1</td></tr>`).join('')}</tbody></table></div>`:`<p class='compact muted'>Este bloco não tem questões novas do banco principal. As tentativas ficam gravadas na inteligência de erros, mas o desempenho principal não muda.</p>`;
- const h=head('Contra-ataque dos erros')+`<section class='card'><div class='eyebrow'>Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p><h3 class='section'>O que fazer agora</h3>${planHtml}<h3 class='section'>Erros do bloco (${ent.length})</h3>${cards||'<p class="muted">Nenhum.</p>'}<h3 class='section'>Perfil dos erros</h3><div class='tablewrap'><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class='num'>${v}</td></tr>`).join('')}</tbody></table></div><h3 class='section'>Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class='tag'>${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class='section'>Resultado que segue para o motor principal</h3>${motor}<p class='compact muted'>Só a primeira resposta de cada questão do banco principal soma no desempenho, com a revisão da bateria. Refazer questões da recuperação não soma. Confiança, causa e diagnóstico ficam aqui.</p><button class='primary' id='hom' style='margin-top:14px'>Finalizar e homologar</button><div class='oq-msg' id='hm'></div></section>`;
+ const motor=`<div class='tablewrap'><table><thead><tr><th>Assunto</th><th>Questões</th><th>Acertos</th><th>Erros</th><th>Revisão</th></tr></thead><tbody>${Object.entries(bySub).map(([k,v])=>`<tr><td><span class='id'>${k}</span></td><td class='num'>${v.a+v.e}</td><td class='num green'>${v.a}</td><td class='num red'>${v.e}</td><td class='num'>+1</td></tr>`).join('')}</tbody></table></div>`;
+ const h=head('Contra-ataque dos erros')+`<section class='card'><div class='eyebrow'>Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p><h3 class='section'>O que fazer agora</h3>${planHtml}<h3 class='section'>Erros do bloco (${ent.length})</h3>${cards||'<p class="muted">Nenhum.</p>'}<h3 class='section'>Perfil dos erros</h3><div class='tablewrap'><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class='num'>${v}</td></tr>`).join('')}</tbody></table></div><h3 class='section'>Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class='tag'>${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class='section'>Resultado que segue para o motor principal</h3>${motor}<p class='compact muted'>Toda questão respondida soma no desempenho do próprio assunto, e cada assunto do bloco recebe +1 revisão. Confiança, causa e diagnóstico ficam aqui.</p><button class='primary' id='hom' style='margin-top:14px'>Finalizar e homologar</button><div class='oq-msg' id='hm'></div></section>`;
  root.innerHTML=h;setBack(home);$('#hom').onclick=homologar;
  window.scrollTo(0,0)}
 async function homologar(){
@@ -249,7 +244,7 @@ async function homologar(){
   const payload=R.map(r=>({question_id:r.question_id,chosen:r.chosen,conf:r.conf,how:r.how,cmd_ok:r.cmd_ok,cause:r.cause,why:r.why,hit_how:r.hit_how,belief:r.belief,rule:r.rule,struck:r.struck,secs:r.secs,diag:r.diag,p_k:r.p_k,p_f:r.p_f,p_g:r.p_g}));
   const n=ok_(await client.rpc('mo_homologar_bloco',{p_block:B.id,p_attempts:payload,p_date:today()}));
   localStorage.removeItem(draftKey());
-  m.className='oq-msg oq-ok';m.textContent=n?'Bloco homologado: tentativas gravadas e questões novas somadas ao desempenho.':'Bloco homologado: tentativas gravadas. Sem questões novas, o desempenho principal não mudou.';
+  m.className='oq-msg oq-ok';m.textContent=`Bloco homologado: ${R.length} questões somadas ao desempenho, em ${n} assunto${n===1?'':'s'}, com +1 revisão em cada um.`;
   b.textContent='Voltar';b.disabled=false;b.onclick=()=>home()
  }catch(e){b.disabled=false;m.className='oq-msg';m.textContent='Não foi possível homologar: '+e.message+(/duplicate|unique/i.test(e.message)?' (este bloco já foi homologado).':'. O bloco continua salvo; tente novamente.')}}
 boot().catch(e=>{root.innerHTML=head('')+`<div class='notice'>${esc(e.message)}</div>`;setBack(toPainel)});
