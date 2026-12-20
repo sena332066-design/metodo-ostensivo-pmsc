@@ -9,6 +9,7 @@ document.addEventListener('click',function(e){
  if(ok)history.back();else location.href='index.html';
 },true);
 var L='Iniciar bateria de questões';
-function label(){var g=document.getElementById('go');if(g&&g.textContent!==L)g.textContent=L}
+function label(){var g=document.getElementById('go');if(g&&g.textContent!==L)g.textContent=L;
+ document.querySelectorAll(".oq-head a[href='index.html']").forEach(function(a){a.remove()})}
 new MutationObserver(label).observe(document.documentElement,{childList:true,subtree:true});label();
 })();
