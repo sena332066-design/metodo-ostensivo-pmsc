@@ -1,0 +1,39 @@
+/* Redesenho visual do Painel Geral. Apenas CSS: sem alterar JS, dados ou painel padrao. */
+#screen .card{border-radius:20px;border:1px solid #29404c;border-top-color:#5d7b87;background:linear-gradient(155deg,#1d2e39 0%,#121d27 55%,#0e1720 100%);box-shadow:inset 0 1px 0 #ffffff14,inset 0 -2px 0 #00000055,0 2px 0 #060b10,0 14px 32px #0006}
+#screen .card.metric{background:linear-gradient(160deg,#0f1922,#16242f);box-shadow:inset 0 2px 6px #0009,inset 0 -1px 0 #ffffff0d,0 1px 0 #3a525d;border-top-color:#1c2b36}
+#screen .card.metric label{color:#a9bbc5;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+#screen .card.metric strong{font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.eyebrow{color:#7ceee8;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+.card.mco-card{background:radial-gradient(ellipse 80% 55% at 50% 22%,#12626a55,transparent 70%),linear-gradient(160deg,#1d2e39,#0d161e);border-color:#3b6670;border-top-color:#7ceee8;box-shadow:inset 0 1px 0 #7ceee833,inset 0 -2px 0 #00000066,0 2px 0 #060b10,0 18px 40px #000a,0 0 32px #20d9d214}
+.mco-infinity{color:#7ceee8;text-shadow:0 0 12px #20d9d266}
+.mco-wheel{filter:drop-shadow(0 10px 14px #000a)}
+.mco-wheel .mco-done .mco-face{fill:#2d4452;stroke:#a3b8c2;stroke-width:1.2}
+.mco-wheel .mco-done .mco-depth{fill:#101a21}
+.mco-wheel .mco-pending .mco-face{fill:#18242d;stroke:#3d5560}
+.mco-wheel .mco-pending .mco-depth{fill:#0a1117}
+.mco-wheel .mco-current .mco-face{fill:#20d9d2;stroke:#c4faf6;stroke-width:1.4}
+.mco-wheel .mco-current .mco-depth{fill:#08746f}
+.mco-wheel .mco-current{filter:drop-shadow(0 0 8px #20d9d299)}
+.mco-wheel .mco-current text{fill:#04252a}
+.mco-wheel .mco-done text,.mco-wheel .mco-pending text{fill:#dfeef2}
+.mco-wheel .mco-hub-rim{fill:#5d7b87;stroke:#a3b8c2}
+.mco-wheel .mco-hub{stroke:#29404c}
+.mco-wheel .mco-center-label{fill:#a9bbc5;letter-spacing:.1em}
+.mco-wheel .mco-count{fill:#7ceee8;filter:drop-shadow(0 0 6px #20d9d266)}
+.mco-wheel .mco-position{fill:#eaf4f6}
+.mco-dot.done{background:#a3b8c2}.mco-dot.pending{background:#3d5560}
+.mco-divider{height:1px;background:linear-gradient(90deg,transparent,#54717c,transparent);margin:14px 0}
+.mco-subject{background:linear-gradient(160deg,#0b141d,#111d27);border:1px solid #29404c;border-radius:16px;box-shadow:inset 0 2px 8px #000a}
+.mco-subject h2{color:#7ceee8}
+.bar{height:12px;border-radius:999px;background:#0b141d;box-shadow:inset 0 2px 4px #000b,0 1px 0 #3a525d;overflow:visible;position:relative}
+.bar .fill{border-radius:999px;background:linear-gradient(90deg,#1d9ed6,#20d9d2)!important;box-shadow:0 0 12px #20d9d255,inset 0 1px 0 #ffffff55}
+.bar .marker{background:#eaf4f6;box-shadow:0 0 6px #20d9d2}
+button.button,button.subtle,button.link{transition:background-color .15s,transform .1s,box-shadow .15s}
+button.button{background:linear-gradient(#233744,#18262f);border:1px solid #4a6a77;color:#eaf4f6;box-shadow:inset 0 1px 0 #ffffff1a,0 3px 0 #0a1218}
+button.button:not(:disabled):hover{background:linear-gradient(#2c4655,#1d303b)}
+button.button:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 2px 4px #0008}
+.primary{font-weight:700;letter-spacing:.01em}
+.discipline{background:#0b141d;border:1px solid #29404c;border-radius:14px;padding:12px;margin-top:10px;box-shadow:inset 0 2px 6px #0008}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #7ceee8;outline-offset:3px}
+@media(max-width:640px){#screen .card.metric strong{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.mco-wheel *{transition:none!important}}
