@@ -1,0 +1,23 @@
+/* Gamificação — etapa 1. Usa os tokens do style.css do MO. */
+.gm-card,.gm-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.gm-top,.gm-between,.gm-row,.gm-l{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gm-top{margin-bottom:10px}.gm-row{justify-content:flex-start;gap:14px}
+.gm-tema{font-size:11px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;padding:4px 9px;min-height:30px}
+.gm-rk{font-family:'Saira Stencil One','Arial Black',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:22px;color:var(--yellow);line-height:1.15}
+.gm-sub{color:var(--muted);font-size:13px}.gm-sub b{color:var(--text)}
+.gm-bar{height:8px;background:#343439;border-radius:9px;margin:12px 0 6px;overflow:hidden;box-shadow:inset 0 1px 2px #0005}
+.gm-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#e0a800,#ffc400 60%,#ffd750);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.gm-medals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.gm-medal{text-align:center;background:#0e0e10;border:1px solid var(--line);border-radius:12px;padding:8px 2px;box-shadow:inset 0 2px 5px #0005}
+.gm-medal small{display:block;color:var(--muted);font-size:10px;line-height:1.25;margin-top:4px}
+.gm-hero{background:radial-gradient(ellipse at 50% 0%,#2a2410 0%,#171719 55%,#141416 100%);border-color:#3b3418;text-align:center;padding:22px 16px 18px}
+.gm-embbig{display:block;margin:2px auto 8px;filter:drop-shadow(0 6px 10px #000a)}
+.gm-xpbig{font-size:46px;font-weight:760;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:6px}
+.gm-xpbig small{font-size:15px;color:var(--muted);font-weight:650;letter-spacing:0}
+.gm-l{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.gm-l:last-child{border:0}
+.gm-tot{font-weight:760;color:var(--yellow);font-size:15px}
+.gm-promo{border:1px solid #8a700e;background:#292413;border-radius:12px;padding:14px;margin-bottom:14px;text-align:center}
+.gm-crate{background:#0e0e10;border:1px dashed #5a4b17;border-radius:14px;padding:16px;text-align:center;margin-bottom:14px;box-shadow:inset 0 2px 5px #0005}
+.gm-crate.open{border-style:solid;border-color:#8a700e;background:#211c0e}
+.gm-res-t{color:#f6df8a;font-size:16px;font-weight:700;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.gm-bar i{transition:none}}
