@@ -1,9 +1,9 @@
-/* Mapa de Erros. Somente leitura: lê mo_questions, mo_attempts e mo_recuperacao, com as mesmas regras do QO. */
+/* Mapa de Erros. Somente leitura: mo_questions, mo_attempts e mo_recuperacao. Reforço < 79%, meta 95%. */
 (function(){
 'use strict';
 const root=document.getElementById('mp');
 if(!root||!window.supabase||!window.MO_CONFIG||!window.MO_BASE)return;
-const META=0.95,NBAT=10;
+const META=0.95,REF=0.79,NBAT=10,NDIAS=14;
 const BASE=window.MO_BASE,TOPIC=new Map(BASE.map(x=>[x.id,x]));
 const DISC=[...new Set(BASE.map(x=>x.disciplina))];
 function tok(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k));return(v&&(v.access_token||(v.currentSession&&v.currentSession.access_token)))||null}}}catch(e){}return null}
@@ -12,7 +12,8 @@ function mk(){const t=tok();if(!t)throw new Error('sem sessão: entre no Painel 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pc=v=>v===null||v===undefined?'—':Math.round(100*v)+'%';
 const ok_=r=>{if(r.error)throw r.error;return r.data};
-const ST={sq:'Sem questões',sc:'Sem contato',fm:'Em formação',ab:'Abaixo da meta',ok:'Meta atingida'};
+const ST={sq:'Sem questões',sc:'Sem contato',fm:'Em formação',rf:'Reforço',cs:'Consolidação',ok:'Meta atingida'};
+const band=v=>v===null?'sc':v<REF?'rf':v<META?'cs':'ok';
 async function attempts(c){
  const out=[];
  for(let from=0;;from+=1000){
@@ -46,24 +47,57 @@ function compute(qs,att,rec){
   s.last.forEach((a,qid)=>{if(pri.has(qid)&&a.ok&&a.p_k>=META)s.dom++});
   const bl=[...s.bl.values()].sort((x,y)=>x.t<y.t?1:-1);
   s.nb=bl.length;s.first=s.fn?s.fa/s.fn:null;s.real=bl.length>=NBAT?acc(bl.slice(0,NBAT)):null;
-  s.st=s.att===0?(s.tot===0?'sq':'sc'):s.real===null?'fm':s.real<META?'ab':'ok';
+  s.st=s.att===0?(s.tot===0?'sq':'sc'):s.real===null?'fm':band(s.real);
   R.set(id,s)});
  return R}
 const empty=()=>({tot:0,att:0,err:0,fa:0,fn:0,nb:0,first:null,real:null,dg:{},tg:{},dom:0,rec:0,st:'sq'});
 const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5);
+const p2=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+function days(att){
+ const m=new Map();
+ att.forEach(a=>{const k=dkey(new Date(a.created_at));let o=m.get(k);if(!o)m.set(k,o={n:0,a:0});o.n++;if(a.ok)o.a++});
+ const t=new Date(),out=[];
+ for(let i=NDIAS-1;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),o=m.get(dkey(d))||{n:0,a:0};out.push({l:p2(d.getDate())+'/'+p2(d.getMonth()+1),n:o.n,a:o.a})}
+ return out}
+function lineChart(d,o){
+ const W=320,H=150,L=32,Rr=8,T=12,B=22,w=W-L-Rr,h=H-T-B,n=d.length;
+ const X=i=>L+(n<2?w/2:i*w/(n-1)),Y=v=>T+h-(v/o.max)*h;
+ let g='',path='',st=false,dots='',xl='';
+ o.ticks.forEach(t=>{g+='<line class="mp-gl" x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'"/><text class="mp-gt" x="'+(L-4)+'" y="'+(Y(t)+3).toFixed(1)+'" text-anchor="end">'+o.fmt(t)+'</text>'});
+ (o.refs||[]).forEach(r=>{g+='<line class="mp-gr mp-gr-'+r.c+'" x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(r.v).toFixed(1)+'" y2="'+Y(r.v).toFixed(1)+'"/>'});
+ d.forEach((p,i)=>{if(p.v===null){st=false;return}path+=(st?' L':' M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1);st=true;dots+='<circle class="mp-dt2" cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="3"/>'});
+ [0,Math.floor((n-1)/2),n-1].forEach(i=>{xl+='<text class="mp-gt" x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+d[i].l+'</text>'});
+ return '<svg viewBox="0 0 '+W+' '+H+'" class="mp-svg" role="img" aria-label="'+esc(o.label)+'">'+g+(path?'<path class="mp-ln" d="'+path.trim()+'"/>':'')+dots+xl+'</svg>'}
+function chartPerDay(D){
+ const mx=Math.max(5,...D.map(p=>p.n)),max=Math.ceil(mx/5)*5;
+ const act=D.filter(p=>p.n>0),avg=act.length?act.reduce((q,p)=>q+p.n,0)/act.length:null;
+ return '<section class="card mp-ch"><div class="eyebrow">Questões resolvidas · últimos '+NDIAS+' dias</div>'+lineChart(D.map(p=>({l:p.l,v:p.n})),{max:max,ticks:[0,max/2,max],fmt:v=>String(Math.round(v)),refs:avg===null?[]:[{v:avg,c:'avg'}],label:'Questões resolvidas por dia'})+'<p class="compact muted">'+(avg===null?'Sem tentativas no período.':'Linha tracejada: média dos dias com estudo ('+avg.toFixed(1).replace('.',',')+' questões).')+'</p></section>'}
+function chartAcc(D){
+ return '<section class="card mp-ch"><div class="eyebrow">Taxa de acerto por dia</div>'+lineChart(D.map(p=>({l:p.l,v:p.n?100*p.a/p.n:null})),{max:100,ticks:[0,50,100],fmt:v=>v+'%',refs:[{v:REF*100,c:'rf'},{v:META*100,c:'ok'}],label:'Taxa de acerto por dia'})+'<p class="compact muted"><span class="mp-lg mp-lg-rf"></span>79% (reforço) · <span class="mp-lg mp-lg-ok"></span>95% (meta)</p></section>'}
+function ring(name,v){
+ const C=2*Math.PI*26,b=band(v),off=v===null?C:C*(1-v);
+ return '<div class="mp-rg"><svg viewBox="0 0 64 64" role="img" aria-label="'+esc(name+': '+pc(v))+'"><circle class="mp-rt" cx="32" cy="32" r="26"/><circle class="mp-rv mp-c-'+b+'" cx="32" cy="32" r="26" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" class="mp-rn">'+pc(v)+'</text></svg><span>'+esc(name)+'</span></div>'}
+function rings(R){
+ const A=new Map();
+ R.forEach((s,id)=>{const t=TOPIC.get(id);if(!t)return;let o=A.get(t.disciplina);if(!o)A.set(t.disciplina,o={n:0,e:0});o.n+=s.att;o.e+=s.err});
+ return '<section class="card mp-ch"><div class="eyebrow">Acerto geral por disciplina</div><div class="mp-rings">'+DISC.map(d=>{const o=A.get(d);return ring(d,o&&o.n?(o.n-o.e)/o.n:null)}).join('')+'</div></section>'}
+function top5(R){
+ const l=[...R.entries()].filter(([id,s])=>s.err>0&&TOPIC.has(id)).sort((a,b)=>b[1].err-a[1].err).slice(0,5);
+ return '<section class="card mp-ch"><div class="eyebrow">Top 5 assuntos com mais erros</div>'+(l.length?l.map(([id,s])=>'<a class="mp-tp" href="ostensivas.html?assunto='+encodeURIComponent(id)+'"><span class="mp-tn">'+esc(id+' '+TOPIC.get(id).assunto)+'</span><span class="mp-tb"><i style="width:'+Math.round(100*s.err/s.att)+'%"></i></span><b class="num">'+s.err+' | '+s.att+'</b></a>').join(''):'<p class="compact muted">Sem erros registrados.</p>')+'</section>'}
 function cell(x,s){
  const n=x.id.replace('#','');
- const lab=s.st==='fm'?pc(s.first):s.st==='ab'||s.st==='ok'?pc(s.real):'';
+ const lab=s.st==='fm'?pc(s.first):(s.st==='rf'||s.st==='cs'||s.st==='ok')?pc(s.real):'';
  return '<button type="button" class="mp-h mp-'+s.st+'" data-id="'+esc(x.id)+'" aria-label="'+esc(x.id+' '+x.assunto+': '+ST[s.st])+'"><span><b>'+esc(n)+'</b><small>'+lab+'</small></span></button>'}
 function summary(R){
- const c={sq:0,sc:0,fm:0,ab:0,ok:0};
+ const c={sq:0,sc:0,fm:0,rf:0,cs:0,ok:0};
  BASE.forEach(x=>{c[(R.get(x.id)||empty()).st]++});
- return '<section class="card"><div class="eyebrow">Meta '+Math.round(100*META)+'% · por assunto</div><div class="mp-sum">'+['ab','fm','ok','sc','sq'].map(k=>'<div class="mp-sm"><i class="mp-dot mp-'+k+'"></i><b class="num">'+c[k]+'</b><span>'+ST[k]+'</span></div>').join('')+'</div><p class="compact muted">Abaixo da meta: taxa real das últimas '+NBAT+' baterias menor que '+Math.round(100*META)+'%. Em formação: ainda sem '+NBAT+' baterias, mostra a taxa da 1ª resposta.</p></section>'}
+ return '<section class="card"><div class="eyebrow">Faixas por assunto · taxa real das últimas '+NBAT+' baterias</div><div class="mp-sum">'+['rf','cs','ok','fm','sc','sq'].map(k=>'<div class="mp-sm"><i class="mp-dot mp-'+k+'"></i><b class="num">'+c[k]+'</b><span>'+ST[k]+'</span></div>').join('')+'</div><p class="compact muted">Reforço: abaixo de '+Math.round(100*REF)+'%. Consolidação: de '+Math.round(100*REF)+'% a '+(Math.round(100*META)-1)+'%. Meta: '+Math.round(100*META)+'% ou mais. Em formação: ainda sem '+NBAT+' baterias, mostra a taxa da 1ª resposta.</p></section>'}
 function groups(R){
  return DISC.map(d=>{
-  const xs=BASE.filter(x=>x.disciplina===d),sts=xs.map(x=>(R.get(x.id)||empty()).st);
-  const ab=sts.filter(s=>s==='ab').length,fm=sts.filter(s=>s==='fm').length,ok=sts.filter(s=>s==='ok').length,act=sts.some(s=>s!=='sq'&&s!=='sc');
-  return '<details class="card mp-g"'+(act?' open':'')+'><summary><span class="mp-gn">'+esc(d)+'</span><span class="mp-gs">'+xs.length+' assuntos'+(ab?' · <b class="mp-r">'+ab+' abaixo</b>':'')+(fm?' · '+fm+' em formação':'')+(ok?' · '+ok+' na meta':'')+'</span></summary><div class="mp-grid">'+xs.map(x=>cell(x,R.get(x.id)||empty())).join('')+'</div></details>'}).join('')}
+  const xs=BASE.filter(x=>x.disciplina===d),sts=xs.map(x=>(R.get(x.id)||empty()).st),k=s=>sts.filter(v=>v===s).length;
+  const rf=k('rf'),cs=k('cs'),ok=k('ok'),fm=k('fm'),open=sts.some(s=>s!=='sq'&&s!=='sc');
+  return '<details class="card mp-g"'+(open?' open':'')+'><summary><span class="mp-gn">'+esc(d)+'</span><span class="mp-gs">'+xs.length+' assuntos'+(rf?' · <b class="mp-r">'+rf+' reforço</b>':'')+(cs?' · '+cs+' consolidação':'')+(fm?' · '+fm+' em formação':'')+(ok?' · '+ok+' na meta':'')+'</span></summary><div class="mp-grid">'+xs.map(x=>cell(x,R.get(x.id)||empty())).join('')+'</div></details>'}).join('')}
 function detail(id,R){
  const x=TOPIC.get(id),s=R.get(id)||empty();
  const dg=top(s.dg),tg=top(s.tg);
@@ -72,16 +106,16 @@ function detail(id,R){
  '<h3 class="mp-h3">Erros por diagnóstico</h3>'+(dg.length?dg.map(([k,v])=>'<div class="mp-l"><span>'+esc(k)+'</span><b class="num">'+v+'</b></div>').join(''):'<p class="compact muted">Sem erros registrados.</p>')+
  (tg.length?'<h3 class="mp-h3">Falso conhecimento por tema</h3>'+tg.map(([k,v])=>'<div class="mp-l"><span>'+esc(k)+'</span><b class="num">'+v+'</b></div>').join(''):'')+
  '<div class="file-actions" style="margin-top:14px"><a class="button primary" style="text-decoration:none;display:inline-flex;align-items:center" href="ostensivas.html?assunto='+encodeURIComponent(x.id)+'">Abrir no QO</a></div></section>'}
-let R=null,sel=null;
+let R=null,D=null,sel=null;
 function paint(){
- root.innerHTML='<div class="mp-head"><a class="mp-back" href="index.html" aria-label="Voltar ao Painel Geral">←</a><div><div class="eyebrow">Método Ostensivo · Base 179</div><h1 class="mp-title">Mapa de Erros</h1></div></div>'+summary(R)+(sel?detail(sel,R):'<p class="compact muted mp-hint">Toque num assunto para ver o detalhe.</p>')+groups(R);
+ root.innerHTML='<div class="mp-head"><a class="mp-back" href="index.html" aria-label="Voltar ao Painel Geral">←</a><div><div class="eyebrow">Método Ostensivo · Base 179</div><h1 class="mp-title">Mapa de Erros</h1></div></div>'+summary(R)+(sel?detail(sel,R):'<p class="compact muted mp-hint">Toque num assunto para ver o detalhe.</p>')+groups(R)+'<h2 class="mp-sec">Evolução</h2>'+chartPerDay(D)+chartAcc(D)+rings(R)+top5(R);
  root.querySelectorAll('.mp-h').forEach(b=>b.onclick=()=>{sel=b.dataset.id;const open=[...root.querySelectorAll('details')].map(d=>d.open);paint();root.querySelectorAll('details').forEach((d,i)=>{d.open=open[i]});const e=document.getElementById('mp-det');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})})}
 async function load(){
  root.innerHTML='<p class="muted">Carregando mapa…</p>';
  try{
   const c=mk();
   const [qs,att,rec]=await Promise.all([questions(c),attempts(c),c.from('mo_recuperacao').select('question_id,pendente')]);
-  R=compute(qs,att,rec.error?[]:(rec.data||[]));
+  R=compute(qs,att,rec.error?[]:(rec.data||[]));D=days(att);
   paint();
  }catch(err){root.innerHTML='<p class="muted">Mapa indisponível: '+esc(err&&err.message||err)+'</p><p><a href="index.html">Voltar ao Painel Geral</a></p>'}}
 load();
