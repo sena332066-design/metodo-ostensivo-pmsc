@@ -1,3 +1,10 @@
-/* Apenas borda ao tocar e selo. As animações de entrada ficam em lista-fx.js. */
+/* Entrada em cascata por CSS (mesmo método da BASE 179) e selo de versão. */
+#screen.lf-live.mo-in{animation:none}
+#screen.lf-live .lf-item{animation:lf-in .38s cubic-bezier(.22,.8,.3,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes lf-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#screen.lf-live .lf-item.lf-wait{animation:none;opacity:0;transform:translateY(8px)}
+#screen.lf-live .lf-item.lf-seen{animation:lf-in .36s cubic-bezier(.22,.8,.3,1) both;animation-delay:0s}
+#screen.lf-live .fill{transform-origin:left center;animation:lf-grow .6s ease-out .2s both}
+@keyframes lf-grow{from{transform:scaleX(0)}to{transform:none}}
 #screen.lf-live .card:hover,#screen.lf-live .discipline:hover{border-color:rgba(32,227,208,.5)}
 .lf-stamp{position:fixed;right:8px;bottom:6px;z-index:5;font:10px/1 monospace;color:#20e3d0;opacity:.45;pointer-events:none;letter-spacing:.04em}
