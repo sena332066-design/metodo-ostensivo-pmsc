@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Método Ostensivo | BASE 179",
+  "short_name": "Método Ostensivo",
+  "description": "Plataforma de estudos e acompanhamento do Método Ostensivo.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#03080d",
+  "theme_color": "#03080d",
+  "icons": [
+    {
+      "src": "mo-icon.svg?v=r09",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "mo-icon-maskable.svg?v=r09",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
