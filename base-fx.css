@@ -38,3 +38,9 @@
 @keyframes bx-grow{from{transform:scaleX(0)}to{transform:none}}
 @media(max-width:700px){.bx-hud{grid-template-columns:repeat(2,minmax(0,1fr))}.bx-chip strong{font-size:20px}}
 @media(max-width:640px){.holo-preview .bx-live #rows tr{background:linear-gradient(145deg,#0c2230cc,#06121a);border-color:var(--mo-line);border-left:2px solid var(--dc,var(--mo-accent));border-radius:4px 14px 4px 14px}}
+
+/* Cartões abaixo da primeira tela esperam e entram ao rolar. */
+.bx-live tbody tr.bx-wait{animation:none;opacity:0;transform:translateX(-12px)}
+.bx-live tbody tr.bx-wait .bx-bar b{animation:none;transform:scaleX(0)}
+.bx-live tbody tr.bx-seen{animation:bx-in .42s ease-out both;animation-delay:0s}
+.bx-live tbody tr.bx-seen .bx-bar b{animation:bx-grow .8s ease-out both;animation-delay:.18s}
