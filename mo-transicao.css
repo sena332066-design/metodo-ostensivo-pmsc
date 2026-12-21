@@ -1,21 +1,21 @@
-/* Transições leves. Só visual: transform e opacity. */
-html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#0b2a33,#03080d 70%);animation:mo-veil-out .45s .05s ease-out forwards}
-html.mo-leaving::after{animation:mo-veil-in .2s ease-in forwards}
+/* Transições leves e rápidas. Só visual: transform e opacity. */
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#0b2a33,#03080d 70%);animation:mo-veil-out .2s ease-out forwards}
+html.mo-leaving::after{animation:mo-veil-in .15s ease-in forwards}
 @keyframes mo-veil-out{from{opacity:1}to{opacity:0;visibility:hidden}}
 @keyframes mo-veil-in{from{opacity:0}to{opacity:1}}
-#screen.mo-in{animation:mo-screen-in .3s cubic-bezier(.22,.8,.3,1) both}
-@keyframes mo-screen-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.app-toolbar h1.mo-head-in{animation:mo-head-in .35s cubic-bezier(.22,.8,.3,1) both}
-@keyframes mo-head-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
-.mo-sweep{position:fixed;left:0;width:100%;height:2px;z-index:2147482000;pointer-events:none;background:linear-gradient(90deg,transparent,#3cf5cf,#1a8fd6,transparent) -60% 0/45% 100% no-repeat;animation:mo-sweep .6s ease-out forwards}
+#screen.mo-in{animation:mo-screen-in .2s cubic-bezier(.22,.8,.3,1) both}
+@keyframes mo-screen-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.app-toolbar h1.mo-head-in{animation:mo-head-in .22s cubic-bezier(.22,.8,.3,1) both}
+@keyframes mo-head-in{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+.mo-sweep{position:fixed;left:0;width:100%;height:2px;z-index:2147482000;pointer-events:none;background:linear-gradient(90deg,transparent,#3cf5cf,#1a8fd6,transparent) -60% 0/45% 100% no-repeat;animation:mo-sweep .4s ease-out forwards}
 @keyframes mo-sweep{from{background-position:-60% 0;opacity:1}80%{opacity:1}to{background-position:170% 0;opacity:0}}
-#nav button.mo-ping::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--rx,50%) var(--ry,50%),#3cf5cf55,transparent 60%);animation:mo-ping .45s ease-out both}
+#nav button.mo-ping::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--rx,50%) var(--ry,50%),#3cf5cf55,transparent 60%);animation:mo-ping .35s ease-out both}
 @keyframes mo-ping{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}
-dialog[open]{animation:mo-dlg .25s cubic-bezier(.22,.8,.3,1) both}
-@keyframes mo-dlg{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
-dialog::backdrop{background:#02060acc;animation:mo-bd .25s ease both}
+dialog[open]{animation:mo-dlg .18s cubic-bezier(.22,.8,.3,1) both}
+@keyframes mo-dlg{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+dialog::backdrop{background:#02060acc;animation:mo-bd .18s ease both}
 @keyframes mo-bd{from{opacity:0}to{opacity:1}}
-body>.oq-shell,body>#mp,body>#oq{animation:mo-screen-in .35s .05s cubic-bezier(.22,.8,.3,1) both}
+body>.oq-shell,body>#mp,body>#oq{animation:mo-screen-in .2s cubic-bezier(.22,.8,.3,1) both}
 
 /* Quadro que desliza até a aba ativa. */
-.mo-nav-glow{position:absolute;left:0;top:0;width:0;height:0;box-sizing:border-box;pointer-events:none;z-index:3;opacity:0;border:1.5px solid #8cffe6;border-radius:3px 12px 3px 12px;transition:transform .35s cubic-bezier(.22,.8,.3,1),width .35s cubic-bezier(.22,.8,.3,1),height .35s cubic-bezier(.22,.8,.3,1),opacity .25s}
+.mo-nav-glow{position:absolute;left:0;top:0;width:0;height:0;box-sizing:border-box;pointer-events:none;z-index:3;opacity:0;border:1.5px solid #8cffe6;border-radius:3px 12px 3px 12px;transition:transform .25s cubic-bezier(.22,.8,.3,1),width .25s cubic-bezier(.22,.8,.3,1),height .25s cubic-bezier(.22,.8,.3,1),opacity .2s}

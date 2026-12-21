@@ -4,7 +4,7 @@
 if(window.__moEmb||window.self!==window.top)return;window.__moEmb=1;
 const d=document;
 const PAGES={'data-oq':['ostensivas.html','Questões Ostensivas'],'data-gp':['gamificacao.html','Painel de Graduações'],'data-me':['mapa.html','Mapa de Erros']};
-const INNER='.gp-back,.mp-back,.oq-head a[href="index.html"]{display:none!important}html,body{background:transparent!important;min-height:0!important;height:auto!important}.oq-shell{padding-top:4px!important}';
+const INNER='.gp-back,.mp-back,.oq-head a[href="index.html"]{display:none!important}html,body{background:transparent!important;min-height:0!important;height:auto!important}.oq-shell{padding-top:4px!important}html::after{display:none!important}body>.oq-shell,body>#mp,body>#oq{animation:none!important}';
 let cur=null,fr=null,ro=null,mo=null;
 const $=i=>d.getElementById(i);
 const st=d.createElement('style');st.textContent='.mo-embed{display:block;width:100%;height:70vh;border:0;background:transparent}';d.head.appendChild(st);
@@ -42,10 +42,20 @@ d.addEventListener('click',function(e){
  const av=t.closest('#oq-aviso button');
  if(av){e.preventDefault();e.stopImmediatePropagation();open('data-oq')}
 },true);
+function warm(){
+ if(window.__moWarm)return;window.__moWarm=1;
+ Object.keys(PAGES).forEach(function(a){
+  fetch(PAGES[a][0]).then(function(r){return r.ok?r.text():''}).then(function(t){
+   const re=/(?:src|href)=["']([^"':]+\.(?:js|css)[^"']*)["']/g;let m;
+   while((m=re.exec(t))){const l=d.createElement('link');l.rel='prefetch';l.href=m[1];d.head.appendChild(l)}
+  }).catch(function(){});
+ });
+}
 function watch(){
  const s=$('screen'),n=$('nav');
  if(s)new MutationObserver(function(){if(cur&&!(fr&&fr.isConnected)){cur=null;fr=null;if(ro)ro.disconnect();if(mo)mo.disconnect();clear()}}).observe(s,{childList:true});
  if(n)new MutationObserver(function(){if(cur&&fr&&fr.isConnected)mark()}).observe(n,{childList:true});
+ if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:4000});else setTimeout(warm,2500);
 }
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',watch);else watch();
 })();
