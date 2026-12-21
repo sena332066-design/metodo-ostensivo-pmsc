@@ -1,0 +1,40 @@
+/* Desempenho: camada visual futurista (preto, azul e turquesa). Só transform/opacity animam. */
+.holo-preview #screen.pf-live .card{position:relative;overflow:hidden;background:linear-gradient(160deg,#071a22f0,#030a0ef0);border-color:#1b4a5c;box-shadow:inset 0 0 24px #3cf5cf08,0 10px 24px #0006}
+.pf-live .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#3cf5cf,#3cf5cf) top left/14px 2px no-repeat,linear-gradient(#3cf5cf,#3cf5cf) top left/2px 14px no-repeat,linear-gradient(#3cf5cf,#3cf5cf) bottom right/14px 2px no-repeat,linear-gradient(#3cf5cf,#3cf5cf) bottom right/2px 14px no-repeat}
+.pf-live .card::before{content:"";position:absolute;top:0;left:0;height:1px;width:40%;pointer-events:none;background:linear-gradient(90deg,transparent,#7ffff0,transparent);animation:pf-sweep 5s ease-in-out infinite}
+@keyframes pf-sweep{0%{transform:translateX(-100%)}60%,100%{transform:translateX(260%)}}
+.pf-live h2{letter-spacing:.02em;text-shadow:0 0 12px #3cf5cf44}
+.pf-live h2::before{content:"";display:inline-block;width:9px;height:10px;margin-right:9px;vertical-align:middle;background:#3cf5cf;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:pf-blink 2s ease-in-out infinite}
+@keyframes pf-blink{0%,100%{opacity:1}50%{opacity:.3}}
+.pf-live label{text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:#7fd8e6}
+.pf-live .metric strong{text-shadow:0 0 14px #3cf5cf44}
+.holo-preview #screen.pf-live .card.metric:has(strong.green){border-top:2px solid #34f5a0}
+.holo-preview #screen.pf-live .card.metric:has(strong.red){border-top:2px solid #ff5a6e}
+.pf-live .fill{position:relative;overflow:hidden;transform-origin:left center;animation:pf-grow .9s ease-out both}
+.pf-live .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:translateX(-100%);animation:pf-shine 3.2s ease-in-out infinite}
+@keyframes pf-grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes pf-shine{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+.pf-live .marker{box-shadow:0 0 8px #3cf5cf}
+.pf-live .discipline,.pf-live table tbody tr{animation:pf-in .4s ease-out both;animation-delay:calc(var(--i,0)*35ms);transition:background .25s}
+@keyframes pf-in{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.holo-preview #screen.pf-live .discipline:hover,.holo-preview #screen.pf-live table tbody tr:hover{background:linear-gradient(90deg,#3cf5cf16,transparent 75%)}
+.pf-live .id::before{content:"";display:inline-block;width:7px;height:8px;margin-right:6px;vertical-align:middle;background:#3cf5cf;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.pf-live table th{background:transparent;color:#7fd8e6;letter-spacing:.14em;border-bottom:1px solid #1f6a82}
+.pf-box{margin:0 0 14px}
+.pf-hero{--pc:#3cf5cf;display:flex;gap:18px;align-items:center;padding:16px;border:1px solid #1b4a5c;border-radius:4px 18px 4px 18px;background:linear-gradient(160deg,#071a22cc,#030a0ecc)}
+.pf-hero.pf-green{--pc:#34f5a0}
+.pf-hero.pf-yellow{--pc:#ffc400}
+.pf-hero.pf-red{--pc:#ff5a6e}
+.pf-hero.pf-muted{--pc:#7fd8e6}
+.pf-ring{position:relative;width:124px;height:124px;flex:none}
+.pf-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pf-track{fill:none;stroke:#12303f;stroke-width:8}
+.pf-arc{fill:none;stroke:var(--pc);stroke-width:8;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:var(--off,326.7);animation:pf-ring 1.2s ease-out both}
+@keyframes pf-ring{from{stroke-dashoffset:326.7}}
+.pf-tick{stroke:#fff;stroke-width:2}
+.pf-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:var(--pc);text-shadow:0 0 14px var(--pc)}
+.pf-side{display:grid;gap:8px;min-width:0;flex:1}
+.pf-line{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pf-line label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7fd8e6}
+.pf-line strong{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:480px){.pf-hero{gap:12px;padding:12px}.pf-ring{width:100px;height:100px}.pf-pct{font-size:16px}}
