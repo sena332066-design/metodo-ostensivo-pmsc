@@ -42,3 +42,13 @@
 .holo-preview #nav .glyph svg{width:13px;height:13px}
 .holo-preview #nav button[aria-current=page]::after{left:6px;right:6px}
 }
+
+/* Duas linhas: nomes inteiros, sem corte no meio da palavra. */
+.holo-preview #nav button{overflow-wrap:normal;word-break:normal;hyphens:none}
+@media(max-width:900px){
+.holo-preview #nav{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:6px 0 8px}
+.holo-preview #nav button{flex:0 0 calc((100% - 20px)/5);flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:58px;padding:5px 1px;font-size:9.5px;line-height:1.12;letter-spacing:0;text-align:center;border-radius:3px 10px 3px 10px}
+.holo-preview #nav .glyph{width:26px;height:30px}
+.holo-preview #nav .glyph svg{width:14px;height:14px}
+.holo-preview #nav button[aria-current=page]::after{left:6px;right:6px}
+}
