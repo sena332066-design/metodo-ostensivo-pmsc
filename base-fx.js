@@ -5,6 +5,7 @@ const screen=document.getElementById('screen');
 if(!screen)return;
 const PAL=['#3cf5cf','#4fd8ff','#3a9bff','#6f8bff','#8a7dff','#b07cff','#2fe0a0','#7ff0ff','#4aa8ff'];
 const obs=new MutationObserver(enhance);
+const io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.remove('bx-wait');t.classList.add('bx-seen')})},{rootMargin:'0px 0px -6% 0px',threshold:.05}):null;
 function count(el){
  const n=Number(el.dataset.n),suf=el.dataset.s||'';
  if(!Number.isFinite(n)||n<=0){el.textContent='0'+suf;return}
@@ -33,6 +34,7 @@ function decorate(tr,i){
  if(tds.length<5)return;
  tr.dataset.bx='1';
  tr.style.setProperty('--i',String(i));
+ if(io&&i>=8){tr.classList.add('bx-wait');io.observe(tr)}
  const tag=tds[1].querySelector('.tag');
  let idx=-1;
  try{idx=tag?DISC.indexOf(tag.textContent.trim()):-1}catch(e){}
