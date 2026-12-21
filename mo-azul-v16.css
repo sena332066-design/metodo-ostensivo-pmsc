@@ -1,0 +1,25 @@
+/* Paleta azul V16.1 homologada: aplicada somente a prévia holográfica. */
+.holo-preview{--bg:#071629;--panel:#17496b;--panel2:#1c5a80;--line:#327fa9;--text:#f3fbff;--muted:#b8d7f0;--yellow:#3cf5cf;--focus:#a5fff0;--sdo-edge:#4f9cc4;--sdo-inset:#061d34;background:radial-gradient(ellipse at 12% 12%,#00779b40,transparent 42%),radial-gradient(ellipse at 100% 59%,#4935a62b,transparent 43%),linear-gradient(155deg,#092945,#071629 68%,#102b4b);color:var(--text)}
+.holo-preview .holo-warning{background:#07334e;border-bottom-color:#2084a7;color:#d6f5ff}.holo-preview .holo-warning a{color:#7bfff0}
+.holo-preview #app>aside{background:#0a2a45ee;border-bottom-color:#3e92b7}
+.holo-preview #nav button[aria-current=page]{border-color:#5effe0;background:#0d4b63;color:#8cffe6;box-shadow:inset 0 -2px #48ffe0}
+.holo-preview .card{background:radial-gradient(ellipse at 100% 0,#1388d126,transparent 65%),linear-gradient(145deg,#17496b,#0d2947);border-color:#327fa9;border-top-color:#75cef0;box-shadow:inset 0 1px #bdefff24,inset 0 -1px #00162988,0 12px 26px #000b1c66}
+.holo-preview .holo-hero{background:radial-gradient(ellipse at 25% 60%,#0f8fa955,transparent 64%),linear-gradient(125deg,#124e6ef0,#0b2a4aee);border-color:#49b6ce;box-shadow:inset 0 1px #bdfff844,0 24px 50px #00101e88}
+.holo-hero::before{background-image:linear-gradient(#44caff0d 1px,transparent 1px),linear-gradient(90deg,#44caff0d 1px,transparent 1px)}
+.holo-preview .holo-mission{background:radial-gradient(ellipse at 0 0,#05c5b51f,transparent 80%),linear-gradient(135deg,#176c8277,#0f3557dd);border-color:#58c4d8;box-shadow:inset 0 1px #d5fff82b,0 18px 30px #0004}
+.holo-mission .mco-subject h2{color:#8cffe6}
+.holo-preview .eyebrow{color:#71ffe8}
+.holo-preview .primary{background:linear-gradient(145deg,#b3fff0,#3cf5cf 54%,#0fbaa9);color:#023a33;border-color:#e4fff7;box-shadow:inset 0 1px #ffffffbb,0 4px 0 #087b73,0 5px 16px #00e9c32b}.holo-preview .primary:not(:disabled):hover{background:linear-gradient(145deg,#e1fff5,#7dffe3 60%,#27d6be)}
+.holo-preview .button,.holo-preview .subtle{background:linear-gradient(145deg,#21638a,#173d65);border-color:#5bb6e1;color:#effbff}.holo-preview .button:hover,.holo-preview .subtle:hover{background:#1b789c;border-color:#a5fff0}
+.holo-preview input,.holo-preview select{background:#061d34;border-color:#4e8fbd}
+.holo-preview .holo-metrics .card{background:linear-gradient(130deg,#1f6485cc,#123454);border-left:2px solid #3cf5cf}
+.holo-metrics .metric strong{color:#effaff}
+.holo-preview .bar{background:#061d34}.holo-preview .fill{background:linear-gradient(90deg,#159de9,#3affd9)!important;box-shadow:0 0 10px #3affd944}.holo-preview .marker{background:#eefffb}
+.holo-preview .notice{background:#0e4a63;color:#e2fbff;border-color:#57c3dd}
+.holo-ring{border-color:#39d8ef77;border-top-color:#b6fff1;border-bottom-color:#159de9}.holo-ring-1{border-color:#6d9cff66}.holo-ring-2{border-right-color:#8cc8ff}.holo-particle{background:#d3fff6;box-shadow:0 0 8px #3cf5cf}
+.holo-preview .mco-wheel .mco-current .mco-face{fill:#3cf5cf;stroke:#d6fff7;filter:drop-shadow(0 0 6px #3cf5cf66)}.holo-preview .mco-wheel .mco-current .mco-depth{fill:#0a7f7d}.holo-preview .mco-wheel .mco-current text{fill:#023a33}
+.holo-preview .mco-wheel .mco-done .mco-face{fill:#24678e;stroke:#91c3e2}.holo-preview .mco-wheel .mco-done .mco-depth{fill:#0f3050}.holo-preview .mco-wheel .mco-done text{fill:#e8f6ff}
+.holo-preview .mco-wheel .mco-pending .mco-face{fill:#174773;stroke:#4e8fbd}.holo-preview .mco-wheel .mco-pending .mco-depth{fill:#081f38}
+.holo-preview .mco-wheel .mco-hub-rim{fill:#0a2b4d;stroke:#7dc3e8}.holo-preview .mco-wheel .mco-hub{fill:#0c2f52;stroke:#3279aa}
+.holo-preview .mco-count{fill:#74ffe3;filter:drop-shadow(0 0 7px #3cf5cf55)}
+.holo-preview .mco-dot.current{background:#3cf5cf}.holo-preview .mco-dot.done{background:#91c3e2}.holo-preview .mco-dot.pending{background:#4e8fbd}
