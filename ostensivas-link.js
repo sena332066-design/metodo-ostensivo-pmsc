@@ -7,7 +7,7 @@
    b.addEventListener('click',()=>{location.href='ostensivas.html'});n.appendChild(b)}
   if(!n.querySelector('[data-gp]')){
    const g=document.createElement('button');g.type='button';g.setAttribute('data-gp','1');
-   g.innerHTML='<span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span>Painel de Patente</span>';
+   g.innerHTML='<span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span>Painel de Graduações</span>';
    g.addEventListener('click',()=>{location.href='gamificacao.html'});n.appendChild(g)}}
  function atalho(){document.querySelectorAll('button[data-theory]').forEach(t=>{const n=t.nextElementSibling;if(n&&n.hasAttribute('data-oq-q'))return;
   const q=document.createElement('button');q.type='button';q.className=t.className;q.style.marginTop='8px';q.setAttribute('data-oq-q','1');q.textContent='Abrir questões';
