@@ -1,0 +1,18 @@
+/* Transições futuristas. Só visual: transform, opacity e filter. */
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#0b2a33,#03080d 70%);animation:mo-veil-out .55s .05s ease-out forwards}
+html.mo-leaving::after{animation:mo-veil-in .24s ease-in forwards}
+@keyframes mo-veil-out{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes mo-veil-in{from{opacity:0}to{opacity:1}}
+#screen.mo-in{animation:mo-screen-in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mo-screen-in{from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(5px)}60%{filter:blur(0)}to{opacity:1;transform:none;filter:none}}
+.app-toolbar h1.mo-head-in{animation:mo-head-in .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mo-head-in{from{opacity:0;letter-spacing:.22em;text-shadow:0 0 26px #3cf5cf;transform:translateX(-10px)}to{opacity:1;letter-spacing:.02em;text-shadow:0 0 14px #3cf5cf55;transform:none}}
+.mo-sweep{position:fixed;left:0;width:100%;height:3px;z-index:2147482000;pointer-events:none;background:linear-gradient(90deg,transparent,#3cf5cf,#1a8fd6,transparent) -60% 0/45% 100% no-repeat;box-shadow:0 0 14px #3cf5cf88;animation:mo-sweep .75s ease-out forwards}
+@keyframes mo-sweep{from{background-position:-60% 0;opacity:1}80%{opacity:1}to{background-position:170% 0;opacity:0}}
+#nav button.mo-ping::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--rx,50%) var(--ry,50%),#3cf5cf88,transparent 60%);animation:mo-ping .6s ease-out both}
+@keyframes mo-ping{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.6)}}
+dialog[open]{animation:mo-dlg .32s cubic-bezier(.2,.9,.2,1) both}
+@keyframes mo-dlg{from{opacity:0;transform:translateY(12px) scale(.94);box-shadow:0 0 0 #3cf5cf00}to{opacity:1;transform:none}}
+dialog::backdrop{background:#02060acc;backdrop-filter:blur(3px);animation:mo-bd .3s ease both}
+@keyframes mo-bd{from{opacity:0}to{opacity:1}}
+body>.oq-shell,body>#mp,body>#oq{animation:mo-screen-in .5s .1s cubic-bezier(.2,.8,.2,1) both}
