@@ -37,3 +37,7 @@
 .holo-preview .oqg-svg text[fill='#6f6f78']{fill:#8fb0c0}
 /* Modo leitura: borda cinza escrita no JS */
 .holo-preview #oq div[style*="border:1px solid #2a2a2e"]{border-color:var(--mo-line)!important}
+/* Gamificação: emblema da patente em turquesa; medalhas seguem ouro/prata/bronze */
+.holo-preview .gm-emb [fill='url(#gmGold)'],.holo-preview .gm-embbig [fill='url(#gmGold)']{fill:#3cf5cf}
+.holo-preview .gm-emb [stroke='url(#gmGold)'],.holo-preview .gm-embbig [stroke='url(#gmGold)']{stroke:#8cffe6}
+.holo-preview .gm-emb [stroke='#6b5200'],.holo-preview .gm-embbig [stroke='#6b5200']{stroke:#022b27}
