@@ -35,3 +35,5 @@
 .holo-preview .oqg-svg line[stroke='#2a2a30']{stroke:#1f4a63}
 .holo-preview .oqg-svg text[fill='#8f8f99']{fill:#a9c6d6}
 .holo-preview .oqg-svg text[fill='#6f6f78']{fill:#8fb0c0}
+/* Modo leitura: borda cinza escrita no JS */
+.holo-preview #oq div[style*="border:1px solid #2a2a2e"]{border-color:var(--mo-line)!important}
