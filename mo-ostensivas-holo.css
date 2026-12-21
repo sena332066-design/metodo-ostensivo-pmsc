@@ -21,3 +21,17 @@
 .holo-preview .gm-promo{border-color:var(--mo-line-hi);background:#08232d}
 .holo-preview .gm-crate{background:#06111a;border-color:var(--mo-line-hi);box-shadow:inset 0 2px 5px #0008}
 .holo-preview .gm-crate.open{border-color:var(--mo-accent);background:#0a2a33}
+/* Gráfico de desempenho (.oqg-*): cores fixas no JS substituídas por CSS. Barras mantêm verde/amarelo/vermelho. */
+.holo-preview .oqg-search input{background:#02070b;border-color:var(--mo-line-hi);color:var(--text)}
+.holo-preview .oqg-res,.holo-preview .oqg-chip{background:#06111a;border-color:var(--mo-line-hi);color:#e8f6fc}
+.holo-preview .oqg-res b,.holo-preview .oqg-sub .t b{color:var(--mo-accent-soft)}
+.holo-preview .oqg-chip.on{background:var(--mo-accent);color:var(--mo-accent-ink);border-color:var(--mo-accent)}
+.holo-preview .oqg-big span,.holo-preview .oqg-leg{color:#a9c6d6}
+.holo-preview .oqg-prog{background:#02060a;box-shadow:inset 0 2px 6px #000c}
+.holo-preview .oqg-prog u{background:var(--mo-accent-soft)}
+.holo-preview .oqg-leg i.dash{border-top-color:var(--mo-accent-soft)}
+.holo-preview .oqg-sub,.holo-preview .oqg-det,.holo-preview .oqg-cz{background:#06111a;border-color:var(--mo-line)}
+.holo-preview .oqg-svg line[stroke='#ffc400']{stroke:#8cffe6}
+.holo-preview .oqg-svg line[stroke='#2a2a30']{stroke:#1f4a63}
+.holo-preview .oqg-svg text[fill='#8f8f99']{fill:#a9c6d6}
+.holo-preview .oqg-svg text[fill='#6f6f78']{fill:#8fb0c0}
