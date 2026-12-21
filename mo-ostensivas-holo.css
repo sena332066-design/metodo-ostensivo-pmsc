@@ -1,24 +1,23 @@
-/* Questões Ostensivas no visual preto + azul. Acerto verde e erro vermelho preservados. */
-.holo-preview .oq-head{border-bottom-color:#1f4a63}
+/* Questões Ostensivas no visual preto + azul. Acerto verde e erro vermelho preservados. Usa os tokens de mo-azul-v16.css. */
+.holo-preview .oq-head{border-bottom-color:var(--mo-line)}
 .holo-preview .oq-head h1{color:#eafcff;text-shadow:0 0 18px #3cf5cf33}
-.holo-preview .oq-alt:not(.ok):not(.bad),.holo-preview .oq-opt,.holo-preview .oq-an{background:#06111a;border-color:#1f4a63;box-shadow:inset 0 2px 5px #0008}
-.holo-preview .oq-alt:not(.ok):not(.bad) .oq-mark{border-color:#2f7f8e;color:#3cf5cf}
-.holo-preview .oq-alt.sel:not(.ok):not(.bad){border-color:#3cf5cf;background:#0a2a33}
-.holo-preview .oq-alt.sel:not(.ok):not(.bad) .oq-mark{background:#3cf5cf;color:#022b27;border-color:#3cf5cf}
+.holo-preview .oq-alt:not(.ok):not(.bad),.holo-preview .oq-opt,.holo-preview .oq-an{background:#06111a;border-color:var(--mo-line);box-shadow:inset 0 2px 5px #0008}
+.holo-preview .oq-alt:not(.ok):not(.bad) .oq-mark{border-color:var(--mo-line-hi);color:var(--mo-accent)}
+.holo-preview .oq-alt.sel:not(.ok):not(.bad){border-color:var(--mo-accent);background:#0a2a33}
+.holo-preview .oq-alt.sel:not(.ok):not(.bad) .oq-mark{background:var(--mo-accent);color:var(--mo-accent-ink);border-color:var(--mo-accent)}
 .holo-preview .oq-alt.struck .oq-txt{color:#6b8794}
-.holo-preview .oq-opt:has(input:checked){border-color:#3cf5cf;background:#0a2a33}
-.holo-preview .oq-opt input{accent-color:#3cf5cf}
-.holo-preview .oq-shell textarea{background:#02070b;border-color:#2d5f7a;color:var(--text)}
-.holo-preview .oq-com{background:#08232d;border-color:#1f5a66;border-left-color:#3cf5cf;color:#cdeff5}
+.holo-preview .oq-opt:has(input:checked){border-color:var(--mo-accent);background:#0a2a33}
+.holo-preview .oq-opt input{accent-color:var(--mo-accent)}
+.holo-preview .oq-shell textarea{background:#02070b;border-color:var(--mo-line-hi);color:var(--text)}
+.holo-preview .oq-com{background:#08232d;border-color:var(--mo-line);border-left-color:var(--mo-accent);color:#cdeff5}
 .holo-preview .oq-bar,.holo-preview .gm-bar{background:#02060a;box-shadow:inset 0 2px 6px #000c}
-.holo-preview .oq-bar:not(.red)>i,.holo-preview .gm-bar i{background:linear-gradient(90deg,#1a8fd6,#3affd9)}
-.holo-preview .oq-alert.warn{border-color:#2f7f8e;background:#08232d;color:#bfeaf2}
-.holo-preview .gm-card{background:linear-gradient(145deg,#0f2535,#07121c);border-color:#1f4a63;box-shadow:inset 0 1px #9fe4ff1c,0 12px 26px #000a}
-.holo-preview .gm-hero{background:radial-gradient(ellipse at 50% 0,#0c6a7a40,transparent 62%),linear-gradient(145deg,#0b2233,#050d16);border-color:#2a6b82}
-.holo-preview .gm-rk,.holo-preview .gm-tot{color:#6ff5dd}
-.holo-preview .gm-tema{border-color:#2f5d7a}
-.holo-preview .gm-medal{background:#06111a;border-color:#1f4a63;box-shadow:inset 0 2px 5px #0008}
-.holo-preview .gm-promo{border-color:#2f7f8e;background:#08232d}
-.holo-preview .gm-crate{background:#06111a;border-color:#2f7f8e;box-shadow:inset 0 2px 5px #0008}
-.holo-preview .gm-crate.open{border-color:#3cf5cf;background:#0a2a33}
-.holo-preview .gm-res-t{color:#8cffe6}
+.holo-preview .oq-bar:not(.red)>i,.holo-preview .gm-bar i{background:linear-gradient(90deg,#1a8fd6,var(--mo-accent))}
+.holo-preview .oq-alert.warn{border-color:var(--mo-line-hi);background:#08232d;color:#bfeaf2}
+.holo-preview .gm-card{background:linear-gradient(145deg,#0f2535,#07121c);border-color:var(--mo-line);box-shadow:inset 0 1px #9fe4ff1c,0 12px 26px #000a}
+.holo-preview .gm-hero{background:radial-gradient(ellipse at 50% 0,#0c6a7a40,transparent 62%),linear-gradient(145deg,#0b2233,#050d16);border-color:var(--mo-line-hi)}
+.holo-preview .gm-rk,.holo-preview .gm-tot,.holo-preview .gm-res-t{color:var(--mo-accent-soft)}
+.holo-preview .gm-tema{border-color:var(--mo-line-hi)}
+.holo-preview .gm-medal{background:#06111a;border-color:var(--mo-line);box-shadow:inset 0 2px 5px #0008}
+.holo-preview .gm-promo{border-color:var(--mo-line-hi);background:#08232d}
+.holo-preview .gm-crate{background:#06111a;border-color:var(--mo-line-hi);box-shadow:inset 0 2px 5px #0008}
+.holo-preview .gm-crate.open{border-color:var(--mo-accent);background:#0a2a33}
