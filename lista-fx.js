@@ -3,6 +3,7 @@
 'use strict';
 const screen=document.getElementById('screen'),head=document.getElementById('heading');
 if(!screen||!head)return;
+const st=document.createElement('div');st.className='lf-stamp';st.textContent='v 21/12 · lf2';st.setAttribute('aria-hidden','true');document.body.appendChild(st);
 const ON=['Painel Geral','Questões','Núcleo de Estudo'];
 let q=0;
 const obs=new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;enhance()})});
