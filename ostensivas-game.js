@@ -1,4 +1,4 @@
-/* Gamificação — patentes reais da PMSC e visual HUD. Complemento do Questões Ostensivas.
+/* Gamificação — graduações reais da PMSC e visual HUD. Complemento do Questões Ostensivas.
    Lê mo_game_state, mo_game_events e mo_game_medals e chama mo_game_recalc depois da homologação.
    Não altera dados do app: toda falha é silenciosa e não interfere na gravação do bloco. */
 (function(){
@@ -14,7 +14,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matche
 const LIM=[0,500,1200,2000,3000,4200,5600,7200,9000,11000,13500,16000];
 const LAST=LIM.length-1;
 const T={
- militar:{ranks:['Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel'],op:'Operação concluída',rev:'Revisão concluída',box:'Suprimento',open:'Abrir suprimento',sk:'dias de serviço seguidos',next:'Próxima patente',max:'Patente máxima',promo:'Promoção',
+ militar:{ranks:['Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel'],op:'Operação concluída',rev:'Revisão concluída',box:'Suprimento',open:'Abrir suprimento',sk:'dias de serviço seguidos',next:'Próxima graduação',max:'Graduação máxima',promo:'Promoção',
   medals:{primeira:'Primeira operação',combo8:'Combo 8',p95x3:'95% em 3',dias7:'7 dias',etapa:'Posto conquistado'}},
  neutro:{ranks:['Iniciante','Aprendiz','Praticante','Competente','Proficiente','Avançado','Especialista','Veterano','Elite','Mestre','Grão-mestre','Lenda'],op:'Bateria concluída',rev:'Revisão concluída',box:'Recompensa',open:'Abrir recompensa',sk:'dias seguidos',next:'Próximo nível',max:'Nível máximo',promo:'Novo nível',
   medals:{primeira:'Primeira bateria',combo8:'Combo 8',p95x3:'95% em 3',dias7:'7 dias',etapa:'Etapa concluída'}}};
@@ -24,13 +24,13 @@ const rankIdx=x=>{let r=0;LIM.forEach((l,i)=>{if(x>=l)r=i});return r};
 const pad=n=>String(n).padStart(2,'0');
 function defs(){if(document.getElementById('gm-defs'))return;
  document.body.insertAdjacentHTML('beforeend','<svg id="gm-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cffe6"/><stop offset=".5" stop-color="#3cf5cf"/><stop offset="1" stop-color="#1a9fc4"/></linearGradient><linearGradient id="gmSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6faff"/><stop offset=".5" stop-color="#9fd8ee"/><stop offset="1" stop-color="#4d86a3"/></linearGradient><linearGradient id="gmBronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".5" stop-color="#2f8fd0"/><stop offset="1" stop-color="#1f4a63"/></linearGradient><linearGradient id="gmSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c26"/><stop offset="1" stop-color="#050d12"/></linearGradient></defs></svg>')}
-/* Insígnias conforme o Regulamento de Uniformes da PMSC: divisas laranja (praças) e estrelas douradas (oficiais). */
+/* Insígnias conforme o Regulamento de Uniformes da PMSC: divisas laranja (graduações) e estrelas douradas (oficiais). */
 const OR='#f28c28',GD='#e3b341';
 const dv=y=>'<polyline points="18,'+(y+14)+' 32,'+y+' 46,'+(y+14)+'" fill="none" stroke="'+OR+'" stroke-width="4.2" stroke-linejoin="miter"/>';
 function st(cx,r,n,k){let p='';for(let j=0;j<n*2;j++){const a=-Math.PI/2+j*Math.PI/n,q=j%2?r*k:r;p+=(j?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(32+q*Math.sin(a)).toFixed(1)}return '<path d="'+p+'Z" fill="'+GD+'"/>'}
 const s4=(x,r)=>st(x,r,4,.36),s8=(x,r)=>st(x,r,8,.62);
 const INS=[
- ()=>'',
+ ()=>dv(25),
  ()=>dv(22)+dv(30),
  ()=>dv(15)+dv(23)+dv(31),
  ()=>dv(9)+dv(17)+dv(25)+dv(38),
@@ -58,15 +58,15 @@ function progress(xp){const r=rankIdx(xp),t=T[tema()];
  const a=LIM[r],b=LIM[r+1];return{label:t.next+': '+t.ranks[r+1],left:'faltam '+(b-xp)+' XP',pct:Math.max(0,Math.min(100,(xp-a)/(b-a)*100))}}
 function homeHtml(d){
  const t=T[tema()],xp=d.s.xp||0,r=rankIdx(xp),p=progress(xp),have=new Set(d.m.map(x=>x.medal));
- const circ=tema()==='militar'?' · '+(r<=5?'Praças':'Oficiais'):'';
- return '<div class="gm-top"><span class="eyebrow">Patente e sequência</span><button class="gm-tema" type="button">Tema: '+tema()+'</button></div>'
+ const circ=tema()==='militar'?' · '+(r<=5?'Graduações':'Oficiais'):'';
+ return '<div class="gm-top"><span class="eyebrow">Graduação e sequência</span><button class="gm-tema" type="button">Tema: '+tema()+'</button></div>'
  +'<div class="gm-row"><div class="gm-emb">'+emblem(r,76)+'</div><div class="gm-info"><div class="gm-lvl">Nível '+pad(r+1)+' / '+LIM.length+circ+'</div><div class="gm-rk">'+esc(t.ranks[r])+'</div><div class="gm-sub"><b class="num">'+xp+'</b> XP · 🔥 '+(d.s.streak||0)+' '+t.sk+'</div></div></div>'
  +'<div class="gm-bar"><i style="width:'+p.pct+'%"></i></div><div class="gm-between"><span class="gm-sub">'+esc(p.label)+'</span><span class="gm-sub">'+p.left+'</span></div>'
  +'<div class="gm-medals">'+MEDALS.map(m=>'<div class="gm-medal" title="'+esc(t.medals[m[0]])+'">'+medal(m[1],m[2],40,have.has(m[0]))+'<small>'+esc(t.medals[m[0]])+'</small></div>').join('')+'</div>'}
 let lastHome=null;
 async function renderHome(){
  defs();
- const el=document.createElement('section');el.className='card gm-card';el.id='gm-home';el.innerHTML='<p class="muted compact">Carregando patente…</p>';
+ const el=document.createElement('section');el.className='card gm-card';el.id='gm-home';el.innerHTML='<p class="muted compact">Carregando graduação…</p>';
  const h=root.querySelector('.oq-head');if(!h)return;h.insertAdjacentElement('afterend',el);
  try{lastHome=await fetchAll(true);el.innerHTML=homeHtml(lastHome);wireTema(el)}
  catch(e){el.innerHTML='<p class="muted compact">Gamificação indisponível: '+esc(e&&e.message||e)+'</p>';console.warn('gamificação (início):',e&&e.message||e)}}
