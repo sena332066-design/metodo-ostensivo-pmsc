@@ -6,3 +6,4 @@
 #screen.lf-live .card,#screen.lf-live .discipline{transition:border-color .25s,box-shadow .25s}
 #screen.lf-live .card:hover,#screen.lf-live .discipline:hover{border-color:rgba(32,227,208,.55);box-shadow:0 0 0 1px rgba(32,227,208,.2),0 6px 24px rgba(32,227,208,.12)}
 #screen.lf-live .metric strong{text-shadow:0 0 14px currentColor}
+.lf-stamp{position:fixed;right:8px;bottom:6px;z-index:5;font:10px/1 monospace;color:#20e3d0;opacity:.45;pointer-events:none;letter-spacing:.04em}
