@@ -16,3 +16,6 @@ dialog[open]{animation:mo-dlg .32s cubic-bezier(.2,.9,.2,1) both}
 dialog::backdrop{background:#02060acc;backdrop-filter:blur(3px);animation:mo-bd .3s ease both}
 @keyframes mo-bd{from{opacity:0}to{opacity:1}}
 body>.oq-shell,body>#mp,body>#oq{animation:mo-screen-in .5s .1s cubic-bezier(.2,.8,.2,1) both}
+
+/* Quadro de luz que desliza até a aba ativa. */
+.mo-nav-glow{position:absolute;left:0;top:0;width:0;height:0;box-sizing:border-box;pointer-events:none;z-index:3;opacity:0;border:1.5px solid #8cffe6;border-radius:3px 12px 3px 12px;box-shadow:0 0 16px #3cf5cf99,inset 0 0 12px #3cf5cf44;transition:transform .5s cubic-bezier(.2,.9,.2,1),width .5s cubic-bezier(.2,.9,.2,1),height .5s cubic-bezier(.2,.9,.2,1),opacity .3s}
