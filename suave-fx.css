@@ -1,0 +1,9 @@
+/* Sem brilho neon e com animações leves. Carregado por último. */
+.holo-preview *,.holo-preview *::before,.holo-preview *::after{text-shadow:none!important}
+.holo-preview .mco-wheel .mco-face,.holo-preview .mco-count{filter:none!important}
+.holo-preview .fill,.holo-preview .bx-bar b,.holo-preview .bx-low .bx-bar b,.holo-preview .bx-ok .bx-bar b{box-shadow:none!important}
+.holo-preview .primary{box-shadow:inset 0 1px #fff6,0 3px 0 #07645e!important}
+.holo-preview .mo-nav-glow,.holo-preview .holo-ring{box-shadow:none!important}
+.holo-preview .bx-chip::before{animation:none!important}
+.holo-preview .bx-scan{top:0!important;will-change:transform;animation:sv-scan 10s linear infinite!important}
+@keyframes sv-scan{from{transform:translateY(-100%)}to{transform:translateY(900%)}}
