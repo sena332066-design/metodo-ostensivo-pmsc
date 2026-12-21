@@ -1,4 +1,4 @@
-/* Painel de patente. Somente leitura: lê mo_game_state, mo_game_medals e mo_game_events. */
+/* Painel de Graduações. Somente leitura: lê mo_game_state, mo_game_medals e mo_game_events. */
 (function(){
 'use strict';
 const root=document.getElementById('gp');
@@ -18,13 +18,13 @@ const rankIdx=x=>{let r=0;LIM.forEach((l,i)=>{if(x>=l)r=i});return r};
 const pad=n=>String(n).padStart(2,'0');
 function defs(){if(document.getElementById('gm-defs'))return;
  document.body.insertAdjacentHTML('beforeend','<svg id="gm-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cffe6"/><stop offset=".5" stop-color="#3cf5cf"/><stop offset="1" stop-color="#1a9fc4"/></linearGradient><linearGradient id="gmSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6faff"/><stop offset=".5" stop-color="#9fd8ee"/><stop offset="1" stop-color="#4d86a3"/></linearGradient><linearGradient id="gmBronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".5" stop-color="#2f8fd0"/><stop offset="1" stop-color="#1f4a63"/></linearGradient><linearGradient id="gmSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c26"/><stop offset="1" stop-color="#050d12"/></linearGradient></defs></svg>')}
-/* Insígnias conforme o Regulamento de Uniformes da PMSC: divisas laranja (praças) e estrelas douradas (oficiais). */
+/* Insígnias conforme o Regulamento de Uniformes da PMSC: divisas laranja (graduações) e estrelas douradas (oficiais). */
 const OR='#f28c28',GD='#e3b341';
 const dv=y=>'<polyline points="18,'+(y+14)+' 32,'+y+' 46,'+(y+14)+'" fill="none" stroke="'+OR+'" stroke-width="4.2" stroke-linejoin="miter"/>';
 function st(cx,r,n,k){let p='';for(let j=0;j<n*2;j++){const a=-Math.PI/2+j*Math.PI/n,q=j%2?r*k:r;p+=(j?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(32+q*Math.sin(a)).toFixed(1)}return '<path d="'+p+'Z" fill="'+GD+'"/>'}
 const s4=(x,r)=>st(x,r,4,.36),s8=(x,r)=>st(x,r,8,.62);
 const INS=[
- ()=>'',
+ ()=>dv(25),
  ()=>dv(22)+dv(30),
  ()=>dv(15)+dv(23)+dv(31),
  ()=>dv(9)+dv(17)+dv(25)+dv(38),
@@ -47,10 +47,10 @@ function html(s,m,ev){
  const xp=s.xp||0,r=rankIdx(xp),N=names(),have=new Set(m.map(x=>x.medal));
  const next=r<LAST?LIM[r+1]:null;
  const pct=next?Math.max(0,Math.min(100,(xp-LIM[r])/(next-LIM[r])*100)):100;
- let h='<div class="gp-head"><a class="gp-back" href="index.html" aria-label="Voltar ao Painel Geral">←</a><div><div class="eyebrow">Método Ostensivo · Base 179</div><h1 class="gp-title">Painel de patente</h1></div></div>';
- h+='<section class="card gm-card"><div class="gm-top"><span class="eyebrow">Status do operador</span><button class="gm-tema" type="button">Tema: '+tema()+'</button></div><div class="gm-row"><div class="gm-emb">'+emblem(r,96)+'</div><div class="gm-info"><div class="gm-lvl">Nível '+pad(r+1)+' / '+LIM.length+'</div><div class="gm-rk">'+esc(N[r])+'</div><div class="gm-sub"><b class="num">'+xp+'</b> XP</div></div></div><div class="gm-bar"><i style="width:'+pct+'%"></i></div><div class="gm-between"><span class="gm-sub">'+(next?'Próxima patente: '+esc(N[r+1]):'Patente máxima')+'</span><span class="gm-sub">'+(next?'faltam '+(next-xp)+' XP':'')+'</span></div></section>';
+ let h='<div class="gp-head"><a class="gp-back" href="index.html" aria-label="Voltar ao Painel Geral">←</a><div><div class="eyebrow">Método Ostensivo · Base 179</div><h1 class="gp-title">Painel de Graduações</h1></div></div>';
+ h+='<section class="card gm-card"><div class="gm-top"><span class="eyebrow">Status do operador</span><button class="gm-tema" type="button">Tema: '+tema()+'</button></div><div class="gm-row"><div class="gm-emb">'+emblem(r,96)+'</div><div class="gm-info"><div class="gm-lvl">Nível '+pad(r+1)+' / '+LIM.length+'</div><div class="gm-rk">'+esc(N[r])+'</div><div class="gm-sub"><b class="num">'+xp+'</b> XP</div></div></div><div class="gm-bar"><i style="width:'+pct+'%"></i></div><div class="gm-between"><span class="gm-sub">'+(next?'Próxima graduação: '+esc(N[r+1]):'Graduação máxima')+'</span><span class="gm-sub">'+(next?'faltam '+(next-xp)+' XP':'')+'</span></div></section>';
  h+='<div class="gp-stats"><div class="gp-stat"><b class="num">'+(s.streak||0)+'</b><span>Sequência atual (dias)</span></div><div class="gp-stat"><b class="num">'+(s.best_streak||0)+'</b><span>Melhor sequência</span></div><div class="gp-stat"><b class="num">'+(s.steps_done||0)+'</b><span>Etapas concluídas</span></div></div>';
- h+='<section class="card gm-card"><div class="eyebrow" style="margin-bottom:8px">Escada de patentes</div>'+N.map((n,i)=>{const st=i<r?'done':i===r?'cur':'lock';return '<div class="gp-rk gp-'+st+'"><div class="gp-ri">'+emblem(i,40)+'</div><div class="gp-rn">'+esc(n)+'</div><div class="gp-rx num">'+LIM[i]+' XP</div></div>'}).join('')+'</section>';
+ h+='<section class="card gm-card"><div class="eyebrow" style="margin-bottom:8px">Escada de graduações</div>'+N.map((n,i)=>{const st=i<r?'done':i===r?'cur':'lock';return '<div class="gp-rk gp-'+st+'"><div class="gp-ri">'+emblem(i,40)+'</div><div class="gp-rn">'+esc(n)+'</div><div class="gp-rx num">'+LIM[i]+' XP</div></div>'}).join('')+'</section>';
  h+='<section class="card gm-card"><div class="eyebrow">Medalhas</div><div class="gp-meds">'+MEDALS.map(x=>{const on=have.has(x[0]);return '<div class="gp-med">'+medal(x[1],x[2],52,on)+'<b>'+esc(x[3])+'</b><small>'+(on?'Conquistada':'Bloqueada')+'</small></div>'}).join('')+'</div></section>';
  h+='<section class="card gm-card"><div class="eyebrow" style="margin-bottom:6px">Histórico recente</div>'+(ev.length?ev.map(e=>{const rev=e.kind==='revisao';const x=e.xp!=null?e.xp:((e.base||0)+(e.combo||0)+(e.prec||0)+(e.box_xp||0));const sub=fmt(e.started_at)+(rev?'':' · '+e.correct+' acertos · combo '+e.max_combo+' · '+Math.round(e.pct)+'%');return '<div class="gm-l"><span><b>'+(rev?'Revisão':'Operação')+'</b><br><span class="gm-sub">'+esc(sub)+'</span></span><span class="num">+'+x+' XP</span></div>'}).join(''):'<p class="muted compact">Nenhuma operação registrada.</p>')+'</section>';
  return h}
