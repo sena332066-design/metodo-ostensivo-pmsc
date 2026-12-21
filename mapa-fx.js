@@ -3,7 +3,6 @@
 'use strict';
 const root=document.getElementById('mp');
 if(!root)return;
-const red=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 root.classList.add('mp-live');
 const bg=document.createElement('div');bg.className='mp-bg';bg.setAttribute('aria-hidden','true');
 document.body.insertBefore(bg,document.body.firstChild);
@@ -23,7 +22,7 @@ function enhance(){
  root.querySelectorAll('.mp-rv').forEach(c=>{c.style.setProperty('--c',c.getAttribute('stroke-dasharray')||'0')});
  if(first){
   first=false;
-  if(!red)counters();
+  counters();
   setTimeout(()=>root.classList.add('mp-fx-done'),3600)}}
 new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;enhance()})}).observe(root,{childList:true});
 enhance();
