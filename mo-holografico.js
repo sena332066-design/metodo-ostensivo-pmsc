@@ -1,11 +1,9 @@
 'use strict';
 (()=>{
- const screen=document.getElementById('screen'),body=document.body,toggle=document.getElementById('holoMotion');
- if(!screen||!toggle)return;
- let paused=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const syncMotion=()=>{const off=paused||reduced.matches;body.classList.toggle('holo-still',off);toggle.setAttribute('aria-pressed',String(off));toggle.disabled=reduced.matches;toggle.textContent=reduced.matches?'Efeitos reduzidos pelo sistema':paused?'Ativar efeitos':'Pausar efeitos';};
- toggle.addEventListener('click',()=>{paused=!paused;syncMotion()});reduced.addEventListener('change',syncMotion);
- document.addEventListener('visibilitychange',()=>body.classList.toggle('holo-background',document.hidden));syncMotion();
+ const screen=document.getElementById('screen'),body=document.body;
+ if(!screen)return;
+ body.classList.remove('holo-still');
+ document.addEventListener('visibilitychange',()=>body.classList.toggle('holo-background',document.hidden));
  const node=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e};
  const observer=new MutationObserver(enhance);
  function enhance(){

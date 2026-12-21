@@ -1,0 +1,30 @@
+/* Menu futurista (topo). Hexágonos, luz no item ativo, reflexo no hover. */
+.holo-preview #app>aside>.brand{filter:drop-shadow(0 0 10px #3cf5cf55)}
+.holo-preview #app>aside::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--mo-accent),#1a8fd6,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:mo-line-run 5s linear infinite}
+@keyframes mo-line-run{from{background-position:-100% 0}to{background-position:200% 0}}
+.holo-preview .app-toolbar h1{letter-spacing:.02em;text-shadow:0 0 14px #3cf5cf55}
+.holo-preview .app-icon{border-radius:4px 12px 4px 12px;border-color:var(--mo-line-hi);transition:box-shadow .2s,border-color .2s,transform .15s}
+.holo-preview .app-icon:not(:disabled):hover{border-color:var(--mo-accent);box-shadow:0 0 12px #3cf5cf55;transform:translateY(-1px)}
+.holo-preview .app-icon svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.holo-preview #nav{gap:8px;padding:8px 2px 10px;scrollbar-color:var(--mo-line-hi) transparent}
+.holo-preview #nav button{position:relative;overflow:hidden;gap:9px;min-height:50px;padding:6px 15px 6px 8px;border:1px solid var(--mo-line);border-radius:4px 14px 4px 14px;color:#b9d6e2;font-weight:650;letter-spacing:.03em;background:linear-gradient(100deg,transparent 40%,#8cffe62e 50%,transparent 60%) 130% 0/250% 100% no-repeat,linear-gradient(145deg,#0c2230,#07131c);transition:background-position .7s ease,border-color .2s,color .2s,transform .15s,box-shadow .2s}
+.holo-preview #nav button:hover{background-position:-30% 0,0 0;border-color:var(--mo-accent);color:#fff;transform:translateY(-1px);box-shadow:0 0 14px #3cf5cf33}
+.holo-preview #nav button:active{transform:translateY(1px)}
+.holo-preview #nav .glyph{position:relative;flex:none;width:34px;height:38px;display:grid;place-items:center;transition:filter .2s}
+.holo-preview #nav .glyph::before,.holo-preview #nav .glyph::after{content:"";position:absolute;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:background .2s}
+.holo-preview #nav .glyph::before{inset:0;background:var(--mo-line-hi)}
+.holo-preview #nav .glyph::after{inset:1.5px;background:#06141d}
+.holo-preview #nav .glyph svg{position:relative;z-index:1;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.holo-preview #nav button:hover .glyph::before{background:var(--mo-accent)}
+.holo-preview #nav button[aria-current=page]{color:var(--mo-accent-soft);border-color:var(--mo-accent);background:linear-gradient(145deg,#0d3a40,#082029);box-shadow:0 0 18px #3cf5cf2e,inset 0 0 14px #3cf5cf14}
+.holo-preview #nav button[aria-current=page]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--mo-accent),transparent);background-size:200% 100%;animation:mo-nav-flow 2.8s linear infinite}
+@keyframes mo-nav-flow{from{background-position:0 0}to{background-position:-200% 0}}
+.holo-preview #nav button[aria-current=page] .glyph{filter:drop-shadow(0 0 7px #3cf5cf99)}
+.holo-preview #nav button[aria-current=page] .glyph::before{background:var(--mo-accent-soft)}
+.holo-preview #nav button[aria-current=page] .glyph::after{background:var(--mo-accent)}
+.holo-preview #nav button[aria-current=page] .glyph svg{stroke:var(--mo-accent-ink)}
+.holo-preview .meta{border-color:var(--mo-line-hi);color:var(--mo-accent-soft)}
+.holo-preview .mco-modes label:has(input:checked){border-color:var(--mo-accent);background:#0a2a33}
+.holo-preview .mco-modes input{accent-color:var(--mo-accent)}
+.holo-preview .study-match:hover,.holo-preview .study-match:focus-visible{background:#0a2a33}
+@media(max-width:700px){.holo-preview #nav{gap:6px}.holo-preview #nav button{min-height:46px;padding:5px 12px 5px 6px;font-size:11.5px}.holo-preview #nav .glyph{width:30px;height:34px}.holo-preview #nav .glyph svg{width:16px;height:16px}}
