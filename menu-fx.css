@@ -28,3 +28,17 @@
 .holo-preview .mco-modes input{accent-color:var(--mo-accent)}
 .holo-preview .study-match:hover,.holo-preview .study-match:focus-visible{background:#0a2a33}
 @media(max-width:700px){.holo-preview #nav{gap:6px}.holo-preview #nav button{min-height:46px;padding:5px 12px 5px 6px;font-size:11.5px}.holo-preview #nav .glyph{width:30px;height:34px}.holo-preview #nav .glyph svg{width:16px;height:16px}}
+
+/* Compacto: todos os itens juntos, sem rolagem lateral. */
+.holo-preview #nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;overflow:visible;padding:6px 0 10px}
+.holo-preview #nav button{min-width:0;min-height:42px;padding:5px 8px 5px 6px;gap:7px;font-size:12px;line-height:1.15;letter-spacing:.01em;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.holo-preview #nav .glyph{width:28px;height:32px}
+.holo-preview #nav .glyph svg{width:15px;height:15px}
+.holo-preview #nav button[aria-current=page]::after{left:8px;right:8px}
+@media(max-width:700px){
+.holo-preview #nav{gap:4px;padding:6px 0 8px}
+.holo-preview #nav button{flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:56px;padding:5px 2px;font-size:9.5px;line-height:1.1;letter-spacing:0;text-align:center;border-radius:3px 10px 3px 10px}
+.holo-preview #nav .glyph{width:24px;height:27px}
+.holo-preview #nav .glyph svg{width:13px;height:13px}
+.holo-preview #nav button[aria-current=page]::after{left:6px;right:6px}
+}
