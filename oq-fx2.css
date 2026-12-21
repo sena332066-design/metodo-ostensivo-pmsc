@@ -1,0 +1,56 @@
+/* Questões Ostensivas: efeitos e elementos visuais. Sem brilho neon. */
+@keyframes q2-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes q2-slide{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes q2-sweep{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(320%) skewX(-18deg)}}
+@keyframes q2-line{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes q2-ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes q2-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes q2-pop{0%{transform:scale(.97)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+#oq .card,#oq .discipline{box-shadow:none}
+#oq .card:hover,#oq .discipline:hover{box-shadow:none;border-color:rgba(32,227,208,.6)}
+#oq .oq-count{text-shadow:none}
+#oq .oq-alert,#oq .oq-alert.warn{box-shadow:none}
+#oq .oq-head{position:relative;overflow:hidden}
+#oq .oq-head::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#3cf5cf,#3cb5ff,transparent);animation:q2-line 3.8s ease-in-out infinite}
+#oq .oq-head h1{background:linear-gradient(90deg,#fff 0%,#8cffe6 55%,#3cb5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#oq .card{position:relative}
+#oq .card::before,#oq .card::after{content:"";position:absolute;width:14px;height:14px;border:2px solid #3cf5cf;pointer-events:none;opacity:.7;transition:width .3s ease,height .3s ease,opacity .3s ease}
+#oq .card::before{top:6px;left:6px;border-right:0;border-bottom:0}
+#oq .card::after{bottom:6px;right:6px;border-left:0;border-top:0}
+#oq .card:hover::before,#oq .card:hover::after,#oq .card:active::before,#oq .card:active::after{width:24px;height:24px;opacity:1}
+#oq .discipline{transition:transform .25s ease,border-color .25s ease}
+#oq .discipline:active{transform:scale(.98)}
+#oq .oq-grid .card{overflow:hidden}
+#oq .oq-grid .card .oq-count{display:inline-block;transition:transform .3s ease}
+#oq .oq-grid .card:active .oq-count{transform:scale(1.12)}
+#oq .oq-bar{overflow:hidden;background:linear-gradient(90deg,#2a2a2f,#343439)}
+#oq .oq-bar>i{position:relative;overflow:hidden;background:linear-gradient(90deg,#ffc400,#ffe27a)}
+#oq .oq-bar.red>i{background:linear-gradient(90deg,#ff4d4f,#ff8a8c)}
+#oq .oq-bar>i::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:q2-sweep 2.8s ease-in-out 1.2s infinite}
+#oq .oq-alt{position:relative;overflow:hidden;animation:q2-slide .45s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s ease,border-color .25s ease,background .25s ease}
+#oq .oq-alt:nth-of-type(1){animation-delay:.04s}#oq .oq-alt:nth-of-type(2){animation-delay:.09s}#oq .oq-alt:nth-of-type(3){animation-delay:.14s}#oq .oq-alt:nth-of-type(4){animation-delay:.19s}#oq .oq-alt:nth-of-type(5){animation-delay:.24s}
+#oq .oq-alt:active{transform:scale(.985)}
+#oq .oq-alt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#8cffe6,#3cb5ff);transform:scaleY(0);transition:transform .25s ease}
+#oq .oq-alt.sel::before{transform:scaleY(1);background:linear-gradient(#ffe27a,#ffc400)}
+#oq .oq-alt.sel{animation:q2-pop .3s ease both}
+#oq .oq-mark{position:relative;transition:transform .25s ease,background .25s ease}
+#oq .oq-alt.sel .oq-mark{transform:scale(1.08)}
+#oq .oq-alt.ok{animation:q2-pop .45s ease both}
+#oq .oq-alt.ok .oq-mark::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #2ecc71;animation:q2-ring .9s ease-out 1 both;pointer-events:none}
+#oq .oq-alt.bad{animation:q2-shake .45s ease both}
+#oq .oq-alt.bad .oq-mark::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #ff4d4f;animation:q2-ring .9s ease-out 1 both;pointer-events:none}
+#oq .oq-alt.ok::before{background:#2ecc71;transform:scaleY(1)}
+#oq .oq-alt.bad::before{background:#ff4d4f;transform:scaleY(1)}
+#oq .oq-alt.struck{transition:opacity .3s ease}
+#oq .oq-com{animation:q2-in .5s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden}
+#oq .oq-com::after{content:"";position:absolute;top:0;left:0;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:q2-sweep 5s ease-in-out 1s infinite;pointer-events:none}
+#oq .oq-an{animation:q2-in .5s cubic-bezier(.2,.8,.2,1) both}
+#oq .oq-opt{transition:transform .2s ease,border-color .25s ease,background .25s ease}
+#oq .oq-opt:active{transform:scale(.98)}
+#oq .oq-opt:has(input:checked){animation:q2-pop .3s ease both}
+#oq .oq-hb{animation:q2-slide .45s cubic-bezier(.2,.8,.2,1) both}
+#oq .oq-hb:nth-of-type(2){animation-delay:.05s}#oq .oq-hb:nth-of-type(3){animation-delay:.1s}#oq .oq-hb:nth-of-type(4){animation-delay:.15s}#oq .oq-hb:nth-of-type(5){animation-delay:.2s}#oq .oq-hb:nth-of-type(6){animation-delay:.25s}
+#oq .oq-stats span{animation:q2-in .5s cubic-bezier(.2,.8,.2,1) both}
+#oq .oq-chart{animation:q2-in .6s cubic-bezier(.2,.8,.2,1) both}
+#oq button{transition:transform .2s ease,border-color .25s ease}
+#oq button:active{transform:scale(.96)}
