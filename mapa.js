@@ -1,4 +1,4 @@
-/* Mapa de Erros. Somente leitura: mo_questions, mo_attempts e mo_recuperacao. Reforço < 79%, meta 95%. */
+/* Mapa de Erros. Somente leitura: mo_questions, mo_attempts e mo_recuperacao. Reforço < 79%, meta 95%. Tempo por questão: coluna secs. */
 (function(){
 'use strict';
 const root=document.getElementById('mp');
@@ -11,13 +11,14 @@ function mk(){const t=tok();if(!t)throw new Error('sem sessão: entre no Painel 
  return supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{headers:{Authorization:'Bearer '+t}}})}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pc=v=>v===null||v===undefined?'—':Math.round(100*v)+'%';
+const tf=v=>v===null||v===undefined?'—':v>=60?Math.floor(v/60)+'min '+String(Math.round(v%60)).padStart(2,'0')+'s':Math.round(v)+'s';
 const ok_=r=>{if(r.error)throw r.error;return r.data};
 const ST={sq:'Sem questões',sc:'Sem contato',fm:'Em formação',rf:'Reforço',cs:'Consolidação',ok:'Meta atingida'};
 const band=v=>v===null?'sc':v<REF?'rf':v<META?'cs':'ok';
 async function attempts(c){
  const out=[];
  for(let from=0;;from+=1000){
-  const r=ok_(await c.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k').order('created_at',{ascending:false}).range(from,from+999));
+  const r=ok_(await c.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,secs').order('created_at',{ascending:false}).range(from,from+999));
   out.push(...r);if(r.length<1000)break}
  return out}
 async function questions(c){
@@ -30,12 +31,13 @@ function compute(qs,att,rec){
  const pri=new Set(qs.filter(q=>q.banco==='principal').map(q=>q.id));
  const qsub=new Map(qs.map(q=>[q.id,q.subject]));
  const S=new Map();
- const get=id=>{let s=S.get(id);if(!s)S.set(id,s={tot:0,att:0,err:0,fa:0,fn:0,bl:new Map(),dg:{},tg:{},dom:0,last:new Map(),rec:0});return s};
+ const get=id=>{let s=S.get(id);if(!s)S.set(id,s={tot:0,att:0,err:0,fa:0,fn:0,bl:new Map(),dg:{},tg:{},dom:0,last:new Map(),rec:0,ts:[]});return s};
  qs.forEach(q=>{if(q.banco==='principal')get(q.subject).tot++});
  const seen=new Set();
  [...att].reverse().forEach(a=>{
   const s=get(a.subject),isP=pri.has(a.question_id),f=isP&&!seen.has(a.question_id);
   seen.add(a.question_id);s.last.set(a.question_id,a);s.att++;
+  if(a.secs>0)s.ts.push({ok:a.ok,t:a.secs});
   if(!a.ok){s.err++;if(a.diag)s.dg[a.diag]=(s.dg[a.diag]||0)+1;if(a.diag==='Falso conhecimento'&&a.tag)s.tg[a.tag]=(s.tg[a.tag]||0)+1}
   if(f){s.fn++;if(a.ok)s.fa++;
    let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at});
@@ -48,17 +50,19 @@ function compute(qs,att,rec){
   const bl=[...s.bl.values()].sort((x,y)=>x.t<y.t?1:-1);
   s.nb=bl.length;s.first=s.fn?s.fa/s.fn:null;s.real=bl.length>=NBAT?acc(bl.slice(0,NBAT)):null;
   s.st=s.att===0?(s.tot===0?'sq':'sc'):s.real===null?'fm':band(s.real);
+  const n=s.ts.length;s.tm=n?s.ts.reduce((q,x)=>q+x.t,0)/n:null;s.fw=null;s.sr=null;
+  if(n>=5){s.fw=s.ts.filter(x=>!x.ok&&x.t<0.5*s.tm).length;s.sr=s.ts.filter(x=>x.ok&&x.t>1.5*s.tm).length}
   R.set(id,s)});
  return R}
-const empty=()=>({tot:0,att:0,err:0,fa:0,fn:0,nb:0,first:null,real:null,dg:{},tg:{},dom:0,rec:0,st:'sq'});
+const empty=()=>({tot:0,att:0,err:0,fa:0,fn:0,nb:0,first:null,real:null,dg:{},tg:{},dom:0,rec:0,st:'sq',tm:null,fw:null,sr:null});
 const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5);
 const p2=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 function days(att){
  const m=new Map();
- att.forEach(a=>{const k=dkey(new Date(a.created_at));let o=m.get(k);if(!o)m.set(k,o={n:0,a:0});o.n++;if(a.ok)o.a++});
+ att.forEach(a=>{const k=dkey(new Date(a.created_at));let o=m.get(k);if(!o)m.set(k,o={n:0,a:0,s:0});o.n++;if(a.ok)o.a++;if(a.secs>0)o.s+=a.secs});
  const t=new Date(),out=[];
- for(let i=NDIAS-1;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),o=m.get(dkey(d))||{n:0,a:0};out.push({l:p2(d.getDate())+'/'+p2(d.getMonth()+1),n:o.n,a:o.a})}
+ for(let i=NDIAS-1;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),o=m.get(dkey(d))||{n:0,a:0,s:0};out.push({l:p2(d.getDate())+'/'+p2(d.getMonth()+1),n:o.n,a:o.a,s:o.s})}
  return out}
 function lineChart(d,o){
  const W=320,H=150,L=32,Rr=8,T=12,B=22,w=W-L-Rr,h=H-T-B,n=d.length;
@@ -73,6 +77,10 @@ function chartPerDay(D){
  const mx=Math.max(5,...D.map(p=>p.n)),max=Math.ceil(mx/5)*5;
  const act=D.filter(p=>p.n>0),avg=act.length?act.reduce((q,p)=>q+p.n,0)/act.length:null;
  return '<section class="card mp-ch"><div class="eyebrow">Questões resolvidas · últimos '+NDIAS+' dias</div>'+lineChart(D.map(p=>({l:p.l,v:p.n})),{max:max,ticks:[0,max/2,max],fmt:v=>String(Math.round(v)),refs:avg===null?[]:[{v:avg,c:'avg'}],label:'Questões resolvidas por dia'})+'<p class="compact muted">'+(avg===null?'Sem tentativas no período.':'Linha tracejada: média dos dias com estudo ('+avg.toFixed(1).replace('.',',')+' questões).')+'</p></section>'}
+function chartTime(D){
+ const mx=Math.max(10,...D.map(p=>p.s/60)),max=Math.ceil(mx/10)*10;
+ const act=D.filter(p=>p.s>0),tot=D.reduce((q,p)=>q+p.s,0);
+ return '<section class="card mp-ch"><div class="eyebrow">Tempo de estudo · últimos '+NDIAS+' dias</div>'+lineChart(D.map(p=>({l:p.l,v:p.s/60})),{max:max,ticks:[0,max/2,max],fmt:v=>Math.round(v)+'min',refs:[],label:'Tempo de estudo por dia'})+'<p class="compact muted">'+(act.length?'Soma do tempo de resposta das questões: '+tf(tot/act.length)+' por dia de estudo.':'Sem tempo registrado no período.')+'</p></section>'}
 function chartAcc(D){
  return '<section class="card mp-ch"><div class="eyebrow">Taxa de acerto por dia</div>'+lineChart(D.map(p=>({l:p.l,v:p.n?100*p.a/p.n:null})),{max:100,ticks:[0,50,100],fmt:v=>v+'%',refs:[{v:REF*100,c:'rf'},{v:META*100,c:'ok'}],label:'Taxa de acerto por dia'})+'<p class="compact muted"><span class="mp-lg mp-lg-rf"></span>79% (reforço) · <span class="mp-lg mp-lg-ok"></span>95% (meta)</p></section>'}
 function ring(name,v){
@@ -102,13 +110,14 @@ function detail(id,R){
  const x=TOPIC.get(id),s=R.get(id)||empty();
  const dg=top(s.dg),tg=top(s.tg);
  return '<section class="card mp-det" id="mp-det"><div class="row"><div class="eyebrow">'+esc(x.disciplina)+'</div><span class="mp-tag mp-'+s.st+'">'+ST[s.st]+'</span></div><h2 class="mp-dt"><span class="id">'+esc(x.id)+'</span> '+esc(x.assunto)+'</h2>'+
- '<div class="mp-stats"><div><b class="num">'+s.att+'</b><span>Tentativas</span></div><div><b class="num">'+s.err+'</b><span>Erros</span></div><div><b class="num">'+pc(s.first)+'</b><span>1ª resposta</span></div><div><b class="num">'+pc(s.real)+'</b><span>Real ('+Math.min(s.nb,NBAT)+'/'+NBAT+' baterias)</span></div><div><b class="num">'+s.rec+'</b><span>Em recuperação</span></div><div><b class="num">'+s.dom+'/'+s.tot+'</b><span>Dominadas</span></div></div>'+
+ '<div class="mp-stats"><div><b class="num">'+s.att+'</b><span>Tentativas</span></div><div><b class="num">'+s.err+'</b><span>Erros</span></div><div><b class="num">'+pc(s.first)+'</b><span>1ª resposta</span></div><div><b class="num">'+pc(s.real)+'</b><span>Real ('+Math.min(s.nb,NBAT)+'/'+NBAT+' baterias)</span></div><div><b class="num">'+s.rec+'</b><span>Em recuperação</span></div><div><b class="num">'+s.dom+'/'+s.tot+'</b><span>Dominadas</span></div><div><b class="num">'+tf(s.tm)+'</b><span>Tempo médio</span></div><div><b class="num">'+(s.fw===null?'—':s.fw)+'</b><span>Rápido e errou</span></div><div><b class="num">'+(s.sr===null?'—':s.sr)+'</b><span>Demorou e acertou</span></div></div>'+
+ (s.tm!==null?'<p class="compact muted">Rápido: menos de metade do tempo médio do assunto. Demorou: mais de 1,5 vez o tempo médio. Aparecem a partir de 5 respostas cronometradas.</p>':'')+
  '<h3 class="mp-h3">Erros por diagnóstico</h3>'+(dg.length?dg.map(([k,v])=>'<div class="mp-l"><span>'+esc(k)+'</span><b class="num">'+v+'</b></div>').join(''):'<p class="compact muted">Sem erros registrados.</p>')+
  (tg.length?'<h3 class="mp-h3">Falso conhecimento por tema</h3>'+tg.map(([k,v])=>'<div class="mp-l"><span>'+esc(k)+'</span><b class="num">'+v+'</b></div>').join(''):'')+
  '<div class="file-actions" style="margin-top:14px"><a class="button primary" style="text-decoration:none;display:inline-flex;align-items:center" href="ostensivas.html?assunto='+encodeURIComponent(x.id)+'">Abrir no QO</a></div></section>'}
 let R=null,D=null,sel=null;
 function paint(){
- root.innerHTML='<div class="mp-head"><a class="mp-back" href="index.html" aria-label="Voltar ao Painel Geral">←</a><div><div class="eyebrow">Método Ostensivo · Base 179</div><h1 class="mp-title">Mapa de Erros</h1></div></div>'+summary(R)+(sel?detail(sel,R):'<p class="compact muted mp-hint">Toque num assunto para ver o detalhe.</p>')+groups(R)+'<h2 class="mp-sec">Evolução</h2>'+chartPerDay(D)+chartAcc(D)+rings(R)+top5(R);
+ root.innerHTML='<div class="mp-head"><a class="mp-back" href="index.html" aria-label="Voltar ao Painel Geral">←</a><div><div class="eyebrow">Método Ostensivo · Base 179</div><h1 class="mp-title">Mapa de Erros</h1></div></div>'+summary(R)+(sel?detail(sel,R):'<p class="compact muted mp-hint">Toque num assunto para ver o detalhe.</p>')+groups(R)+'<h2 class="mp-sec">Evolução</h2>'+chartPerDay(D)+chartTime(D)+chartAcc(D)+rings(R)+top5(R);
  root.querySelectorAll('.mp-h').forEach(b=>b.onclick=()=>{sel=b.dataset.id;const open=[...root.querySelectorAll('details')].map(d=>d.open);paint();root.querySelectorAll('details').forEach((d,i)=>{d.open=open[i]});const e=document.getElementById('mp-det');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})})}
 async function load(){
  root.innerHTML='<p class="muted">Carregando mapa…</p>';
