@@ -50,7 +50,7 @@ async function renderHome(){
  const el=document.createElement('section');el.className='card gm-card';el.id='gm-home';el.innerHTML='<p class="muted compact">Carregando patente…</p>';
  const h=root.querySelector('.oq-head');if(!h)return;h.insertAdjacentElement('afterend',el);
  try{lastHome=await fetchAll(true);el.innerHTML=homeHtml(lastHome);wireTema(el)}
- catch(e){el.remove();console.warn('gamificação (início):',e&&e.message||e)}}
+ catch(e){el.innerHTML='<p class="muted compact">Gamificação indisponível: '+esc(e&&e.message||e)+'</p>';console.warn('gamificação (início):',e&&e.message||e)}}
 function wireTema(el){const b=el.querySelector('.gm-tema');if(!b)return;
  b.onclick=()=>{localStorage.setItem('mo_game_tema',tema()==='militar'?'neutro':'militar');el.innerHTML=homeHtml(lastHome);wireTema(el)}}
 function count(el,to){if(RM){el.textContent=to;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
