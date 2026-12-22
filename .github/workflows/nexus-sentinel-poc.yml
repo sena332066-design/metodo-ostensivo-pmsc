@@ -1,0 +1,17 @@
+name: Nexus Sentinel - POC somente leitura
+on:
+  push:
+    branches: ['experimento/nexus-sentinel-1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Testes e coleta oficial
+        run: python3 nexus-sentinel/probe.py --live
