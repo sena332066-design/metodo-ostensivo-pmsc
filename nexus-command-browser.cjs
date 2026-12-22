@@ -25,7 +25,7 @@ const makeJob=(estado,n=0,v=0)=>({id:'test',estado,total:31,processadas:n,valida
    return route.fulfill({status:200,headers:{'content-type':'application/json','content-range':'0-0/'+rows.length},body:JSON.stringify(rows)});
   });
   await page.goto('http://127.0.0.1:'+server.address().port+'/nexus.html');
-  await page.waitForFunction(()=>document.querySelector('#nxAlertCount').textContent!=='—'||!document.querySelector('#nxReconnect').hidden);
+  await page.waitForFunction(()=>document.querySelector('#nxAlertCount').textContent!=='—'||document.querySelector('#nxAndroid').getAttribute('data-health')==='unknown'&&document.querySelector('#nxScan span').textContent==='Tentar novamente');
   const c=(name,ok)=>{assert.ok(ok,width+' '+mode+' '+name);n++};
   c('no overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
   c('three panels',await page.locator('main > section').count()===3);
@@ -33,11 +33,11 @@ const makeJob=(estado,n=0,v=0)=>({id:'test',estado,total:31,processadas:n,valida
   c('controls fit',await page.locator('#nxScan').evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth+1}));
   c('no page errors',err.length===0);
   c('no redundant panels',await page.locator('#nxHistoryFold,#nxNormFold,#nxCov,.nx-gauges').count()===0);
-  if(mode==='idle'){c('ready',await page.locator('#nxScan').isEnabled());c('idle visual restrained',await page.locator('.nx-android-scan').evaluate(e=>getComputedStyle(e).display==='none'));await page.locator('#nxScan').click();await page.waitForFunction(()=>document.querySelector('#nxScan span').textContent==='Solicitação na fila');c('request persisted in mock',posts===1);c('queue not running',await page.locator('#nxAndroid').getAttribute('data-scan')==='idle');c('duplicate blocked',await page.locator('#nxScan').isDisabled())}
+  if(mode==='idle'){c('ready',await page.locator('#nxScan').isEnabled());c('idle visual restrained',await page.locator('.nx-android-scan').evaluate(e=>getComputedStyle(e).display==='none'));await page.locator('#nxScan').click();await page.waitForFunction(()=>document.querySelector('#nxScan span').textContent==='Acompanhar varredura');c('request persisted in mock',posts===1);c('queue not running',await page.locator('#nxAndroid').getAttribute('data-scan')==='idle');c('button remains responsive',await page.locator('#nxScan').isEnabled())}
   if(mode==='running'){c('real progress',await page.locator('#nxProgressBar').evaluate(e=>e.value===15));c('running state',await page.locator('#nxAndroid').getAttribute('data-scan')==='running');await page.emulateMedia({reducedMotion:'no-preference'});c('scan animation',await page.locator('.nx-android-scan').evaluate(e=>getComputedStyle(e).animationDuration==='2.2s'&&getComputedStyle(e).display!=='none'));await page.emulateMedia({reducedMotion:'reduce'});c('reduced motion',await page.locator('.nx-android-scan').evaluate(e=>getComputedStyle(e).animationName==='none'))}
   if(mode==='alert'){await page.locator('.nx-alert-card summary').click();c('literal markup',await page.locator('.nx-before').textContent()==='<script>não executar</script>');c('alert fits',await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));await page.getByRole('button',{name:'Marcar como conferido'}).click();await page.waitForFunction(()=>document.querySelector('#nxAlertCount').textContent==='0 pendentes');c('ack persisted',posts===1);await page.locator('#nxReviewed').click();await page.locator('.nx-alert-card').waitFor();c('history retained',(await page.locator('.nx-alert-card').textContent()).includes('Conferido em'))}
-  if(mode==='offline'){c('no fake success',await page.locator('#nxScan').isDisabled());c('unknown',await page.locator('#nxAndroid').getAttribute('data-health')==='unknown')}
-  if(mode==='partial'){c('partial state',(await page.locator('#nxScanMessage').textContent()).includes('parcial'));c('missing remains missing',(await page.locator('#nxInfo').textContent()).includes('2 sem registro'))}
+  if(mode==='offline'){c('retry possible',await page.locator('#nxScan').isEnabled());c('unknown',await page.locator('#nxAndroid').getAttribute('data-health')==='unknown')}
+  if(mode==='partial'){c('partial state',(await page.locator('#nxScanMessage').textContent()).includes('parcial'));c('missing remains missing',(await page.locator('#nxInfo').textContent()).includes('27/31'))}
   console.log('BROWSER_CASE',width,mode,'OK');await page.close()
  }
  console.log('COMMAND_BROWSER_PASS: '+n+' checks / 7 scenarios')
