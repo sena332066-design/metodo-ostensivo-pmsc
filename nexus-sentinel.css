@@ -24,3 +24,29 @@
 .nx-figure .nx-radar{z-index:1;opacity:.25;pointer-events:none}
 .nx-figure .nx-rings{z-index:2;opacity:.48}
 .nx-figure .nx-co{z-index:3}
+
+/* Android V2: efeitos reais no navegador, não GIF; estado vem da leitura existente. */
+.nx-figure#nxAndroid{--nx-signal:#8fb0bb;overflow:hidden;border:1px solid #285560;border-radius:6px 18px 6px 18px;background:#051318;isolation:isolate}
+#nxAndroid[data-health="ok"]{--nx-signal:#3cf5cf}
+#nxAndroid[data-health="attention"]{--nx-signal:#ffc24a}
+#nxAndroid[data-health="alert"]{--nx-signal:#ff6b70}
+#nxAndroid .nx-portrait{object-position:center;mask-image:none;animation:nxa-breathe 7s ease-in-out infinite;transform-origin:50% 45%;border-radius:0}
+#nxAndroid .nx-radar{opacity:.12}
+#nxAndroid .nx-rings{opacity:.20}
+#nxAndroid .nx-co{display:none}
+.nx-android-fx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;color:var(--nx-signal)}
+.nx-android-hud{position:absolute;inset:0;width:100%;height:100%;opacity:.68}
+.nx-orbit{transform-origin:200px 160px;animation:nx-spin 17s linear infinite}
+.nx-trace{stroke-dasharray:11 10;animation:nxa-trace 4s linear infinite;opacity:.7}
+.nx-hud-bars{transform-origin:38px 383px;animation:nxa-bars 2.8s ease-in-out infinite}
+.nx-android-scan{position:absolute;left:0;right:0;top:0;height:18%;background:linear-gradient(transparent 0%,#3cf5cf07 55%,#3cf5cf3b 96%,#8cffe6a0 100%);animation:nxa-scan 6.5s linear infinite;opacity:.65;mix-blend-mode:screen}
+.nx-android-eye{position:absolute;top:25%;left:29%;width:39%;height:6%;background:radial-gradient(ellipse at center,#8cffe670,transparent 70%);mix-blend-mode:screen;animation:nxa-glow 4.5s ease-in-out infinite}
+.nx-android-core{position:absolute;top:55%;left:18%;width:64%;height:23%;background:radial-gradient(ellipse at center,#3cf5cf30,transparent 68%);mix-blend-mode:screen;animation:nxa-glow 3.8s ease-in-out infinite -.8s}
+.nx-android-label{position:absolute;z-index:4;bottom:0;left:0;right:0;padding:9px 8px;display:flex;align-items:center;justify-content:center;gap:7px;background:#041219e8;color:var(--nx-signal);font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-align:center;border-top:1px solid #2a525d}
+.nx-android-dot{flex:0 0 6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+@keyframes nxa-breathe{50%{transform:scale(1.025)}}
+@keyframes nxa-trace{to{stroke-dashoffset:-84}}
+@keyframes nxa-bars{50%{transform:scaleY(.55);opacity:.5}}
+@keyframes nxa-scan{from{transform:translateY(-100%)}to{transform:translateY(560%)}}
+@keyframes nxa-glow{0%,100%{opacity:.2}50%{opacity:.8}}
+@media(prefers-reduced-motion:reduce){#nxAndroid *,#nxAndroid *::before,#nxAndroid *::after{animation:none!important;transition:none!important}.nx-android-scan{display:none}}

@@ -33,9 +33,10 @@ async function read(table,params,t,count=false){
 }
 function logs(lines){const b=clear('nxLog');lines.forEach(s=>b.append(el('div','',s)))}
 function state(s){document.querySelector('.nx-state span').textContent=s}
+function androidHealth(kind,label){$('nxAndroid').setAttribute('data-health',kind);$('nxAndroidStatus').textContent=label}
 function gauge(id,n,d){const b=$(id);b.textContent=n===null?'—':n+'/'+d;const a=b.parentNode.querySelector('circle.a');if(a)a.style.setProperty('--o',String(n===null||!d?113.1:113.1*(1-Math.min(1,n/d))))}
 function stats(defs){const b=clear('nxStats');defs.forEach(([name,value,cls])=>{const c=el('div','nx-st '+(cls||''));c.append(el('label','',name),el('strong','',value));b.append(c)})}
-function reset(s){state(s);$('nxHistorySummary').textContent='Histórico real · Não aferido';$('nxNormSummary').textContent='Legislação Institucional · Não aferido';$('nxSchedule').textContent='—';gauge('nxCovered',null,0);gauge('nxPrincipal',null,0);stats([['Versões','—'],['Consultas','—'],['Alertas reais','—'],['Última consulta válida','—']]);PANELS.forEach(id=>msg(id,s));logs([s,'Coleta diária programada às 09h17 (Brasília); estado não aferido.'])}
+function reset(s){state(s);androidHealth('unknown','ESTADO NÃO AFERIDO');$('nxHistorySummary').textContent='Histórico real · Não aferido';$('nxNormSummary').textContent='Legislação Institucional · Não aferido';$('nxSchedule').textContent='—';gauge('nxCovered',null,0);gauge('nxPrincipal',null,0);stats([['Versões','—'],['Consultas','—'],['Alertas reais','—'],['Última consulta válida','—']]);PANELS.forEach(id=>msg(id,s));logs([s,'Coleta diária programada às 09h17 (Brasília); estado não aferido.'])}
 function catalog(rows,has){
  const b=clear('nxNorm'),groups=['principal','ligada','historica'];
  const counts=groups.map(k=>rows.filter(x=>x.tipo===k).length);
@@ -111,6 +112,7 @@ async function load(){
   const health=!lastAuto?'Aguardando primeira coleta':!Number.isFinite(age)||age < -1?'Data não aferida':lastAuto.estado==='FALHA'?'Falha na última coleta automática':age>36?'Coleta automática atrasada':'Última coleta automática válida';
   $('nxSchedule').textContent=!lastAuto?'—':health==='Última coleta automática válida'?'OK':health==='Coleta automática atrasada'?'ATRASO':'ATENÇÃO';
   state('Piloto LI-01 · '+health);
+  androidHealth(al.total?'alert':health==='Última coleta automática válida'?'ok':lastAuto?'attention':'unknown',al.total?'ALERTAS REGISTRADOS':health==='Última coleta automática válida'?'ÚLTIMA COLETA VÁLIDA':lastAuto?'VERIFICAR COLETA':'AGUARDANDO COLETA');
   gauge('nxCovered',ids.size,institutional.length);gauge('nxPrincipal',has?1:0,principals);
   stats([['Versões',vers.total],['Consultas',cons.total],['Alertas reais',al.total,al.total?'p':''],['Última consulta válida',date(last&&last.coletado_em)]]);
   logs([has?'Estatuto da PMSC: versão de referência armazenada.':'Estatuto da PMSC: nenhuma versão de referência registrada.', 'Última consulta válida: '+date(last&&last.coletado_em)+' (Brasília).', 'Última tentativa: '+(cons.rows[0]?cons.rows[0].estado+' · '+date(cons.rows[0].coletado_em):'nenhuma registrada')+'.','Escopo: LI-01 · texto compilado ALESC. Coleta diária programada às 09h17 (Brasília).', 'Última execução automática registrada: '+date(lastAuto&&lastAuto.coletado_em)+' · '+health+'.']);
