@@ -13,6 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check nexus.js && node --check nexus-fx.js && node nexus-sentinel-ui.test.cjs
-
-      - name: Chromium mobile and desktop
-        run: python3 nexus-sentinel-browser-test.py
+      - name: Install pinned test driver
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.55.0
+      - name: Browser checks
+        run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node nexus-sentinel-playwright.cjs

@@ -1,0 +1,23 @@
+const {chromium}=require('playwright-core');
+const fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict');
+const mock = `window.MO_CONFIG={url:'https://nxtest.supabase.co',publishableKey:'test'};
+localStorage.setItem('sb-nxtest-auth-token',JSON.stringify({access_token:'test'}));
+const mode=new URLSearchParams(location.search).get('mode');
+const pilot={cod:'LI-01',tipo:'principal',titulo:'Estatuto da Polícia Militar de Santa Catarina',assuntos:['#001','#060','#061','#062','#063','#064'],fonte_url:'https://leis.alesc.sc.gov.br/'};
+const cat=[pilot,...Array.from({length:8},(_,i)=>({cod:'LI-'+(i+2),tipo:'principal',titulo:'Norma de teste longa para conferir a quebra de linha',assuntos:[],fonte_url:'https://leis.alesc.sc.gov.br/'})),{cod:'LI-20',tipo:'ligada',titulo:'Relacionada',ligada_a:['LI-01']}];
+const success={chave:'c1',estado:'BASELINE',coletado_em:'2026-12-22T02:15:59Z',fonte:'https://leis.alesc.sc.gov.br/',hash_atual:'a'.repeat(64)};
+window.fetch=async(u,o)=>{const p=u.searchParams,table=u.pathname.split('/').pop();let rows=[];
+if(mode==='error'&&table==='nexus_alertas')return {ok:false,status:503};
+if(table==='nexus_normas')rows=cat;
+if(table==='nexus_versoes')rows=[{hash:success.hash_atual}];
+if(table==='nexus_consultas')rows=[success];
+if(table==='nexus_alertas'&&mode==='alert')rows=[{cod:'LI-01',criado_em:success.coletado_em,diferencas:{artigos:[{artigo:'35',ids:['#064'],antes:'<script>não executar</script>',depois:'Texto '.repeat(100)}]}}];
+return {ok:true,headers:{get:()=> '0-0/'+rows.length},json:async()=>rows}};`;
+const allowed=new Set(['nexus.html','nexus.js','nexus.css','nexus-fx.css','nexus-fx.js','nexus-sentinel.css','base.js','mo-icon.svg']);
+const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://localhost').pathname.slice(1);if(name==='config.js'){res.writeHead(200,{'Content-Type':'application/javascript'});res.end(mock);return}if(!allowed.has(name)){res.writeHead(404);res.end();return}const ext=name.split('.').pop();res.writeHead(200,{'Content-Type':({'html':'text/html; charset=utf-8','js':'application/javascript; charset=utf-8','css':'text/css','svg':'image/svg+xml'})[ext]});res.end(fs.readFileSync(name))});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;try{
+browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+let n=0;const cases=[[360,'ok'],[390,'ok'],[768,'ok'],[1280,'ok'],[390,'alert'],[390,'error']];
+for(const [width,mode] of cases){const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});await page.goto('http://127.0.0.1:'+server.address().port+'/nexus.html?mode='+mode);await page.waitForFunction(()=>!document.querySelector('#nxReset').disabled&&document.querySelector('#nxStats').children.length===4,{timeout:10000});const result=await page.evaluate(({width,mode})=>{const w=document.documentElement.clientWidth;return {width:innerWidth===width,overflow:document.documentElement.scrollWidth<=w+1,baseline:document.querySelector('#nxCovered').textContent===(mode==='error'?'—':'6/13'),examples:!document.body.textContent.includes('Restaurar exemplos'),refresh:!document.querySelector('#nxReset').disabled,panels:[...document.querySelectorAll('.nx-panel,.nx-hero,.nx-st')].every(e=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=w+1}),alerts:mode==='error'?document.querySelector('#nxList').textContent.includes('não aferido'):mode==='alert'?document.querySelector('#nxList').textContent.includes('#064'):document.querySelector('#nxList').textContent.includes('Nenhum alerta registrado')}},{width,mode});result.noPageErrors=errors.length===0;if(mode==='alert'){await page.locator('#nxList button').click();result.expand=await page.locator('#nxList button').getAttribute('aria-expanded')==='true';result.safeText=(await page.locator('.nx-det').textContent()).includes('<script>não executar</script>')}console.log('BROWSER_REPORT',width,mode,JSON.stringify(result),errors);assert.ok(Object.values(result).every(Boolean),'Falha '+width+' '+mode);n+=Object.keys(result).length;await page.close()}
+console.log('PASS_BROWSER: '+n+' checks / '+cases.length+' scenarios');
+}finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
