@@ -80,6 +80,7 @@ def discover():
         events.extend([proposal(d),progress(d)])
     return events
 def run(request,token):
+    successful=True
     sources=[("congresso-vet-1-2026",lambda:congress_events(fetch(CONGRESSO,"text/html"))),
              ("camara-pl-1469-2020",lambda:[progress(detail(2242794))]),
              ("camara-propostas",discover)]
@@ -88,8 +89,12 @@ def run(request,token):
             events=fn();body=dict(fonte=source,estado="OK",eventos=events,detalhe=f"{len(events)} eventos analisados; não equivale a vigência.")
         except Exception as e:
             body=dict(fonte=source,estado="FALHA",eventos=[],detalhe="Coleta não validada: "+type(e).__name__)
+        if body["estado"]!="OK":successful=False
         try:
             r=request(SENDA,{"Content-Type":"application/json","x-nexus-oidc":token()},json.dumps(body,ensure_ascii=False).encode())
             if r.get("estado")!=body["estado"]:raise ValueError("ingestao")
             print("RADAR_LEGISLATIVO",source,body["estado"],r.get("novos"),flush=True)
-        except Exception as e:print("RADAR_INGEST_FAILURE",source,type(e).__name__,flush=True)
+        except Exception as e:
+            successful=False
+            print("RADAR_INGEST_FAILURE",source,type(e).__name__,flush=True)
+    return successful

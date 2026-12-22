@@ -24,7 +24,7 @@ async function setup(mode){
  return {nodes,st,posts,gets,alerts};
 }
 (async()=>{let n=0;function c(name,ok){assert.ok(ok,name);n++}
- const idle=await setup('idle');c('idle enabled',!idle.nodes.nxScan.disabled);c('real counts',idle.nodes.nxInfo.textContent.includes('Última consulta válida'));c('read only initial',idle.posts.length===0);await idle.nodes.nxScan.onclick();c('actual RPC requested',idle.posts[0]==='rpc/nexus_solicitar_varredura');c('queued after ack',!idle.nodes.nxScan.disabled&&idle.nodes.nxAndroid.attrs['data-scan']==='idle');await idle.nodes.nxScan.onclick();c('repeat handled by RPC',idle.posts.length===2);
+ const idle=await setup('idle');c('idle enabled',!idle.nodes.nxScan.disabled);c('real counts',idle.nodes.nxInfo.textContent.includes('Última consulta válida'));c('read only initial',idle.posts.length===0);await idle.nodes.nxScan.onclick();c('actual RPC requested',idle.posts[0]==='rpc/nexus_solicitar_varredura');c('queued after ack',!idle.nodes.nxScan.disabled&&idle.nodes.nxAndroid.attrs['data-scan']==='idle');await idle.nodes.nxScan.onclick();c('repeat follows existing request without duplicate POST',idle.posts.length===1);
  const queued=await setup('queued');c('queued no false scan',queued.nodes.nxProgressBar.value===0&&queued.nodes.nxAndroid.attrs['data-scan']==='idle');
  const running=await setup('running');c('running actual progress',running.nodes.nxProgressBar.value===15&&running.nodes.nxAndroid.attrs['data-scan']==='running'&&!running.nodes.nxScan.disabled);
  const partial=await setup('partial');c('partial not success',partial.nodes.nxScanMessage.textContent.includes('parcial')&&partial.nodes.nxInfo.textContent.includes('27/31'));c('cooldown not silent',!partial.nodes.nxScan.disabled);

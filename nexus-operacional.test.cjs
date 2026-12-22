@@ -1,0 +1,11 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const html=fs.readFileSync('nexus.html','utf8'),css=fs.readFileSync('nexus-operacional.css','utf8'),src=fs.readFileSync('nexus-legislativo.js','utf8');
+assert.ok(!html.includes('nexus-feed.js?v=')&&!html.includes('nexus-feed.css?v='));
+assert.ok(html.includes('nexus-historico.js')&&html.includes('nexus-operacional.css'));
+assert.ok(css.includes('letter-spacing:0')&&css.includes('.nx-event-footer{display:flex;flex-direction:column')&&css.includes('minmax(0,1fr)'));
+const a=src.indexOf('function key('),b=src.indexOf('let panel,');
+const groups=vm.runInNewContext(src.slice(src.indexOf('const rank='),src.indexOf('const el='))+src.slice(a,b)+'\ngroups');
+const list=groups([{chave:'a',materia:'PL 1469/2020 · VET 1/2026',etapa:'ENCAMINHADO_PROMULGACAO',data_evento:'2026-12-21'},{chave:'b',materia:'PL 1469/2020',etapa:'TRAMITACAO',data_evento:'2026-12-21'},{chave:'c',materia:'PL 6321/2026',etapa:'PROPOSTA',data_evento:'2026-12-15'},{chave:'d',materia:'PL 6321/2026',etapa:'TRAMITACAO',data_evento:'2026-12-15'}]);
+assert.ok(list.length===2&&list[0].head.chave==='a'&&list[0].events.length===2&&list[1].events.length===2);
+assert.ok(src.includes('d.open=open.has(g.key)')&&src.includes("if(!force&&sig===signature)return"));
+console.log('OPERATIONAL_UI_PASS: 5 verificações');

@@ -27,7 +27,11 @@ jobs:
         if: github.event_name == 'push'
         run: |
           node --check nexus.js
+          node --check nexus-legislativo.js
+          node --check nexus-historico.js
           node nexus-command.test.cjs
+          node nexus-operacional.test.cjs
+          python3 -m py_compile nexus-sentinel/legislativo.py
           python3 nexus-sentinel/command_test.py
       - name: Atender fila real
         run: python3 nexus-sentinel/command_worker.py

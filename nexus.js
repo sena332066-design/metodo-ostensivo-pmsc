@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id), C=window.MO_CONFIG, PAGE=20;
 let loading=false,acting=false,tab='pending',page=0,timer,available=false,lastJob=null,seq=0,notice='',noticeUntil=0;
 let openAlerts=new Set(),clockTimer;
 function duration(ms){const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+"min "+String(s%60).padStart(2,"0")+"s"}
-function timing(j,now){if(!j)return "";if(["complete","partial"].includes(j.estado)){const q=Date.parse(j.solicitado_em),a=Date.parse(j.iniciado_em),z=Date.parse(j.concluido_em);return [q,a,z].every(Number.isFinite)&&q<=a&&a<=z?"Fila: "+duration(a-q)+" · Coleta: "+duration(z-a)+" · Total: "+duration(z-q):""}if(!["queued","running"].includes(j.estado))return "";const start=Date.parse(j.estado==="queued"?j.solicitado_em:j.iniciado_em);if(!Number.isFinite(start)||start>now+30000)return "Tempo não confirmado.";if(j.estado==="running")return "Em execução há "+duration(now-start);const step=900000,offset=420000,first=Math.ceil((start-offset)/step)*step+offset,next=(Math.floor((now-offset)/step)+1)*step+offset;const clock=new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo",hour12:false}).format(new Date(next));return "Na fila há "+duration(now-start)+" · Checagem prevista "+clock+" (em "+duration(next-now)+")"+(now>=first?" · Horário sujeito a atraso.":".")}
+function timing(j,now){if(!j)return "";if(["complete","partial"].includes(j.estado)){const q=Date.parse(j.solicitado_em),a=Date.parse(j.iniciado_em),z=Date.parse(j.concluido_em);return [q,a,z].every(Number.isFinite)&&q<=a&&a<=z?"Fila: "+duration(a-q)+" · Coleta: "+duration(z-a)+" · Total: "+duration(z-q):""}if(!["queued","running"].includes(j.estado))return "";const start=Date.parse(j.estado==="queued"?j.solicitado_em:j.iniciado_em);if(!Number.isFinite(start)||start>now+30000)return "Tempo não confirmado.";if(j.estado==="running")return "Em execução há "+duration(now-start);const step=900000,offset=420000,first=Math.ceil((start-offset)/step)*step+offset,next=(Math.floor((now-offset)/step)+1)*step+offset;const clock=new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo",hour12:false}).format(new Date(next));return "Na fila há "+duration(now-start)+" · Checagem prevista "+clock+" (agendamento, não garantia de início)"+(now>=first?" · Horário sujeito a atraso.":".")}
 function updateClock(){clearTimeout(clockTimer);const node=$('nxScanTime');if(!node)return;const value=timing(lastJob,Date.now());node.hidden=!value;node.textContent=value;if(value&&value!=='Tempo não confirmado.'&&lastJob&&['queued','running'].includes(lastJob.estado)&&!document.hidden)clockTimer=setTimeout(updateClock,1000);}
 
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e};
@@ -37,7 +37,7 @@ function validJob(j){return !j||(['queued','running','complete','partial','expir
 function renderInfo(rows,j,pending){
  const problems=rows.filter(r=>health(r)!=='ok');
  const latest=rows.map(r=>r.ultima_valida).filter(Boolean).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
- const nodes=[el('p','nx-mu','Última consulta válida: '+date(latest))];
+ const nodes=[el('p','nx-mu','Última consulta válida de norma: '+date(latest)),el('p','nx-mu',(rows.length-problems.length)+'/'+rows.length+' normas com coleta válida recente · '+pending+' alertas textuais pendentes')];
  if(problems.length){const box=el('details','nx-info-problem');box.append(el('summary','',problems.length+' fontes precisam de atenção'));for(const r of problems)box.append(el('p','',r.titulo+' — '+health(r)));nodes.push(box)}
  if(j&&j.estado==='partial')nodes.push(el('p','nx-info-problem',j.validas+'/'+j.total+' fontes válidas na última varredura.'));
  replace('nxInfo',...nodes);
@@ -48,7 +48,7 @@ function renderJob(j,pending,fresh){
  $('nxScan').disabled=acting;$('nxScan').querySelector('span').textContent=active?'Acompanhar varredura':'Iniciar varredura';
  $('nxProgress').hidden=state!=='running';$('nxReconnect').hidden=true;
  if(j){$('nxProgressBar').max=j.total;$('nxProgressBar').value=j.processadas;$('nxProgressText').textContent=j.processadas+'/'+j.total+' fontes consultadas'}
- let msgText=state==='queued'?'Varredura solicitada. Aguardando início da coleta.':state==='running'?'Varredura em execução.':state==='partial'?'Varredura parcial. Algumas fontes precisam de atenção.':state==='expired'?'Varredura não confirmada. Você pode tentar novamente.':state==='complete'?(j.alteracoes?j.alteracoes+' possíveis alterações detectadas.':'Nenhuma alteração detectada na última varredura.'):'Pronto para varredura.';
+ let msgText=state==='queued'?'Varredura solicitada. Aguardando início da coleta.':state==='running'?'Varredura em execução.':state==='partial'?'Varredura parcial. Algumas fontes precisam de atenção.':state==='expired'?'Varredura não confirmada. Você pode tentar novamente.':state==='complete'?(j.alteracoes?j.alteracoes+' possíveis alterações detectadas.':'Nenhuma alteração textual detectada na última varredura.'):'Pronto para varredura.';
  if(notice&&Date.now()<noticeUntil&&!active)msgText=notice;
  $('nxScanMessage').textContent=msgText;
  const kind=pending?'alert':state==='partial'||state==='expired'||fresh<31?'attention':'ok';
@@ -56,7 +56,7 @@ function renderJob(j,pending,fresh){
 }
 function renderAlerts(rows,total){
  const root=$('nxList');root.replaceChildren();
- if(!total){root.append(el('div','nx-empty',tab==='pending'?'Nenhum alerta pendente.':'Nenhum alerta conferido.'))}
+ if(!total){root.append(el('div','nx-empty',tab==='pending'?'Nenhuma alteração textual pendente. Projetos e vetos aparecem no radar legislativo.':'Nenhum alerta conferido.'))}
  for(const r of rows){
   const card=el('details','nx-alert-card'+(r.conferido_em?' reviewed':''));card.open=openAlerts.has(r.consulta);card.ontoggle=()=>{if(card.open)openAlerts.add(r.consulta);else openAlerts.delete(r.consulta)};
   card.append(el('summary','',r.titulo+' · '+date(r.criado_em)),el('p','nx-mu',r.conferido_em?'Conferido em '+date(r.conferido_em):'Possível alteração textual — validação jurídica necessária.'));
@@ -96,6 +96,7 @@ async function load(){
 }
 async function requestScan(){
  if(acting)return;
+ if(available&&lastJob&&['queued','running'].includes(lastJob.estado)){await load();return;}
  // A leitura em curso não pode descartar nem sobrescrever uma ação do usuário.
  ++seq;loading=false;clearTimeout(timer);acting=true;$('nxScan').disabled=true;
  $('nxScanMessage').textContent='Registrando solicitação…';notice='';noticeUntil=0;
