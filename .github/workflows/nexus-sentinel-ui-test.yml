@@ -13,3 +13,6 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check nexus.js && node --check nexus-fx.js && node nexus-sentinel-ui.test.cjs
+
+      - name: Chromium mobile and desktop
+        run: python3 nexus-sentinel-browser-test.py
