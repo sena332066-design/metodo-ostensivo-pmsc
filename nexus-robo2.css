@@ -1,0 +1,21 @@
+/* Policial Nexus Android V3: sem moldura e sem fundo, flutuando com efeitos holograficos. */
+.nx-hero{background:none!important;border-color:transparent!important;box-shadow:none!important}
+.nx-hero::before,.nx-hero::after,.nx-hero>.cn{display:none!important}
+#nxAndroid.nx-figure{--px:0px;--py:0px;--ry:0deg;background:none;border:0;border-radius:0;overflow:visible;box-shadow:none;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:nxr2-float 6.5s ease-in-out infinite}
+@keyframes nxr2-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#nxAndroid .nx-radar{display:none}
+#nxAndroid .nx-rings{opacity:.42;translate:calc(var(--px)*-1.5) calc(var(--py)*-1.5);transition:translate .25s ease-out}
+#nxAndroid .nx-portrait{border-radius:0;-webkit-mask-image:radial-gradient(ellipse 64% 68% at 50% 47%,#000 56%,transparent 100%);mask-image:radial-gradient(ellipse 64% 68% at 50% 47%,#000 56%,transparent 100%);translate:var(--px) var(--py);rotate:0 1 0 var(--ry);transition:translate .25s ease-out,rotate .25s ease-out}
+#nxAndroid .nx-android-fx{translate:calc(var(--px)*1.2) calc(var(--py)*1.2);rotate:0 1 0 var(--ry);transition:translate .25s ease-out,rotate .25s ease-out;-webkit-mask-image:radial-gradient(ellipse 66% 70% at 50% 47%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 66% 70% at 50% 47%,#000 55%,transparent 100%)}
+#nxAndroid::after{content:"";position:absolute;left:14%;right:14%;bottom:30px;height:8%;z-index:1;border-radius:50%;border:1px solid var(--nx-signal);box-shadow:0 0 14px var(--nx-signal),inset 0 0 12px #3cf5cf44;opacity:.6;pointer-events:none;animation:nxr2-base 3s ease-in-out infinite}
+@keyframes nxr2-base{0%,100%{transform:scale(.92);opacity:.35}50%{transform:scale(1.04);opacity:.75}}
+#nxAndroid .nx-android-label{background:none;border-top:0;text-shadow:0 0 8px #000,0 0 12px currentColor}
+.nxr2-sp{position:absolute;z-index:3;width:3px;height:3px;border-radius:50%;background:var(--nx-signal);box-shadow:0 0 6px var(--nx-signal);opacity:0;pointer-events:none;animation:nxr2-sp var(--d,4s) ease-out infinite;animation-delay:var(--l,0s)}
+@keyframes nxr2-sp{0%{opacity:0;transform:translateY(0) scale(1)}20%{opacity:.9}100%{opacity:0;transform:translateY(-110px) scale(.4)}}
+.nxr2-shock{position:absolute;z-index:3;left:50%;top:42%;width:30%;aspect-ratio:1;margin:-15% 0 0 -15%;border:2px solid var(--nx-signal);border-radius:50%;pointer-events:none;box-shadow:0 0 16px var(--nx-signal);animation:nxr2-shock .9s ease-out forwards}
+@keyframes nxr2-shock{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(3.4)}}
+#nxAndroid.hit .nx-portrait{animation:nxa-breathe 7s ease-in-out infinite,nxr2-glitch .5s steps(3)}
+@keyframes nxr2-glitch{0%{filter:hue-rotate(60deg) brightness(1.5)}34%{filter:brightness(1.2) saturate(1.5)}67%{filter:hue-rotate(-40deg) brightness(1.35)}100%{filter:none}}
+#nxAndroid.hit .nx-android-eye{animation:nxr2-eye .7s ease-out}
+@keyframes nxr2-eye{0%{opacity:1;transform:scale(1.6)}100%{opacity:.2;transform:none}}
+@media(prefers-reduced-motion:reduce){#nxAndroid.nx-figure,#nxAndroid::after,.nxr2-sp,.nxr2-shock{animation:none!important}.nxr2-sp,.nxr2-shock{display:none}#nxAndroid .nx-portrait,#nxAndroid .nx-android-fx,#nxAndroid .nx-rings{translate:none;rotate:none;transition:none}}
