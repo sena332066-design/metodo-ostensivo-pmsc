@@ -6,14 +6,14 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/nexus-v1.yml'
       - 'nexus-sentinel/registry-v1.json'
       - 'nexus-sentinel/collect-v1.py'
 permissions:
   contents: read
   id-token: write
 concurrency:
-  group: nexus-sentinel-v1
+  group: nexus-legal-collection
+  queue: max
   cancel-in-progress: false
 jobs:
   collect:
@@ -28,7 +28,7 @@ jobs:
           node --check nexus.js
           node --check nav-embed.js
           node --check nexus-menu.js
-          node nexus-sentinel-v1.test.cjs
+          node nexus-command.test.cjs
           python3 nexus-sentinel/collect-v1.py --test
       - name: Disponibilizar extrator PDF para referências
         if: github.event_name != 'schedule'

@@ -6,14 +6,14 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/nexus-institutional.yml'
       - 'nexus-sentinel/institutional.py'
       - 'nexus-sentinel/institutional_collect.py'
 permissions:
   contents: read
   id-token: write
 concurrency:
-  group: nexus-sentinel-institutional
+  group: nexus-legal-collection
+  queue: max
   cancel-in-progress: false
 jobs:
   collect:
