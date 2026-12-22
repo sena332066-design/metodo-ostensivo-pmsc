@@ -49,7 +49,7 @@ function renderJob(j,pending,fresh){
  $('nxProgress').hidden=state!=='running';$('nxReconnect').hidden=true;
  if(j){$('nxProgressBar').max=j.total;$('nxProgressBar').value=j.processadas;$('nxProgressText').textContent=j.processadas+'/'+j.total+' fontes consultadas'}
  let msgText=state==='queued'?'Varredura solicitada. Aguardando início da coleta.':state==='running'?'Varredura em execução.':state==='partial'?'Varredura parcial. Algumas fontes precisam de atenção.':state==='expired'?'Varredura não confirmada. Você pode tentar novamente.':state==='complete'?(j.alteracoes?j.alteracoes+' possíveis alterações detectadas.':'Nenhuma alteração textual detectada na última varredura.'):'Pronto para varredura.';
- if(notice&&Date.now()<noticeUntil&&!active)msgText=notice;
+ if(notice&&Date.now()<noticeUntil&&state!=='running')msgText=notice;
  $('nxScanMessage').textContent=msgText;
  const kind=pending?'alert':state==='partial'||state==='expired'||fresh<31?'attention':'ok';
  status(msgText,kind,state==='queued'?'NA FILA':state==='running'?'COLETA REAL':pending?'ALERTAS PENDENTES':kind==='attention'?'VERIFICAR COLETAS':'VIGILÂNCIA OPERACIONAL',state==='running'?'running':'idle');
@@ -94,15 +94,29 @@ async function load(){
  }catch(e){if(ticket===seq&&!acting){const authenticated=await token();if(ticket===seq&&!acting)unavailable(authenticated?'Conexão indisponível. Toque para tentar novamente.':'Entre na sua conta para usar o Nexus.')}}
  finally{if(ticket===seq){loading=false;clearTimeout(timer);if(!acting&&!document.hidden)timer=setTimeout(load,lastJob&&['queued','running'].includes(lastJob.estado)?10000:30000)}}
 }
+async function dispatchQueued(id){
+ if(!id)return 'Solicitação registrada. Aguardando executor.';
+ const t=await token();if(!t)return 'Fila preservada. Entre novamente para acionar o executor.';
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+ try{
+  const r=await fetch(new URL('/functions/v1/nexus-dispatch',C.url),{method:'POST',headers:{apikey:C.publishableKey,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({id}),signal:ctl.signal,cache:'no-store'});
+  if(!r.ok)throw Error('dispatch');
+  const v=await r.json(),messages={aceito:'GitHub recebeu o acionamento. Aguardando início real.',ja_aceito:'Acionamento já recebido pelo GitHub. Aguardando início real.',credencial_pendente:'Solicitação na fila. Acionamento direto aguarda configuração; agendamento de reserva ativo.',aguardar:'Acionamento já tentado. Fila preservada; aguardando executor.',nao_pendente:'Verificando situação atual da varredura.',falhou:'GitHub não aceitou o acionamento. Agendamento de reserva ativo.',incerto:'Acionamento não confirmado. Fila preservada.'};
+  return messages[v.estado]||'Fila preservada; agendamento de reserva ativo.';
+ }catch{return 'Acionamento direto não confirmado. Agendamento de reserva ativo.'}finally{clearTimeout(to)}
+}
 async function requestScan(){
  if(acting)return;
- if(available&&lastJob&&['queued','running'].includes(lastJob.estado)){await load();return;}
+ if(available&&lastJob&&lastJob.estado==='running'){await load();return;}
  // A leitura em curso não pode descartar nem sobrescrever uma ação do usuário.
  ++seq;loading=false;clearTimeout(timer);acting=true;$('nxScan').disabled=true;
  $('nxScanMessage').textContent='Registrando solicitação…';notice='';noticeUntil=0;
  try{
-  const r=await api('rpc/nexus_solicitar_varredura',{},{});if(!r||!['aceita','existente','intervalo'].includes(r.resultado))throw Error('Resposta inválida');
-  notice=r.resultado==='intervalo'?'Nova varredura disponível às '+date(r.liberado_em)+'.':r.resultado==='aceita'?'Varredura solicitada. Aguardando início da coleta.':'Varredura já solicitada. Acompanhando execução.';
+  const r=available&&lastJob&&lastJob.estado==='queued'?{resultado:'existente',id:lastJob.id,estado:'queued'}:await api('rpc/nexus_solicitar_varredura',{},{});
+  if(!r||!['aceita','existente','intervalo'].includes(r.resultado))throw Error('Resposta inválida');
+  if(r.resultado==='intervalo')notice='Nova varredura disponível às '+date(r.liberado_em)+'.';
+  else if(r.estado==='running')notice='Varredura em execução.';
+  else{$('nxScanMessage').textContent='Solicitação registrada. Acionando executor…';notice=await dispatchQueued(r.id);}
   noticeUntil=Date.now()+30000;$('nxScanMessage').textContent=notice;
  }catch(e){notice=e.status===401||e.status===403?'Sessão inválida. Entre novamente.':'Solicitação não confirmada. Verificando a fila.';noticeUntil=Date.now()+30000;$('nxScanMessage').textContent=notice}
  finally{acting=false;$('nxScan').disabled=false;await load()}

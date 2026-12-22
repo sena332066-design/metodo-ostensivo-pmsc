@@ -7,10 +7,11 @@ const job=(estado,n=0,v=0)=>({id:'test',estado,total:31,processadas:n,validas:v,
 const alert={consulta:'test-alert',titulo:'Norma fictícia',cod:'LI-03',criado_em:now,fonte:'https://www.example.com/',conferido_em:null,diferencas:{escopo:'documento_integral',ids:['#002'],trecho_anterior:'<script>falso</script>',trecho_atual:'exemplo'}};
 async function setup(mode){
  let state=mode==='queued'?job('queued'):mode==='running'?job('running',15,14):mode==='partial'?job('partial',29,27):mode==='complete'?job('complete',31,31):mode==='invalid'?job('complete',5,5):null;
- let alerts=mode==='alert'?[{...alert}]:[],posts=[],gets=[],nodes=Object.fromEntries(ids.map(k=>[k,new E])),st=new E;
+ let alerts=mode==='alert'?[{...alert}]:[],posts=[],dispatches=[],gets=[],nodes=Object.fromEntries(ids.map(k=>[k,new E])),st=new E;
  const fetch=async(u,o)=>{
+  if(u.pathname==='/functions/v1/nexus-dispatch'){dispatches.push(JSON.parse(o.body).id);return {ok:true,json:async()=>({estado:'credencial_pendente'})}}
   const path=u.pathname.split('/rest/v1/')[1];let rows=[];
-  if(o.method==='POST'){posts.push(path);if(path==='rpc/nexus_solicitar_varredura'){state=job('queued');return {ok:true,json:async()=>({resultado:'aceita'})}}if(path==='nexus_alertas_conferidos'){alerts[0].conferido_em=now;return {ok:true}}throw Error('unexpected write')}
+  if(o.method==='POST'){posts.push(path);if(path==='rpc/nexus_solicitar_varredura'){state=job('queued');return {ok:true,json:async()=>({resultado:'aceita',id:'test',estado:'queued'})}}if(path==='nexus_alertas_conferidos'){alerts[0].conferido_em=now;return {ok:true}}throw Error('unexpected write')}
   gets.push(path);
   if(mode==='offline')throw Error('network');
   if(path==='nexus_status_geral')rows=mode==='noowner'?[]:base;
@@ -21,10 +22,10 @@ async function setup(mode){
  const doc={getElementById:k=>nodes[k],querySelector:()=>st,createElement:()=>new E,addEventListener(){}};
  vm.runInNewContext(src,{document:doc,window:{MO_CONFIG:{url:'https://test.supabase.co',publishableKey:'test'},supabase:{createClient:()=>({auth:{getSession:async()=>({data:{session:mode==='noauth'?null:{access_token:'TEST'}},error:null})}})},addEventListener(){}},localStorage:{getItem:()=>mode==='noauth'?null:JSON.stringify({access_token:'TEST'})},URL,Intl,Date,AbortController,fetch,setTimeout:()=>0,clearTimeout:()=>{}});
  await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));
- return {nodes,st,posts,gets,alerts};
+ return {nodes,st,posts,gets,alerts,dispatches};
 }
 (async()=>{let n=0;function c(name,ok){assert.ok(ok,name);n++}
- const idle=await setup('idle');c('idle enabled',!idle.nodes.nxScan.disabled);c('real counts',idle.nodes.nxInfo.textContent.includes('Última consulta válida'));c('read only initial',idle.posts.length===0);await idle.nodes.nxScan.onclick();c('actual RPC requested',idle.posts[0]==='rpc/nexus_solicitar_varredura');c('queued after ack',!idle.nodes.nxScan.disabled&&idle.nodes.nxAndroid.attrs['data-scan']==='idle');await idle.nodes.nxScan.onclick();c('repeat follows existing request without duplicate POST',idle.posts.length===1);
+ const idle=await setup('idle');c('idle enabled',!idle.nodes.nxScan.disabled);c('real counts',idle.nodes.nxInfo.textContent.includes('Última consulta válida'));c('read only initial',idle.posts.length===0);await idle.nodes.nxScan.onclick();c('actual RPC requested',idle.posts[0]==='rpc/nexus_solicitar_varredura');c('queued after ack',!idle.nodes.nxScan.disabled&&idle.nodes.nxAndroid.attrs['data-scan']==='idle');await idle.nodes.nxScan.onclick();c('repeat follows existing request without duplicate POST',idle.posts.length===1);c('direct dispatch called for persistent request',idle.dispatches.length===2&&idle.dispatches.every(x=>x==='test'));c('missing secret is explicit',idle.nodes.nxScanMessage.textContent.includes('aguarda configuração'));
  const queued=await setup('queued');c('queued no false scan',queued.nodes.nxProgressBar.value===0&&queued.nodes.nxAndroid.attrs['data-scan']==='idle');
  const running=await setup('running');c('running actual progress',running.nodes.nxProgressBar.value===15&&running.nodes.nxAndroid.attrs['data-scan']==='running'&&!running.nodes.nxScan.disabled);
  const partial=await setup('partial');c('partial not success',partial.nodes.nxScanMessage.textContent.includes('parcial')&&partial.nodes.nxInfo.textContent.includes('27/31'));c('cooldown not silent',!partial.nodes.nxScan.disabled);
