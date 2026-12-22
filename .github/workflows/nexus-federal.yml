@@ -6,14 +6,14 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/nexus-federal.yml'
       - 'nexus-sentinel/federal.py'
       - 'nexus-sentinel/federal_collect.py'
 permissions:
   contents: read
   id-token: write
 concurrency:
-  group: nexus-sentinel-federal
+  group: nexus-legal-collection
+  queue: max
   cancel-in-progress: false
 jobs:
   collect:
