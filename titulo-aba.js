@@ -17,6 +17,10 @@ function upd(){
  }
  const h=b.querySelector('.ta-title');
  if(h&&h.textContent!==nome)h.textContent=nome;
+ let o=b.querySelector('.ta-oro');
+ if(nome==='Aulas e Materiais'){
+  if(!o){o=document.createElement('button');o.type='button';o.className='ta-oro';o.textContent='Mini curso de Redação (ORO)';b.appendChild(o)}
+ }else if(o){o.remove()}
 }
 new MutationObserver(upd).observe(head,{childList:true,characterData:true,subtree:true});
 upd();

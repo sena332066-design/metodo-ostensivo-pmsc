@@ -1,0 +1,8 @@
+Aulas do ORO (Redacao Ostensiva)
+
+Cada aula e um arquivo HTML com apenas o corpo do texto (sem <html>, <head> ou <body>).
+Nome do arquivo = ID da aula: M03-A01.html (modulo 03, aula 01).
+Depois de incluir o arquivo aqui, registre a aula em oro-catalogo.js:
+  'M03-A01':{t:'Titulo da aula',f:'oro/aulas/M03-A01.html'},
+Titulos aceitos no texto: <h2>, <h3>, <p>, <ul>, <ol>, <table>, <blockquote>, <strong>.
+Nao reutilize um ID para conteudo diferente.

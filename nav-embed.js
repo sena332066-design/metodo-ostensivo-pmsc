@@ -3,8 +3,8 @@
 'use strict';
 if(window.__moEmb||window.self!==window.top)return;window.__moEmb=1;
 const d=document;
-const PAGES={'data-oq':['ostensivas.html','Resolver Questões'],'data-gp':['gamificacao.html','Graduações'],'data-me':['mapa.html','Mapa de Erros'],'data-nx':['nexus.html?v=calmo','Nexus Normas']};
-const OWN='[data-oq],[data-gp],[data-me],[data-nx]';
+const PAGES={'data-oq':['ostensivas.html','Resolver Questões'],'data-gp':['gamificacao.html','Graduações'],'data-me':['mapa.html','Mapa de Erros'],'data-nx':['nexus.html?v=calmo','Nexus Normas'],'data-oro':['oro.html','Redação Ostensiva']};
+const OWN='[data-oq],[data-gp],[data-me],[data-nx],[data-oro]';
 const INNER='.gp-back,.mp-back,.oq-head a[href="index.html"]{display:none!important}html,body{background:transparent!important;min-height:0!important;height:auto!important}.oq-shell{padding-top:4px!important}html::after{display:none!important}body>.oq-shell,body>#mp,body>#oq{animation:none!important}';
 let cur=null,fr=null,ro=null,mo=null;
 const $=i=>d.getElementById(i);
@@ -16,7 +16,7 @@ function home(){const n=$('nav');const b=n&&n.querySelector('button:not([data-oq
 function fit(){try{const doc=fr&&fr.contentDocument;if(!doc||!doc.documentElement)return;const h=Math.ceil(doc.documentElement.offsetHeight);if(h>50)fr.style.height=(h+2)+'px'}catch(e){}}
 function onload(){
  let doc,w;
- try{doc=fr.contentDocument;w=fr.contentWindow;const p=doc.location.pathname;if(!/(ostensivas|gamificacao|mapa|nexus)\.html$/.test(p)){home();return}}catch(e){return}
+ try{doc=fr.contentDocument;w=fr.contentWindow;const p=doc.location.pathname;if(!/(ostensivas|gamificacao|mapa|nexus|oro)\.html$/.test(p)){home();return}}catch(e){return}
  try{const s=doc.createElement('style');s.textContent=INNER;doc.head.appendChild(s)}catch(e){}
  try{const l=doc.createElement('link');l.rel='stylesheet';l.href='calmo-embed.css?v=1';doc.head.appendChild(l)}catch(e){}
  try{w.history.back=home}catch(e){}
@@ -48,6 +48,8 @@ d.addEventListener('click',function(e){
   if(j>=0)hit(j);
   hit(i);return;
  }
+ const oro=t.closest('.ta-oro');
+ if(oro){e.preventDefault();e.stopImmediatePropagation();open('data-oro');return}
  const q=t.closest('button[data-oq-q]');
  if(q){const p=q.previousElementSibling,id=p&&p.getAttribute('data-theory');e.preventDefault();e.stopImmediatePropagation();open('data-oq',id?'ostensivas.html?assunto='+encodeURIComponent(id):undefined);return}
  const av=t.closest('#oq-aviso button');
