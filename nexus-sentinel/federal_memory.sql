@@ -24,7 +24,7 @@ begin
   if regexp_replace(left(v_plain,1800),'\s+',' ','g') !~* 'LEI\s+N[º°o.]?\s*14\.?751\s*,?\s*DE\s+12\s+DE\s+DEZEMBRO\s+DE\s+2023'
      or regexp_replace(v_plain,'\s+',' ','g') !~* 'Brasília,\s*12 de dezembro de 2023'
      or (select count(*) from regexp_matches(regexp_replace(v_plain,'\s+',' ','g'),'publicado no DOU de 13/6/2024','gi'))<7
-     or right(v_plain,1500) !~* 'Flavio José Roman'
+     or right(regexp_replace(v_plain,'\s+',' ','g'),1000) !~* 'Flavio José Roman'
      or strpos(v_plain,chr(65533))>0
    then raise exception 'Identidade, codificação ou promulgação inválida' using errcode='22023'; end if;
   select array_agg(distinct (m[1])::int) into v_numbers from regexp_matches(v_plain,'(?in)^[[:space:]]*Art[.][[:space:]]*([0-9]{1,3})(?![0-9])','g') as q(m);
