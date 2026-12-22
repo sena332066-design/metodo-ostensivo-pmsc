@@ -76,10 +76,11 @@ def execute(job):
         print("COMMAND_FINISH "+json.dumps(final,ensure_ascii=False),flush=True)
     return final["estado"]=="complete" and all(results)
 def main():
-    # Radar independente: também executa com fila normativa vazia.
-    legislativo.run(request,token)
     j=rpc({"action":"claim"})
     if j.get("estado") in ("idle","busy"):print("COMMAND_"+j["estado"].upper(),flush=True);return
     if j.get("estado")!="running":raise ValueError("Claim inválido")
     if not execute(j):raise SystemExit("Varredura parcial. Consulte os registros.")
-if __name__=="__main__":main()
+if __name__=="__main__":
+    # Prioriza a fila; testes unitários de main não fazem coleta externa.
+    try:main()
+    finally:legislativo.run(request,token)
