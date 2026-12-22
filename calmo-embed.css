@@ -1,4 +1,4 @@
-/* Telas internas (Graduacoes e Resolver Questoes): menos movimento continuo. So visual. */
+/* Telas internas: menos movimento continuo. So visual. */
 #gp .gm-card:first-of-type{animation:gx-in .4s ease-out both!important;background-image:none!important}
 #gp .gm-card:first-of-type .gm-top::after{display:none!important}
 #gp .gm-emb{animation:none!important}
@@ -9,3 +9,12 @@
 #gp .gp-rk{animation:none!important}
 #gp .gp-med{animation-delay:0s!important}
 #oq .oq-count{text-shadow:none}
+/* O fundo pertence a pagina principal, sem segunda grade nos iframes. */
+html,body{background:transparent!important;background-image:none!important}
+html::before,html::after,body::before,body::after{content:none!important;display:none!important}
+body{margin:0!important;min-width:0}
+@media(min-width:901px){
+body>.oq-shell,body>#oq,body>#gp,body>#mp{width:100%!important;max-width:1216px!important;margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box}
+body>.oq-shell.oro{max-width:1216px!important}
+.oro-leitura{max-width:680px!important;margin-inline:auto!important}
+}

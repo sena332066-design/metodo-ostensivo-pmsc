@@ -1,4 +1,4 @@
-/* Menos movimento continuo nas abas do app. So visual. Carrega por ultimo. */
+/* Menos movimento continuo nas abas do app. So visual. */
 .holo-preview #app>aside::after{animation:none!important;opacity:.35}
 .holo-preview #nav button[aria-current=page]::after{animation:none!important;background-size:100% 100%}
 .bx-scan{display:none!important}
@@ -7,8 +7,28 @@
 .rv-live h2::before,.pf-live h2::before{animation:none!important}
 .holo-ring,.holo-ring-1,.holo-ring-2{animation:none!important}
 .holo-particle{display:none!important}
-/* Cascata curta: so as primeiras linhas escalonam */
 .bx-live tbody tr,.rv-live table tbody tr,.pf-live .discipline,.pf-live table tbody tr{animation-duration:.25s!important;animation-delay:calc(min(var(--i,0),6)*25ms)!important}
 .bx-live tbody tr.bx-seen{animation-duration:.25s!important}
-/* Menu com 11 itens: 6 na primeira linha e 5 na segunda */
 @media(max-width:900px){.holo-preview #nav button{flex:0 0 calc((100% - 25px)/6)!important;font-size:9px!important}}
+/* Grade unica e estatica, independente da aba selecionada. */
+body.holo-preview{background-color:#060f16!important;background-image:linear-gradient(#35dfd30b 1px,transparent 1px),linear-gradient(90deg,#35dfd30b 1px,transparent 1px),radial-gradient(ellipse at 75% 15%,#0d454c40,transparent 60%)!important;background-size:48px 48px,48px 48px,100% 100%!important;background-attachment:fixed!important}
+body.holo-preview::before,body.holo-preview::after{content:none!important;display:none!important}
+.holo-preview #app{position:relative;z-index:1;min-width:0}
+.holo-preview #app>main{width:100%;max-width:1280px;margin-inline:auto!important;min-width:0}
+.holo-preview #screen{min-width:0}
+.holo-preview .holo-hero::before{display:none!important}
+.holo-preview .mo-embed{display:block;width:100%;max-width:100%;border:0;background:transparent}
+@media(min-width:901px){
+.holo-preview #app>main{padding:28px 32px 48px!important}
+.holo-preview #app>aside{padding-inline:max(24px,calc((100vw - 1280px)/2 + 32px))!important}
+.holo-preview #nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;width:100%;min-width:0}
+.holo-preview #nav button{width:100%!important;min-width:0!important;min-height:52px!important;flex:none!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.25!important;font-size:12px!important;padding:8px!important;gap:7px!important}
+.holo-preview #nav button .glyph{flex:none}
+.holo-preview #screen .form{width:100%!important;max-width:960px!important;margin-inline:auto!important}
+.holo-preview .holo-hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:center!important;gap:20px!important}
+.holo-preview .holo-hero>.row{grid-column:1/-1!important;grid-row:auto!important}
+.holo-preview .holo-hero>.holo-stage{grid-column:1!important;grid-row:auto!important;align-self:center!important}
+.holo-preview .holo-hero>.holo-mission{grid-column:2!important;grid-row:auto!important;align-self:center!important;margin:0!important}
+.holo-preview .holo-orbital{width:100%;max-width:460px;margin-inline:auto}
+}
+@media(min-width:701px) and (max-width:900px){.holo-preview .holo-hero{grid-template-columns:minmax(0,1fr)!important}.holo-preview .holo-stage,.holo-preview .holo-mission{grid-column:1!important;grid-row:auto!important}}
