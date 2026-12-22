@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 var D='Legislação Institucional';
+var KEY='nxNormMin';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function tok(){
  try{
@@ -17,9 +18,21 @@ function mount(){
  var host=cov&&cov.parentNode;
  if(!host||!host.parentNode)return null;
  var s=el('section','nx-panel'),h=el('div','nx-head');
- h.append(el('h2','','Normas vigiadas · '+D),el('span','nx-mu','Base de comparação'));
- var b=el('div');b.id='nxNorm';s.append(h,b);
+ var b=el('div');b.id='nxNorm';
+ var btn=el('button','nx-btn','Minimizar');btn.type='button';
+ btn.setAttribute('aria-controls','nxNorm');btn.setAttribute('aria-expanded','true');
+ function set(min){
+  b.hidden=min;
+  btn.textContent=min?'Expandir':'Minimizar';
+  btn.setAttribute('aria-expanded',String(!min));
+  try{localStorage.setItem(KEY,min?'1':'0')}catch(e){}
+ }
+ btn.onclick=function(){set(!b.hidden)};
+ h.append(el('h2','','Normas vigiadas · '+D),btn);
+ s.append(h,b);
  host.parentNode.insertBefore(s,host);
+ var saved=false;try{saved=localStorage.getItem(KEY)==='1'}catch(e){}
+ if(saved)set(true);
  return b;
 }
 function row(r,sub){

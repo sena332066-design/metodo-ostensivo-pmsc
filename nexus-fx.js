@@ -7,6 +7,6 @@ if(st){var hx='0123456789ABCDEF',o='';for(var c=0;c<5;c++){var t='';for(var k=0;
 })();
 (function(){
 var a=document.createElement('script');a.src='config.js';
-a.onload=function(){var b=document.createElement('script');b.src='nexus-normas.js?v=20261221-nx3';document.body.appendChild(b)};
+a.onload=function(){var b=document.createElement('script');b.src='nexus-normas.js?t='+Date.now();document.body.appendChild(b)};
 document.body.appendChild(a);
 })();
