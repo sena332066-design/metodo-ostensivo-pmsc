@@ -32,12 +32,6 @@ function upd(){var t=new Date();c.textContent=pad(t.getHours())+':'+pad(t.getMin
 upd();
 var id=setInterval(function(){if(!c.isConnected){clearInterval(id);return}if(!document.hidden)upd()},1000);
 }
-function corners(d){
-d.querySelectorAll('.holo-hero,.holo-mission,.holo-metrics .card,.holo-analysis .card').forEach(function(t){
-if(t.querySelector(':scope>.ic-hud'))return;
-var i=document.createElement('i');i.className='ic-hud';i.setAttribute('aria-hidden','true');t.appendChild(i);
-});
-}
 function enhance(){
 queued=false;
 var nav=document.getElementById('nav'),h=document.getElementById('heading');
@@ -46,7 +40,6 @@ if(h)swap(h);
 var d=document.querySelector('#screen .holo-dashboard');
 if(!d||d.getAttribute('data-ic'))return;
 d.setAttribute('data-ic','1');
-corners(d);
 status(d);
 if(reduce)return;
 d.classList.add('ic-in');

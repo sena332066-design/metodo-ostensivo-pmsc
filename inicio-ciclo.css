@@ -11,9 +11,6 @@ body.holo-home::after{content:'';position:fixed;left:0;right:0;top:0;height:2px;
 .holo-preview .holo-title{background:linear-gradient(90deg,#eaf6fa 0%,#7dfff0 35%,#eaf6fa 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:ic-shine 7s linear infinite}
 @keyframes ic-shine{to{background-position:-220% 0}}
 .holo-dashboard .card,.holo-dashboard .holo-mission{position:relative}
-.ic-hud{position:absolute;inset:6px;pointer-events:none;z-index:2;opacity:.8;background:linear-gradient(#5ffff0,#5ffff0) 0 0/14px 2px no-repeat,linear-gradient(#5ffff0,#5ffff0) 0 0/2px 14px no-repeat,linear-gradient(#5ffff0,#5ffff0) 100% 0/14px 2px no-repeat,linear-gradient(#5ffff0,#5ffff0) 100% 0/2px 14px no-repeat,linear-gradient(#5ffff0,#5ffff0) 0 100%/14px 2px no-repeat,linear-gradient(#5ffff0,#5ffff0) 0 100%/2px 14px no-repeat,linear-gradient(#5ffff0,#5ffff0) 100% 100%/14px 2px no-repeat,linear-gradient(#5ffff0,#5ffff0) 100% 100%/2px 14px no-repeat;animation:ic-hudpulse 3.4s ease-in-out infinite}
-.holo-hero>.ic-hud{inset:10px;opacity:.6}
-@keyframes ic-hudpulse{50%{opacity:.3}}
 .holo-preview .holo-hero::after{content:'';position:absolute;left:0;right:0;top:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(#0000,#35dfd326,#0000);transform:translateY(-100%);animation:ic-scan 7s linear infinite}
 @keyframes ic-scan{to{transform:translateY(1800%)}}
 .holo-orbital::after{content:'';position:absolute;inset:26px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,#35dfd300 0deg,#35dfd300 250deg,#5ffff033 320deg,#a8fff866 360deg);-webkit-mask-image:radial-gradient(circle,transparent 27%,#000 29%);mask-image:radial-gradient(circle,transparent 27%,#000 29%);animation:ic-radar 6s linear infinite}
@@ -47,3 +44,5 @@ body.holo-home::after{content:'';position:fixed;left:0;right:0;top:0;height:2px;
 .holo-dashboard .holo-analysis .card:hover,.holo-dashboard .holo-metrics .card:hover{transform:translateY(-3px);border-color:#4f9aa4;box-shadow:inset 0 1px #c5ffff14,0 18px 34px #0006,0 0 16px #35dfd31f}
 .holo-background body::before,.holo-background::before,.holo-background::after,.holo-background .holo-dashboard *,.holo-background .holo-dashboard *::before,.holo-background .holo-dashboard *::after,.holo-still .holo-dashboard *,.holo-still .holo-dashboard *::before,.holo-still .holo-dashboard *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){body.holo-home::before,body.holo-home::after,.holo-dashboard.ic-in>*,.holo-dashboard.ic-in .holo-analysis>*,.holo-dashboard *,.holo-dashboard *::before,.holo-dashboard *::after{animation:none!important}.holo-dashboard.ic-in>*{opacity:1;transform:none}.holo-preview .holo-title{-webkit-text-fill-color:#eaf6fa;color:#eaf6fa;background:none}}
+/* Sem cantos em L em nenhuma aba. */
+.bx-live::before,.bx-live::after,.rv-live .card::after,.pf-live .card::after{content:none!important;display:none!important}
