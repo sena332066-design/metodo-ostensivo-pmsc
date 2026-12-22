@@ -1,5 +1,9 @@
-/* Policial Nexus: robo vetorial (SVG) com fundo transparente. */
-#nxAndroid .nx-portrait{-webkit-mask-image:none;mask-image:none;object-fit:contain;filter:drop-shadow(0 0 18px #3cf5cf33)}
-#nxAndroid .nx-android-eye,#nxAndroid .nx-android-core{display:none}
-#nxAndroid .nx-android-fx{-webkit-mask-image:none;mask-image:none}
+/* Policial Nexus: robo vetorial (SVG) com fundo transparente. So a cabeca se move (animacao dentro do SVG). */
+#nxAndroid .nx-portrait{-webkit-mask-image:none;mask-image:none;object-fit:contain;filter:drop-shadow(0 0 18px #3cf5cf33);translate:none!important;rotate:none!important;transition:none;animation:none}
+#nxAndroid .nx-android-fx{-webkit-mask-image:none;mask-image:none;translate:none!important;rotate:none!important;transition:none}
+#nxAndroid .nx-android-eye,#nxAndroid .nx-android-core,#nxAndroid .nx-android-scan,#nxAndroid .nx-android-hud,#nxAndroid .nx-radar,#nxAndroid .nx-co,.nx-streams,.nxr2-sp{display:none!important}
+#nxAndroid .nx-rings{opacity:.16;translate:none!important;transition:none}
+#nxAndroid.nx-figure{animation:nxr3-float 7s ease-in-out infinite}
+@keyframes nxr3-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 #nxAndroid::after{bottom:14px;height:7%}
+@media(prefers-reduced-motion:reduce){#nxAndroid.nx-figure{animation:none!important}}
