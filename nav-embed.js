@@ -3,7 +3,7 @@
 'use strict';
 if(window.__moEmb||window.self!==window.top)return;window.__moEmb=1;
 const d=document;
-const PAGES={'data-oq':['ostensivas.html','Questões Ostensivas'],'data-gp':['gamificacao.html','Painel de Graduações'],'data-me':['mapa.html','Mapa de Erros'],'data-nx':['nexus.html?v=command1','Policial Nexus']};
+const PAGES={'data-oq':['ostensivas.html','Questões Ostensivas'],'data-gp':['gamificacao.html','Painel de Graduações'],'data-me':['mapa.html','Mapa de Erros'],'data-nx':['nexus.html?v=command2','Policial Nexus']};
 const OWN='[data-oq],[data-gp],[data-me],[data-nx]';
 const INNER='.gp-back,.mp-back,.oq-head a[href="index.html"]{display:none!important}html,body{background:transparent!important;min-height:0!important;height:auto!important}.oq-shell{padding-top:4px!important}html::after{display:none!important}body>.oq-shell,body>#mp,body>#oq{animation:none!important}';
 let cur=null,fr=null,ro=null,mo=null;

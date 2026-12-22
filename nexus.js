@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id), C=window.MO_CONFIG, PAGE=20;
-let loading=false,acting=false,tab='pending',page=0,timer,available=false,lastJob=null;
+let loading=false,acting=false,tab='pending',page=0,timer,available=false,lastJob=null,seq=0,notice='',noticeUntil=0;
 let openAlerts=new Set();
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e};
 function token(){try{const host=new URL(C.url).hostname.split('.')[0],v=JSON.parse(localStorage.getItem('sb-'+host+'-auth-token')||'null'),s=v&&(v.currentSession||v);return s&&typeof s.access_token==='string'&&s.access_token?s.access_token:null}catch{return null}}
@@ -30,31 +30,28 @@ function source(url){try{const u=new URL(url);if(u.protocol!=='https:')throw Err
 function health(r){if(r.estado_auto==='FALHA')return 'Falha na última coleta';if(!r.ultima_auto||!r.ultima_valida)return 'Coleta pendente';const age=(Date.now()-Date.parse(r.ultima_auto))/3600000;return Number.isFinite(age)&&age>=-1&&age<=36&&['BASELINE','SEM_ALTERACAO','POSSIVEL_ALTERACAO'].includes(r.estado_auto)?'ok':'Coleta atrasada ou data inconsistente'}
 function validJob(j){return !j||(['queued','running','complete','partial','expired'].includes(j.estado)&&Number.isInteger(j.total)&&j.total===31&&['processadas','validas','falhas','alteracoes'].every(k=>Number.isInteger(j[k])&&j[k]>=0&&j[k]<=j.total)&&j.validas+j.falhas===j.processadas&&j.alteracoes<=j.validas&&(j.estado!=='complete'||j.validas===j.total)&&(j.estado!=='queued'||j.processadas===0))}
 function renderInfo(rows,j,pending){
- const problems=rows.filter(r=>health(r)!=='ok'),fresh=rows.length-problems.length,fail=rows.filter(r=>r.estado_auto==='FALHA').length,latest=rows.map(r=>r.ultima_valida).filter(Boolean).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
- const grid=el('div','nx-info-grid');for(const [label,value] of [['Coletas recentes',fresh+'/'+rows.length],['Falhas atuais',fail],['Alertas pendentes',pending]]){const x=el('div','nx-info-item');x.append(el('span','',label),el('strong','',value));grid.append(x)}
- const nodes=[grid,el('p','nx-mu','Última consulta válida: '+date(latest)+' · Brasília')];
- if(j){const note=el('div','nx-info-note');note.append(el('strong','','Última varredura solicitada'),el('p','nx-mu',date(j.solicitado_em)+' · '+(j.estado==='queued'?'Na fila':j.estado==='running'?'Em execução':j.estado==='complete'?'Concluída':j.estado==='partial'?'Parcial':'Prazo excedido')),el('p','',j.validas+' válidas · '+j.falhas+' falhas · '+(j.total-j.processadas)+' sem registro · '+j.alteracoes+' possíveis alterações'));nodes.push(note)}
+ const problems=rows.filter(r=>health(r)!=='ok');
+ const latest=rows.map(r=>r.ultima_valida).filter(Boolean).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
+ const nodes=[el('p','nx-mu','Última consulta válida: '+date(latest))];
  if(problems.length){const box=el('details','nx-info-problem');box.append(el('summary','',problems.length+' fontes precisam de atenção'));for(const r of problems)box.append(el('p','',r.titulo+' — '+health(r)));nodes.push(box)}
- else nodes.push(el('p','','Todas as fontes programadas têm registros recentes válidos.'));
- nodes.push(el('p','nx-mu','A coleta compara textos acompanhados. Não garante a descoberta de todos os novos atos nem confirma sua vigência.'));
+ if(j&&j.estado==='partial')nodes.push(el('p','nx-info-problem',j.validas+'/'+j.total+' fontes válidas na última varredura.'));
  replace('nxInfo',...nodes);
 }
 function renderJob(j,pending,fresh){
  lastJob=j;available=true;
- const state=j&&j.estado,active=state==='queued'||state==='running',cool=j&&j.concluido_em&&Date.now()-Date.parse(j.concluido_em)<900000;
- $('nxScan').disabled=acting||active||!!cool;$('nxScan').querySelector('span').textContent=state==='queued'?'Solicitação na fila':state==='running'?'Varredura em execução':cool?'Intervalo de segurança':'Iniciar varredura';
- $('nxProgress').hidden=!j;$('nxRunLink').hidden=state!=='queued';$('nxReconnect').hidden=true;
- if(j){$('nxProgressBar').max=j.total;$('nxProgressBar').value=j.processadas;$('nxProgressText').textContent=j.processadas+'/'+j.total+' fontes com registro nesta varredura'}
- let msgText=state==='queued'?'Solicitação registrada. Aguardando o coletor do GitHub.':state==='running'?'Coleta externa em execução. O progresso acompanha os registros reais.':state==='partial'?'Varredura parcial. Há fontes sem resultado válido.':state==='expired'?'Prazo excedido. Não foi possível confirmar a conclusão.':state==='complete'?'Varredura concluída. '+j.alteracoes+' possíveis alterações detectadas.':'Pronto para solicitar uma nova varredura.';
- if(cool&&!active)msgText+=' Nova solicitação após '+date(new Date(Date.parse(j.concluido_em)+900000).toISOString())+'.';
+ const state=j&&j.estado,active=state==='queued'||state==='running';
+ $('nxScan').disabled=acting;$('nxScan').querySelector('span').textContent=active?'Acompanhar varredura':'Iniciar varredura';
+ $('nxProgress').hidden=state!=='running';$('nxReconnect').hidden=true;
+ if(j){$('nxProgressBar').max=j.total;$('nxProgressBar').value=j.processadas;$('nxProgressText').textContent=j.processadas+'/'+j.total+' fontes consultadas'}
+ let msgText=state==='queued'?'Varredura solicitada. Aguardando início da coleta.':state==='running'?'Varredura em execução.':state==='partial'?'Varredura parcial. Algumas fontes precisam de atenção.':state==='expired'?'Varredura não confirmada. Você pode tentar novamente.':state==='complete'?(j.alteracoes?j.alteracoes+' possíveis alterações detectadas.':'Nenhuma alteração detectada na última varredura.'):'Pronto para varredura.';
+ if(notice&&Date.now()<noticeUntil&&!active)msgText=notice;
  $('nxScanMessage').textContent=msgText;
- $('nxQueueHint').textContent='31 fontes. A fila é consultada a cada 15 min, sujeita a atrasos do GitHub. Dois PDFs históricos ficam fora da coleta.';
  const kind=pending?'alert':state==='partial'||state==='expired'||fresh<31?'attention':'ok';
- status(state==='queued'?'Solicitação na fila':state==='running'?'Varredura real em execução':pending?'Alertas aguardando conferência':fresh<31?'Vigilância com pendências':'Vigilância operacional',kind,state==='queued'?'NA FILA':state==='running'?'COLETA REAL':pending?'ALERTAS PENDENTES':kind==='attention'?'VERIFICAR COLETAS':'VIGILÂNCIA OPERACIONAL',state==='running'?'running':'idle');
+ status(msgText,kind,state==='queued'?'NA FILA':state==='running'?'COLETA REAL':pending?'ALERTAS PENDENTES':kind==='attention'?'VERIFICAR COLETAS':'VIGILÂNCIA OPERACIONAL',state==='running'?'running':'idle');
 }
 function renderAlerts(rows,total){
  const root=$('nxList');root.replaceChildren();
- if(!total){root.append(el('div','nx-empty',tab==='pending'?'Nenhum alerta pendente registrado nas fontes consultadas.':'Nenhum alerta conferido.'))}
+ if(!total){root.append(el('div','nx-empty',tab==='pending'?'Nenhum alerta pendente.':'Nenhum alerta conferido.'))}
  for(const r of rows){
   const card=el('details','nx-alert-card'+(r.conferido_em?' reviewed':''));card.open=openAlerts.has(r.consulta);card.ontoggle=()=>{if(card.open)openAlerts.add(r.consulta);else openAlerts.delete(r.consulta)};
   card.append(el('summary','',r.titulo+' · '+date(r.criado_em)),el('p','nx-mu',r.conferido_em?'Conferido em '+date(r.conferido_em):'Possível alteração textual — validação jurídica necessária.'));
@@ -70,10 +67,10 @@ function renderAlerts(rows,total){
  $('nxPages').hidden=total<=PAGE;$('nxPrev').disabled=page===0;$('nxNext').disabled=(page+1)*PAGE>=total;$('nxPageText').textContent=total?Math.min(page*PAGE+1,total)+'–'+Math.min((page+1)*PAGE,total)+' de '+total:'—';
 }
 function unavailable(message){
- available=false;lastJob=null;$('nxScan').disabled=true;$('nxScan').querySelector('span').textContent='Iniciar varredura';$('nxProgress').hidden=true;$('nxRunLink').hidden=true;$('nxReconnect').hidden=false;$('nxScanMessage').textContent=message;status('Estado não aferido','unknown','ESTADO NÃO AFERIDO');$('nxAlertCount').textContent='—';msg('nxInfo','Dados indisponíveis. Não é possível confirmar o resultado de coletas.');msg('nxList','Alertas não aferidos.');$('nxPages').hidden=true;
+ available=false;lastJob=null;$('nxScan').disabled=false;$('nxScan').querySelector('span').textContent='Tentar novamente';$('nxProgress').hidden=true;$('nxReconnect').hidden=true;$('nxScanMessage').textContent=message;status(message,'unknown','ESTADO NÃO AFERIDO');$('nxAlertCount').textContent='—';$('nxAlertCount').hidden=true;$('nxAlertTabs').hidden=true;msg('nxInfo','Última consulta não confirmada.');msg('nxList','Alertas não aferidos.');$('nxPages').hidden=true;
 }
 async function load(){
- if(loading||acting)return;loading=true;clearTimeout(timer);
+ if(loading||acting)return;const ticket=++seq;loading=true;clearTimeout(timer);
  try{
   const chosen=tab,offset=page*PAGE, filter=chosen==='pending'?'is.null':'not.is.null',other=chosen==='pending'?'not.is.null':'is.null';
   const [sources,jobs,alerts,otherAlerts]=await Promise.all([
@@ -82,26 +79,33 @@ async function load(){
    api('nexus_alertas_painel',{select:'*',conferido_em:filter,order:'criado_em.desc,consulta.desc',limit:String(PAGE),offset:String(offset)},undefined,true),
    api('nexus_alertas_painel',{select:'consulta',conferido_em:other,limit:'1'},undefined,true)
   ]);
+  if(ticket!==seq||acting)return;
   if(sources.total!==31||sources.rows.length!==31||!validJob(jobs.rows[0]))throw Error('Dados incompletos ou acesso não autorizado.');
   if(chosen!==tab||offset!==page*PAGE){loading=false;return load()}
   if(page>0&&offset>=alerts.total){page=Math.max(0,Math.ceil(alerts.total/PAGE)-1);loading=false;return load()}
   const pending=tab==='pending'?alerts.total:otherAlerts.total,reviewed=tab==='reviewed'?alerts.total:otherAlerts.total;
-  $('nxAlertCount').textContent=pending+' pendentes';$('nxPending').textContent='Pendentes ('+pending+')';$('nxReviewed').textContent='Conferidos ('+reviewed+')';
+  $('nxAlertCount').textContent=pending+' pendentes';$('nxAlertCount').hidden=!pending;$('nxAlertTabs').hidden=!reviewed;$('nxPending').textContent='Pendentes ('+pending+')';$('nxReviewed').textContent='Conferidos ('+reviewed+')';
   renderInfo(sources.rows,jobs.rows[0],pending);renderJob(jobs.rows[0],pending,sources.rows.filter(r=>health(r)==='ok').length);renderAlerts(alerts.rows,alerts.total);
- }catch(e){unavailable(token()?'Conexão ou dados indisponíveis. A varredura pode continuar no servidor.':'Entre no painel para consultar o Nexus.')}
- finally{loading=false;clearTimeout(timer);timer=setTimeout(load,lastJob&&['queued','running'].includes(lastJob.estado)?10000:30000)}
+ }catch(e){if(ticket===seq&&!acting)unavailable(token()?'Conexão indisponível. Toque para tentar novamente.':'Entre na sua conta para usar o Nexus.')}
+ finally{if(ticket===seq){loading=false;clearTimeout(timer);if(!acting)timer=setTimeout(load,lastJob&&['queued','running'].includes(lastJob.estado)?10000:30000)}}
 }
 async function requestScan(){
- if(!available||acting||loading||$('nxScan').disabled)return;
- acting=true;$('nxScan').disabled=true;$('nxScanMessage').textContent='Registrando solicitação…';
- try{const r=await api('rpc/nexus_solicitar_varredura',{},{});if(!r||!['aceita','existente','intervalo'].includes(r.resultado))throw Error('Resposta inválida')}
- catch{available=false;$('nxScanMessage').textContent='Solicitação não confirmada. Consultando a fila antes de permitir outra.'}
- finally{acting=false;await load()}
+ if(acting)return;
+ if(!token()){unavailable('Entre na sua conta para usar o Nexus.');return}
+ // A leitura em curso não pode descartar nem sobrescrever uma ação do usuário.
+ ++seq;loading=false;clearTimeout(timer);acting=true;$('nxScan').disabled=true;
+ $('nxScanMessage').textContent='Registrando solicitação…';notice='';noticeUntil=0;
+ try{
+  const r=await api('rpc/nexus_solicitar_varredura',{},{});if(!r||!['aceita','existente','intervalo'].includes(r.resultado))throw Error('Resposta inválida');
+  notice=r.resultado==='intervalo'?'Nova varredura disponível às '+date(r.liberado_em)+'.':r.resultado==='aceita'?'Varredura solicitada. Aguardando início da coleta.':'Varredura já solicitada. Acompanhando execução.';
+  noticeUntil=Date.now()+30000;$('nxScanMessage').textContent=notice;
+ }catch(e){notice=e.status===401||e.status===403?'Sessão inválida. Entre novamente.':'Solicitação não confirmada. Verificando a fila.';noticeUntil=Date.now()+30000;$('nxScanMessage').textContent=notice}
+ finally{acting=false;$('nxScan').disabled=false;await load()}
 }
 async function ack(key,button){
- if(acting||loading||!available)return;acting=true;button.disabled=true;
+ if(acting||!available)return;++seq;loading=false;clearTimeout(timer);acting=true;button.disabled=true;
  try{await api('nexus_alertas_conferidos',{},{consulta:key})}
- catch(e){if(e.status!==409){button.textContent='Não confirmado · tentar novamente';button.disabled=false;acting=false;return}}
+ catch(e){if(e.status!==409){button.textContent='Não confirmado · tentar novamente';button.disabled=false;acting=false;timer=setTimeout(load,10000);return}}
  finally{acting=false}
  await load()
 }
