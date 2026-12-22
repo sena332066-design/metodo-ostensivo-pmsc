@@ -18,6 +18,7 @@ function onload(){
  let doc,w;
  try{doc=fr.contentDocument;w=fr.contentWindow;const p=doc.location.pathname;if(!/(ostensivas|gamificacao|mapa|nexus)\.html$/.test(p)){home();return}}catch(e){return}
  try{const s=doc.createElement('style');s.textContent=INNER;doc.head.appendChild(s)}catch(e){}
+ try{const l=doc.createElement('link');l.rel='stylesheet';l.href='calmo-embed.css?v=1';doc.head.appendChild(l)}catch(e){}
  try{w.history.back=home}catch(e){}
  try{doc.addEventListener('click',function(e){const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';if(/^(\.\/)?index\.html(\?.*)?$/.test(h)||h==='./'||h==='/'){e.preventDefault();e.stopImmediatePropagation();home()}},true)}catch(e){}
  if(ro)ro.disconnect();if(mo)mo.disconnect();
