@@ -1,0 +1,5 @@
+/* Sem cantos em L. Carregar por ultimo. */
+#mp .card::before,#mp .card::after,#oq .card::before,#oq .card::after{content:none!important;display:none!important}
+.cn{display:none!important}
+#gp .gm-card::before{top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;border:0!important;opacity:1!important}
+#gp .gm-card::after{top:0!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;height:2px!important;border:0!important;opacity:.85!important}
