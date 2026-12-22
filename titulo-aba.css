@@ -3,3 +3,5 @@
 .ta-head{margin:0 0 18px;padding:0 2px}
 .ta-head .eyebrow{margin-bottom:6px}
 .ta-title{margin:0;font-family:'Saira Stencil One','Arial Black',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;font-size:clamp(24px,7vw,34px);background:linear-gradient(90deg,#fff 0%,#8cffe6 55%,#3cb5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* Selo de versao de depuracao no canto das telas */
+.lf-stamp{display:none!important}

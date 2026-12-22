@@ -1,0 +1,35 @@
+/* Nexus calmo: menos movimento continuo e recolher/expandir claro. Carrega por ultimo. */
+.nx-bg::before{animation:none!important;transform:none!important;opacity:.5}
+.nx-bg::after{display:none!important}
+.nx-fx,.nx-streams,.nx-android-scan{display:none!important}
+.cn{animation:none!important;opacity:.5}
+.nx-rings .r1,.nx-rings .r2{animation:none!important}
+.nx-rings .r3{animation-duration:36s!important}
+.nx-co,.nx-radar,.nx-tk{animation:none!important}
+.nx-android-hud .nx-orbit,.nx-android-hud .nx-trace,.nx-android-hud .nx-hud-bars{animation:none!important}
+.nx-st::after,.nx-card::after{display:none!important}
+.nx-card{transition:border-color .2s}.nx-card:hover{transform:none}
+.nx-scan-btn{animation:none!important}
+/* Entrada unica, rapida e em sequencia curta */
+@keyframes nxc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nx#nx>.nx-panel{animation:nxc-in .32s ease-out both}
+.nx#nx>.nx-panel:nth-of-type(2){animation-delay:.04s}
+.nx#nx>.nx-panel:nth-of-type(3){animation-delay:.08s}
+.nx#nx>.nx-panel:nth-of-type(4){animation-delay:.12s}
+.nx#nx>.nx-panel:nth-of-type(5){animation-delay:.16s}
+/* Minimizar e expandir paineis */
+.nx#nx>.nx-panel>.nx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.nx-min{flex:none;width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid var(--hi);border-radius:10px;background:#0a1d27;color:var(--ac)}
+.nx-min::before{content:'';width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg) translate(-2px,-2px);transition:transform .2s}
+.nx-panel.is-min .nx-min::before{transform:rotate(45deg) translate(-2px,-2px)}
+.nx-panel.is-min>:not(.nx-head){display:none!important}
+.nx-toolbar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 4px}
+.nx-toolbar button{min-height:40px;padding:6px 14px;border:1px solid var(--hi);border-radius:8px;background:#0a1d27;color:var(--ac);font:600 12px/1.2 system-ui}
+/* Setas unicas nos itens expansiveis */
+.nx#nx details>summary{display:block;list-style:none;position:relative;min-height:40px;padding:8px 34px 8px 0;cursor:pointer}
+.nx#nx details>summary::-webkit-details-marker{display:none}
+.nx#nx details>summary::marker{content:''}
+.nx#nx details>summary::after{content:'';position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(45deg);transition:transform .2s}
+.nx#nx details[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+.nx#nx .nx-radar-card>summary{padding-right:34px}
+@media(prefers-reduced-motion:reduce){.nx#nx>.nx-panel{animation:none!important}.nx-min::before,.nx#nx details>summary::after{transition:none}}
