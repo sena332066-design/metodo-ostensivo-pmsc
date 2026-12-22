@@ -10,3 +10,5 @@
 /* Cascata curta: so as primeiras linhas escalonam */
 .bx-live tbody tr,.rv-live table tbody tr,.pf-live .discipline,.pf-live table tbody tr{animation-duration:.25s!important;animation-delay:calc(min(var(--i,0),6)*25ms)!important}
 .bx-live tbody tr.bx-seen{animation-duration:.25s!important}
+/* Menu com 11 itens: 6 na primeira linha e 5 na segunda */
+@media(max-width:900px){.holo-preview #nav button{flex:0 0 calc((100% - 25px)/6)!important;font-size:9px!important}}

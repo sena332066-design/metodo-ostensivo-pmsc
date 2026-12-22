@@ -12,7 +12,7 @@ const st=d.createElement('style');st.textContent='.mo-embed{display:block;width:
 function mark(){const n=$('nav');if(!n||!cur)return;n.querySelectorAll('button').forEach(b=>{if(b.hasAttribute(cur))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 function clear(){const n=$('nav');if(!n)return;n.querySelectorAll(OWN).forEach(b=>b.removeAttribute('aria-current'))}
 function leave(){cur=null;fr=null;if(ro)ro.disconnect();if(mo)mo.disconnect();clear()}
-function home(){const n=$('nav');const b=n&&n.querySelector('button:not([data-oq]):not([data-gp]):not([data-me]):not([data-nx])');if(b)b.click()}
+function home(){const n=$('nav');const b=n&&n.querySelector('button:not([data-oq]):not([data-gp]):not([data-me]):not([data-nx]):not([data-oro])');if(b)b.click()}
 function fit(){try{const doc=fr&&fr.contentDocument;if(!doc||!doc.documentElement)return;const h=Math.ceil(doc.documentElement.offsetHeight);if(h>50)fr.style.height=(h+2)+'px'}catch(e){}}
 function onload(){
  let doc,w;

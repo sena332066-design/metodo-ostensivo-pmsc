@@ -8,6 +8,7 @@ function rank(b){
  if(b.hasAttribute('data-me'))return 7;
  if(b.hasAttribute('data-gp'))return 8;
  if(b.hasAttribute('data-nx'))return 9;
+ if(b.hasAttribute('data-oro'))return 10;
  const t=(b.textContent||'').trim();
  for(const k of TXT)if(t.indexOf(k[0])===0)return k[1];
  return 50}
