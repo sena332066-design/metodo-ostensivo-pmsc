@@ -30,5 +30,10 @@ jobs:
           node --check nexus-menu.js
           node nexus-sentinel-v1.test.cjs
           python3 nexus-sentinel/collect-v1.py --test
+      - name: Disponibilizar extrator PDF para referências
+        if: github.event_name != 'schedule'
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
       - name: Coleta consolidada
+        env:
+          NX1_TARGETS: ${{ github.event_name == 'push' && 'DC-02,LI-02,LE-10' || '' }}
         run: python3 nexus-sentinel/collect-v1.py

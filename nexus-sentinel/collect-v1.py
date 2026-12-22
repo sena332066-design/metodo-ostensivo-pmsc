@@ -110,6 +110,10 @@ def main():
         else:raise RuntimeError("unauthorized accepted")
     print("NX1_AUTH_PASS: 2/2",flush=True)
     selected=[s for s in SPECS if s["mode"]=="daily" or os.environ.get("GITHUB_EVENT_NAME")!="schedule"]
+    requested=set(filter(None,os.environ.get("NX1_TARGETS","").split(",")))
+    if requested:
+        if not requested<={s["cod"] for s in SPECS}:raise ValueError("Alvo inválido")
+        selected=[s for s in selected if s["cod"] in requested]
     # Dois trabalhadores, sem bloquear as outras normas quando uma fonte falha.
     with ThreadPoolExecutor(max_workers=2) as pool:results=list(pool.map(run,selected))
     print("NX1_SUMMARY "+json.dumps({"total":len(selected),"valid":sum(results),"failed":len(results)-sum(results)}),flush=True)
