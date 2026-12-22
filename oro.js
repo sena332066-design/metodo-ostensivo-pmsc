@@ -60,10 +60,12 @@ function painel(){
  M.fases.forEach(function(F){
   var n=F.id,ok=aberta(n),b=el('button','oro-fase');
   b.type='button';b.disabled=!ok;b.setAttribute('aria-pressed',st.fase===n?'true':'false');
-  var hx=el('span','oro-hex',faseOk(n)?'✓':String(n));hx.style.setProperty('--c',faseOk(n)?F.cor:'#3a5a68');
+  var hx=el('span','oro-hex',faseOk(n)?'✓':String(n));
+  hx.style.setProperty('--c',faseOk(n)?F.cor:(ok?'#1f6a82':'#1c3a47'));
+  hx.style.setProperty('--tc',faseOk(n)?'#02171a':'#cfeaf2');
   var t=el('span','t');
   t.append(el('b',null,'Fase '+F.rom+' · '+F.nome),el('small',null,ok?(cont(n)+'/'+N+' aulas · '+fmt(xpFase(n))+'/'+fmt(xpMax(n))+' XP'):'Bloqueada: conclua a fase anterior'));
-  var md=el('span','oro-medal',F.medalha);if(faseOk(n))md.style.color=F.cor;
+  var md=el('span','oro-medal'+(faseOk(n)?' ok':''),F.medalha);md.style.setProperty('--mc',F.cor);
   b.append(hx,t,md);
   b.addEventListener('click',function(){st.fase=n;paint()});
   fl.append(b);
@@ -76,24 +78,32 @@ function painel(){
   if(st.abertos[m.id])d.open=true;
   d.addEventListener('toggle',function(){st.abertos[m.id]=d.open});
   var sm=document.createElement('summary');
-  sm.append(el('b','oro-id',m.id.slice(1)),el('span','oro-mt',m.t),el('span','oro-ct',modN(st.fase,mi)+'/'+m.n));
+  var full=modN(st.fase,mi)===m.n;
+  var idb=el('b','oro-id'+(full?' full':'')),ids=el('span',null,m.id.slice(1));idb.append(ids);
+  sm.append(idb,el('span','oro-mt',m.t),el('span','oro-ct',modN(st.fase,mi)+'/'+m.n));
   d.append(sm);
   var body=el('div','oro-mb');
   body.append(el('p','oro-note','Bônus do módulo: +'+xpM[mi]+' XP ao concluir todas as aulas desta fase.'));
-  A.filter(function(x){return x.m===m.id}).forEach(function(a){
-   var r=el('div','oro-aula'),lida=done(st.fase,a.id),dp=disp(a.id);
-   r.append(el('span','oro-aid',a.id),el('span','oro-at',titulo(a)),el('span','oro-chip '+(lida?'lida':dp?'disp':'prod'),lida?'Lida':dp?'Disponível':'Em produção'));
-   if(dp){
-    var bt=el('button','oro-btn',lida?'Reler':'Ler');bt.type='button';
-    bt.addEventListener('click',function(){st.aula=a.id;st.view='leitor';st.msg='';paint();window.scrollTo(0,0)});
-    r.append(bt);
-   }
-   body.append(r);
-  });
+  var rows=A.filter(function(x){return x.m===m.id});
+  var algum=rows.some(function(x){return disp(x.id)});
+  if(!algum){
+   body.append(el('p','oro-prod',rows.length+' aulas em produção · '+rows[0].id+' a '+rows[rows.length-1].id));
+  }else{
+   rows.forEach(function(a){
+    var r=el('div','oro-aula'),lida=done(st.fase,a.id),dp=disp(a.id);
+    r.append(el('span','oro-aid',a.id),el('span','oro-at',titulo(a)),el('span','oro-chip '+(lida?'lida':dp?'disp':'prod'),lida?'Lida':dp?'Disponível':'Em produção'));
+    if(dp){
+     var bt=el('button','oro-btn',lida?'Reler':'Ler');bt.type='button';
+     bt.addEventListener('click',function(){st.aula=a.id;st.view='leitor';st.msg='';paint();window.scrollTo(0,0)});
+     r.append(bt);
+    }
+    body.append(r);
+   });
+  }
   d.append(body);mc.append(d);
  });
  root.append(mc);
- var rc=el('section','oro-card');
+ var rc=el('section','oro-card oro-rc');
  rc.append(det('Regras do curso',[
   'O XP só vem de conclusão de leitura: uma concessão por aula e por fase. Reler fora disso não dá XP.',
   'A fase seguinte só abre quando todas as aulas da anterior estiverem lidas.',
