@@ -33,7 +33,7 @@ def validate(cod,text):
     missing=set(range(1,last+1))-numbers
     if missing:raise ValueError("ARTIGOS_AUSENTES: "+",".join(map(str,sorted(missing))))
     for a in annexes:
-        if not re.search(r"(?im)^"+re.escape(a)+r"(?:\s|$)",plain):raise ValueError("ANEXO_AUSENTE: "+a)
+        if not re.search(r"(?im)^"+r"\s+".join(re.escape(x) for x in a.split())+r"(?:\s|$)",plain):raise ValueError("ANEXO_AUSENTE: "+a)
     if clean(tail).casefold() not in clean(plain[-1500:]).casefold():raise ValueError("FINAL_AUSENTE")
     return len(numbers)
 def fetch(cod):
