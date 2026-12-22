@@ -4,7 +4,7 @@
 const screen=document.getElementById('screen'),head=document.getElementById('heading');
 if(!screen||!head)return;
 const st=document.createElement('div');st.className='lf-stamp';st.textContent='v 21/12 · lf6';st.setAttribute('aria-hidden','true');document.body.appendChild(st);
-const ON=['Painel Geral','Questões','Núcleo de Estudo'];
+const ON=['Painel Geral','Início/Ciclo','Questões','Lançar Questões','Núcleo de Estudo','Aulas e Materiais'];
 const io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.remove('lf-wait');t.classList.add('lf-seen')})},{rootMargin:'0px 0px -6% 0px',threshold:.05}):null;
 const obs=new MutationObserver(enhance);
 function watch(){obs.observe(screen,{childList:true,subtree:true});obs.observe(head,{childList:true,characterData:true,subtree:true})}

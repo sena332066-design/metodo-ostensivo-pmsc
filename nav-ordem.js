@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const nav=document.getElementById('nav');if(!nav)return;
-const TXT=[['Núcleo de Estudo',5],['Desempenho',6],['Início/Ciclo',0],['Painel Geral',0],['BASE 179',4],['Revisões',3],['Questões',2]];
+const TXT=[['Aulas e Materiais',5],['Núcleo de Estudo',5],['Desempenho',6],['Início/Ciclo',0],['Painel Geral',0],['Assuntos 179',4],['BASE 179',4],['Registrar Revisão',3],['Revisões',3],['Lançar Questões',2],['Questões',2]];
 function rank(b){
  if(b.hasAttribute('data-oq'))return 1;
  if(b.hasAttribute('data-me'))return 7;
