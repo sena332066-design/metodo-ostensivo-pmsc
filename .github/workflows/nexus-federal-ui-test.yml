@@ -1,0 +1,15 @@
+name: Sentinel 0.6 UI validation
+on:
+  push:
+    branches: ['experimento/nexus-federal-ui06']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check nexus.js && node --check nav-embed.js && node --check nexus-menu.js && node nexus-federal-ui.test.cjs

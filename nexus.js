@@ -1,9 +1,9 @@
-/* Sentinel 0.5: somente leitura. Não realiza coleta externa nem altera a legislação. */
+/* Sentinel 0.6: somente leitura. Não realiza coleta externa nem altera a legislação. */
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const C=window.MO_CONFIG, BASE=window.MO_BASE||[];
-const TARGETS=['LI-01','LI-04','LI-05','LI-06','LI-07','LI-08','LI-09','LI-13','LI-14'], DISC='Legislação Institucional';
+const TARGETS=['LI-01','LI-03','LI-04','LI-05','LI-06','LI-07','LI-08','LI-09','LI-13','LI-14'], DISC='Legislação Institucional';
 const PANELS=['nxList','nxHistory','nxNorm','nxCov'];
 let seq=0;
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e}
@@ -36,7 +36,7 @@ function state(s){document.querySelector('.nx-state span').textContent=s}
 function androidHealth(kind,label){$('nxAndroid').setAttribute('data-health',kind);$('nxAndroidStatus').textContent=label}
 function gauge(id,n,d){const b=$(id);b.textContent=n===null?'—':n+'/'+d;const a=b.parentNode.querySelector('circle.a');if(a)a.style.setProperty('--o',String(n===null||!d?113.1:113.1*(1-Math.min(1,n/d))))}
 function stats(defs){const b=clear('nxStats');defs.forEach(([name,value,cls])=>{const c=el('div','nx-st '+(cls||''));c.append(el('label','',name),el('strong','',value));b.append(c)})}
-function reset(s){state(s);androidHealth('unknown','ESTADO NÃO AFERIDO');$('nxHistorySummary').textContent='Histórico real · Não aferido';$('nxNormSummary').textContent='Legislação Institucional · Não aferido';$('nxSchedule').textContent='—';gauge('nxCovered',null,0);gauge('nxPrincipal',null,0);stats([['Versões','—'],['Consultas','—'],['Alertas reais','—'],['Última consulta válida','—']]);PANELS.forEach(id=>msg(id,s));logs([s,'Coletas diárias programadas às 09h17 e 09h37 (Brasília); estado não aferido.'])}
+function reset(s){state(s);androidHealth('unknown','ESTADO NÃO AFERIDO');$('nxHistorySummary').textContent='Histórico real · Não aferido';$('nxNormSummary').textContent='Legislação Institucional · Não aferido';$('nxSchedule').textContent='—';gauge('nxCovered',null,0);gauge('nxPrincipal',null,0);stats([['Versões','—'],['Consultas','—'],['Alertas reais','—'],['Última consulta válida','—']]);PANELS.forEach(id=>msg(id,s));logs([s,'Coletas diárias programadas às 09h17, 09h37 e 09h57 (Brasília); estado não aferido.'])}
 function autoHealth(r){
  if(!r.ultima_auto)return 'unknown';
  const age=(Date.now()-Date.parse(r.ultima_auto))/3600000;
@@ -124,12 +124,12 @@ async function load(){
   const pending=planned.length-fresh-failures-stale;
   const health=fresh===planned.length?'Coletas registradas e recentes':failures?'Falha ou dado inconsistente':stale?'Coletas atrasadas':'Coletas pendentes';
   $('nxSchedule').textContent=fresh+'/'+planned.length;
-  state('Sentinel 0.5 · '+health);
+  state('Sentinel 0.6 · '+health);
   androidHealth(al.total?'alert':fresh===planned.length?'ok':(fresh||failures||stale)?'attention':'unknown',al.total?'ALERTAS REGISTRADOS':fresh===planned.length?'COLETAS RECENTES':(fresh||failures||stale)?'VERIFICAR COLETAS':'AGUARDANDO COLETAS');
   gauge('nxCovered',ids.size,institutional.length);gauge('nxPrincipal',main.filter(x=>x.ultima_valida).length,main.length);
   const latest=have.map(x=>x.ultima_valida).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
   stats([['Versões',vers.total],['Consultas',cons.total],['Alertas reais',al.total,al.total?'p':''],['Última consulta válida',date(latest)]]);
-  logs([have.length+'/'+planned.length+' normas programadas com baseline.','Coletas recentes: '+fresh+' · falhas: '+failures+' · atrasos: '+stale+' · pendentes: '+pending+'.','ALESC · Estatuto 09h17, demais fontes 09h37 (Brasília).','Última consulta válida: '+date(latest)+' (Brasília).','RPAD, legislação federal e demais atos ainda dependem de expansão.']);
+  logs([have.length+'/'+planned.length+' normas programadas com baseline.','Coletas recentes: '+fresh+' · falhas: '+failures+' · atrasos: '+stale+' · pendentes: '+pending+'.','ALESC · Estatuto 09h17, demais fontes 09h37. Câmara · Lei 14.751/2023 às 09h57 (Brasília).','Última consulta válida: '+date(latest)+' (Brasília).','RPAD e demais atos relacionados ainda dependem de expansão.']);
   catalog(cat.rows);history(cons.rows,cons.total);alerts(al.rows,al.total);coverage(ids);
  }catch(e){if(ticket===seq)reset(e.message==='Entre no painel para consultar o Nexus.'?e.message:'Dados indisponíveis · não aferido. Atualize o painel ou entre novamente.')}
  finally{if(ticket===seq)btn.disabled=false}
