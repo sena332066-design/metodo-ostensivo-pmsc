@@ -1,4 +1,4 @@
-/* Sentinel 0.3: somente leitura. Não realiza coleta externa nem altera a legislação. */
+/* Sentinel 0.4: somente leitura. Não realiza coleta externa nem altera a legislação. */
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
@@ -35,7 +35,7 @@ function logs(lines){const b=clear('nxLog');lines.forEach(s=>b.append(el('div','
 function state(s){document.querySelector('.nx-state span').textContent=s}
 function gauge(id,n,d){const b=$(id);b.textContent=n===null?'—':n+'/'+d;const a=b.parentNode.querySelector('circle.a');if(a)a.style.setProperty('--o',String(n===null||!d?113.1:113.1*(1-Math.min(1,n/d))))}
 function stats(defs){const b=clear('nxStats');defs.forEach(([name,value,cls])=>{const c=el('div','nx-st '+(cls||''));c.append(el('label','',name),el('strong','',value));b.append(c)})}
-function reset(s){state(s);gauge('nxCovered',null,0);gauge('nxPrincipal',null,0);stats([['Versões','—'],['Consultas','—'],['Alertas reais','—'],['Última consulta válida','—']]);PANELS.forEach(id=>msg(id,s));logs([s,'Agendamento automático inativo.'])}
+function reset(s){state(s);$('nxSchedule').textContent='—';gauge('nxCovered',null,0);gauge('nxPrincipal',null,0);stats([['Versões','—'],['Consultas','—'],['Alertas reais','—'],['Última consulta válida','—']]);PANELS.forEach(id=>msg(id,s));logs([s,'Coleta diária programada às 09h17 (Brasília); estado não aferido.'])}
 function catalog(rows,has){
  const b=clear('nxNorm'),groups=['principal','ligada','historica'];
  const counts=groups.map(k=>rows.filter(x=>x.tipo===k).length);
@@ -89,12 +89,13 @@ async function load(){
   const t=token();if(!t)throw Error('Entre no painel para consultar o Nexus.');
   if(!BASE.length)throw Error('BASE 179 indisponível.');
   const filter={cod:'eq.'+PILOT};
-  const [cat,vers,cons,ok,al]=await Promise.all([
+  const [cat,vers,cons,ok,al,auto]=await Promise.all([
    read('nexus_normas',{select:'cod,titulo,tipo,fonte_url,link_pendente,assuntos,ligada_a',disciplina:'eq.'+DISC,order:'cod'},t,true),
    read('nexus_versoes',{...filter,select:'hash,primeira_coleta',order:'primeira_coleta.desc',limit:'1'},t,true),
    read('nexus_consultas',{...filter,select:'chave,estado,coletado_em,fonte,hash_atual,erro',order:'coletado_em.desc',limit:'20'},t,true),
    read('nexus_consultas',{...filter,select:'coletado_em,hash_atual',hash_atual:'not.is.null',order:'coletado_em.desc',limit:'1'},t),
-   read('nexus_alertas',{...filter,select:'consulta,cod,criado_em,diferencas',order:'criado_em.desc',limit:'20'},t,true)
+   read('nexus_alertas',{...filter,select:'consulta,cod,criado_em,diferencas',order:'criado_em.desc',limit:'20'},t,true),
+   read('nexus_consultas',{...filter,select:'chave,coletado_em,estado',chave:'like.ALESC-LI01-AUTO-*',order:'coletado_em.desc',limit:'1'},t)
   ]);
   if(ticket!==seq)return;
   const pilot=cat.rows.find(x=>x.cod===PILOT&&x.tipo==='principal');
@@ -104,10 +105,13 @@ async function load(){
   const institutional=BASE.filter(x=>x.disciplina===DISC),valid=new Set(institutional.map(x=>x.id));
   const ids=new Set(has?(pilot.assuntos||[]).filter(id=>valid.has(id)):[]);
   const principals=cat.rows.filter(x=>x.tipo==='principal').length;
-  state('Piloto real · agendamento inativo');
+  const lastAuto=auto.rows[0], age=lastAuto?(Date.now()-Date.parse(lastAuto.coletado_em))/3600000:Infinity;
+  const health=!lastAuto?'Aguardando primeira coleta':!Number.isFinite(age)||age < -1?'Data não aferida':lastAuto.estado==='FALHA'?'Falha na última coleta automática':age>36?'Coleta automática atrasada':'Última coleta automática válida';
+  $('nxSchedule').textContent=!lastAuto?'—':health==='Última coleta automática válida'?'OK':health==='Coleta automática atrasada'?'ATRASO':'ATENÇÃO';
+  state('Piloto LI-01 · '+health);
   gauge('nxCovered',ids.size,institutional.length);gauge('nxPrincipal',has?1:0,principals);
   stats([['Versões',vers.total],['Consultas',cons.total],['Alertas reais',al.total,al.total?'p':''],['Última consulta válida',date(last&&last.coletado_em)]]);
-  logs([has?'Estatuto da PMSC: versão de referência armazenada.':'Estatuto da PMSC: nenhuma versão de referência registrada.', 'Última consulta válida: '+date(last&&last.coletado_em)+' (Brasília).', 'Última tentativa: '+(cons.rows[0]?cons.rows[0].estado+' · '+date(cons.rows[0].coletado_em):'nenhuma registrada')+'.','Escopo: LI-01 · texto compilado ALESC. Agendamento inativo.']);
+  logs([has?'Estatuto da PMSC: versão de referência armazenada.':'Estatuto da PMSC: nenhuma versão de referência registrada.', 'Última consulta válida: '+date(last&&last.coletado_em)+' (Brasília).', 'Última tentativa: '+(cons.rows[0]?cons.rows[0].estado+' · '+date(cons.rows[0].coletado_em):'nenhuma registrada')+'.','Escopo: LI-01 · texto compilado ALESC. Coleta diária programada às 09h17 (Brasília).', 'Última execução automática registrada: '+date(lastAuto&&lastAuto.coletado_em)+' · '+health+'.']);
   catalog(cat.rows,has);history(cons.rows,cons.total);alerts(al.rows,al.total);coverage(ids);
  }catch(e){if(ticket===seq)reset(e.message==='Entre no painel para consultar o Nexus.'?e.message:'Dados indisponíveis · não aferido. Atualize o painel ou entre novamente.')}
  finally{if(ticket===seq)btn.disabled=false}
