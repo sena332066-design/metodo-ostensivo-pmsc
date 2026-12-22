@@ -14,6 +14,9 @@ const tf=v=>v===null||v===undefined?'—':v>=60?Math.floor(v/60)+'min '+String(M
 const ok_=r=>{if(r.error)throw r.error;return r.data};
 const ST={sq:'Sem questões',sc:'Sem contato',fm:'Em formação',rf:'Reforço',cs:'Consolidação',ok:'Meta atingida'};
 const band=v=>v===null?'sc':v<REF?'rf':v<META?'cs':'ok';
+const sty=document.createElement('style');
+sty.textContent='.mp-lc svg{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair;outline:none}.mp-vl{fill:#eafffb;font-size:9px;font-weight:700;paint-order:stroke;stroke:#06121a;stroke-width:3px;pointer-events:none}.mp-sl{stroke:#8cffe6;stroke-opacity:.55;stroke-width:1;stroke-dasharray:3 3}.mp-sc{fill:#06121a;stroke:#fff;stroke-width:2}.mp-rd{margin-top:8px;padding:10px 12px;border-left:3px solid #3cf5cf;border-radius:8px;background:#0a1a24;font-size:13px;line-height:1.5;min-height:44px}.mp-rd b{color:#8cffe6}';
+document.head.appendChild(sty);
 async function allPages(makeQuery,key){
  const out=[],seen=new Set();let expected=null;
  for(;;){
@@ -61,31 +64,59 @@ const empty=()=>({tot:0,att:0,err:0,fa:0,fn:0,nb:0,first:null,real:null,dg:{},tg
 const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5);
 const p2=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const wd=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','');
 function days(att){
  const m=new Map();
  att.forEach(a=>{const k=dkey(new Date(a.created_at));let o=m.get(k);if(!o)m.set(k,o={n:0,a:0,s:0});o.n++;if(a.ok)o.a++;if(a.secs>0)o.s+=a.secs});
  const t=new Date(),out=[];
- for(let i=NDIAS-1;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),o=m.get(dkey(d))||{n:0,a:0,s:0};out.push({l:p2(d.getDate())+'/'+p2(d.getMonth()+1),n:o.n,a:o.a,s:o.s})}
+ for(let i=NDIAS-1;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),o=m.get(dkey(d))||{n:0,a:0,s:0};out.push({l:p2(d.getDate())+'/'+p2(d.getMonth()+1),dt:wd(d),n:o.n,a:o.a,s:o.s})}
  return out}
 function lineChart(d,o){
- const W=320,H=150,L=32,Rr=8,T=12,B=22,w=W-L-Rr,h=H-T-B,n=d.length;
+ const W=320,H=150,L=38,Rr=10,T=16,B=22,w=W-L-Rr,h=H-T-B,n=d.length;
  const X=i=>L+(n<2?w/2:i*w/(n-1)),Y=v=>T+h-(v/o.max)*h;
- let g='',path='',st=false,dots='',xl='';
+ let g='',path='',st=false,dots='',xl='',lb='';const pts=[];
  o.ticks.forEach(t=>{g+='<line class="mp-gl" x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'"/><text class="mp-gt" x="'+(L-4)+'" y="'+(Y(t)+3).toFixed(1)+'" text-anchor="end">'+o.fmt(t)+'</text>'});
  (o.refs||[]).forEach(r=>{g+='<line class="mp-gr mp-gr-'+r.c+'" x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(r.v).toFixed(1)+'" y2="'+Y(r.v).toFixed(1)+'"/>'});
- d.forEach((p,i)=>{if(p.v===null){st=false;return}path+=(st?' L':' M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1);st=true;dots+='<circle class="mp-dt2" cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="3"/>'});
- [0,Math.floor((n-1)/2),n-1].forEach(i=>{xl+='<text class="mp-gt" x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+d[i].l+'</text>'});
- return '<svg viewBox="0 0 '+W+' '+H+'" class="mp-svg" role="img" aria-label="'+esc(o.label)+'">'+g+(path?'<path class="mp-ln" d="'+path.trim()+'"/>':'')+dots+xl+'</svg>'}
+ d.forEach((p,i)=>{
+  const x=X(i),has=p.v!==null;
+  pts.push({x:+x.toFixed(1),y:has?+Y(p.v).toFixed(1):null,t:p.tip,a:!!p.act});
+  if(!has){st=false;return}
+  path+=(st?' L':' M')+x.toFixed(1)+' '+Y(p.v).toFixed(1);st=true;
+  dots+='<circle class="mp-dt2" cx="'+x.toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="3"/>';
+  if(p.lab){const y=Y(p.v),up=y-T>12,an=x<L+14?'start':x>W-Rr-14?'end':'middle';lb+='<text class="mp-vl" x="'+x.toFixed(1)+'" y="'+(up?y-7:y+14).toFixed(1)+'" text-anchor="'+an+'">'+esc(p.lab)+'</text>'}
+ });
+ [[0,'middle'],[Math.floor((n-1)/2),'middle'],[n-1,'end']].forEach(a=>{xl+='<text class="mp-gt" x="'+X(a[0]).toFixed(1)+'" y="'+(H-6)+'" text-anchor="'+a[1]+'">'+d[a[0]].l+'</text>'});
+ const sel='<g class="mp-sel" pointer-events="none" opacity="0"><line class="mp-sl" y1="'+T+'" y2="'+(T+h)+'"/><circle class="mp-sc" r="6"/></g>';
+ return '<div class="mp-lc" data-w="'+W+'" data-pts="'+esc(JSON.stringify(pts))+'"><svg viewBox="0 0 '+W+' '+H+'" class="mp-svg" role="img" tabindex="0" aria-label="'+esc(o.label+'. Toque ou arraste para ver cada dia.')+'">'+g+(path?'<path class="mp-ln" d="'+path.trim()+'"/>':'')+dots+lb+sel+xl+'</svg><div class="mp-rd" aria-live="polite"></div></div>'}
+const pl=(n,s,p)=>n+' '+(n===1?s:p);
+const shortT=s=>s>=60?Math.round(s/60)+'min':Math.round(s)+'s';
 function chartPerDay(D){
  const mx=Math.max(5,...D.map(p=>p.n)),max=Math.ceil(mx/5)*5;
  const act=D.filter(p=>p.n>0),avg=act.length?act.reduce((q,p)=>q+p.n,0)/act.length:null;
- return '<section class="card mp-ch"><div class="eyebrow">Questões resolvidas · últimos '+NDIAS+' dias</div>'+lineChart(D.map(p=>({l:p.l,v:p.n})),{max:max,ticks:[0,max/2,max],fmt:v=>String(Math.round(v)),refs:avg===null?[]:[{v:avg,c:'avg'}],label:'Questões resolvidas por dia'})+'<p class="compact muted">'+(avg===null?'Sem tentativas no período.':'Linha tracejada: média dos dias com estudo ('+avg.toFixed(1).replace('.',',')+' questões).')+'</p></section>'}
+ const pts=D.map(p=>({l:p.l,v:p.n,act:p.n>0,lab:p.n>0?String(p.n):'',tip:p.n>0?'<b>'+esc(p.dt)+'</b> · '+pl(p.n,'questão','questões')+' · '+pl(p.a,'acerto','acertos')+' · '+pl(p.n-p.a,'erro','erros')+' ('+Math.round(100*p.a/p.n)+'%)':'<b>'+esc(p.dt)+'</b> · sem questões neste dia'}));
+ return '<section class="card mp-ch"><div class="eyebrow">Questões resolvidas · últimos '+NDIAS+' dias</div>'+lineChart(pts,{max:max,ticks:[0,max/2,max],fmt:v=>String(Math.round(v)),refs:avg===null?[]:[{v:avg,c:'avg'}],label:'Questões resolvidas por dia'})+'<p class="compact muted">'+(avg===null?'Sem tentativas no período.':'Linha tracejada: média dos dias com estudo ('+avg.toFixed(1).replace('.',',')+' questões).')+'</p></section>'}
 function chartTime(D){
  const mx=Math.max(10,...D.map(p=>p.s/60)),max=Math.ceil(mx/10)*10;
  const act=D.filter(p=>p.s>0),tot=D.reduce((q,p)=>q+p.s,0);
- return '<section class="card mp-ch"><div class="eyebrow">Tempo de estudo · últimos '+NDIAS+' dias</div>'+lineChart(D.map(p=>({l:p.l,v:p.s/60})),{max:max,ticks:[0,max/2,max],fmt:v=>Math.round(v)+'min',refs:[],label:'Tempo de estudo por dia'})+'<p class="compact muted">'+(act.length?'Soma do tempo de resposta das questões: '+tf(tot/act.length)+' por dia de estudo.':'Sem tempo registrado no período.')+'</p></section>'}
+ const pts=D.map(p=>({l:p.l,v:p.s/60,act:p.s>0,lab:p.s>0?shortT(p.s):'',tip:p.s>0?'<b>'+esc(p.dt)+'</b> · '+tf(p.s)+' somando o tempo de resposta · '+pl(p.n,'questão','questões')+' no dia':'<b>'+esc(p.dt)+'</b> · sem tempo registrado neste dia'}));
+ return '<section class="card mp-ch"><div class="eyebrow">Tempo de estudo · últimos '+NDIAS+' dias</div>'+lineChart(pts,{max:max,ticks:[0,max/2,max],fmt:v=>Math.round(v)+'min',refs:[],label:'Tempo de estudo por dia'})+'<p class="compact muted">'+(act.length?'Soma do tempo de resposta das questões: '+tf(tot/act.length)+' por dia de estudo.':'Sem tempo registrado no período.')+'</p></section>'}
 function chartAcc(D){
- return '<section class="card mp-ch"><div class="eyebrow">Taxa de acerto por dia</div>'+lineChart(D.map(p=>({l:p.l,v:p.n?100*p.a/p.n:null})),{max:100,ticks:[0,50,100],fmt:v=>v+'%',refs:[{v:REF*100,c:'rf'},{v:META*100,c:'ok'}],label:'Taxa de acerto por dia'})+'<p class="compact muted"><span class="mp-lg mp-lg-rf"></span>79% (reforço) · <span class="mp-lg mp-lg-ok"></span>95% (meta)</p></section>'}
+ const pts=D.map(p=>{const v=p.n?p.a/p.n:null;return {l:p.l,v:v===null?null:100*v,act:p.n>0,lab:v===null?'':Math.round(100*v)+'%',tip:v===null?'<b>'+esc(p.dt)+'</b> · sem questões neste dia':'<b>'+esc(p.dt)+'</b> · '+Math.round(100*v)+'% de acerto ('+p.a+' de '+p.n+') · faixa: '+ST[band(v)]}});
+ return '<section class="card mp-ch"><div class="eyebrow">Taxa de acerto por dia</div>'+lineChart(pts,{max:100,ticks:[0,50,100],fmt:v=>v+'%',refs:[{v:REF*100,c:'rf'},{v:META*100,c:'ok'}],label:'Taxa de acerto por dia'})+'<p class="compact muted"><span class="mp-lg mp-lg-rf"></span>79% (reforço) · <span class="mp-lg mp-lg-ok"></span>95% (meta)</p></section>'}
+function bindCharts(){
+ root.querySelectorAll('.mp-lc').forEach(w=>{
+  let pts;try{pts=JSON.parse(w.dataset.pts)}catch(e){return}
+  const svg=w.querySelector('svg'),g=w.querySelector('.mp-sel'),ln=g.querySelector('line'),c=g.querySelector('circle'),rd=w.querySelector('.mp-rd'),W=+w.dataset.w;
+  let cur=-1,down=false;
+  const pick=i=>{i=Math.max(0,Math.min(pts.length-1,i));if(i===cur)return;cur=i;const p=pts[i];g.setAttribute('opacity','1');ln.setAttribute('x1',p.x);ln.setAttribute('x2',p.x);if(p.y===null)c.setAttribute('opacity','0');else{c.setAttribute('opacity','1');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)}rd.innerHTML=p.t};
+  const at=e=>{const r=svg.getBoundingClientRect();if(!r.width)return cur;const vx=(e.clientX-r.left)*W/r.width;let b=0,bd=1e9;pts.forEach((p,i)=>{const dd=Math.abs(p.x-vx);if(dd<bd){bd=dd;b=i}});return b};
+  svg.addEventListener('pointerdown',e=>{down=true;pick(at(e))});
+  svg.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse')pick(at(e))});
+  const up=()=>{down=false};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);svg.addEventListener('pointerleave',up);
+  svg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();pick(cur-1)}else if(e.key==='ArrowRight'){e.preventDefault();pick(cur+1)}});
+  let k=pts.length-1;for(let i=pts.length-1;i>=0;i--)if(pts[i].a){k=i;break}
+  pick(k)})}
 function ring(name,v){
  const C=2*Math.PI*26,b=band(v),off=v===null?C:C*(1-v);
  return '<div class="mp-rg"><svg viewBox="0 0 64 64" role="img" aria-label="'+esc(name+': '+pc(v))+'"><circle class="mp-rt" cx="32" cy="32" r="26"/><circle class="mp-rv mp-c-'+b+'" cx="32" cy="32" r="26" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" class="mp-rn">'+pc(v)+'</text></svg><span>'+esc(name)+'</span></div>'}
@@ -121,6 +152,7 @@ function detail(id,R){
 let R=null,D=null,sel=null;
 function paint(){
  root.innerHTML='<div class="mp-head"><a class="mp-back" href="index.html" aria-label="Voltar ao Painel Geral">←</a><div><div class="eyebrow">Método Ostensivo · Base 179</div><h1 class="mp-title">Mapa de Erros</h1></div></div>'+summary(R)+(sel?detail(sel,R):'<p class="compact muted mp-hint">Toque num assunto para ver o detalhe.</p>')+groups(R)+'<h2 class="mp-sec">Evolução</h2>'+chartPerDay(D)+chartTime(D)+chartAcc(D)+rings(R)+top5(R);
+ bindCharts();
  root.querySelectorAll('.mp-h').forEach(b=>b.onclick=()=>{sel=b.dataset.id;const open=[...root.querySelectorAll('details')].map(d=>d.open);paint();root.querySelectorAll('details').forEach((d,i)=>{d.open=open[i]});const e=document.getElementById('mp-det');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})})}
 async function load(){
  root.innerHTML='<p class="muted">Carregando mapa…</p>';
