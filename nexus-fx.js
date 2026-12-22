@@ -5,3 +5,8 @@ if(fx){var h='';for(var i=0;i<22;i++){var s=1+Math.random()*2.4;h+='<i style="le
 var st=document.getElementById('nxStreams');
 if(st){var hx='0123456789ABCDEF',o='';for(var c=0;c<5;c++){var t='';for(var k=0;k<46;k++)t+=hx[Math.floor(Math.random()*16)];o+='<span style="--d:'+(8+c*2.5)+'s">'+t+t+'</span>';}st.innerHTML=o;}
 })();
+(function(){
+var a=document.createElement('script');a.src='config.js';
+a.onload=function(){var b=document.createElement('script');b.src='nexus-normas.js?v=20261221-nx3';document.body.appendChild(b)};
+document.body.appendChild(a);
+})();
