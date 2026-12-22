@@ -7,7 +7,7 @@ function tok(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.k
 function mk(){const t=tok();if(!t)throw new Error('sem sessão: entre no Painel Geral e abra de novo');
  return supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{headers:{Authorization:'Bearer '+t}}})}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LIM=[0,1000,2500,4500,7500,11500,16500,23000,31000,41000,53000,68000];
+const LIM=window.MO_GAME_LIM||[0,2000,5000,9000,15000,23000,33000,46000,62000,82000,106000,136000];
 const LAST=LIM.length-1;
 const MIL=['Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel'];
 const NEU=['Iniciante','Aprendiz','Praticante','Competente','Proficiente','Avançado','Especialista','Veterano','Elite','Mestre','Grão-mestre','Lenda'];
