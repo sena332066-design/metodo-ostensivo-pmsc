@@ -5,17 +5,18 @@ const $=id=>document.getElementById(id), C=window.MO_CONFIG, PAGE=20;
 let loading=false,acting=false,tab='pending',page=0,timer,available=false,lastJob=null,seq=0,notice='',noticeUntil=0;
 let openAlerts=new Set(),clockTimer;
 function duration(ms){const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+"min "+String(s%60).padStart(2,"0")+"s"}
-function timing(j,now){if(!j||!["queued","running"].includes(j.estado))return "";const start=Date.parse(j.estado==="queued"?j.solicitado_em:j.iniciado_em);if(!Number.isFinite(start)||start>now+30000)return "Tempo não confirmado.";if(j.estado==="running")return "Em execução há "+duration(now-start);const step=900000,offset=420000,first=Math.ceil((start-offset)/step)*step+offset,next=(Math.floor((now-offset)/step)+1)*step+offset;const clock=new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo",hour12:false}).format(new Date(next));return "Na fila há "+duration(now-start)+" · Checagem prevista "+clock+" (em "+duration(next-now)+")"+(now>=first?" · Horário sujeito a atraso.":".")}
-function updateClock(){clearTimeout(clockTimer);const node=$('nxScanTime');if(!node)return;const value=timing(lastJob,Date.now());node.hidden=!value;node.textContent=value;if(value&&value!=='Tempo não confirmado.')clockTimer=setTimeout(updateClock,1000);}
+function timing(j,now){if(!j)return "";if(["complete","partial"].includes(j.estado)){const q=Date.parse(j.solicitado_em),a=Date.parse(j.iniciado_em),z=Date.parse(j.concluido_em);return [q,a,z].every(Number.isFinite)&&q<=a&&a<=z?"Fila: "+duration(a-q)+" · Coleta: "+duration(z-a)+" · Total: "+duration(z-q):""}if(!["queued","running"].includes(j.estado))return "";const start=Date.parse(j.estado==="queued"?j.solicitado_em:j.iniciado_em);if(!Number.isFinite(start)||start>now+30000)return "Tempo não confirmado.";if(j.estado==="running")return "Em execução há "+duration(now-start);const step=900000,offset=420000,first=Math.ceil((start-offset)/step)*step+offset,next=(Math.floor((now-offset)/step)+1)*step+offset;const clock=new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo",hour12:false}).format(new Date(next));return "Na fila há "+duration(now-start)+" · Checagem prevista "+clock+" (em "+duration(next-now)+")"+(now>=first?" · Horário sujeito a atraso.":".")}
+function updateClock(){clearTimeout(clockTimer);const node=$('nxScanTime');if(!node)return;const value=timing(lastJob,Date.now());node.hidden=!value;node.textContent=value;if(value&&value!=='Tempo não confirmado.'&&lastJob&&['queued','running'].includes(lastJob.estado)&&!document.hidden)clockTimer=setTimeout(updateClock,1000);}
 
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e};
-function token(){try{const host=new URL(C.url).hostname.split('.')[0],v=JSON.parse(localStorage.getItem('sb-'+host+'-auth-token')||'null'),s=v&&(v.currentSession||v);return s&&typeof s.access_token==='string'&&s.access_token?s.access_token:null}catch{return null}}
+const nxClient=window.MO_SESSION_CLIENT||(window.MO_SESSION_CLIENT=window.supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{detectSessionInUrl:false}}));
+async function token(){try{const r=await nxClient.auth.getSession();return r.error?null:r.data.session?.access_token||null}catch{return null}}
 function date(s){if(!s)return '—';const d=new Date(s);return Number.isFinite(+d)?new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(d):'—'}
 function replace(id,...nodes){$(id).replaceChildren(...nodes)}
 function msg(id,s){replace(id,el('p','nx-mu',s))}
 function status(s,kind,label,scan='idle'){document.querySelector('.nx-state span').textContent=s;$('nxAndroid').setAttribute('data-health',kind);$('nxAndroid').setAttribute('data-scan',scan);$('nxAndroidStatus').textContent=label}
 async function api(path,params={},body,exact=false){
- const t=token();if(!t)throw Error('Entre no painel para usar o Nexus.');
+ const t=await token();if(!t)throw Error('Entre no painel para usar o Nexus.');
  const u=new URL('/rest/v1/'+path,C.url);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
  const headers={apikey:C.publishableKey,Authorization:'Bearer '+t};
  if(exact)headers.Prefer='count=exact';
@@ -90,12 +91,11 @@ async function load(){
   const pending=tab==='pending'?alerts.total:otherAlerts.total,reviewed=tab==='reviewed'?alerts.total:otherAlerts.total;
   $('nxAlertCount').textContent=pending+' pendentes';$('nxAlertCount').hidden=!pending;$('nxAlertTabs').hidden=!reviewed;$('nxPending').textContent='Pendentes ('+pending+')';$('nxReviewed').textContent='Conferidos ('+reviewed+')';
   renderInfo(sources.rows,jobs.rows[0],pending);renderJob(jobs.rows[0],pending,sources.rows.filter(r=>health(r)==='ok').length);renderAlerts(alerts.rows,alerts.total);
- }catch(e){if(ticket===seq&&!acting)unavailable(token()?'Conexão indisponível. Toque para tentar novamente.':'Entre na sua conta para usar o Nexus.')}
- finally{if(ticket===seq){loading=false;clearTimeout(timer);if(!acting)timer=setTimeout(load,lastJob&&['queued','running'].includes(lastJob.estado)?10000:30000)}}
+ }catch(e){if(ticket===seq&&!acting){const authenticated=await token();if(ticket===seq&&!acting)unavailable(authenticated?'Conexão indisponível. Toque para tentar novamente.':'Entre na sua conta para usar o Nexus.')}}
+ finally{if(ticket===seq){loading=false;clearTimeout(timer);if(!acting&&!document.hidden)timer=setTimeout(load,lastJob&&['queued','running'].includes(lastJob.estado)?10000:30000)}}
 }
 async function requestScan(){
  if(acting)return;
- if(!token()){unavailable('Entre na sua conta para usar o Nexus.');return}
  // A leitura em curso não pode descartar nem sobrescrever uma ação do usuário.
  ++seq;loading=false;clearTimeout(timer);acting=true;$('nxScan').disabled=true;
  $('nxScanMessage').textContent='Registrando solicitação…';notice='';noticeUntil=0;
@@ -115,5 +115,5 @@ async function ack(key,button){
 }
 function selectTab(t){tab=t;page=0;$('nxPending').setAttribute('aria-pressed',String(t==='pending'));$('nxReviewed').setAttribute('aria-pressed',String(t==='reviewed'));load()}
 $('nxScan').onclick=requestScan;$('nxReconnect').onclick=load;$('nxPending').onclick=()=>selectTab('pending');$('nxReviewed').onclick=()=>selectTab('reviewed');$('nxPrev').onclick=()=>{if(page>0){page--;load()}};$('nxNext').onclick=()=>{page++;load()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});window.addEventListener('online',load);load();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);clearTimeout(clockTimer)}else{updateClock();load()}});window.addEventListener('online',load);load();
 })();

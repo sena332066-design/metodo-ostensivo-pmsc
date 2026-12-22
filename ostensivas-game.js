@@ -5,10 +5,7 @@
 'use strict';
 if(!window.supabase||!window.MO_CONFIG)return;
 const root=document.getElementById('oq');if(!root)return;
-function tok(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k));return(v&&(v.access_token||(v.currentSession&&v.currentSession.access_token)))||null}}}catch(e){}return null}
-function mk(){const t=tok();if(!t)throw new Error('sem sessão');
- return supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{headers:{Authorization:'Bearer '+t}}})}
-const cl={rpc:(...a)=>mk().rpc(...a),from:(...a)=>mk().from(...a)};
+const cl=window.MO_SESSION_CLIENT||(window.MO_SESSION_CLIENT=window.supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{detectSessionInUrl:false}}));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 const LIM=window.MO_GAME_LIM||[0,2000,5000,9000,15000,23000,33000,46000,62000,82000,106000,136000];
@@ -48,10 +45,15 @@ function emblem(i,sz){
 function medal(tier,glyph,sz,on){
  const g=tier==='ouro'?'url(#gmGold)':tier==='prata'?'url(#gmSilver)':'url(#gmBronze)';
  return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 64 64" style="opacity:'+(on?1:.35)+(on?'':';filter:grayscale(1)')+'" aria-hidden="true"><path d="M32 6l22 12.5v27L32 58 10 45.5v-27z" fill="url(#gmSlate)" stroke="'+g+'" stroke-width="3"/><text x="32" y="40" font-size="22" text-anchor="middle" fill="'+g+'">'+glyph+'</text></svg>'}
-async function fetchAll(rc){
- if(rc){const r=await cl.rpc('mo_game_recalc');if(r.error)throw r.error}
- const [s,m]=await Promise.all([cl.from('mo_game_state').select('*').maybeSingle(),cl.from('mo_game_medals').select('medal,tier')]);
- if(s.error)throw s.error;
+const gameDay=d=>{const t=new Date(d);return Number.isFinite(+t)?new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/Sao_Paulo'}).format(t):null};
+async function fetchAll(refreshDay){
+ const read=()=>Promise.all([cl.from('mo_game_state').select('*').maybeSingle(),cl.from('mo_game_medals').select('medal,tier')]);
+ let [s,m]=await read();
+ if(s.error)throw s.error;if(m.error)throw m.error;
+ if(refreshDay&&(!s.data||gameDay(s.data.updated_at)!==gameDay(Date.now()))){
+  const r=await cl.rpc('mo_game_recalc');if(r.error)throw r.error;
+  [s,m]=await read();if(s.error)throw s.error;if(m.error)throw m.error;
+ }
  return{s:s.data||{xp:0,streak:0,best_streak:0,steps_done:0},m:m.data||[]}}
 function progress(xp){const r=rankIdx(xp),t=T[tema()];
  if(r===LAST)return{label:t.max,left:'',pct:100};
@@ -79,28 +81,24 @@ async function renderResult(hm){
  const el=document.createElement('section');el.id='gm-res';el.className='gm-res';el.innerHTML='<div class="card"><p class="muted compact">Calculando XP…</p></div>';
  sec.insertAdjacentElement('afterend',el);
  try{
-  const prev=await cl.from('mo_game_state').select('xp,steps_done').maybeSingle();
-  const px=(prev.data&&prev.data.xp)||0,ps=(prev.data&&prev.data.steps_done)||0;
-  const d=await fetchAll(true);
-  const ev=await cl.from('mo_game_events').select('*').order('started_at',{ascending:false}).limit(1).maybeSingle();
-  const e=ev.data,t=T[tema()],nx=d.s.xp||0,delta=Math.max(0,nx-px),r0=rankIdx(px),r1=rankIdx(nx),p=progress(nx);
-  const conq=(d.s.steps_done||0)>ps?80:0;
+  const id=hm.dataset.blockId;if(!id)throw Error('Bloco não identificado.');
+  const [d,ev]=await Promise.all([fetchAll(false),cl.from('mo_game_events').select('*').eq('block_id',id).maybeSingle()]);
+  if(ev.error||!ev.data)throw Error(ev.error?.message||'XP do bloco ainda não conciliado.');
+  const e=ev.data,t=T[tema()],nx=d.s.xp||0,delta=e.xp||0,r1=rankIdx(nx),p=progress(nx);
   const rev=e&&e.kind==='revisao';
   let h='';
-  if(r1>r0)h+='<div class="gm-promo"><div class="eyebrow">'+t.promo+'</div><div class="gm-rk">'+esc(t.ranks[r1])+'</div></div>';
   h+='<div class="card gm-hero"><div class="gm-embbig">'+emblem(r1,92)+'</div><div class="gm-lvl">Nível '+pad(r1+1)+' / '+LIM.length+'</div><div class="gm-rk">'+esc(t.ranks[r1])+'</div><div class="gm-xpbig">+<span id="gm-n">0</span><small> XP</small></div><div class="gm-sub">'+(rev?t.rev:t.op)+' · total '+nx+' XP · 🔥 '+(d.s.streak||0)+' '+t.sk+'</div><div class="gm-bar"><i id="gm-pb" style="width:0"></i></div><div class="gm-between"><span class="gm-sub">'+esc(p.label)+'</span><span class="gm-sub">'+p.left+'</span></div></div>';
   if(e){
    const L=[];
    if(!rev){L.push(['Acertos ('+e.correct+' certas)',e.base]);L.push(['Bônus de bateria perfeita',e.combo]);L.push(['Bônus de precisão ('+Math.round(e.pct)+'%)',e.prec]);if(e.box_xp)L.push([t.box,e.box_xp])}
    else L.push(['Bloco de revisão',e.xp]);
-   if(conq)L.push(['Etapa do ciclo concluída',conq]);
-   h+='<div class="card"><div class="eyebrow" style="margin-bottom:8px">Como o XP foi calculado</div>'+L.map(x=>'<div class="gm-l"><span>'+esc(x[0])+'</span><span class="num">'+(x[1]?'+'+x[1]:'—')+'</span></div>').join('')+'<div class="gm-l gm-tot"><span>Total</span><span class="num">+'+delta+' XP</span></div></div>';
+   h+='<div class="card"><div class="eyebrow" style="margin-bottom:8px">XP deste bloco (conquistas do ciclo no saldo total)</div>'+L.map(x=>'<div class="gm-l"><span>'+esc(x[0])+'</span><span class="num">'+(x[1]?'+'+x[1]:'—')+'</span></div>').join('')+'<div class="gm-l gm-tot"><span>Total</span><span class="num">+'+delta+' XP</span></div></div>';
    if(!rev&&e.box)h+='<div class="gm-crate" id="gm-crate"><div class="eyebrow">'+t.box+' disponível</div><div style="font-size:32px;margin:6px 0">🎁</div><button class="primary" type="button" id="gm-open">'+t.open+'</button></div>'}
   el.innerHTML=h;
   const gn=el.querySelector('#gm-n');if(gn)count(gn,delta);setTimeout(()=>{const b=el.querySelector('#gm-pb');if(b)b.style.width=p.pct+'%'},60);
   const ob=el.querySelector('#gm-open');
   if(ob)ob.onclick=()=>{const c=el.querySelector('#gm-crate');if(!c)return;c.classList.add('open');c.innerHTML='<div class="eyebrow">'+t.box+' aberto</div><div class="gm-res-t">'+(e.box==='xp'?'+'+e.box_xp+' XP extras':e.box==='selo'?'Selo comum desbloqueado':'Selo raro desbloqueado')+'</div>'}
- }catch(err){el.remove();console.warn('gamificação (resultado):',err&&err.message||err)}}
+ }catch(err){el.innerHTML='<div class="card"><p class="muted compact">XP não confirmado: '+esc(err&&err.message||err)+'</p></div>';console.warn('gamificação (resultado):',err&&err.message||err)}}
 function tick(){
  if(root.querySelector('.oq-grid')&&!document.getElementById('gm-home')&&!root.dataset.gmBusy){root.dataset.gmBusy='1';renderHome().finally(()=>{delete root.dataset.gmBusy})}
  const hm=document.getElementById('hm');

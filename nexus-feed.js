@@ -8,10 +8,11 @@ var JOB={queued:'Na fila',running:'Em execução',complete:'Concluída',partial:
 var EST={BASELINE:'Linha de base',SEM_ALTERACAO:'Sem alteração',POSSIVEL_ALTERACAO:'Possível alteração',FALHA:'Falha'};
 function $(id){return document.getElementById(id)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=String(x);return e}
-function token(){try{var host=new URL(C.url).hostname.split('.')[0],v=JSON.parse(localStorage.getItem('sb-'+host+'-auth-token')||'null'),s=v&&(v.currentSession||v);return s&&typeof s.access_token==='string'&&s.access_token?s.access_token:null}catch(e){return null}}
-function get(path,params){
-var t=token();
-if(!t)return Promise.reject(new Error('sem sessao'));
+var client=window.MO_SESSION_CLIENT||(window.MO_SESSION_CLIENT=window.supabase.createClient(C.url,C.publishableKey,{auth:{detectSessionInUrl:false}}));
+async function token(){try{var r=await client.auth.getSession();return r.error?null:r.data.session?.access_token||null}catch(e){return null}}
+async function get(path,params){
+var t=await token();
+if(!t)throw new Error('sem sessao');
 var u=new URL('/rest/v1/'+path,C.url);
 Object.keys(params).forEach(function(k){u.searchParams.set(k,params[k])});
 var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},15000);
@@ -129,13 +130,14 @@ nodes.push(rs);
 body.classList.toggle('nx-anim',!!anim&&!reduce);
 body.replaceChildren.apply(body,nodes);
 }
-function fail(){
-if(state)return;
-var msg=token()?'Atualizações indisponíveis no momento.':'Entre na sua conta para ver as atualizações.';
+async function fail(){
+var authenticated=await token();
+state=null;first=true;
+var msg=authenticated?'Atualizações indisponíveis no momento.':'Entre na sua conta para ver as atualizações.';
 ['nxFeedBody','nxLogBody'].forEach(function(id){var b=$(id);if(b)b.replaceChildren(el('p','nx-mu',msg))});
 }
 function load(){
-if(loading||!ensure())return;
+if(document.hidden||loading||!ensure())return;
 loading=true;
 Promise.all([
 get('nexus_alertas_painel',{select:'consulta,cod,criado_em,diferencas,titulo,fonte,conferido_em',order:'criado_em.desc,consulta.desc',limit:'30'}),

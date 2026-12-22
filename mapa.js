@@ -6,27 +6,30 @@ if(!root||!window.supabase||!window.MO_CONFIG||!window.MO_BASE)return;
 const META=0.95,REF=0.79,NBAT=10,NDIAS=14;
 const BASE=window.MO_BASE,TOPIC=new Map(BASE.map(x=>[x.id,x]));
 const DISC=[...new Set(BASE.map(x=>x.disciplina))];
-function tok(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k));return(v&&(v.access_token||(v.currentSession&&v.currentSession.access_token)))||null}}}catch(e){}return null}
-function mk(){const t=tok();if(!t)throw new Error('sem sessão: entre no Painel Geral e abra de novo');
- return supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{headers:{Authorization:'Bearer '+t}}})}
+const cSession=window.MO_SESSION_CLIENT||(window.MO_SESSION_CLIENT=window.supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{detectSessionInUrl:false}}));
+function mk(){return cSession}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pc=v=>v===null||v===undefined?'—':Math.round(100*v)+'%';
 const tf=v=>v===null||v===undefined?'—':v>=60?Math.floor(v/60)+'min '+String(Math.round(v%60)).padStart(2,'0')+'s':Math.round(v)+'s';
 const ok_=r=>{if(r.error)throw r.error;return r.data};
 const ST={sq:'Sem questões',sc:'Sem contato',fm:'Em formação',rf:'Reforço',cs:'Consolidação',ok:'Meta atingida'};
 const band=v=>v===null?'sc':v<REF?'rf':v<META?'cs':'ok';
-async function attempts(c){
- const out=[];
- for(let from=0;;from+=1000){
-  const r=ok_(await c.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,secs').order('created_at',{ascending:false}).range(from,from+999));
-  out.push(...r);if(r.length<1000)break}
- return out}
-async function questions(c){
- const out=[];
- for(let from=0;;from+=1000){
-  const r=ok_(await c.from('mo_questions').select('id,subject,banco').range(from,from+999));
-  out.push(...r);if(r.length<1000)break}
- return out}
+async function allPages(makeQuery,key){
+ const out=[],seen=new Set();let expected=null;
+ for(;;){
+  const first=expected===null;
+  const result=await makeQuery(first?{count:'exact'}:{}).range(out.length,out.length+499);
+  if(result.error)throw Error(result.error.message||'Falha de leitura.');
+  const rows=result.data;
+  if(!Array.isArray(rows))throw Error('Resposta de paginação inválida.');
+  if(first){expected=result.count;if(!Number.isSafeInteger(expected)||expected<0)throw Error('Total indisponível. Recarregue os dados.');}
+  for(const row of rows){const k=key(row);if(seen.has(k))throw Error('Dados mudaram durante a leitura. Recarregue.');seen.add(k);out.push(row);}
+  if(out.length===expected)return out;
+  if(out.length>expected||rows.length===0)throw Error('Total divergente durante a leitura. Recarregue.');
+ }
+}
+async function attempts(c){return allPages(o=>c.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,secs',o).eq('retest',false).order('created_at',{ascending:false}).order('block_id',{ascending:false}).order('question_id'),r=>r.block_id+'|'+r.question_id)}
+async function questions(c){return allPages(o=>c.from('mo_questions').select('id,subject,banco',o).order('id'),r=>r.id)}
 function compute(qs,att,rec){
  const pri=new Set(qs.filter(q=>q.banco==='principal').map(q=>q.id));
  const qsub=new Map(qs.map(q=>[q.id,q.subject]));
@@ -40,14 +43,14 @@ function compute(qs,att,rec){
   if(a.secs>0)s.ts.push({ok:a.ok,t:a.secs});
   if(!a.ok){s.err++;if(a.diag)s.dg[a.diag]=(s.dg[a.diag]||0)+1;if(a.diag==='Falso conhecimento'&&a.tag)s.tg[a.tag]=(s.tg[a.tag]||0)+1}
   if(f){s.fn++;if(a.ok)s.fa++;
-   let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at});
+   let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at,id:a.block_id});
    b.n++;if(a.ok)b.a++;if(a.created_at>b.t)b.t=a.created_at}});
  rec.forEach(r=>{if(r.pendente){const id=qsub.get(r.question_id);if(id)get(id).rec++}});
  const acc=l=>{const n=l.reduce((q,b)=>q+b.n,0);return n?l.reduce((q,b)=>q+b.a,0)/n:null};
  const R=new Map();
  S.forEach((s,id)=>{
   s.last.forEach((a,qid)=>{if(pri.has(qid)&&a.ok&&a.p_k>=META)s.dom++});
-  const bl=[...s.bl.values()].sort((x,y)=>x.t<y.t?1:-1);
+  const bl=[...s.bl.values()].sort((x,y)=>y.t.localeCompare(x.t)||y.id.localeCompare(x.id));
   s.nb=bl.length;s.first=s.fn?s.fa/s.fn:null;s.real=bl.length>=NBAT?acc(bl.slice(0,NBAT)):null;
   s.st=s.att===0?(s.tot===0?'sq':'sc'):s.real===null?'fm':band(s.real);
   const n=s.ts.length;s.tm=n?s.ts.reduce((q,x)=>q+x.t,0)/n:null;s.fw=null;s.sr=null;
@@ -122,9 +125,9 @@ function paint(){
 async function load(){
  root.innerHTML='<p class="muted">Carregando mapa…</p>';
  try{
-  const c=mk();
-  const [qs,att,rec]=await Promise.all([questions(c),attempts(c),c.from('mo_recuperacao').select('question_id,pendente')]);
-  R=compute(qs,att,rec.error?[]:(rec.data||[]));D=days(att);
+  const c=mk();const session=await c.auth.getSession();if(session.error||!session.data.session)throw Error('Entre no painel para usar o Mapa de Erros.');
+  const [qs,att,rec]=await Promise.all([questions(c),attempts(c),allPages(o=>c.from('mo_recuperacao').select('question_id,pendente',o).order('question_id'),r=>r.question_id)]);
+  R=compute(qs,att,rec);D=days(att);
   paint();
  }catch(err){root.innerHTML='<p class="muted">Mapa indisponível: '+esc(err&&err.message||err)+'</p><p><a href="index.html">Voltar ao Painel Geral</a></p>'}}
 load();

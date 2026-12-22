@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const cfg=window.MO_CONFIG;if(!window.supabase||!cfg)return;
-const cl=supabase.createClient(cfg.url,cfg.publishableKey);
+const cl=window.MO_SESSION_CLIENT||(window.MO_SESSION_CLIENT=window.supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{detectSessionInUrl:false}}));
 const META=95,TZ='America/Sao_Paulo',BASE=window.MO_BASE||[];
 const ACAO={'Falso conhecimento':'Prioridade máxima: abra o artigo e escreva em 1 frase a diferença entre o trecho e a alternativa que você marcou.','Confusão entre dispositivos':'Monte uma tabela de 2 colunas com os dois artigos, só com o que muda.','Troca de termo (pegadinha)':'Grife no artigo o número, o prazo, a autoridade ou a palavra trocada.','Lacuna':'Releia o dispositivo e escreva a regra em 1 frase sem olhar.','Desatenção':'Sublinhe o comando (EXCETO, INCORRETA, NÃO) antes de ler as alternativas.'};
 const esc=s=>{const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML.replace(/'/g,'&#39;').replace(/"/g,'&quot;')};
@@ -10,12 +10,21 @@ const st={sub:'all',n:10,sel:null,q:''};
 let blocks=[],lastQ=new Map(),qs=[],has=new Set();
 const css=`.oqg-search{margin:10px 0}.oqg-search input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #3a3a42;background:#101013;color:#fff;font:inherit;font-size:15px}.oqg-res{display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid #3a3a42;background:#17171a;color:#e8e8ec;font:inherit;font-size:13px}.oqg-res b{color:#ffc400;margin-right:6px}.oqg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.oqg-chip{min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid #3a3a42;background:#17171a;color:#e8e8ec;font:inherit;font-size:13px}.oqg-chip.on{background:#ffc400;color:#111;border-color:#ffc400;font-weight:700}.oqg-big{margin:10px 0 4px;display:flex;align-items:baseline;gap:10px}.oqg-big b{font-size:44px;line-height:1}.oqg-big span{font-size:13px;color:#8f8f99}.oqg-prog{position:relative;height:12px;border-radius:6px;background:#2a2a30;margin:8px 0;overflow:visible}.oqg-prog i{display:block;height:100%;border-radius:6px}.oqg-prog u{position:absolute;top:-4px;width:2px;height:20px;background:#ffc400}.oqg-sub{margin:14px 0 4px;padding:12px;border:1px solid #3a3a42;border-radius:10px;background:#101013}.oqg-sub .t{font-size:14px}.oqg-sub .t b{color:#ffc400}.oqg-sub .v{display:flex;align-items:baseline;gap:10px;margin:6px 0}.oqg-sub .v b{font-size:30px;line-height:1}.oqg-svg{width:100%;height:auto;display:block;touch-action:manipulation}.oqg-svg rect[data-i]{cursor:pointer}.oqg-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#8f8f99;margin:6px 0}.oqg-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}.oqg-leg i.dash{height:0;border-top:2px dashed #ffc400;border-radius:0;width:14px}.oqg-det{margin-top:8px;padding:10px 12px;border-left:5px solid;border-radius:8px;background:#17171a;font-size:13px;line-height:1.5}.oqg-h3{margin:18px 0 6px;font-size:16px}.oqg-cz{padding:10px 12px;margin:6px 0;border-radius:8px;background:#17171a;font-size:13px;line-height:1.5}.oqg-cz b{font-size:14px}`;
 const sty=document.createElement('style');sty.textContent=css;document.head.appendChild(sty);
-async function page(table,cols,order){
- const out=[];
- for(let f=0;;f+=1000){
-  const r=await cl.from(table).select(cols).order(order,{ascending:true}).range(f,f+999);
-  if(r.error)throw r.error;out.push(...r.data);if(r.data.length<1000)break}
- return out}
+async function allPages(makeQuery,key){
+ const out=[],seen=new Set();let expected=null;
+ for(;;){
+  const first=expected===null;
+  const result=await makeQuery(first?{count:'exact'}:{}).range(out.length,out.length+499);
+  if(result.error)throw Error(result.error.message||'Falha de leitura.');
+  const rows=result.data;
+  if(!Array.isArray(rows))throw Error('Resposta de paginação inválida.');
+  if(first){expected=result.count;if(!Number.isSafeInteger(expected)||expected<0)throw Error('Total indisponível. Recarregue os dados.');}
+  for(const row of rows){const k=key(row);if(seen.has(k))throw Error('Dados mudaram durante a leitura. Recarregue.');seen.add(k);out.push(row);}
+  if(out.length===expected)return out;
+  if(out.length>expected||rows.length===0)throw Error('Total divergente durante a leitura. Recarregue.');
+ }
+}
+async function page(table,cols,order){return allPages(o=>{let q=cl.from(table).select(cols,o).order(order,{ascending:true});if(table==='mo_attempts')q=q.order('block_id').order('question_id').order('retest');return q},r=>table==='mo_attempts'?r.block_id+'|'+r.question_id+'|'+r.retest:r.id)}
 async function load(){
  const [at,qq]=await Promise.all([page('mo_attempts','subject,block_id,ok,created_at,question_id,p_k,diag,retest','created_at'),page('mo_questions','id,subject,banco','id')]);
  qs=qq.filter(q=>q.banco==='principal');
@@ -24,11 +33,11 @@ async function load(){
  at.forEach(a=>{
   if(a.retest){const rb=m.get(a.block_id);if(rb){const rs=rb.subs[a.subject]||(rb.subs[a.subject]={a:0,n:0});rs.n++;if(a.ok)rs.a++}return}
   has.add(a.subject);lastQ.set(a.question_id,a);
-  let b=m.get(a.block_id);if(!b)m.set(a.block_id,b={t:a.created_at,subs:{},dg:{},norm:false});if(a.created_at>b.t)b.t=a.created_at;
+  let b=m.get(a.block_id);if(!b)m.set(a.block_id,b={t:a.created_at,id:a.block_id,subs:{},dg:{},norm:false});if(a.created_at>b.t)b.t=a.created_at;
   if(!seen.has(a.question_id)){seen.add(a.question_id);if(qb.get(a.question_id)==='principal')b.norm=true}
   const s=b.subs[a.subject]||(b.subs[a.subject]={a:0,n:0});s.n++;if(a.ok)s.a++;
   if(!a.ok&&a.diag){const d=b.dg[a.subject]||(b.dg[a.subject]={});d[a.diag]=(d[a.diag]||0)+1}});
- blocks=[...m.values()].sort((x,y)=>x.t<y.t?-1:1)}
+ blocks=[...m.values()].sort((x,y)=>x.t.localeCompare(y.t)||x.id.localeCompare(y.id))}
 function series(sub,n){
  const rows=[];
  blocks.filter(b=>b.norm).forEach(b=>{let a=0,c=0;const dg={};
@@ -52,7 +61,7 @@ function dom(){
 const dtxt=dg=>Object.entries(dg).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(k)} ×${v}`).join(', ');
 function html(){
  const gen=series('all',st.n),full=series('all',0);
- let h=`<h2>Meta de 95%</h2><p class='compact muted'>Acerto = acertos ÷ questões respondidas. Uma bateria é um bloco normal com questões novas, com o contra-ataque dentro dela. Blocos obrigatórios de recuperação e reforço não entram.</p>`;
+ let h=`<h2>Meta de 95%</h2><p class='compact muted'>Acerto = acertos ÷ questões respondidas. O gráfico considera blocos com questões principais inéditas, incluindo contra-ataques. Métrica distinta da primeira resposta do Mapa.</p>`;
  const chip=(v,l)=>`<button type='button' class='oqg-chip${st.n===v?' on':''}' data-n='${v}'>${l}</button>`;
  h+=`<div class='oqg-chips'>${chip(10,'Últimas 10 baterias')}${chip(0,'Todas as baterias')}</div>`;
  if(!gen.length)return h+`<p class='compact muted'>Ainda não há baterias respondidas.</p>`;
@@ -70,7 +79,7 @@ function html(){
  if(st.sub!=='all'){
   const sr=series(st.sub,st.n);cr=sr;
   if(sr.length){const [a2,n2]=sum(sr),p2=100*a2/n2,[d,tot]=dom();
-   h+=`<div class='oqg-sub'><div class='t'><b>${esc(st.sub)}</b> ${esc(nameOf(st.sub))}</div><div class='v'><b style='color:${col(p2)}'>${Math.round(p2)}%</b><span class='compact muted'>${a2} acertos em ${n2} questões deste assunto (${sr.length} bateria${sr.length>1?'s':''})</span></div><div class='compact'>Domínio: <b>${d} de ${tot}</b> questões dominadas (última resposta certa com p ≥ 95%).</div><button type='button' class='oqg-chip' data-clear='1' style='margin-top:8px'>Ver só o geral</button></div>`}
+   h+=`<div class='oqg-sub'><div class='t'><b>${esc(st.sub)}</b> ${esc(nameOf(st.sub))}</div><div class='v'><b style='color:${col(p2)}'>${Math.round(p2)}%</b><span class='compact muted'>${a2} acertos em ${n2} questões deste assunto (${sr.length} bateria${sr.length>1?'s':''})</span></div><div class='compact'>Estimativa heurística: <b>${d} de ${tot}</b> questões com última resposta certa e estimativa p ≥ 95%; não comprova domínio.</div><button type='button' class='oqg-chip' data-clear='1' style='margin-top:8px'>Ver só o geral</button></div>`}
   else{const [d,tot]=dom();h+=`<div class='oqg-sub'><div class='t'><b>${esc(st.sub)}</b> ${esc(nameOf(st.sub))}</div><p class='compact muted'>Este assunto ainda não tem baterias respondidas. Domínio: ${d} de ${tot}.</p><button type='button' class='oqg-chip' data-clear='1'>Ver só o geral</button></div>`;cr=[]}
  }
  if(!cr.length)return h;

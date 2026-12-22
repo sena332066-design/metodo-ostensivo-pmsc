@@ -1,11 +1,10 @@
-/* Painel de Graduações. Lê mo_game_state, mo_game_medals e mo_game_events; recalcula o XP ao abrir. */
+/* Painel de Graduações. Somente leitura: lê mo_game_state, mo_game_medals e mo_game_events. */
 (function(){
 'use strict';
 const root=document.getElementById('gp');
 if(!root||!window.supabase||!window.MO_CONFIG)return;
-function tok(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const v=JSON.parse(localStorage.getItem(k));return(v&&(v.access_token||(v.currentSession&&v.currentSession.access_token)))||null}}}catch(e){}return null}
-function mk(){const t=tok();if(!t)throw new Error('sem sessão: entre no Painel Geral e abra de novo');
- return supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{headers:{Authorization:'Bearer '+t}}})}
+const sessionClient=window.MO_SESSION_CLIENT||(window.MO_SESSION_CLIENT=window.supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{detectSessionInUrl:false}}));
+function mk(){return sessionClient}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LIM=window.MO_GAME_LIM||[0,2000,5000,9000,15000,23000,33000,46000,62000,82000,106000,136000];
 const LAST=LIM.length-1;
@@ -60,10 +59,15 @@ function paint(){root.innerHTML=html(D.s,D.m,D.e);const b=root.querySelector('.g
 async function load(){
  defs();root.innerHTML='<p class="muted">Carregando painel…</p>';
  try{
-  const c=mk();
-  try{await c.rpc('mo_game_recalc')}catch(e){}
-  const [s,m,e]=await Promise.all([c.from('mo_game_state').select('*').maybeSingle(),c.from('mo_game_medals').select('medal,tier'),c.from('mo_game_events').select('*').order('started_at',{ascending:false}).limit(15)]);
+  const c=mk();const session=await c.auth.getSession();if(session.error||!session.data.session)throw Error('Entre no Painel Geral para consultar a gamificação.');
+  const day=d=>{const t=new Date(d);return Number.isFinite(+t)?new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/Sao_Paulo'}).format(t):null};
+  const read=()=>Promise.all([c.from('mo_game_state').select('*').maybeSingle(),c.from('mo_game_medals').select('medal,tier'),c.from('mo_game_events').select('*').order('started_at',{ascending:false}).limit(15)]);
+  let [s,m,e]=await read();
   if(s.error)throw s.error;if(m.error)throw m.error;if(e.error)throw e.error;
+  if(!s.data||day(s.data.updated_at)!==day(Date.now())){
+   const refreshed=await c.rpc('mo_game_recalc');if(refreshed.error)throw refreshed.error;
+   [s,m,e]=await read();if(s.error)throw s.error;if(m.error)throw m.error;if(e.error)throw e.error;
+  }
   D={s:s.data||{xp:0,streak:0,best_streak:0,steps_done:0},m:m.data||[],e:e.data||[]};
   paint();
  }catch(err){root.innerHTML='<p class="muted">Painel indisponível: '+esc(err&&err.message||err)+'</p><p><a href="index.html">Voltar ao Painel Geral</a></p>'}}

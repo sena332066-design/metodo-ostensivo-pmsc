@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const BASE=window.MO_BASE||[],TOPIC=new Map(BASE.map(x=>[x.id,x]));
-const client=supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey);
+const client=window.MO_SESSION_CLIENT||(window.MO_SESSION_CLIENT=window.supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{detectSessionInUrl:false}}));
 const $=s=>document.querySelector(s),root=$('#oq');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=s=>esc(s).replace(/\n/g,'<br>');
@@ -15,9 +15,15 @@ const P_OK=[0.93,0.05,0.20],P_CONF=[[0.05,0.25,0.70],[0,0.20,0.80],[0.60,0.35,0.
 const CONF=['chute','duvida','certeza'],COMO=['sabia','eliminei','reconheci','chutei'],PRIOR=[0.55,0.15,0.30],FORGET=0.02;
 const lik=(s,ok,c,h)=>(ok?P_OK[s]:1-P_OK[s])*P_CONF[s][c]*Math.max(P_COMO[s][h],1e-3);
 function bayes(post,ok,c,h,gap){
- const f=1-Math.pow(1-FORGET,Math.max(gap,0));let [k,fa,g]=post;g+=k*f;k*=1-f;
- let w=[k*lik(0,ok,c,h),fa*lik(1,ok,c,h),g*lik(2,ok,c,h)];const z=w.reduce((a,b)=>a+b,0)||1e-12;w=w.map(x=>x/z);
- return ok?[w[0]+w[2]*0.15,w[1],w[2]*0.85]:[w[0]+w[1]*0.70+w[2]*0.35,w[1]*0.30,w[2]*0.65]}
+ const sum=post.reduce((a,b)=>a+b,0);
+ if(post.length!==3||post.some(x=>!Number.isFinite(x)||x<0)||!Number.isFinite(sum)||sum<=0||!Number.isFinite(gap)||!Number.isInteger(c)||c<0||c>2||!Number.isInteger(h)||h<0||h>3)throw Error('Parâmetros bayesianos inválidos.');
+ const f=1-Math.pow(1-FORGET,Math.max(gap,0));let [k,fa,g]=post.map(x=>x/sum);g+=k*f;k*=1-f;
+ let w=[k*lik(0,ok,c,h),fa*lik(1,ok,c,h),g*lik(2,ok,c,h)];const z=w.reduce((a,b)=>a+b,0);
+ // Evidência impossível no modelo: não inventar posterior; manter a previsão normalizada.
+ if(!(z>0)||!Number.isFinite(z))return [k,fa,g];
+ w=w.map(x=>x/z);
+ return ok?[w[0]+w[2]*0.15,w[1],w[2]*0.85]:[w[0]+w[1]*0.70+w[2]*0.35,w[1]*0.30,w[2]*0.65];
+}
 // Posição ao marcar -> [confiança, método]. Uma pergunta só, sem combinações contraditórias.
 const POS=[[2,0],[1,2],[1,1],[0,3]];
 const PEG=['numero','autoridade','palavra','excecao'];
@@ -54,12 +60,21 @@ function login(msg=''){root.innerHTML=head('Acesso privado')+`<form id='lf' clas
  setBack(toPainel);
  $('#lf').onsubmit=async e=>{e.preventDefault();const r=await client.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});if(r.error)return login('Não foi possível entrar.');boot()}}
 // ---------- tentativas, bateria e próximo tipo ----------
-async function allAttempts(){
- const out=[];
- for(let from=0;;from+=1000){
-  const r=ok_(await client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,retest').order('created_at',{ascending:false}).range(from,from+999));
-  out.push(...r);if(r.length<1000)break}
- return out}
+async function allPages(makeQuery,key){
+ const out=[],seen=new Set();let expected=null;
+ for(;;){
+  const first=expected===null;
+  const result=await makeQuery(first?{count:'exact'}:{}).range(out.length,out.length+499);
+  if(result.error)throw Error(result.error.message||'Falha de leitura.');
+  const rows=result.data;
+  if(!Array.isArray(rows))throw Error('Resposta de paginação inválida.');
+  if(first){expected=result.count;if(!Number.isSafeInteger(expected)||expected<0)throw Error('Total indisponível. Recarregue os dados.');}
+  for(const row of rows){const k=key(row);if(seen.has(k))throw Error('Dados mudaram durante a leitura. Recarregue.');seen.add(k);out.push(row);}
+  if(out.length===expected)return out;
+  if(out.length>expected||rows.length===0)throw Error('Total divergente durante a leitura. Recarregue.');
+ }
+}
+async function allAttempts(){return allPages(o=>client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,retest',o).order('created_at',{ascending:false}).order('block_id',{ascending:false}).order('question_id',{ascending:false}).order('retest',{ascending:false}),r=>r.block_id+'|'+r.question_id+'|'+r.retest)}
 function combos(subject){
  const m=new Map();
  D.qs.filter(q=>q.banco==='principal'&&q.subject===subject).forEach(q=>{const b=batOf(q.n);m.set(b+'|'+q.tipo,{b,t:q.tipo})});
@@ -84,10 +99,10 @@ async function home(){
  root.innerHTML=head('Carregando…');setBack(toPainel);
  try{
   const [qs,rec,ref,st,nec,att]=await Promise.all([
-   client.from('mo_questions').select('id,subject,tipo,n,banco,tag').order('subject').order('tipo').order('n'),
-   client.from('mo_recuperacao').select('*'),client.from('mo_reforco_pendente').select('*'),
-   client.from('mo_state').select('records').maybeSingle(),client.from('mo_reforco_necessidade').select('*'),allAttempts()]);
-  D={qs:ok_(qs),rec:ok_(rec),ref:ok_(ref),records:(ok_(st)||{}).records||[],nec:ok_(nec),att}
+   allPages(o=>client.from('mo_questions').select('id,subject,tipo,n,banco,tag',o).order('subject').order('tipo').order('n').order('id'),r=>r.id),
+   allPages(o=>client.from('mo_recuperacao').select('*',o).order('question_id'),r=>r.question_id),allPages(o=>client.from('mo_reforco_pendente').select('*',o).order('question_id'),r=>r.question_id),
+   client.from('mo_state').select('records').maybeSingle(),allPages(o=>client.from('mo_reforco_necessidade').select('*',o).order('subject').order('tag'),r=>JSON.stringify([r.subject,r.tag])),allAttempts()]);
+  D={qs,rec,ref,records:(ok_(st)||{}).records||[],nec,att}
  }catch(e){root.innerHTML=head('')+`<div class='notice'>${esc(e.message)}</div>`;setBack(toPainel);return}
  const recP=D.rec.filter(r=>r.pendente),refP=D.nec.reduce((s,x)=>s+x.necessidades,0),refQ=D.ref.length;
  D.recP=recP;D.refP=refP;D.st=stats();
@@ -128,9 +143,9 @@ function stats(){
   const isP=pri.has(a.question_id),f=isP&&!seen.has(a.question_id),recent=new Date(a.created_at).getTime()>=cut;
   seen.add(a.question_id);last.set(a.question_id,a);
   let s=S.get(a.subject);if(!s)S.set(a.subject,s={fa:0,fn:0,ra:0,rn:0,bl:new Map()});
-  if(f){s.fn++;if(a.ok)s.fa++;let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at});b.n++;if(a.ok)b.a++;if(a.created_at>b.t)b.t=a.created_at}
+  if(f){s.fn++;if(a.ok)s.fa++;let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at,id:a.block_id});b.n++;if(a.ok)b.a++;if(a.created_at>b.t)b.t=a.created_at}
   else if(isP){s.rn++;if(a.ok)s.ra++}
-  let g=BL.get(a.block_id);if(!g)BL.set(a.block_id,g={a:0,n:0,t:a.created_at});g.n++;if(a.ok)g.a++;if(a.created_at>g.t)g.t=a.created_at;
+  let g=BL.get(a.block_id);if(!g)BL.set(a.block_id,g={a:0,n:0,t:a.created_at,id:a.block_id});g.n++;if(a.ok)g.a++;if(a.created_at>g.t)g.t=a.created_at;
   if(!a.ok){errQ.set(a.question_id,(errQ.get(a.question_id)||0)+1);if(a.tag)tg[a.tag]=(tg[a.tag]||0)+1;if(a.diag==='Falso conhecimento'&&a.tag)fk[a.tag]=(fk[a.tag]||0)+1;if(recent&&a.diag){dg[a.diag]=(dg[a.diag]||0)+1;e30++}}
   else if(recent&&a.diag==='Acerto frágil')fr30++});
  const dom={},tot={};
@@ -138,7 +153,7 @@ function stats(){
  last.forEach(a=>{if(pri.has(a.question_id)&&a.ok&&a.p_k>=META)dom[a.subject]=(dom[a.subject]||0)+1});
  const acc=l=>{const n=l.reduce((q,b)=>q+b.n,0);return n?l.reduce((q,b)=>q+b.a,0)/n:null};
  const rows=[...S].map(([id,s])=>{
-  const bl=[...s.bl.values()].sort((x,y)=>x.t<y.t?1:-1),l3=bl.slice(0,3),p3=bl.slice(3,6);
+  const bl=[...s.bl.values()].sort((x,y)=>y.t.localeCompare(x.t)||x.id.localeCompare(y.id)),l3=bl.slice(0,3),p3=bl.slice(3,6);
   const tr=(l3.length===3&&p3.length===3)?acc(l3)-acc(p3):null;
   return{id,first:s.fn?s.fa/s.fn:null,nb:bl.length,real:bl.length>=NBAT?acc(bl.slice(0,NBAT)):null,rec:s.rn?s.ra/s.rn:null,tr,dom:dom[id]||0,tot:tot[id]||0}});
  rows.sort((x,y)=>((x.real===null)-(y.real===null))||((x.real??0)-(y.real??0))||x.id.localeCompare(y.id));
@@ -153,7 +168,7 @@ function alerts(st){
  if(st.e30>=8&&(st.dg['Desatenção']||0)/st.e30>0.25)A.push(['y',`Desatenção em ${pc(st.dg['Desatenção']/st.e30)} dos erros recentes. Sublinhe o comando antes de ler as alternativas.`]);
  return A.map(([c,t])=>`<div class='oq-alert${c==='y'?' warn':''}'>${t}</div>`).join('')}
 function lineChart(st){
- const pts=[...st.BL.values()].sort((x,y)=>x.t<y.t?-1:1).slice(-20);
+ const pts=[...st.BL.values()].sort((x,y)=>x.t.localeCompare(y.t)||x.id.localeCompare(y.id)).slice(-20);
  if(pts.length<2)return `<p class='compact muted'>O gráfico aparece a partir de 2 blocos.</p>`;
  const X=i=>30+i*(280/(pts.length-1)),Y=p=>10+(1-p)*90;
  const poly=pts.map((b,i)=>X(i).toFixed(1)+','+Y(b.a/b.n).toFixed(1)).join(' ');
@@ -164,13 +179,13 @@ function insights(st){
  const pct=v=>v===null?'—':(100*v).toFixed(0)+'%',cls=v=>v===null?'':v>=META?'green':'red';
  const tr=t=>t===null?'—':t>=0.03?`<span class='green'>▲</span>`:t<=-0.03?`<span class='red'>▼</span>`:'▬';
  let h=`<section class='card'><h2>Acerto por bloco</h2><p class='compact muted'>Últimos 20 blocos. A linha tracejada é a meta de ${100*META}%.</p>${lineChart(st)}</section><section class='card'><h2>Erros por diagnóstico</h2><p class='compact muted'>Últimos 30 dias.</p>${bars(st.dg)}</section>`;
- h+=`<section class='card'><h2>Meta de ${100*META}% por assunto</h2><p class='compact muted'>1ª resposta: só a primeira vez que você responde cada questão do banco principal. Real: últimas ${NBAT} baterias, só aparece com ${NBAT} baterias. Recuperação: acerto ao refazer erros. Dominadas: última resposta correta com p ≥ ${100*META}%.</p>`;
- h+=st.rows.length?st.rows.map(x=>`<div class='discipline'><div class='row'><span class='id'>${x.id}</span><span class='compact muted'>${Math.min(x.nb,NBAT)}/${NBAT} baterias</span></div><div class='strong'>${esc(TOPIC.get(x.id)?.assunto||'')}</div><div class='oq-stats'><span>1ª resposta<b class='num ${cls(x.first)}'>${pct(x.first)}</b></span><span>Real<b class='num ${cls(x.real)}'>${pct(x.real)}</b></span><span>Recuperação<b class='num'>${pct(x.rec)}</b></span><span>Tendência<b class='num'>${tr(x.tr)}</b></span><span>Dominadas<b class='num'>${x.dom}/${x.tot}</b></span></div></div>`).join(''):`<p class='muted section'>Sem dados ainda.</p>`;
+ h+=`<section class='card'><h2>Meta de ${100*META}% por assunto</h2><p class='compact muted'>1ª resposta: só a primeira vez que você responde cada questão do banco principal. Real: últimas ${NBAT} baterias, só aparece com ${NBAT} baterias. Repetições principais: acerto ao refazer questões. Estimadas: última resposta correta com probabilidade heurística ≥ ${100*META}%.</p>`;
+ h+=st.rows.length?st.rows.map(x=>`<div class='discipline'><div class='row'><span class='id'>${x.id}</span><span class='compact muted'>${Math.min(x.nb,NBAT)}/${NBAT} baterias</span></div><div class='strong'>${esc(TOPIC.get(x.id)?.assunto||'')}</div><div class='oq-stats'><span>1ª resposta<b class='num ${cls(x.first)}'>${pct(x.first)}</b></span><span>Real<b class='num ${cls(x.real)}'>${pct(x.real)}</b></span><span>Repetições<b class='num'>${pct(x.rec)}</b></span><span>Tendência<b class='num'>${tr(x.tr)}</b></span><span>Estimadas<b class='num'>${x.dom}/${x.tot}</b></span></div></div>`).join(''):`<p class='muted section'>Sem dados ainda.</p>`;
  return h+'</section>'}
 // ---------- montagem do bloco ----------
-async function fetchQs(ids){const qs=ok_(await client.from('mo_questions').select('*').in('id',[...new Set(ids)]));const m=new Map(qs.map(q=>[q.id,q]));return ids.map(i=>m.get(i)).filter(Boolean)}
+async function fetchQs(ids){const qs=ok_(await client.from('mo_questions').select('*').in('id',[...new Set(ids)]));const m=new Map(qs.map(q=>[q.id,q]));if(ids.some(i=>!m.has(i)))throw Error('Bloco incompleto. Nenhum lançamento efetuado.');return ids.map(i=>m.get(i))}
 async function priors(ids){
- const rows=ok_(await client.from('mo_attempts').select('question_id,p_k,p_f,p_g,created_at').eq('retest',false).in('question_id',ids).order('created_at',{ascending:false}));
+ const rows=await allPages(o=>client.from('mo_attempts').select('question_id,block_id,p_k,p_f,p_g,created_at',o).eq('retest',false).in('question_id',[...new Set(ids)]).order('created_at',{ascending:false}).order('block_id',{ascending:false}).order('question_id'),r=>r.block_id+'|'+r.question_id);
  const m=new Map();rows.forEach(r=>{if(!m.has(r.question_id))m.set(r.question_id,{p:[r.p_k,r.p_f,r.p_g],at:r.created_at})});return m}
 async function startNormal(subject,bat,tipo){
  const cand=D.qs.filter(q=>q.banco==='principal'&&q.subject===subject&&q.tipo===tipo&&batOf(q.n)===bat);
@@ -182,12 +197,18 @@ async function startNormal(subject,bat,tipo){
 function startMandatory(which){
  const rows=which==='rec'?D.rec.filter(r=>r.pendente).map(r=>r.question_id):D.ref.map(r=>r.question_id);
  begin(rows.slice(0,LIMIT),'obrigatorio-'+which)}
-async function begin(ids,kind){
+let loadingBlock=false;
+async function begin(ids,kind){if(loadingBlock)return;loadingBlock=true;try{
+ if(new Set(ids).size!==ids.length)throw Error('Questões principais duplicadas.');
  const [qs,pri]=await Promise.all([fetchQs(ids),priors(ids)]);
- B={id:uuid(),kind,qs,pri,started:Date.now(),rtStart:null};R=[];save();next()}
-async function resume(d){
+ B={id:uuid(),kind,qs,pri,started:Date.now(),rtStart:null};R=[];save();next();
+ }catch(e){alert(e.message||'Falha ao carregar bloco.')}finally{loadingBlock=false}}
+async function resume(d){if(loadingBlock)return;loadingBlock=true;try{
+ const split=d.rtStart==null?d.qids.length:d.rtStart, first=d.qids.slice(0,split), rt=d.qids.slice(split);
+ if(new Set(first).size!==first.length||new Set(rt).size!==rt.length||rt.some(id=>!first.includes(id)))throw Error('Rascunho inconsistente.');
  const [qs,pri]=await Promise.all([fetchQs(d.qids),priors(d.qids)]);
- B={id:d.blockId,kind:d.kind,qs,pri,started:d.started,rtStart:d.rtStart==null?null:d.rtStart};R=d.results;next()}
+ B={id:d.blockId,kind:d.kind,qs,pri,started:d.started,rtStart:d.rtStart==null?null:d.rtStart};R=d.results;next();
+ }catch(e){alert(e.message||'Falha ao retomar bloco. Rascunho preservado.')}finally{loadingBlock=false}}
 function save(){localStorage.setItem(draftKey(),JSON.stringify({blockId:B.id,kind:B.kind,qids:B.qs.map(q=>q.id),results:R,started:B.started,rtStart:B.rtStart}))}
 // ---------- fluxo da questão ----------
 const cmdOf=s=>/INCORRET|EXCETO|\bN[ÃA]O\b/.test(s)?'inc':'cor';
@@ -304,7 +325,7 @@ async function homologar(){
   const n=ok_(await client.rpc('mo_homologar_bloco',{p_block:B.id,p_attempts:payload,p_date:today()}));
   localStorage.removeItem(draftKey());
   let ciclo='';try{ciclo=await cicloMsg(B.id)}catch(e){}
-  m.className='oq-msg oq-ok';m.textContent=`Bloco homologado: ${R.length} questões somadas ao desempenho, em ${n} assunto${n===1?'':'s'}, com +1 revisão em cada um.`+ciclo;
+  m.dataset.blockId=B.id;m.className='oq-msg oq-ok';m.textContent=`Bloco homologado: ${R.length} questões somadas ao desempenho, em ${n} assunto${n===1?'':'s'}, com +1 revisão em cada um.`+ciclo;
   b.textContent='Voltar';b.disabled=false;b.onclick=()=>home()
  }catch(e){b.disabled=false;m.className='oq-msg';m.textContent='Não foi possível homologar: '+e.message+(/duplicate|unique/i.test(e.message)?' (este bloco já foi homologado).':'. O bloco continua salvo; tente novamente.')}}
 boot().catch(e=>{root.innerHTML=head('')+`<div class='notice'>${esc(e.message)}</div>`;setBack(toPainel)});
