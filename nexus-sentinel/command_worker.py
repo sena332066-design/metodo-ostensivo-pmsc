@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request,urlopen
 from urllib.parse import urlencode
 from urllib.error import HTTPError,URLError
-import probe,institutional,federal
+import probe,institutional,federal,legislativo
 spec=importlib.util.spec_from_file_location("v1",Path(__file__).with_name("collect-v1.py"))
 v1=importlib.util.module_from_spec(spec);spec.loader.exec_module(v1)
 REG={s["cod"]:s for s in v1.SPECS if s["mode"]=="daily"}
@@ -76,6 +76,8 @@ def execute(job):
         print("COMMAND_FINISH "+json.dumps(final,ensure_ascii=False),flush=True)
     return final["estado"]=="complete" and all(results)
 def main():
+    # Radar independente: também executa com fila normativa vazia.
+    legislativo.run(request,token)
     j=rpc({"action":"claim"})
     if j.get("estado") in ("idle","busy"):print("COMMAND_"+j["estado"].upper(),flush=True);return
     if j.get("estado")!="running":raise ValueError("Claim inválido")
