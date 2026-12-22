@@ -1,0 +1,17 @@
+name: Nexus policial visual - auditoria
+on:
+  push:
+    branches: ['experimento/nexus-policial-visual-v1']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check nexus.js && node --check nav-embed.js && node --check nexus-menu.js && node nexus-sentinel-ui.test.cjs
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.55.0
+      - run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node nexus-sentinel-playwright.cjs
