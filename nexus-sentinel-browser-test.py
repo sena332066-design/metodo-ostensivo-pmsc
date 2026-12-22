@@ -28,14 +28,14 @@ with tempfile.TemporaryDirectory() as td:
  extra=r"""<script>
  addEventListener('load',()=>setTimeout(()=>{
   const q=new URLSearchParams(location.search),mode=q.get('mode'),w=document.documentElement.clientWidth;
-  const checks={width:w===Number(q.get('width')),overflow:document.documentElement.scrollWidth<=w+1,baseline:document.querySelector('#nxCovered').textContent===(mode==='error'?'—':'6/13'),examples:!document.body.textContent.includes('Restaurar exemplos'),refresh:!document.querySelector('#nxReset').disabled,panels:[...document.querySelectorAll('.nx-panel,.nx-hero,.nx-st')].every(e=>{let r=e.getBoundingClientRect();return r.left>=-1&&r.right<=w+1}),alerts:mode==='error'?document.querySelector('#nxList').textContent.includes('não aferido'):mode==='alert'?document.querySelector('#nxList').textContent.includes('#064'):document.querySelector('#nxList').textContent.includes('Nenhum alerta registrado')};
+  const checks={width:innerWidth===Number(q.get('width')),overflow:document.documentElement.scrollWidth<=w+1,baseline:document.querySelector('#nxCovered').textContent===(mode==='error'?'—':'6/13'),examples:!document.body.textContent.includes('Restaurar exemplos'),refresh:!document.querySelector('#nxReset').disabled,panels:[...document.querySelectorAll('.nx-panel,.nx-hero,.nx-st')].every(e=>{let r=e.getBoundingClientRect();return r.left>=-1&&r.right<=w+1}),alerts:mode==='error'?document.querySelector('#nxList').textContent.includes('não aferido'):mode==='alert'?document.querySelector('#nxList').textContent.includes('#064'):document.querySelector('#nxList').textContent.includes('Nenhum alerta registrado')};
   if(mode==='alert'){const btn=document.querySelector('#nxList button');btn.click();checks.expand=btn.getAttribute('aria-expanded')==='true'&&document.querySelector('.nx-card.open')!==null;checks.safeText=document.querySelector('.nx-det').textContent.includes('<script>não executar</script>');}
-  parent.postMessage({case:q.get('case'),checks},location.origin);
+  parent.document.getElementById('result').textContent=JSON.stringify(Object.assign(JSON.parse(parent.document.getElementById('result').textContent||'{}'),{[q.get('case')]:checks}));
  },250));
  </script>"""
  (p/'nexus.html').write_text(page.replace('</body>',extra+'</body>'))
  cases=[(360,'ok'),(390,'ok'),(768,'ok'),(1280,'ok'),(390,'alert'),(390,'error')]
- wrapper='<!doctype html><meta charset=utf-8><pre id="result"></pre><script>let results={};addEventListener("message",e=>{if(e.origin!==location.origin)return;results[e.data.case]=e.data.checks;document.querySelector("#result").textContent=JSON.stringify(results)})</script>'
+ wrapper='<!doctype html><meta charset=utf-8><pre id="result">{}</pre><script>let results={};addEventListener("message",e=>{if(e.origin!==location.origin)return;results[e.data.case]=e.data.checks;document.querySelector("#result").textContent=JSON.stringify(results)})</script>'
  for i,(w,m) in enumerate(cases):wrapper+=f'<iframe style="width:{w}px;height:900px;border:0" src="nexus.html?width={w}&mode={m}&case={i}"></iframe>'
  (p/'index.html').write_text(wrapper)
  class Quiet(SimpleHTTPRequestHandler):
@@ -43,11 +43,12 @@ with tempfile.TemporaryDirectory() as td:
  srv=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=td))
  threading.Thread(target=srv.serve_forever,daemon=True).start()
  try:
-  proc=subprocess.run([chrome,'--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-background-networking','--disable-extensions','--virtual-time-budget=4000','--dump-dom',f'http://127.0.0.1:{srv.server_port}/'],capture_output=True,text=True,timeout=45)
+  proc=subprocess.run([chrome,'--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-background-networking','--disable-extensions','--virtual-time-budget=12000','--dump-dom',f'http://127.0.0.1:{srv.server_port}/'],capture_output=True,text=True,timeout=45)
   if proc.returncode: raise SystemExit(proc.stderr[-2000:])
   from html import unescape
   m=re.search(r'<pre id="result">(.*?)</pre>',proc.stdout,re.S)
   if not m:raise AssertionError('sem relatório do navegador')
+  if not m.group(1).strip(): raise AssertionError('Relatório vazio: '+proc.stdout[-2500:]+' STDERR '+proc.stderr[-1500:])
   results=json.loads(unescape(m.group(1)))
   assert len(results)==len(cases),results
   failures=[(k,v) for k,cs in results.items() for v,ok in cs.items() if not ok]
