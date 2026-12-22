@@ -1,3 +1,4 @@
+@import url('mo-azul-v16.css?v=20261222-cores-r2');
 /* Nexus calmo: menos movimento continuo e recolher/expandir claro. Carrega por ultimo. */
 .nx-bg::before{animation:none!important;transform:none!important;opacity:.5}
 .nx-bg::after{display:none!important}

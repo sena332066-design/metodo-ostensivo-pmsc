@@ -1,3 +1,4 @@
+@import url('mo-azul-v16.css?v=20261222-cores-r2');
 /* Menos movimento continuo nas abas do app. So visual. */
 .holo-preview #app>aside::after{animation:none!important;opacity:.35}
 .holo-preview #nav button[aria-current=page]::after{animation:none!important;background-size:100% 100%}
@@ -11,7 +12,7 @@
 .bx-live tbody tr.bx-seen{animation-duration:.25s!important}
 @media(max-width:900px){.holo-preview #nav button{flex:0 0 calc((100% - 25px)/6)!important;font-size:9px!important}}
 /* Grade unica e estatica, independente da aba selecionada. */
-body.holo-preview{background-color:#060f16!important;background-image:linear-gradient(#35dfd30b 1px,transparent 1px),linear-gradient(90deg,#35dfd30b 1px,transparent 1px),radial-gradient(ellipse at 75% 15%,#0d454c40,transparent 60%)!important;background-size:48px 48px,48px 48px,100% 100%!important;background-attachment:fixed!important}
+body.holo-preview{background-color:#072B35!important;background-image:linear-gradient(#F3F5F70b 1px,transparent 1px),linear-gradient(90deg,#F3F5F70b 1px,transparent 1px),radial-gradient(ellipse at 75% 15%,#0F8B8D40,transparent 60%)!important;background-size:48px 48px,48px 48px,100% 100%!important;background-attachment:fixed!important}
 body.holo-preview::before,body.holo-preview::after{content:none!important;display:none!important}
 .holo-preview #app{position:relative;z-index:1;min-width:0}
 .holo-preview #app>main{width:100%;max-width:1280px;margin-inline:auto!important;min-width:0}
