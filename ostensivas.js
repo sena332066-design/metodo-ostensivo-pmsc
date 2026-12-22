@@ -57,7 +57,7 @@ function login(msg=''){root.innerHTML=head('Acesso privado')+`<form id='lf' clas
 async function allAttempts(){
  const out=[];
  for(let from=0;;from+=1000){
-  const r=ok_(await client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k').order('created_at',{ascending:false}).range(from,from+999));
+  const r=ok_(await client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,retest').order('created_at',{ascending:false}).range(from,from+999));
   out.push(...r);if(r.length<1000)break}
  return out}
 function combos(subject){
@@ -69,7 +69,7 @@ function nextCombo(subject){
  const qm=new Map(D.qs.map(q=>[q.id,q]));
  const first=new Map();
  D.att.forEach(a=>first.set(a.question_id,a.block_id));
- const mine=D.att.filter(a=>{const q=qm.get(a.question_id);return a.subject===subject&&q&&q.banco==='principal'});
+ const mine=D.att.filter(a=>{const q=qm.get(a.question_id);return !a.retest&&a.subject===subject&&q&&q.banco==='principal'});
  if(!mine.length)return cs[0];
  const lastBlock=mine[0].block_id,inBlock=mine.filter(a=>a.block_id===lastBlock);
  let pool=inBlock.filter(a=>first.get(a.question_id)===lastBlock);
@@ -120,6 +120,11 @@ function stats(){
  const seen=new Set(),last=new Map(),S=new Map(),BL=new Map(),errQ=new Map(),dg={},tg={},fk={};
  const cut=Date.now()-30*864e5;let e30=0,fr30=0;
  [...D.att].reverse().forEach(a=>{
+  if(a.retest){// contra-ataque: entra só no percentual da bateria
+   const s0=S.get(a.subject),b0=s0&&s0.bl.get(a.block_id),g0=BL.get(a.block_id);
+   if(b0){b0.n++;if(a.ok)b0.a++}
+   if(g0){g0.n++;if(a.ok)g0.a++}
+   return}
   const isP=pri.has(a.question_id),f=isP&&!seen.has(a.question_id),recent=new Date(a.created_at).getTime()>=cut;
   seen.add(a.question_id);last.set(a.question_id,a);
   let s=S.get(a.subject);if(!s)S.set(a.subject,s={fa:0,fn:0,ra:0,rn:0,bl:new Map()});
@@ -163,13 +168,13 @@ function insights(st){
  h+=st.rows.length?st.rows.map(x=>`<div class='discipline'><div class='row'><span class='id'>${x.id}</span><span class='compact muted'>${Math.min(x.nb,NBAT)}/${NBAT} baterias</span></div><div class='strong'>${esc(TOPIC.get(x.id)?.assunto||'')}</div><div class='oq-stats'><span>1ª resposta<b class='num ${cls(x.first)}'>${pct(x.first)}</b></span><span>Real<b class='num ${cls(x.real)}'>${pct(x.real)}</b></span><span>Recuperação<b class='num'>${pct(x.rec)}</b></span><span>Tendência<b class='num'>${tr(x.tr)}</b></span><span>Dominadas<b class='num'>${x.dom}/${x.tot}</b></span></div></div>`).join(''):`<p class='muted section'>Sem dados ainda.</p>`;
  return h+'</section>'}
 // ---------- montagem do bloco ----------
-async function fetchQs(ids){const qs=ok_(await client.from('mo_questions').select('*').in('id',ids));const m=new Map(qs.map(q=>[q.id,q]));return ids.map(i=>m.get(i)).filter(Boolean)}
+async function fetchQs(ids){const qs=ok_(await client.from('mo_questions').select('*').in('id',[...new Set(ids)]));const m=new Map(qs.map(q=>[q.id,q]));return ids.map(i=>m.get(i)).filter(Boolean)}
 async function priors(ids){
- const rows=ok_(await client.from('mo_attempts').select('question_id,p_k,p_f,p_g,created_at').in('question_id',ids).order('created_at',{ascending:false}));
+ const rows=ok_(await client.from('mo_attempts').select('question_id,p_k,p_f,p_g,created_at').eq('retest',false).in('question_id',ids).order('created_at',{ascending:false}));
  const m=new Map();rows.forEach(r=>{if(!m.has(r.question_id))m.set(r.question_id,{p:[r.p_k,r.p_f,r.p_g],at:r.created_at})});return m}
 async function startNormal(subject,bat,tipo){
  const cand=D.qs.filter(q=>q.banco==='principal'&&q.subject===subject&&q.tipo===tipo&&batOf(q.n)===bat);
- const last=new Map();D.att.filter(a=>a.subject===subject).forEach(a=>{if(!last.has(a.question_id))last.set(a.question_id,a.created_at)});
+ const last=new Map();D.att.filter(a=>a.subject===subject&&!a.retest).forEach(a=>{if(!last.has(a.question_id))last.set(a.question_id,a.created_at)});
  cand.sort((a,b)=>{const la=last.get(a.id),lb=last.get(b.id);if(!la&&!lb)return a.n-b.n;if(!la)return-1;if(!lb)return 1;return la<lb?-1:1});
  const ids=cand.slice(0,BLOCK).map(q=>q.id);
  if(!ids.length)return alert('Sem questões disponíveis.');
@@ -179,17 +184,19 @@ function startMandatory(which){
  begin(rows.slice(0,LIMIT),'obrigatorio-'+which)}
 async function begin(ids,kind){
  const [qs,pri]=await Promise.all([fetchQs(ids),priors(ids)]);
- B={id:uuid(),kind,qs,pri,started:Date.now()};R=[];save();next()}
+ B={id:uuid(),kind,qs,pri,started:Date.now(),rtStart:null};R=[];save();next()}
 async function resume(d){
  const [qs,pri]=await Promise.all([fetchQs(d.qids),priors(d.qids)]);
- B={id:d.blockId,kind:d.kind,qs,pri,started:d.started};R=d.results;next()}
-function save(){localStorage.setItem(draftKey(),JSON.stringify({blockId:B.id,kind:B.kind,qids:B.qs.map(q=>q.id),results:R,started:B.started}))}
+ B={id:d.blockId,kind:d.kind,qs,pri,started:d.started,rtStart:d.rtStart==null?null:d.rtStart};R=d.results;next()}
+function save(){localStorage.setItem(draftKey(),JSON.stringify({blockId:B.id,kind:B.kind,qids:B.qs.map(q=>q.id),results:R,started:B.started,rtStart:B.rtStart}))}
 // ---------- fluxo da questão ----------
 const cmdOf=s=>/INCORRET|EXCETO|\bN[ÃA]O\b/.test(s)?'inc':'cor';
 function next(){
- const i=R.length;if(i>=B.qs.length)return counter();
- const q=B.qs[i];C={m:null,r:[],t0:Date.now(),done:false};
- let h=head(`Bloco · questão ${i+1} de ${B.qs.length}`)+`<section class='card'><div class='eyebrow'>${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
+ const i=R.length;if(i>=B.qs.length)return finish();
+ const q=B.qs[i];
+ if(B.rtStart!=null&&i>=B.rtStart)return nextRetest(i,q);
+ C={m:null,r:[],t0:Date.now(),done:false};
+ let h=head(`Bloco · questão ${i+1} de ${B.rtStart!=null?B.rtStart:B.qs.length}`)+`<section class='card'><div class='eyebrow'>${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
  q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div><button class='oq-cut subtle' data-r='${j}'>✂ riscar</button></div>`});
  h+=`<div id='pre'><fieldset class='oq-fs'><legend>1. Qual era a sua posição ao marcar?</legend>${opt('pos',0,'Sei o dispositivo (lembro o artigo ou a regra)')}${opt('pos',1,'Lembro a ideia, mas não o detalhe')}${opt('pos',2,'Fui eliminando até sobrar uma')}${opt('pos',3,'Não sei, apostei')}</fieldset><fieldset class='oq-fs'><legend>2. O que o comando pede?</legend>${opt('cmd','cor','Marcar a CORRETA')}${opt('cmd','inc','Marcar a INCORRETA, EXCETO ou NÃO')}</fieldset><button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div></div><div id='post'></div></section>`;
  root.innerHTML=h;setBack(home);
@@ -210,7 +217,7 @@ function resp(){
  let h=`<div class='oq-com'><b>Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><div class='oq-an'>`;
  if(C.ok)h+=`<b>Análise do acerto</b><fieldset class='oq-fs'><legend>Você saberia dizer por que cada alternativa errada está errada?</legend>${opt('ac','todas','Sim, todas')}${opt('ac','algumas','Só algumas')}${opt('ac','nao','Não, acertei por eliminação ou associação')}</fieldset>`;
  else{h+=`<b>Análise do erro</b><fieldset class='oq-fs'><legend>A. Compare a alternativa ${L[C.m]} (a que você marcou) com a correta. A diferença está em:</legend>${opt('causa','numero','Número ou prazo')}${opt('causa','autoridade','Quem decide (autoridade ou órgão)')}${opt('causa','palavra','Uma palavra trocada (apenas, todos, privativamente...)')}${opt('causa','excecao','Uma exceção ou condição que eu ignorei')}${opt('causa','regra','Eu não sabia essa regra')}${opt('causa','comando','Li errado o comando')}</fieldset><fieldset class='oq-fs'><legend>B. Por que a alternativa ${L[C.m]} pareceu certa?</legend>${opt('why','redacao','Lembrava a redação da lei, mas com uma palavra trocada')}${opt('why','mistura','Misturei com outro artigo ou outra lei')}${opt('why','logica','Achei lógica pelo senso comum')}${opt('why','nada','Não havia nada melhor')}</fieldset>`}
- h+=`<div class='oq-msg' id='msg2'></div><button class='primary' id='adv' style='margin-top:12px'>${R.length+1<B.qs.length?'Avançar':'Concluir bloco'}</button></div>`;
+ h+=`<div class='oq-msg' id='msg2'></div><button class='primary' id='adv' style='margin-top:12px'>${R.length+1<(B.rtStart!=null?B.rtStart:B.qs.length)?'Avançar':(B.kind==='normal'&&!(C.ok&&R.every(r=>r.ok))?'Avançar':'Concluir bloco')}</button></div>`;
  $('#post').innerHTML=h;$('#adv').onclick=advance;$('#post').scrollIntoView({behavior:'smooth'})}
 function advance(){
  const q=B.qs[R.length],m=$('#msg2');
@@ -222,29 +229,82 @@ function advance(){
  const diag=diagnose(C.ok,C.pos,C.cmdOk,C.hit,C.cause,C.why),post=bayes(prior,C.ok,C.conf,como,gap);
  R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:C.cmdOk,cause:C.ok?null:C.cause,why:C.ok?null:C.why,hit_how:C.ok?C.hit:null,belief:null,rule:null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag,p_k:post[0],p_f:post[1],p_g:post[2]});
  save();next()}
-// ---------- contra-ataque e homologação ----------
+// ---------- contra-ataque: refaz os erros no fim do bloco ----------
+function finish(){
+ if(B.kind==='normal'&&B.rtStart==null){
+  const wrong=R.filter(r=>!r.ok&&!r.retest);
+  if(wrong.length){
+   const qm=new Map(B.qs.map(q=>[q.id,q]));
+   B.rtStart=B.qs.length;B.qs=B.qs.concat(wrong.map(r=>qm.get(r.question_id)).filter(Boolean));
+   if(B.qs.length>B.rtStart){save();return next()}
+   B.rtStart=null}}
+ counter()}
+function nextRetest(i,q){
+ const k=i-B.rtStart,t=B.qs.length-B.rtStart;
+ C={m:null,r:[],t0:Date.now(),done:false};
+ let h=head(`Contra-ataque · refazendo ${k+1} de ${t}`)+`<section class='card'><div class='eyebrow'>Contra-ataque · ${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div class='compact muted'>Você errou esta questão neste bloco. Responda de novo, sem consultar.</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
+ q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div></div>`});
+ h+=`<button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div><div id='post'></div></section>`;
+ root.innerHTML=h;setBack(home);
+ root.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>mk(+e.dataset.m));
+ $('#resp').onclick=respRetest;window.scrollTo(0,0)}
+function respRetest(){
+ const q=B.qs[R.length];
+ if(C.m===null){$('#msg').textContent='Marque uma alternativa.';return}
+ const o=R.find(r=>r.question_id===q.id&&!r.retest);
+ if(!o)return;
+ const ok=C.m===q.gab,secs=Math.min(86400,Math.round((Date.now()-C.t0)/1000));
+ C.done=true;$('#resp').disabled=true;
+ q.alts.forEach((a,j)=>{const e=$('#a'+j);if(j===q.gab)e.classList.add('ok');else if(j===C.m)e.classList.add('bad')});
+ R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok,chosen:C.m,conf:o.conf,how:o.how,cmd_ok:o.cmd_ok,cause:null,why:null,hit_how:null,belief:null,rule:null,struck:'',secs,diag:o.diag,p_k:o.p_k,p_f:o.p_f,p_g:o.p_g,retest:true});
+ save();
+ const fim=R.length>=B.qs.length;
+ $('#post').innerHTML=`<div class='oq-com'><b>${ok?'Acertou agora.':'Errou de novo.'} Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><button class='primary' id='adv' style='margin-top:12px'>${fim?'Concluir bloco':'Avançar'}</button>`;
+ $('#adv').onclick=next;$('#post').scrollIntoView({behavior:'smooth'})}
+// ---------- contra-ataque (resultado) e homologação ----------
 const altTxt=(q,j)=>`${L[j]}) ${esc(q.alts[j])}`;
 function counter(){
+ const R1=R.filter(r=>!r.retest),RT=R.filter(r=>r.retest);
  const ac=R.filter(r=>r.ok).length,cnt={},tags={},bySub={};
  const qm=new Map(B.qs.map(q=>[q.id,q]));
- R.forEach(r=>{cnt[r.diag]=(cnt[r.diag]||0)+1;if(r.ok&&r.diag==='Acerto frágil'&&r.tag)tags[r.tag]=(tags[r.tag]||0)+1;
-  const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});r.ok?s.a++:s.e++});
- const ent=R.filter(r=>!r.ok).sort((a,b)=>ORD(a.diag)-ORD(b.diag));
+ R.forEach(r=>{
+  const s=bySub[r.subject]||(bySub[r.subject]={a:0,e:0});r.ok?s.a++:s.e++;
+  if(r.retest)return;
+  cnt[r.diag]=(cnt[r.diag]||0)+1;if(r.ok&&r.diag==='Acerto frágil'&&r.tag)tags[r.tag]=(tags[r.tag]||0)+1});
+ const ent=R1.filter(r=>!r.ok).sort((a,b)=>ORD(a.diag)-ORD(b.diag));
  const plan=PRIO.filter(d=>cnt[d]).map(d=>`<li><b>${esc(d)}</b> ×${cnt[d]}: ${esc(ACOES[d])}</li>`).join('')+(cnt['Acerto frágil']?`<li><b>Acerto frágil</b> ×${cnt['Acerto frágil']}: ${esc(ACOES['Acerto frágil'])}</li>`:'');
  const planHtml=plan?`<ol>${plan}${ent.length?'<li>As questões erradas entram no Banco Recuperação e saem quando você acertar com certeza (p ≥ 95%). Com 20 no banco, o bloco de recuperação vira obrigatório.</li>':''}</ol>`:'<p class="muted">Sem erros nem acertos frágeis neste bloco. Siga para o próximo bloco.</p>';
+ const rtAc=RT.filter(r=>r.ok).length;
+ const rtHtml=RT.length?`<h3 class='section'>Contra-ataque</h3><p class='compact'>Você refez ${RT.length} questão${RT.length===1?'':'ões'} errada${RT.length===1?'':'s'}: <b class='green'>${rtAc} certa${rtAc===1?'':'s'}</b> e <b class='red'>${RT.length-rtAc} errada${RT.length-rtAc===1?'':'s'}</b>. As respostas do contra-ataque entram no percentual da bateria (${R1.length} + ${RT.length} = ${R.length} respostas). Todas as questões erradas seguem no Banco Recuperação.</p>`:'';
  const cards=ent.map(r=>{const q=qm.get(r.question_id);
-  return `<div class='discipline'><div class='row'><span class='id'>Questão ${r.n}</span><span class='tag'>${esc(r.diag)}</span></div><div class='compact' style='margin:8px 0'>${txt(q.stem)}</div><div class='compact'><b class='red'>Você marcou:</b> ${altTxt(q,r.chosen)}</div><div class='compact'><b class='green'>Gabarito:</b> ${altTxt(q,q.gab)}</div><div class='oq-com'>${txt(q.comment)}</div><p class='compact'><b>O que fazer:</b> ${esc(ACOES[r.diag]||ACOES['Lacuna'])}</p></div>`}).join('');
+  const rt=RT.find(x=>x.question_id===r.question_id);
+  return `<div class='discipline'><div class='row'><span class='id'>Questão ${r.n}</span><span class='tag'>${esc(r.diag)}</span></div><div class='compact' style='margin:8px 0'>${txt(q.stem)}</div><div class='compact'><b class='red'>Você marcou:</b> ${altTxt(q,r.chosen)}</div><div class='compact'><b class='green'>Gabarito:</b> ${altTxt(q,q.gab)}</div>${rt?`<div class='compact'><b>No contra-ataque:</b> ${rt.ok?'acertou':'errou de novo ('+altTxt(q,rt.chosen)+')'}</div>`:''}<div class='oq-com'>${txt(q.comment)}</div><p class='compact'><b>O que fazer:</b> ${esc(ACOES[r.diag]||ACOES['Lacuna'])}</p></div>`}).join('');
  const motor=`<div class='tablewrap'><table><thead><tr><th>Assunto</th><th>Questões</th><th>Acertos</th><th>Erros</th><th>Revisão</th></tr></thead><tbody>${Object.entries(bySub).map(([k,v])=>`<tr><td><span class='id'>${k}</span></td><td class='num'>${v.a+v.e}</td><td class='num green'>${v.a}</td><td class='num red'>${v.e}</td><td class='num'>+1</td></tr>`).join('')}</tbody></table></div>`;
- const h=head('Contra-ataque dos erros')+`<section class='card'><div class='eyebrow'>Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p><h3 class='section'>O que fazer agora</h3>${planHtml}<h3 class='section'>Erros do bloco (${ent.length})</h3>${cards||'<p class="muted">Nenhum.</p>'}<h3 class='section'>Perfil dos erros</h3><div class='tablewrap'><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class='num'>${v}</td></tr>`).join('')}</tbody></table></div><h3 class='section'>Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class='tag'>${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class='section'>Resultado que segue para o motor principal</h3>${motor}<p class='compact muted'>Toda questão respondida soma no desempenho do próprio assunto, e cada assunto do bloco recebe +1 revisão. Confiança, causa e diagnóstico ficam aqui.</p><button class='primary' id='hom' style='margin-top:14px'>Finalizar e homologar</button><div class='oq-msg' id='hm'></div></section>`;
+ const h=head('Contra-ataque dos erros')+`<section class='card'><div class='eyebrow'>Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p>${rtHtml}<h3 class='section'>O que fazer agora</h3>${planHtml}<h3 class='section'>Erros do bloco (${ent.length})</h3>${cards||'<p class="muted">Nenhum.</p>'}<h3 class='section'>Perfil dos erros</h3><div class='tablewrap'><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class='num'>${v}</td></tr>`).join('')}</tbody></table></div><h3 class='section'>Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class='tag'>${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class='section'>Resultado que segue para o motor principal</h3>${motor}<p class='compact muted'>Toda questão respondida soma no desempenho do próprio assunto, e cada assunto do bloco recebe +1 revisão. Confiança, causa e diagnóstico ficam aqui.</p><button class='primary' id='hom' style='margin-top:14px'>Finalizar e homologar</button><div class='oq-msg' id='hm'></div></section>`;
  root.innerHTML=h;setBack(home);$('#hom').onclick=homologar;
  window.scrollTo(0,0)}
+const MCO_DISC=['Legislação Institucional','Direito Constitucional','Português','Direito Penal','Direito Processual Penal','Direito Penal Militar','Leis Especiais','Legislação de Trânsito','Informática'];
+async function cicloMsg(block){
+ const st=ok_(await client.from('mo_state').select('records').maybeSingle()),rs=(st&&st.records)||[];
+ const hex=block.replace(/-/g,'');
+ const hit=rs.find(x=>typeof x.key==='string'&&x.key.startsWith('mco-')&&x.key.endsWith('-quiz-'+hex));
+ const done=new Set(),asg=new Map(),tot=new Map();
+ rs.forEach(x=>{tot.set(x.subject,(tot.get(x.subject)||0)+x.r);const m=/^mco-(\d+)-(\d{3})-(rev|quiz|void)-/.exec(x.key||'');if(m){asg.set(+m[1],x.subject);if(x.kind!=='void')done.add(+m[1])}});
+ let step=0;while(done.has(step))step++;
+ const disc=MCO_DISC[step%9];
+ let cur=asg.get(step);
+ if(!cur){const q=BASE.filter(x=>x.disciplina===disc);cur=q.reduce((b,x)=>(tot.get(x.id)||0)<(tot.get(b.id)||0)?x:b,q[0]).id}
+ const nome=(TOPIC.get(cur)||{}).assunto||'';
+ if(hit){const n=+hit.key.split('-')[1];return ` Ciclo: etapa ${n%9+1}/9 concluída com este bloco. Próxima etapa (${step%9+1}/9): ${disc}, ${cur} ${nome}.`}
+ return ` Ciclo: este bloco não era do assunto da etapa atual, então o ciclo não avançou. Etapa atual (${step%9+1}/9): ${disc}, ${cur} ${nome}.`}
 async function homologar(){
  const b=$('#hom'),m=$('#hm');b.disabled=true;m.textContent='Gravando…';
  try{
-  const payload=R.map(r=>({question_id:r.question_id,chosen:r.chosen,conf:r.conf,how:r.how,cmd_ok:r.cmd_ok,cause:r.cause,why:r.why,hit_how:r.hit_how,belief:r.belief,rule:r.rule,struck:r.struck,secs:r.secs,diag:r.diag,p_k:r.p_k,p_f:r.p_f,p_g:r.p_g}));
+  const payload=R.map(r=>({question_id:r.question_id,chosen:r.chosen,conf:r.conf,how:r.how,cmd_ok:r.cmd_ok,cause:r.cause,why:r.why,hit_how:r.hit_how,belief:r.belief,rule:r.rule,struck:r.struck,secs:r.secs,diag:r.diag,p_k:r.p_k,p_f:r.p_f,p_g:r.p_g,retest:!!r.retest}));
   const n=ok_(await client.rpc('mo_homologar_bloco',{p_block:B.id,p_attempts:payload,p_date:today()}));
   localStorage.removeItem(draftKey());
-  m.className='oq-msg oq-ok';m.textContent=`Bloco homologado: ${R.length} questões somadas ao desempenho, em ${n} assunto${n===1?'':'s'}, com +1 revisão em cada um.`;
+  let ciclo='';try{ciclo=await cicloMsg(B.id)}catch(e){}
+  m.className='oq-msg oq-ok';m.textContent=`Bloco homologado: ${R.length} questões somadas ao desempenho, em ${n} assunto${n===1?'':'s'}, com +1 revisão em cada um.`+ciclo;
   b.textContent='Voltar';b.disabled=false;b.onclick=()=>home()
  }catch(e){b.disabled=false;m.className='oq-msg';m.textContent='Não foi possível homologar: '+e.message+(/duplicate|unique/i.test(e.message)?' (este bloco já foi homologado).':'. O bloco continua salvo; tente novamente.')}}
 boot().catch(e=>{root.innerHTML=head('')+`<div class='notice'>${esc(e.message)}</div>`;setBack(toPainel)});

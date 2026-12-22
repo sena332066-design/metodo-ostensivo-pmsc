@@ -17,11 +17,13 @@ async function page(table,cols,order){
   if(r.error)throw r.error;out.push(...r.data);if(r.data.length<1000)break}
  return out}
 async function load(){
- const [at,qq]=await Promise.all([page('mo_attempts','subject,block_id,ok,created_at,question_id,p_k,diag','created_at'),page('mo_questions','id,subject,banco','id')]);
+ const [at,qq]=await Promise.all([page('mo_attempts','subject,block_id,ok,created_at,question_id,p_k,diag,retest','created_at'),page('mo_questions','id,subject,banco','id')]);
  qs=qq.filter(q=>q.banco==='principal');
  const qb=new Map(qq.map(q=>[q.id,q.banco])),seen=new Set();
  const m=new Map();lastQ=new Map();has=new Set();
- at.forEach(a=>{has.add(a.subject);lastQ.set(a.question_id,a);
+ at.forEach(a=>{
+  if(a.retest){const rb=m.get(a.block_id);if(rb){const rs=rb.subs[a.subject]||(rb.subs[a.subject]={a:0,n:0});rs.n++;if(a.ok)rs.a++}return}
+  has.add(a.subject);lastQ.set(a.question_id,a);
   let b=m.get(a.block_id);if(!b)m.set(a.block_id,b={t:a.created_at,subs:{},dg:{},norm:false});if(a.created_at>b.t)b.t=a.created_at;
   if(!seen.has(a.question_id)){seen.add(a.question_id);if(qb.get(a.question_id)==='principal')b.norm=true}
   const s=b.subs[a.subject]||(b.subs[a.subject]={a:0,n:0});s.n++;if(a.ok)s.a++;
