@@ -1,0 +1,11 @@
+/* Mapa de Erros: menos movimento continuo. So visual. Carrega por ultimo. */
+.mp-bg::after{display:none!important}
+.mp-title,.mp-title::after,#mp .eyebrow::before,.mp-dot.mp-rf,.mp-h.mp-rf>span,.mp-h.mp-ok>span,.mp-gr{animation:none!important}
+.mp-h.mp-ok>span::after{display:none!important}
+.mp-h.mp-ok>span{box-shadow:inset 0 0 10px #3cf5cf66!important}
+.mp-h.mp-rf>span{box-shadow:inset 0 0 10px #ff4d4faa!important}
+@keyframes mpc-in{from{opacity:0}to{opacity:1}}
+.mp-live:not(.mp-fx-done) .mp-h{animation:mpc-in .25s ease-out both!important;animation-delay:calc(min(var(--i,0),10)*15ms)!important}
+.mp-live:not(.mp-fx-done)>.card,.mp-live:not(.mp-fx-done)>.mp-hint,.mp-live:not(.mp-fx-done)>.mp-sec{animation-duration:.35s!important;animation-delay:calc(min(var(--k,0),4)*40ms)!important}
+.mp-live:not(.mp-fx-done) .mp-ln,.mp-live:not(.mp-fx-done) .mp-rv{animation-duration:.8s!important;animation-delay:.2s!important}
+.mp-live:not(.mp-fx-done) .mp-dt2{animation-delay:.8s!important}
