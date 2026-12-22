@@ -1,0 +1,1 @@
+Sentinel 0.6 — LI-03. Fonte de coleta fixa: Câmara dos Deputados, texto atualizado da Lei 14.751/2023. Planalto permanece referência alternativa, não comparada com o texto da Câmara. Rotina diária 09h57 Brasília. Captura dupla, 44 artigos-base, notas de promulgação 13/6/2024. Falha de origem não equivale a ausência de alteração. Nenhuma interpretação jurídica automática.
