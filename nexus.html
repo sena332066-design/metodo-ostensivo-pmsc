@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#03080d"><title>Policial Nexus | Método Ostensivo</title><link rel="icon" type="image/svg+xml" href="mo-icon.svg?v=r09"><link rel="stylesheet" href="nexus.css?v=20261221-nx1"><link rel="stylesheet" href="nexus-fx.css?v=20261221-nx2"></head><body>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#03080d"><title>Policial Nexus | Método Ostensivo</title><link rel="icon" type="image/svg+xml" href="mo-icon.svg?v=r09"><link rel="stylesheet" href="nexus.css?v=20261221-nx1"><link rel="stylesheet" href="nexus-fx.css?v=20261221-nx2"><link rel="stylesheet" href="nexus-sentinel.css?v=03"></head><body>
 <div class="nx-bg">
 <div class="nx-fx" id="nxFx" aria-hidden="true"></div>
-<div class="nx-tick" aria-hidden="true"><div class="nx-tk"><div class="nx-grp"><span>NEXUS · VIGILÂNCIA EM DEMONSTRAÇÃO</span><span>FONTES 0/9</span><span>PLANALTO · LEXML · CÂMARA · SENADO</span><span>SC · PMSC · DIÁRIO OFICIAL</span><span>SEM IA · SEM CUSTO</span></div><div class="nx-grp"><span>NEXUS · VIGILÂNCIA EM DEMONSTRAÇÃO</span><span>FONTES 0/9</span><span>PLANALTO · LEXML · CÂMARA · SENADO</span><span>SC · PMSC · DIÁRIO OFICIAL</span><span>SEM IA · SEM CUSTO</span></div></div></div>
+<div class="nx-tick" aria-hidden="true"><div class="nx-tk"><div class="nx-grp"><span>NEXUS · SENTINEL 0.3</span><span>PILOTO ALESC</span><span>ESTATUTO DA PMSC · LI-01</span><span>MEMÓRIA NORMATIVA</span><span>AGENDAMENTO INATIVO</span></div><div class="nx-grp"><span>NEXUS · SENTINEL 0.3</span><span>PILOTO ALESC</span><span>ESTATUTO DA PMSC · LI-01</span><span>MEMÓRIA NORMATIVA</span><span>AGENDAMENTO INATIVO</span></div></div></div>
 <main class="nx" id="nx">
 <section class="nx-hero">
 <i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>
@@ -9,7 +9,7 @@
 <div class="nx-figure">
 <div class="nx-radar" aria-hidden="true"></div>
 <svg class="nx-rings" viewBox="0 0 300 300" aria-hidden="true"><circle class="r1" cx="150" cy="150" r="142"/><circle class="r2" cx="150" cy="150" r="120"/><circle class="r3" cx="150" cy="150" r="98"/></svg>
-<div class="nx-co c1">SCAN VISUAL</div><div class="nx-co c2">LINK FONTES 0/9</div><div class="nx-co c3">MODO DEMO</div>
+<div class="nx-co c1">SCAN VISUAL</div><div class="nx-co c2">PILOTO ALESC</div><div class="nx-co c3">PILOTO REAL</div>
 <svg class="nx-bot" viewBox="0 0 240 300" role="img" aria-label="Policial Nexus, robô tático">
 <defs>
 <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3f49"/><stop offset="1" stop-color="#0a1318"/></linearGradient>
@@ -47,20 +47,24 @@
 <div class="nx-brief">
 <div class="nx-tag">GUARDIÃO DAS ATUALIZAÇÕES</div>
 <h1>Policial Nexus</h1>
-<div class="nx-state"><i></i><span>Modo demonstração · varredura real não ativada</span></div>
-<div class="nx-log" id="nxLog" aria-live="polite"></div>
+<div class="nx-state"><i></i><span>Carregando dados do piloto…</span></div>
+<div class="nx-log" id="nxLog" aria-live="polite"><div>Consultando registros autorizados…</div></div>
 <div class="nx-gauges">
-<div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a" cx="22" cy="22" r="18" style="--o:37.3"/></svg><b>67%</b><span>Cobertura planejada</span></div>
-<div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a" cx="22" cy="22" r="18" style="--o:113.1"/></svg><b>0/9</b><span>Fontes ativas</span></div>
-<div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a spin" cx="22" cy="22" r="18" style="--o:84.8"/></svg><b>DEMO</b><span>Modo atual</span></div>
+<div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a" cx="22" cy="22" r="18" style="--o:113.1"/></svg><b id="nxCovered">—</b><span>IDs institucionais com baseline</span></div>
+<div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a" cx="22" cy="22" r="18" style="--o:113.1"/></svg><b id="nxPrincipal">—</b><span>Normas principais com baseline</span></div>
+<div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a" cx="22" cy="22" r="18" style="--o:113.1"/></svg><b>OFF</b><span>Agendamento</span></div>
 </div>
 </div>
 </section>
 <section class="nx-stats" id="nxStats"></section>
-<section class="nx-panel"><div class="nx-head"><h2>Alertas</h2><button type="button" class="nx-btn" id="nxReset">Restaurar exemplos</button></div><div id="nxList"></div></section>
-<section class="nx-panel"><div class="nx-head"><h2>Cobertura por disciplina</h2><span class="nx-mu">Planejamento</span></div><div id="nxCov"></div></section>
+<section class="nx-panel"><div class="nx-head"><h2>Alertas reais</h2><button type="button" class="nx-btn" id="nxReset">Atualizar painel</button></div><div id="nxList"></div></section>
+<section class="nx-panel"><div class="nx-head"><h2>Consultas do Estatuto</h2><span class="nx-mu">Histórico real</span></div><div id="nxHistory"></div></section>
+<section class="nx-panel"><div class="nx-head"><h2>Catálogo normativo</h2><span class="nx-mu">Legislação Institucional</span></div><div id="nxNorm"></div></section>
+<section class="nx-panel"><div class="nx-head"><h2>Cobertura por disciplina</h2><span class="nx-mu">Somente baseline validada</span></div><div id="nxCov"></div></section>
 </main>
 </div>
-<script src="nexus.js?v=20261221-nx1"></script>
-<script src="nexus-fx.js?v=20261221-nx3"></script>
+<script src="config.js"></script>
+<script src="base.js?v=20261216-r17"></script>
+<script src="nexus.js?v=sentinel03"></script>
+<script src="nexus-fx.js?v=sentinel03"></script>
 </body></html>
