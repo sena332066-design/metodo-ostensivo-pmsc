@@ -1,0 +1,5 @@
+/* Policial Nexus: robo vetorial (SVG) com fundo transparente. */
+#nxAndroid .nx-portrait{-webkit-mask-image:none;mask-image:none;object-fit:contain;filter:drop-shadow(0 0 18px #3cf5cf33)}
+#nxAndroid .nx-android-eye,#nxAndroid .nx-android-core{display:none}
+#nxAndroid .nx-android-fx{-webkit-mask-image:none;mask-image:none}
+#nxAndroid::after{bottom:14px;height:7%}

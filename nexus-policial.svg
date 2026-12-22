@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Policial Nexus">
+<defs>
+<linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6475"/><stop offset=".5" stop-color="#1b3846"/><stop offset="1" stop-color="#0a1a24"/></linearGradient>
+<linearGradient id="ar2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a7a8c"/><stop offset="1" stop-color="#10262f"/></linearGradient>
+<linearGradient id="cp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4560"/><stop offset="1" stop-color="#0b2233"/></linearGradient>
+<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mk"><rect width="400" height="500" fill="url(#fd)"/></mask>
+<radialGradient id="ha" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3cf5cf" stop-opacity=".22"/><stop offset="1" stop-color="#3cf5cf" stop-opacity="0"/></radialGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+.eye{animation:ey 4.5s ease-in-out infinite}
+@keyframes ey{0%{opacity:.8}50%{opacity:1}93%{opacity:1}95%{opacity:.1}97%{opacity:1}100%{opacity:.8}}
+.sr{animation:sw .9s steps(1) infinite}
+.sb{animation:sw .9s steps(1) infinite;animation-delay:-.45s}
+@keyframes sw{0%{opacity:1}50%{opacity:.12}}
+.led{animation:ld 1.6s ease-in-out infinite}
+@keyframes ld{0%,100%{opacity:1}50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.eye,.sr,.sb,.led{animation:none}}
+</style>
+<g mask="url(#mk)">
+<ellipse cx="200" cy="230" rx="190" ry="230" fill="url(#ha)"/>
+<path d="M18 500L38 418Q46 384 92 372L160 352H240L308 372Q354 384 362 418L382 500Z" fill="url(#ar)" stroke="#3cf5cf" stroke-opacity=".5"/>
+<path d="M30 424Q34 392 84 380L128 372L134 424Q90 440 30 424Z" fill="url(#ar2)" stroke="#3cf5cf" stroke-opacity=".7"/>
+<path d="M370 424Q366 392 316 380L272 372L266 424Q310 440 370 424Z" fill="url(#ar2)" stroke="#3cf5cf" stroke-opacity=".7"/>
+<path d="M44 410Q90 424 126 408M356 410Q310 424 274 408" stroke="#3aa0ff" stroke-width="4" fill="none"/>
+<path d="M140 372H260L276 470H124Z" fill="#0e2330" stroke="#3cf5cf" stroke-opacity=".6"/>
+<path d="M200 392L232 402V432Q232 452 200 464Q168 452 168 432V402Z" fill="#0a1a24" stroke="#f2c14e" stroke-width="2"/>
+<polygon points="200,411 203.5,420.2 213.3,420.7 205.7,426.9 208.2,436.3 200,431 191.8,436.3 194.3,426.9 186.7,420.7 196.5,420.2" fill="#f2c14e"/>
+<g transform="rotate(-12 300 392)"><rect x="286" y="372" width="26" height="40" rx="4" fill="#0b1b25" stroke="#3cf5cf"/><rect x="291" y="378" width="16" height="8" fill="#3cf5cf" opacity=".6"/><circle class="led" cx="299" cy="396" r="3" fill="#ff4a55"/><path d="M308 372L314 336" stroke="#8fb0bb" stroke-width="3"/></g>
+<path d="M168 312H232L240 356H160Z" fill="#0b1b25" stroke="#3cf5cf" stroke-opacity=".5"/>
+<path d="M166 324H234M164 334H236M162 344H238" stroke="#3cf5cf" stroke-opacity=".35"/>
+<rect x="112" y="168" width="22" height="58" rx="9" fill="url(#ar2)" stroke="#3cf5cf" stroke-opacity=".7"/>
+<rect x="266" y="168" width="22" height="58" rx="9" fill="url(#ar2)" stroke="#3cf5cf" stroke-opacity=".7"/>
+<path d="M132 120Q132 72 200 64Q268 72 268 120V226Q268 284 200 320Q132 284 132 226Z" fill="url(#ar)" stroke="#3cf5cf" stroke-opacity=".7" stroke-width="1.5"/>
+<path d="M277 222Q290 256 252 268" stroke="#8fb0bb" stroke-width="3" fill="none"/>
+<circle cx="250" cy="268" r="5" fill="#3cf5cf" filter="url(#gl)"/>
+<path d="M140 200L168 232V258M260 200L232 232V258" stroke="#3cf5cf" stroke-opacity=".4" fill="none"/>
+<path d="M200 184V214" stroke="#3cf5cf" stroke-opacity=".45"/>
+<path d="M170 250H230M174 260H226M178 270H222M184 280H216" stroke="#3cf5cf" stroke-opacity=".55" stroke-width="2"/>
+<path d="M142 140H258L268 162L252 184H148L132 162Z" fill="#04121a" stroke="#3cf5cf" stroke-width="2"/>
+<path class="eye" d="M152 152L192 162L188 174L158 172Z" fill="#3cf5cf" filter="url(#gl)"/>
+<path class="eye" d="M248 152L208 162L212 174L242 172Z" fill="#3cf5cf" filter="url(#gl)"/>
+<path d="M130 98Q132 40 200 32Q268 40 270 98Z" fill="url(#cp)" stroke="#3aa0ff" stroke-width="1.5"/>
+<path d="M130 98Q200 112 270 98V84Q200 98 130 84Z" fill="#12425a" stroke="#3cf5cf" stroke-opacity=".6"/>
+<path d="M118 102Q200 128 282 102L276 116Q200 142 124 116Z" fill="#07141c" stroke="#3aa0ff"/>
+<path d="M200 50L216 56V70Q216 80 200 86Q184 80 184 70V56Z" fill="#0a1a24" stroke="#f2c14e" stroke-width="1.5"/>
+<polygon points="200,59.6 202.1,65.1 208,65.4 203.4,69.1 204.9,74.8 200,71.6 195.1,74.8 196.6,69.1 192,65.4 197.9,65.1" fill="#f2c14e"/>
+<rect class="sr" x="172" y="24" width="24" height="9" rx="3" fill="#ff3b4a" filter="url(#gl)"/>
+<rect class="sb" x="204" y="24" width="24" height="9" rx="3" fill="#3a8bff" filter="url(#gl)"/>
+</g>
+</svg>
