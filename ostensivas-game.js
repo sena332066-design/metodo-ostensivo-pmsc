@@ -11,7 +11,7 @@ function mk(){const t=tok();if(!t)throw new Error('sem sessão');
 const cl={rpc:(...a)=>mk().rpc(...a),from:(...a)=>mk().from(...a)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-const LIM=[0,500,1200,2000,3000,4200,5600,7200,9000,11000,13500,16000];
+const LIM=[0,1000,2500,4500,7500,11500,16500,23000,31000,41000,53000,68000];
 const LAST=LIM.length-1;
 const T={
  militar:{ranks:['Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel'],op:'Operação concluída',rev:'Revisão concluída',box:'Suprimento',open:'Abrir suprimento',sk:'dias de serviço seguidos',next:'Próxima graduação',max:'Graduação máxima',promo:'Promoção',
@@ -84,14 +84,14 @@ async function renderResult(hm){
   const d=await fetchAll(true);
   const ev=await cl.from('mo_game_events').select('*').order('started_at',{ascending:false}).limit(1).maybeSingle();
   const e=ev.data,t=T[tema()],nx=d.s.xp||0,delta=Math.max(0,nx-px),r0=rankIdx(px),r1=rankIdx(nx),p=progress(nx);
-  const conq=(d.s.steps_done||0)>ps?200:0;
+  const conq=(d.s.steps_done||0)>ps?80:0;
   const rev=e&&e.kind==='revisao';
   let h='';
   if(r1>r0)h+='<div class="gm-promo"><div class="eyebrow">'+t.promo+'</div><div class="gm-rk">'+esc(t.ranks[r1])+'</div></div>';
   h+='<div class="card gm-hero"><div class="gm-embbig">'+emblem(r1,92)+'</div><div class="gm-lvl">Nível '+pad(r1+1)+' / '+LIM.length+'</div><div class="gm-rk">'+esc(t.ranks[r1])+'</div><div class="gm-xpbig">+<span id="gm-n">0</span><small> XP</small></div><div class="gm-sub">'+(rev?t.rev:t.op)+' · total '+nx+' XP · 🔥 '+(d.s.streak||0)+' '+t.sk+'</div><div class="gm-bar"><i id="gm-pb" style="width:0"></i></div><div class="gm-between"><span class="gm-sub">'+esc(p.label)+'</span><span class="gm-sub">'+p.left+'</span></div></div>';
   if(e){
    const L=[];
-   if(!rev){L.push(['Acertos ('+e.correct+' × 10)',e.base]);L.push(['Bônus de combo (máx. '+e.max_combo+')',e.combo]);L.push(['Bônus de precisão ('+Math.round(e.pct)+'%)',e.prec]);if(e.box_xp)L.push([t.box,e.box_xp])}
+   if(!rev){L.push(['Acertos ('+e.correct+' certas)',e.base]);L.push(['Bônus de bateria perfeita',e.combo]);L.push(['Bônus de precisão ('+Math.round(e.pct)+'%)',e.prec]);if(e.box_xp)L.push([t.box,e.box_xp])}
    else L.push(['Bloco de revisão',e.xp]);
    if(conq)L.push(['Etapa do ciclo concluída',conq]);
    h+='<div class="card"><div class="eyebrow" style="margin-bottom:8px">Como o XP foi calculado</div>'+L.map(x=>'<div class="gm-l"><span>'+esc(x[0])+'</span><span class="num">'+(x[1]?'+'+x[1]:'—')+'</span></div>').join('')+'<div class="gm-l gm-tot"><span>Total</span><span class="num">+'+delta+' XP</span></div></div>';

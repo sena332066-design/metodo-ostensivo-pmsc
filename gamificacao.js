@@ -1,4 +1,4 @@
-/* Painel de Graduações. Somente leitura: lê mo_game_state, mo_game_medals e mo_game_events. */
+/* Painel de Graduações. Lê mo_game_state, mo_game_medals e mo_game_events; recalcula o XP ao abrir. */
 (function(){
 'use strict';
 const root=document.getElementById('gp');
@@ -7,7 +7,7 @@ function tok(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.k
 function mk(){const t=tok();if(!t)throw new Error('sem sessão: entre no Painel Geral e abra de novo');
  return supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{headers:{Authorization:'Bearer '+t}}})}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LIM=[0,500,1200,2000,3000,4200,5600,7200,9000,11000,13500,16000];
+const LIM=[0,1000,2500,4500,7500,11500,16500,23000,31000,41000,53000,68000];
 const LAST=LIM.length-1;
 const MIL=['Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel'];
 const NEU=['Iniciante','Aprendiz','Praticante','Competente','Proficiente','Avançado','Especialista','Veterano','Elite','Mestre','Grão-mestre','Lenda'];
@@ -61,6 +61,7 @@ async function load(){
  defs();root.innerHTML='<p class="muted">Carregando painel…</p>';
  try{
   const c=mk();
+  try{await c.rpc('mo_game_recalc')}catch(e){}
   const [s,m,e]=await Promise.all([c.from('mo_game_state').select('*').maybeSingle(),c.from('mo_game_medals').select('medal,tier'),c.from('mo_game_events').select('*').order('started_at',{ascending:false}).limit(15)]);
   if(s.error)throw s.error;if(m.error)throw m.error;if(e.error)throw e.error;
   D={s:s.data||{xp:0,streak:0,best_streak:0,steps_done:0},m:m.data||[],e:e.data||[]};
