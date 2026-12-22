@@ -16,3 +16,7 @@ jobs:
           node --check nexus.js
           node nexus-command.test.cjs
           python3 nexus-sentinel/command_test.py
+
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.55.0
+      - name: Navegador real
+        run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node nexus-command-browser.cjs
