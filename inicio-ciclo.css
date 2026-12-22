@@ -46,3 +46,8 @@ body.holo-home::after{content:'';position:fixed;left:0;right:0;top:0;height:2px;
 @media(prefers-reduced-motion:reduce){body.holo-home::before,body.holo-home::after,.holo-dashboard.ic-in>*,.holo-dashboard.ic-in .holo-analysis>*,.holo-dashboard *,.holo-dashboard *::before,.holo-dashboard *::after{animation:none!important}.holo-dashboard.ic-in>*{opacity:1;transform:none}.holo-preview .holo-title{-webkit-text-fill-color:#eaf6fa;color:#eaf6fa;background:none}}
 /* Sem cantos em L em nenhuma aba. */
 .bx-live::before,.bx-live::after,.rv-live .card::after,.pf-live .card::after{content:none!important;display:none!important}
+/* Etapas concluidas do ciclo: verde discreto, distinto do turquesa da etapa atual e do azul das pendentes. */
+.holo-preview .mco-wheel .mco-done .mco-face{fill:#1c5a43;stroke:#5aa583}
+.holo-preview .mco-wheel .mco-done .mco-depth{fill:#07140f}
+.holo-preview .mco-wheel .mco-done text{fill:#e3f7ee}
+.holo-preview .mco-dot.done{background:#5aa583}
