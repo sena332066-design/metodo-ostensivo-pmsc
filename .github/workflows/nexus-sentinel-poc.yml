@@ -14,4 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Testes e coleta oficial
-        run: python3 nexus-sentinel/probe.py --live
+        run: python3 nexus-sentinel/capture_baseline.py
