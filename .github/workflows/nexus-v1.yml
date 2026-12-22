@@ -1,0 +1,34 @@
+name: Nexus Sentinel 1.0 - lote normativo
+on:
+  schedule:
+    - cron: '15 13 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nexus-v1.yml'
+      - 'nexus-sentinel/registry-v1.json'
+      - 'nexus-sentinel/collect-v1.py'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: nexus-sentinel-v1
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Testes de código
+        run: |
+          node --check nexus.js
+          node --check nav-embed.js
+          node --check nexus-menu.js
+          node nexus-sentinel-v1.test.cjs
+          python3 nexus-sentinel/collect-v1.py --test
+      - name: Coleta consolidada
+        run: python3 nexus-sentinel/collect-v1.py

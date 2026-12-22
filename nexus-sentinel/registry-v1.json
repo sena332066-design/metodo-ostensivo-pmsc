@@ -1,0 +1,467 @@
+[
+  {
+    "cod": "DC-01",
+    "titulo": "Constituição Federal de 1988",
+    "disciplina": "Direito Constitucional",
+    "url": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+    "identity": "CONSTITUIÇÃO DA REPÚBLICA FEDERATIVA DO BRASIL",
+    "last": 250,
+    "min_articles": 210,
+    "min_chars": 100000,
+    "ids": [
+      "#004",
+      "#013",
+      "#057",
+      "#078",
+      "#079",
+      "#080",
+      "#082",
+      "#090",
+      "#091",
+      "#092",
+      "#093",
+      "#124",
+      "#125",
+      "#133",
+      "#176",
+      "#177",
+      "#178",
+      "#179"
+    ],
+    "markers": [
+      "ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS"
+    ],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "DC-02",
+    "titulo": "Constituição do Estado de Santa Catarina",
+    "disciplina": "Direito Constitucional",
+    "url": "https://leis.alesc.sc.gov.br/anexo-documento/101",
+    "identity": "CONSTITUIÇÃO DO ESTADO DE SANTA CATARINA",
+    "last": 109,
+    "min_articles": 90,
+    "min_chars": 70000,
+    "ids": [
+      "#015",
+      "#016",
+      "#073",
+      "#074"
+    ],
+    "markers": [],
+    "mode": "reference",
+    "kind": "pdf"
+  },
+  {
+    "cod": "DP-01",
+    "titulo": "Código Penal — Decreto-Lei 2.848/1940",
+    "disciplina": "Direito Penal",
+    "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html",
+    "identity": "DECRETO-LEI Nº 2.848",
+    "last": 361,
+    "min_articles": 310,
+    "min_chars": 80000,
+    "ids": [
+      "#007",
+      "#041",
+      "#047",
+      "#051",
+      "#068",
+      "#077",
+      "#094",
+      "#095",
+      "#096",
+      "#113",
+      "#126",
+      "#136",
+      "#137",
+      "#138",
+      "#139",
+      "#146",
+      "#153",
+      "#158",
+      "#159",
+      "#160",
+      "#161",
+      "#162",
+      "#163",
+      "#164"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "PP-01",
+    "titulo": "Código de Processo Penal — Decreto-Lei 3.689/1941",
+    "disciplina": "Direito Processual Penal",
+    "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html",
+    "identity": "DECRETO-LEI Nº 3.689",
+    "last": 811,
+    "min_articles": 690,
+    "min_chars": 100000,
+    "ids": [
+      "#023",
+      "#044",
+      "#059",
+      "#088",
+      "#110",
+      "#119",
+      "#120",
+      "#121",
+      "#128",
+      "#129",
+      "#167",
+      "#168",
+      "#169",
+      "#170"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "PM-01",
+    "titulo": "Código Penal Militar — Decreto-Lei 1.001/1969",
+    "disciplina": "Direito Penal Militar",
+    "url": "https://www2.camara.leg.br/legin/fed/declei/1960-1969/decreto-lei-1001-21-outubro-1969-376258-normaatualizada-pe.html",
+    "identity": "DECRETO-LEI Nº 1.001",
+    "last": 410,
+    "min_articles": 350,
+    "min_chars": 80000,
+    "ids": [
+      "#005",
+      "#027",
+      "#029",
+      "#030",
+      "#056",
+      "#070",
+      "#071",
+      "#072",
+      "#083",
+      "#084",
+      "#089",
+      "#116",
+      "#117",
+      "#118",
+      "#142",
+      "#143",
+      "#144",
+      "#145"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "TR-01",
+    "titulo": "Código de Trânsito Brasileiro — Lei 9.503/1997",
+    "disciplina": "Legislação de Trânsito",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/1997/lei-9503-23-setembro-1997-372348-normaatualizada-pl.html",
+    "identity": "LEI Nº 9.503",
+    "last": 341,
+    "min_articles": 290,
+    "min_chars": 80000,
+    "ids": [
+      "#014",
+      "#032",
+      "#033",
+      "#034",
+      "#035",
+      "#101",
+      "#102",
+      "#103",
+      "#104",
+      "#105",
+      "#106",
+      "#107",
+      "#108",
+      "#109"
+    ],
+    "markers": [
+      "ANEXO I"
+    ],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-01",
+    "titulo": "Lei de Drogas — Lei 11.343/2006",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/2006/lei-11343-23-agosto-2006-545399-normaatualizada-pl.html",
+    "identity": "LEI Nº 11.343",
+    "last": 75,
+    "min_articles": 65,
+    "min_chars": 18000,
+    "ids": [
+      "#006"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-02",
+    "titulo": "Lei Maria da Penha — Lei 11.340/2006",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/2006/lei-11340-7-agosto-2006-545133-normaatualizada-pl.html",
+    "identity": "LEI Nº 11.340",
+    "last": 46,
+    "min_articles": 40,
+    "min_chars": 10000,
+    "ids": [
+      "#017"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-03",
+    "titulo": "Estatuto do Desarmamento — Lei 10.826/2003",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/2003/lei-10826-22-dezembro-2003-490580-normaatualizada-pl.html",
+    "identity": "LEI Nº 10.826",
+    "last": 37,
+    "min_articles": 32,
+    "min_chars": 10000,
+    "ids": [
+      "#018"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-04",
+    "titulo": "Abuso de Autoridade — Lei 13.869/2019",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/2019/lei-13869-5-setembro-2019-789094-normaatualizada-pl.html",
+    "identity": "LEI Nº 13.869",
+    "last": 45,
+    "min_articles": 40,
+    "min_chars": 8000,
+    "ids": [
+      "#019"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-05",
+    "titulo": "Crimes Hediondos — Lei 8.072/1990",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8072-25-julho-1990-372192-normaatualizada-pl.html",
+    "identity": "LEI Nº 8.072",
+    "last": 13,
+    "min_articles": 11,
+    "min_chars": 3500,
+    "ids": [
+      "#028"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-06",
+    "titulo": "Tortura — Lei 9.455/1997",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/1997/lei-9455-7-abril-1997-349431-normaatualizada-pl.html",
+    "identity": "LEI Nº 9.455",
+    "last": 4,
+    "min_articles": 4,
+    "min_chars": 1200,
+    "ids": [
+      "#039"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-07",
+    "titulo": "Organização Criminosa — Lei 12.850/2013",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/2013/lei-12850-2-agosto-2013-776714-normaatualizada-pl.html",
+    "identity": "LEI Nº 12.850",
+    "last": 27,
+    "min_articles": 24,
+    "min_chars": 9000,
+    "ids": [
+      "#046"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "PP-02",
+    "titulo": "Juizados Especiais — Lei 9.099/1995",
+    "disciplina": "Direito Processual Penal",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/1995/lei-9099-26-setembro-1995-348608-normaatualizada-pl.html",
+    "identity": "LEI Nº 9.099",
+    "last": 97,
+    "min_articles": 85,
+    "min_chars": 18000,
+    "ids": [
+      "#049"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "DP-02",
+    "titulo": "Crimes Ambientais — Lei 9.605/1998",
+    "disciplina": "Direito Penal",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/1998/lei-9605-12-fevereiro-1998-365397-normaatualizada-pl.html",
+    "identity": "LEI Nº 9.605",
+    "last": 82,
+    "min_articles": 70,
+    "min_chars": 15000,
+    "ids": [
+      "#055"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "PP-03",
+    "titulo": "Interceptação — Lei 9.296/1996",
+    "disciplina": "Direito Processual Penal",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/1996/lei-9296-24-julho-1996-349049-normaatualizada-pl.html",
+    "identity": "LEI Nº 9.296",
+    "last": 12,
+    "min_articles": 10,
+    "min_chars": 2500,
+    "ids": [
+      "#069"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "PP-04",
+    "titulo": "Prisão Temporária — Lei 7.960/1989",
+    "disciplina": "Direito Processual Penal",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/1989/lei-7960-21-dezembro-1989-365581-normaatualizada-pl.html",
+    "identity": "LEI Nº 7.960",
+    "last": 7,
+    "min_articles": 6,
+    "min_chars": 1500,
+    "ids": [
+      "#087"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-08",
+    "titulo": "Estatuto da Pessoa Idosa — Lei 10.741/2003",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/2003/lei-10741-1-outubro-2003-497511-normaatualizada-pl.html",
+    "identity": "LEI Nº 10.741",
+    "last": 118,
+    "min_articles": 100,
+    "min_chars": 18000,
+    "ids": [
+      "#099"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-09",
+    "titulo": "ECA — Lei 8.069/1990",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8069-13-julho-1990-372211-normaatualizada-pl.html",
+    "identity": "LEI Nº 8.069",
+    "last": 267,
+    "min_articles": 230,
+    "min_chars": 65000,
+    "ids": [
+      "#100",
+      "#135",
+      "#148",
+      "#156",
+      "#157"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-10",
+    "titulo": "Identificação Criminal — Lei 12.037/2009",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/2009/lei-12037-1-outubro-2009-591435-normaatualizada-pl.html",
+    "identity": "LEI Nº 12.037",
+    "last": 10,
+    "min_articles": 9,
+    "min_chars": 2000,
+    "ids": [
+      "#134"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LE-11",
+    "titulo": "Racismo — Lei 7.716/1989",
+    "disciplina": "Leis Especiais",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/1989/lei-7716-5-janeiro-1989-356354-normaatualizada-pl.html",
+    "identity": "LEI Nº 7.716",
+    "last": 22,
+    "min_articles": 18,
+    "min_chars": 2500,
+    "ids": [
+      "#155"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "IN-01",
+    "titulo": "LGPD — Lei 13.709/2018",
+    "disciplina": "Informática",
+    "url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+    "identity": "LEI Nº 13.709",
+    "last": 65,
+    "min_articles": 55,
+    "min_chars": 15000,
+    "ids": [
+      "#076"
+    ],
+    "markers": [],
+    "mode": "daily",
+    "kind": "html"
+  },
+  {
+    "cod": "LI-02",
+    "titulo": "Portaria 408/PMSC/2024 — RPAD (2ª edição)",
+    "disciplina": "Legislação Institucional",
+    "url": "https://www.pm.sc.gov.br/bopm/download?id=908",
+    "identity": "R-10-112",
+    "last": 0,
+    "min_articles": 0,
+    "min_chars": 20000,
+    "ids": [
+      "#065"
+    ],
+    "markers": [
+      "408/PMSC/2024",
+      "122)"
+    ],
+    "mode": "reference",
+    "kind": "pdf"
+  }
+]

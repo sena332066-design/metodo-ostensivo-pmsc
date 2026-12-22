@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#03080d"><title>Policial Nexus | Método Ostensivo</title><link rel="icon" type="image/svg+xml" href="mo-icon.svg?v=r09"><link rel="stylesheet" href="nexus.css?v=20261221-nx1"><link rel="stylesheet" href="nexus-fx.css?v=20261221-nx2"><link rel="stylesheet" href="nexus-sentinel.css?v=04-android2"><link rel="stylesheet" href="nexus-robo2.css?v=r1"></head><body>
 <div class="nx-bg">
 <div class="nx-fx" id="nxFx" aria-hidden="true"></div>
-<div class="nx-tick" aria-hidden="true"><div class="nx-tk"><div class="nx-grp"><span>NEXUS · SENTINEL 0.6</span><span>ALESC · CÂMARA</span><span>VIGILÂNCIA INSTITUCIONAL</span><span>MEMÓRIA NORMATIVA</span><span>COLETA DIÁRIA PROGRAMADA</span></div><div class="nx-grp"><span>NEXUS · SENTINEL 0.6</span><span>ALESC · CÂMARA</span><span>VIGILÂNCIA INSTITUCIONAL</span><span>MEMÓRIA NORMATIVA</span><span>COLETA DIÁRIA PROGRAMADA</span></div></div></div>
+<div class="nx-tick" aria-hidden="true"><div class="nx-tk"><div class="nx-grp"><span>NEXUS · SENTINEL 1.0</span><span>ALESC · CÂMARA · PMSC</span><span>VIGILÂNCIA NORMATIVA</span><span>MEMÓRIA NORMATIVA</span><span>COLETA DIÁRIA PROGRAMADA</span></div><div class="nx-grp"><span>NEXUS · SENTINEL 1.0</span><span>ALESC · CÂMARA · PMSC</span><span>VIGILÂNCIA NORMATIVA</span><span>MEMÓRIA NORMATIVA</span><span>COLETA DIÁRIA PROGRAMADA</span></div></div></div>
 <main class="nx" id="nx">
 <section class="nx-hero">
 <i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>
@@ -9,17 +9,17 @@
 <div class="nx-figure" id="nxAndroid" data-health="unknown">
 <div class="nx-radar" aria-hidden="true"></div>
 <svg class="nx-rings" viewBox="0 0 300 300" aria-hidden="true"><circle class="r1" cx="150" cy="150" r="142"/><circle class="r2" cx="150" cy="150" r="120"/><circle class="r3" cx="150" cy="150" r="98"/></svg>
-<div class="nx-co c1">SCAN VISUAL</div><div class="nx-co c2">ALESC · CÂMARA</div><div class="nx-co c3">COLETA REAL</div>
+<div class="nx-co c1">SCAN VISUAL</div><div class="nx-co c2">ALESC · CÂMARA · PMSC</div><div class="nx-co c3">COLETA REAL</div>
 <img class="nx-portrait" src="nexus-android-v2.webp" width="367" height="459" alt="Policial Nexus, androide policial futurista de armadura metálica" decoding="async" fetchpriority="high">
 <div class="nx-android-fx" aria-hidden="true"><div class="nx-android-scan"></div><div class="nx-android-eye"></div><div class="nx-android-core"></div><svg viewBox="0 0 400 500" preserveAspectRatio="none" class="nx-android-hud"><g class="nx-orbit" fill="none"><circle cx="200" cy="160" r="145" stroke="currentColor" stroke-width="1" stroke-dasharray="2 12"/><circle cx="200" cy="160" r="130" stroke="currentColor" stroke-width="2" stroke-dasharray="72 745"/></g><path class="nx-trace" d="M20 82H64L85 103V137M380 210H344L321 233V267M20 343H64L88 319H119M380 415H331L306 390H279" fill="none" stroke="currentColor" stroke-width="1.5"/><g class="nx-hud-bars" fill="currentColor"><rect x="24" y="365" width="4" height="18"/><rect x="32" y="357" width="4" height="26"/><rect x="40" y="348" width="4" height="35"/><rect x="48" y="359" width="4" height="24"/></g></svg></div><div class="nx-android-label"><span class="nx-android-dot" aria-hidden="true"></span><span id="nxAndroidStatus">ESTADO NÃO AFERIDO</span></div>
 </div>
 <div class="nx-brief">
 <div class="nx-tag">GUARDIÃO DAS ATUALIZAÇÕES</div>
 <h1>Policial Nexus</h1>
-<div class="nx-state"><i></i><span>Carregando dados institucionais…</span></div>
+<div class="nx-state"><i></i><span>Carregando dados normativos…</span></div>
 <div class="nx-log" id="nxLog" aria-live="polite"><div>Consultando registros autorizados…</div></div>
 <div class="nx-gauges">
-<div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a" cx="22" cy="22" r="18" style="--o:113.1"/></svg><b id="nxCovered">—</b><span>IDs com todas as principais em baseline</span></div>
+<div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a" cx="22" cy="22" r="18" style="--o:113.1"/></svg><b id="nxCovered">—</b><span>IDs da BASE com fonte registrada</span></div>
 <div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a" cx="22" cy="22" r="18" style="--o:113.1"/></svg><b id="nxPrincipal">—</b><span>Normas principais com baseline</span></div>
 <div class="nx-g"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="18"/><circle class="a" cx="22" cy="22" r="18" style="--o:113.1"/></svg><b id="nxSchedule">—</b><span>Coletas recentes / programadas</span></div>
 </div>
@@ -28,13 +28,13 @@
 <section class="nx-stats" id="nxStats"></section>
 <section class="nx-panel"><div class="nx-head"><h2>Alertas reais</h2><button type="button" class="nx-btn" id="nxReset">Atualizar painel</button></div><div id="nxList"></div></section>
 <details class="nx-panel nx-fold" id="nxHistoryFold"><summary class="nx-fold-head"><span class="nx-fold-heading"><span class="nx-fold-title">Consultas normativas</span><span class="nx-mu" id="nxHistorySummary">Histórico real · Carregando…</span></span><span class="nx-fold-control"><span class="nx-fold-expand"><span aria-hidden="true">+</span> Expandir</span><span class="nx-fold-collapse"><span aria-hidden="true">−</span> Minimizar</span></span></summary><div class="nx-fold-content" id="nxHistory"></div></details>
-<details class="nx-panel nx-fold" id="nxNormFold"><summary class="nx-fold-head"><span class="nx-fold-heading"><span class="nx-fold-title">Catálogo normativo</span><span class="nx-mu" id="nxNormSummary">Legislação Institucional · Carregando…</span></span><span class="nx-fold-control"><span class="nx-fold-expand"><span aria-hidden="true">+</span> Expandir</span><span class="nx-fold-collapse"><span aria-hidden="true">−</span> Minimizar</span></span></summary><div class="nx-fold-content" id="nxNorm"></div></details>
-<section class="nx-panel"><div class="nx-head"><h2>Cobertura por disciplina</h2><span class="nx-mu">Somente baseline validada</span></div><div id="nxCov"></div></section>
+<details class="nx-panel nx-fold" id="nxNormFold"><summary class="nx-fold-head"><span class="nx-fold-heading"><span class="nx-fold-title">Catálogo normativo</span><span class="nx-mu" id="nxNormSummary">Todas as disciplinas · Carregando…</span></span><span class="nx-fold-control"><span class="nx-fold-expand"><span aria-hidden="true">+</span> Expandir</span><span class="nx-fold-collapse"><span aria-hidden="true">−</span> Minimizar</span></span></summary><div class="nx-fold-content" id="nxNorm"></div></details>
+<section class="nx-panel"><div class="nx-head"><h2>Cobertura por disciplina</h2><span class="nx-mu">Referências e baselines</span></div><div id="nxCov"></div></section>
 </main>
 </div>
 <script src="config.js"></script>
 <script src="base.js?v=20261216-r17"></script>
-<script src="nexus.js?v=sentinel06"></script>
+<script src="nexus.js?v=sentinel10"></script>
 <script src="nexus-fx.js?v=sentinel03"></script>
 <script src="nexus-robo2.js?v=r1"></script>
 </body></html>
