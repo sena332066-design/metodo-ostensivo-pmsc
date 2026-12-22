@@ -1,0 +1,24 @@
+/* Policial Nexus: robo sem fundo, com efeitos holograficos. Animacoes so em transform e opacity. */
+.nx-hero{background:none!important;border-color:transparent!important;box-shadow:none!important}
+.nx-hero::before,.nx-hero::after,.cn,.nx-radar{display:none!important}
+.nx-figure{perspective:700px;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent;--ex:0px;--ey:0px;--px:0px;--py:0px;--hr:0deg}
+.nx-rings{translate:calc(var(--px) * -1.4) calc(var(--py) * -1.4);transition:translate .25s ease-out}
+.nx-bot{overflow:visible;filter:drop-shadow(0 0 7px #3cf5cf55);translate:var(--px) var(--py);transition:translate .25s ease-out;animation:nxr-float 6s ease-in-out infinite,nxr-fl 12s steps(1) infinite}
+@keyframes nxr-float{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-9px) rotate(.7deg)}}
+@keyframes nxr-fl{0%,93%,97%,100%{opacity:1}94%{opacity:.78}95%{opacity:1}96%{opacity:.6}}
+.head{rotate:var(--hr);transition:rotate .25s ease-out}
+.eye{translate:var(--ex) var(--ey);transition:translate .15s ease-out}
+.nx-figure.hit .eye{animation:nxr-eye .7s ease-out}
+@keyframes nxr-eye{0%{fill:#fff}100%{fill:#8cfff0}}
+.nx-figure::before{content:"";position:absolute;left:-4%;right:-4%;top:0;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(transparent 46%,#3cf5cf00 48%,#7ffbe6aa 50%,#3cf5cf00 52%,transparent 54%);animation:nxr-scan 4.6s ease-in-out infinite alternate}
+@keyframes nxr-scan{from{transform:translateY(-48%)}to{transform:translateY(48%)}}
+.nx-figure::after{content:"";position:absolute;left:10%;right:10%;bottom:-3%;height:9%;z-index:0;border-radius:50%;border:1px solid #3cf5cf99;box-shadow:0 0 14px #3cf5cf66,inset 0 0 12px #3cf5cf44;pointer-events:none;animation:nxr-base 3s ease-in-out infinite}
+@keyframes nxr-base{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.04);opacity:1}}
+.nx-orbit{position:absolute;left:50%;top:46%;width:96%;aspect-ratio:1;margin:-48% 0 0 -48%;z-index:2;pointer-events:none;transform:rotateX(74deg) rotateZ(var(--t,0deg))}
+.nx-orbit i{position:absolute;inset:0;border-radius:50%;border:1px dashed #3cf5cf44;animation:nx-spin var(--s,14s) linear infinite}
+.nx-orbit i::before{content:"";position:absolute;top:-3px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#8cfff0;box-shadow:0 0 8px #3cf5cf}
+.nx-sp{position:absolute;z-index:2;width:3px;height:3px;border-radius:50%;background:#8cfff0;box-shadow:0 0 6px #3cf5cf;opacity:0;pointer-events:none;animation:nxr-sp var(--d,4s) ease-out infinite;animation-delay:var(--l,0s)}
+@keyframes nxr-sp{0%{opacity:0;transform:translateY(0) scale(1)}20%{opacity:.9}100%{opacity:0;transform:translateY(-90px) scale(.4)}}
+.nx-shock{position:absolute;left:50%;top:42%;width:60%;aspect-ratio:1;margin:-30% 0 0 -30%;z-index:3;border-radius:50%;border:2px solid #3cf5cf;pointer-events:none;opacity:0;animation:nxr-shock .9s ease-out forwards}
+@keyframes nxr-shock{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.9)}}
+@media(prefers-reduced-motion:reduce){.nx-bot,.nx-figure::before,.nx-figure::after,.nx-orbit i,.nx-sp,.nx-shock{animation:none!important}.nx-sp{display:none}}
