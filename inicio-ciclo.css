@@ -1,0 +1,26 @@
+/* Inicio/Ciclo: cascata de entrada, menos animacao continua, foco na etapa atual. */
+.holo-dashboard.ic-in>*{animation:ic-rise .6s cubic-bezier(.2,.7,.2,1) both}
+.holo-dashboard.ic-in>:nth-child(1){animation-delay:0ms}
+.holo-dashboard.ic-in>:nth-child(2){animation-delay:70ms}
+.holo-dashboard.ic-in>:nth-child(3){animation-delay:140ms}
+.holo-dashboard.ic-in>:nth-child(4){animation-delay:210ms}
+.holo-dashboard.ic-in .holo-analysis>*{animation:ic-rise .6s cubic-bezier(.2,.7,.2,1) both}
+.holo-dashboard.ic-in .holo-analysis>:nth-child(1){animation-delay:280ms}
+.holo-dashboard.ic-in .holo-analysis>:nth-child(2){animation-delay:350ms}
+.holo-dashboard.ic-in .holo-analysis>:nth-child(3){animation-delay:420ms}
+.holo-dashboard.ic-in .holo-analysis>:nth-child(4){animation-delay:490ms}
+@keyframes ic-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.holo-dashboard.ic-in .fill{animation:ic-grow 1s cubic-bezier(.2,.7,.2,1) .45s both}
+@keyframes ic-grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.holo-dashboard .mco-wheel .mco-current .mco-face{animation:ic-pulse 3.2s ease-in-out infinite}
+@keyframes ic-pulse{50%{filter:drop-shadow(0 0 11px #35dfd3b0)}}
+.holo-dashboard .holo-decoration .holo-ring{animation-duration:42s}
+.holo-dashboard .holo-decoration .holo-ring-1{animation-duration:62s}
+.holo-dashboard .holo-decoration .holo-ring-2{display:none}
+.holo-dashboard .holo-decoration>:nth-child(n+8){display:none}
+.holo-dashboard .holo-particle{animation-duration:9s}
+.holo-preview #app>aside::after{animation-duration:10s}
+.holo-preview #nav button[aria-current=page]::after{animation-duration:5s}
+.holo-dashboard .card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.holo-dashboard .holo-analysis .card:hover,.holo-dashboard .holo-metrics .card:hover{transform:translateY(-3px);border-color:#4f9aa4;box-shadow:inset 0 1px #c5ffff14,0 18px 34px #0006,0 0 16px #35dfd31f}
+@media(prefers-reduced-motion:reduce){.holo-dashboard.ic-in>*,.holo-dashboard.ic-in .holo-analysis>*,.holo-dashboard.ic-in .fill,.holo-dashboard .mco-wheel .mco-current .mco-face{animation:none!important;opacity:1;transform:none}}
