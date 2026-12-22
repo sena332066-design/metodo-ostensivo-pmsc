@@ -6,7 +6,10 @@ var st=document.getElementById('nxStreams');
 if(st){var hx='0123456789ABCDEF',o='';for(var c=0;c<5;c++){var t='';for(var k=0;k<46;k++)t+=hx[Math.floor(Math.random()*16)];o+='<span style="--d:'+(8+c*2.5)+'s">'+t+t+'</span>';}st.innerHTML=o;}
 })();
 (function(){
-var a=document.createElement('script');a.src='config.js';
-a.onload=function(){var b=document.createElement('script');b.src='nexus-normas.js?t='+Date.now();document.body.appendChild(b)};
-document.body.appendChild(a);
+var d=document,n=Date.now();
+var l=d.createElement('link');l.rel='stylesheet';l.href='nexus-robo.css?t='+n;d.head.appendChild(l);
+var r=d.createElement('script');r.src='nexus-robo.js?t='+n;d.body.appendChild(r);
+var a=d.createElement('script');a.src='config.js';
+a.onload=function(){var b=d.createElement('script');b.src='nexus-normas.js?t='+Date.now();d.body.appendChild(b)};
+d.body.appendChild(a);
 })();
