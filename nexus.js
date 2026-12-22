@@ -35,10 +35,11 @@ function logs(lines){const b=clear('nxLog');lines.forEach(s=>b.append(el('div','
 function state(s){document.querySelector('.nx-state span').textContent=s}
 function gauge(id,n,d){const b=$(id);b.textContent=n===null?'—':n+'/'+d;const a=b.parentNode.querySelector('circle.a');if(a)a.style.setProperty('--o',String(n===null||!d?113.1:113.1*(1-Math.min(1,n/d))))}
 function stats(defs){const b=clear('nxStats');defs.forEach(([name,value,cls])=>{const c=el('div','nx-st '+(cls||''));c.append(el('label','',name),el('strong','',value));b.append(c)})}
-function reset(s){state(s);$('nxSchedule').textContent='—';gauge('nxCovered',null,0);gauge('nxPrincipal',null,0);stats([['Versões','—'],['Consultas','—'],['Alertas reais','—'],['Última consulta válida','—']]);PANELS.forEach(id=>msg(id,s));logs([s,'Coleta diária programada às 09h17 (Brasília); estado não aferido.'])}
+function reset(s){state(s);$('nxHistorySummary').textContent='Histórico real · Não aferido';$('nxNormSummary').textContent='Legislação Institucional · Não aferido';$('nxSchedule').textContent='—';gauge('nxCovered',null,0);gauge('nxPrincipal',null,0);stats([['Versões','—'],['Consultas','—'],['Alertas reais','—'],['Última consulta válida','—']]);PANELS.forEach(id=>msg(id,s));logs([s,'Coleta diária programada às 09h17 (Brasília); estado não aferido.'])}
 function catalog(rows,has){
  const b=clear('nxNorm'),groups=['principal','ligada','historica'];
  const counts=groups.map(k=>rows.filter(x=>x.tipo===k).length);
+ $('nxNormSummary').textContent=rows.length+' normas · '+counts[0]+' principais';
  b.append(el('div','nx-mu',counts[0]+' principais · '+counts[1]+' relacionadas · '+counts[2]+' históricas. Cadastro não equivale a vigilância.'));
  for(const k of groups){
   b.append(el('h3','nx-sub',k==='principal'?'Normas principais':k==='ligada'?'Normas relacionadas':'Histórico'));
@@ -51,6 +52,7 @@ function catalog(rows,has){
  }
 }
 function history(rows,total){
+ $('nxHistorySummary').textContent=total+' '+(total===1?'consulta registrada':'consultas registradas');
  const b=clear('nxHistory');if(!total){msg('nxHistory','Nenhuma consulta registrada.');return}
  b.append(el('p','nx-mu','Exibindo '+rows.length+' de '+total+' consultas. A atualização do painel não realiza uma nova varredura.'));
  rows.forEach(r=>{
