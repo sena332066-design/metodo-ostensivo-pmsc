@@ -16,14 +16,16 @@ def fetch(path):
         txt="\n".join(clean(x) for x in "".join(parser.out).splitlines() if clean(x))
         return txt,hashlib.sha256(raw).hexdigest()
 def check(cod,path,identity):
-    text,h=fetch(path+"/compilado")
+    suffix="/compilado" if cod=="LI-07" else "/documento"
+    text,h=fetch(path+suffix)
     head=text.splitlines()[:8]
-    if not re.search(identity,head[0],re.I) or not re.search("Versão compilada",text[:1200],re.I):raise ValueError("identity_or_version")
+    if not re.search(identity,head[0].replace("[TACHADO]","").replace("[/TACHADO]",""),re.I):raise ValueError("identity: "+repr(head[0])[:160])
+    if cod=="LI-07" and not re.search("Versão compilada",text[:1200],re.I):raise ValueError("version")
     a=list(ARTICLE.finditer(text))
     if not a:raise ValueError("no_articles")
-    other,h2=fetch(path+"/compilado")
+    other,h2=fetch(path+suffix)
     if other!=text:raise ValueError("unstable")
-    print("SOURCE_RESULT "+json.dumps({"cod":cod,"path":path,"status":"CAPTURED","heading":head[0],"articles":len(a),"first":a[0][1],"last":a[-1][1],"text_bytes":len(text.encode()),"normalized_sha256":hashlib.sha256(text.encode()).hexdigest(),"raw_sha256":h,"tail":text.splitlines()[-3:]},ensure_ascii=False),flush=True)
+    print("SOURCE_RESULT "+json.dumps({"cod":cod,"path":path,"status":"CAPTURED","heading":head[0],"articles":len(a),"first":a[0][1],"last":a[-1][1],"keys":[m[1] for m in a],"head":head[:2],"text_bytes":len(text.encode()),"normalized_sha256":hashlib.sha256(text.encode()).hexdigest(),"raw_sha256":h,"tail":text.splitlines()[-3:]},ensure_ascii=False),flush=True)
 def main():
     for cod,path,identity in TARGETS:
         try:check(cod,path,identity)
