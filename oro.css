@@ -61,3 +61,12 @@
 .oro-conf{width:100%;min-height:48px}
 .oro-next{margin-top:10px;width:100%}
 @media(prefers-reduced-motion:reduce){.oro-bar i{animation:none}.oro-mod>summary::after{transition:none}}
+
+/* ORO: leitura editorial homologada, sem efeitos adicionais. */
+.oro-leitura p{margin:0 0 1em;color:var(--text,#dce8ee)}
+.oro-leitura h2{font-size:1.18em}
+.oro-reading-card{margin:1em 0 1.25em;padding:clamp(12px,3vw,20px);border:1px solid #284651;border-radius:10px;background:#0a1b23}
+.oro-reading-card p:last-child{margin-bottom:0}
+.oro-reading-summary h2{margin-top:0}
+.oro-conf:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:480px){.oro-aula{flex-wrap:wrap;gap:6px}.oro-at{flex-basis:calc(100% - 85px)}.oro-aula .oro-btn{margin-left:auto}}

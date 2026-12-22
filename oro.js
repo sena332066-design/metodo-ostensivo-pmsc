@@ -9,7 +9,7 @@ function pad(n){return n<10?'0'+n:''+n}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fmt(n){return n.toLocaleString('pt-BR')}
 var prog={};try{prog=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){prog={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(prog));return true}catch(e){return false}}
 var fs=17;try{fs=parseInt(localStorage.getItem(FS),10)||17}catch(e){}
 root.style.setProperty('--oro-fs',fs+'px');
 function fonte(d){fs=Math.max(14,Math.min(26,fs+d*2));root.style.setProperty('--oro-fs',fs+'px');try{localStorage.setItem(FS,String(fs))}catch(e){}}
@@ -131,16 +131,18 @@ function leitor(){
  h.append(el('p','eyebrow',id+' · Fase '+F.rom),el('h1','oro-title oro-t2',titulo(a)));
  root.append(h);
  var box=el('article','oro-leitura','Carregando aula…');root.append(box);
- fetch(CAT[id].f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){box.innerHTML=t}).catch(function(){box.textContent='Não foi possível abrir esta aula agora.'});
+ fetch(CAT[id].f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){box.innerHTML=t;if(cb&&box.isConnected)cb.disabled=false}).catch(function(){box.textContent='Não foi possível abrir esta aula agora. Volte ao painel e tente novamente.'});
  var ft=el('div','oro-card');
  if(st.msg)ft.append(el('p','oro-ok',st.msg));
  if(done(st.fase,id)){
   ft.append(el('p','oro-ok','Leitura desta aula confirmada na Fase '+F.rom+'.'));
  }else{
-  var cb=el('button','primary oro-conf','Confirmar leitura');cb.type='button';
+  var cb=el('button','primary oro-conf','Confirmar leitura');cb.type='button';cb.disabled=true;
   cb.addEventListener('click',function(){
+   if(cb.disabled||done(st.fase,id)||!aberta(st.fase))return;
    var antes=xpTotal();
-   (prog[st.fase]=prog[st.fase]||{})[id]=Date.now();save();
+   (prog[st.fase]=prog[st.fase]||{})[id]=Date.now();
+   if(!save()){delete prog[st.fase][id];ft.prepend(el('p','oro-note','Não foi possível salvar a leitura neste aparelho. Tente novamente.'));return}
    st.msg='Leitura registrada. +'+(xpTotal()-antes)+' XP.'+(faseOk(st.fase)?' Fase '+F.rom+' concluída: medalha '+F.medalha+'.':'');
    paint();
   });
