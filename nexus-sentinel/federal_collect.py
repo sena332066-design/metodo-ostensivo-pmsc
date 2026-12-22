@@ -9,8 +9,9 @@ SPECS=['LI-03']
 def url(cod):return URL
 AUD="nexus-sentinel-federal-pemauuutnwqepxmdxrge"
 ENDPOINT="https://pemauuutnwqepxmdxrge.supabase.co/functions/v1/nexus-federal-ingest"
-def request(url,headers=None,data=None):
-    with urlopen(Request(url,headers=headers or {},data=data),timeout=40) as r:return json.loads(r.read(65536))
+def request(url,headers=None,data=None,timeout=40):
+    h={"Connection":"close",**(headers or {})}
+    with urlopen(Request(url,headers=h,data=data),timeout=timeout) as r:return json.loads(r.read(65536))
 def token():
     u=os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
     u+=("&" if "?" in u else "?")+urlencode({"audience":AUD})
@@ -18,10 +19,10 @@ def token():
     if not isinstance(t,str) or len(t)<100:raise ValueError("OIDC indisponível")
     print("::add-mask::"+t,flush=True)
     return t
-def send(data,t=None):
+def send(data,t=None,timeout=40):
     h={"Content-Type":"application/json"}
     if t:h["x-nexus-oidc"]=t
-    return request(ENDPOINT,h,data)
+    return request(ENDPOINT,h,data,timeout)
 def main():
     tests()
     failed=[]
@@ -36,10 +37,18 @@ def main():
         try:
             if i==0:
                 for t in (None,"not.a.token"):
-                    try:send(data,t)
-                    except HTTPError as e:
-                        if e.code!=401:raise
-                    else:raise RuntimeError("unauthorized accepted")
+                    # Probes test authorization, not the full legal document.
+                    # Do not transmit the document in an intentionally rejected request.
+                    for attempt in range(2):
+                        try:send(b"{}",t,timeout=15)
+                        except HTTPError as e:
+                            if e.code!=401:raise
+                            print("AUTH_PROBE_REJECTED", "missing" if t is None else "invalid", flush=True)
+                            break
+                        except (URLError,TimeoutError):
+                            if attempt==1:raise
+                            time.sleep(2)
+                        else:raise RuntimeError("unauthorized accepted")
                 print("AUTH_TESTS_PASS: 2/2",flush=True)
             t=token()
             result=None
