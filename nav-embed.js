@@ -11,6 +11,7 @@ const $=i=>d.getElementById(i);
 const st=d.createElement('style');st.textContent='.mo-embed{display:block;width:100%;height:70vh;border:0;background:transparent}';d.head.appendChild(st);
 function mark(){const n=$('nav');if(!n||!cur)return;n.querySelectorAll('button').forEach(b=>{if(b.hasAttribute(cur))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 function clear(){const n=$('nav');if(!n)return;n.querySelectorAll(OWN).forEach(b=>b.removeAttribute('aria-current'))}
+function leave(){cur=null;fr=null;if(ro)ro.disconnect();if(mo)mo.disconnect();clear()}
 function home(){const n=$('nav');const b=n&&n.querySelector('button:not([data-oq]):not([data-gp]):not([data-me]):not([data-nx])');if(b)b.click()}
 function fit(){try{const doc=fr&&fr.contentDocument;if(!doc||!doc.documentElement)return;const h=Math.ceil(doc.documentElement.offsetHeight);if(h>50)fr.style.height=(h+2)+'px'}catch(e){}}
 function onload(){
@@ -38,6 +39,14 @@ d.addEventListener('click',function(e){
  const t=e.target;if(!t||!t.closest)return;
  const b=t.closest('#nav button');
  if(b){for(const a in PAGES){if(b.hasAttribute(a)){e.preventDefault();e.stopImmediatePropagation();open(a);return}}}
+ if(b&&cur&&fr&&fr.isConnected){
+  /* O app acha que ainda está na tela de origem e ignora o toque; passa por outra aba para forçar o redesenho. */
+  const n=$('nav'),bs=[].slice.call(n.querySelectorAll('button')),i=bs.indexOf(b),j=bs.findIndex(function(x,k){return k!==i&&!x.matches(OWN)});
+  e.preventDefault();e.stopImmediatePropagation();leave();
+  const hit=function(k){const x=n.querySelectorAll('button')[k];if(x)x.click()};
+  if(j>=0)hit(j);
+  hit(i);return;
+ }
  const q=t.closest('button[data-oq-q]');
  if(q){const p=q.previousElementSibling,id=p&&p.getAttribute('data-theory');e.preventDefault();e.stopImmediatePropagation();open('data-oq',id?'ostensivas.html?assunto='+encodeURIComponent(id):undefined);return}
  const av=t.closest('#oq-aviso button');
@@ -54,7 +63,7 @@ function warm(){
 }
 function watch(){
  const s=$('screen'),n=$('nav');
- if(s)new MutationObserver(function(){if(cur&&!(fr&&fr.isConnected)){cur=null;fr=null;if(ro)ro.disconnect();if(mo)mo.disconnect();clear()}}).observe(s,{childList:true});
+ if(s)new MutationObserver(function(){if(cur&&!(fr&&fr.isConnected)){leave()}}).observe(s,{childList:true});
  if(n)new MutationObserver(function(){if(cur&&fr&&fr.isConnected)mark()}).observe(n,{childList:true});
  if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:4000});else setTimeout(warm,2500);
 }
