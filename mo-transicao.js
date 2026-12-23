@@ -15,6 +15,14 @@ ready(function(){
   bar.addEventListener('animationend',()=>bar.remove());
   setTimeout(()=>bar.remove(),1200);
  }
+
+ /* Disparo garantido na abertura inicial do app */
+ if(screen){
+  requestAnimationFrame(function(){
+   replay(screen,'mo-in');
+  });
+ }
+
  if(screen&&head){
   let last=(head.textContent||'').trim(),t=0;
   new MutationObserver(function(){
