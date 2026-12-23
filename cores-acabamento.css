@@ -1,0 +1,33 @@
+/* Acabamento cromatico especifico. Nenhuma regra de layout, fonte ou duracao. */
+body.holo-preview #nav button:hover{box-shadow:none!important}
+body.holo-preview #nav button[aria-current=page]{box-shadow:inset 0 -2px #F57C00!important;background-image:linear-gradient(145deg,#104957,#0B3C49)!important;border-color:#F57C00!important}
+body.holo-preview #nav button[aria-current=page] .glyph,body.holo-preview #nav button:hover .glyph{filter:none!important;box-shadow:none!important}
+body.holo-preview #nav button[aria-current=page]::after{background-image:linear-gradient(90deg,transparent,#F57C0066,transparent)!important}
+body.holo-preview .mo-nav-glow{border-color:#FFB74D55!important;box-shadow:none!important;filter:none!important}
+body.holo-preview #nav button{background-image:linear-gradient(100deg,transparent 40%,#FFB74D0d 50%,transparent 60%),linear-gradient(145deg,#0B3C49,#072B35)!important}
+body.holo-preview #nav button[aria-current=page]{background-image:linear-gradient(145deg,#104957,#0B3C49)!important}
+body.holo-preview .ta-title,body.holo-preview .holo-title,body.holo-preview .oro-title,body.holo-preview #gp .gp-title{background-image:linear-gradient(90deg,#F3F5F7 0%,#F3F5F7 70%,#FFE4C2 100%)!important;text-shadow:none!important;filter:none!important}
+body.holo-preview .oq-head h1{color:#F3F5F7!important;text-shadow:none!important;filter:none!important}
+body.holo-preview .app-toolbar h1{color:#F3F5F7!important;text-shadow:none!important}
+/* Fundos de alternativas e estados: acerto e erro nao sao substituidos. */
+body.holo-preview .oq-alt:not(.ok):not(.bad),body.holo-preview .oq-opt,body.holo-preview .oq-an,body.holo-preview .gm-medal,body.holo-preview .gm-crate{background-color:#072B35!important}
+body.holo-preview .oq-alt.sel:not(.ok):not(.bad),body.holo-preview .oq-opt:has(input:checked),body.holo-preview .gm-crate.open{background-color:#104957!important}
+body.holo-preview .oq-shell textarea{background-color:#062731!important;color:#F3F5F7!important}
+body.holo-preview .oq-com,body.holo-preview .gm-promo{background-color:#104957!important;color:#F3F5F7!important}
+body.holo-preview .oq-bar,body.holo-preview .gm-bar,body.holo-preview .oqg-prog{background-color:#062731!important}
+body.holo-preview .oq-bar:not(.red)>i,body.holo-preview .gm-bar i{background-image:linear-gradient(90deg,#0B3C49,#0F8B8D)!important}
+body.holo-preview .gm-card{background-image:linear-gradient(145deg,#0B3C49,#072B35)!important}
+body.holo-preview .gm-hero{background-image:radial-gradient(ellipse at 50% 0,#0F8B8D40,transparent 62%),linear-gradient(145deg,#0B3C49,#072B35)!important}
+body.holo-preview .oqg-search input{background-color:#062731!important;color:#F3F5F7!important}
+body.holo-preview .oqg-res,body.holo-preview .oqg-chip,body.holo-preview .oqg-sub,body.holo-preview .oqg-det,body.holo-preview .oqg-cz{background-color:#072B35!important}
+body.holo-preview .oqg-chip.on{background-color:#F57C00!important;color:#062731!important}
+body.holo-preview .oqg-svg line[stroke='#ffc400']{stroke:#FFB74D!important}
+body.holo-preview .oqg-svg line[stroke='#2a2a30']{stroke:#285865!important}
+body.holo-preview .oqg-svg text[fill='#8f8f99'],body.holo-preview .oqg-svg text[fill='#6f6f78']{fill:#BED0D5!important}
+/* Emblema da patente, nao medalhas ouro/prata/bronze. */
+body.holo-preview .gm-emb [fill='url(#gmGold)'],body.holo-preview .gm-embbig [fill='url(#gmGold)']{fill:#FFB74D!important}
+body.holo-preview .gm-emb [stroke='url(#gmGold)'],body.holo-preview .gm-embbig [stroke='url(#gmGold)']{stroke:#FFB74D!important}
+body.holo-preview .gm-emb [stroke='#6b5200'],body.holo-preview .gm-embbig [stroke='#6b5200']{stroke:#062731!important}
+/* Branco sobre petroleo derivado: contraste calculado 6,33:1. */
+body.holo-preview .oro-hex[style*='#1f6a82'],body.holo-preview .oro-id.full{background-color:#0B6468!important;color:#F3F5F7!important}
+@media(prefers-reduced-motion:reduce){body.holo-preview .ta-title,body.holo-preview .holo-title,body.holo-preview .oro-title,body.holo-preview #gp .gp-title{background-image:none!important;color:#F3F5F7!important;-webkit-text-fill-color:#F3F5F7!important}}

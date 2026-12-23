@@ -1,3 +1,4 @@
+@import url('cores-acabamento.css?v=20261222-r1');
 /* Sem brilho neon em todo o app. Carregado por ultimo. */
 body *,body *::before,body *::after{text-shadow:none!important}
 body *:not(:focus):not(:focus-visible):not(.primary),body *:not(:focus):not(:focus-visible):not(.primary)::before,body *:not(:focus):not(:focus-visible):not(.primary)::after{box-shadow:none!important;filter:none!important}
