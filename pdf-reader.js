@@ -23,7 +23,7 @@ async function open(f,fetchBlob,download){
  close(false);
  const d=document.createElement('dialog');d.className='mo-pdf';d.setAttribute('aria-label','Leitor de PDF');
  d.innerHTML='<div class="mo-pdf-head"><strong>'+esc(f.title||f.name)+'</strong><button type="button" data-act="close" class="subtle" aria-label="Fechar leitor">Fechar ×</button></div>'+
- '<div class="mo-pdf-tools"><button data-act="prev" aria-label="Página anterior" disabled>‹</button><label>Página <input type="number" min="1" value="1" data-page disabled aria-label="Número da página"></label><span data-total>/ …</span><button data-act="next" aria-label="Próxima página" disabled>›</button><button data-act="minus" aria-label="Reduzir zoom" disabled>−</button><button data-act="fit" disabled>Ajustar</button><button data-act="plus" aria-label="Aumentar zoom" disabled>+</button><button data-act="theme" aria-pressed="false">Modo escuro</button><button data-act="download">Baixar</button></div>'+
+ '<div class="mo-pdf-tools"><button data-act="prev" aria-label="Página anterior" disabled>‹</button><label>Página <input type="number" min="1" value="1" data-page disabled aria-label="Número da página"></label><span data-total>/ …</span><button data-act="next" aria-label="Próxima página" disabled>›</button><button data-act="minus" aria-label="Reduzir zoom" disabled>−</button><button data-act="fit" disabled>Ajustar</button><button data-act="plus" aria-label="Aumentar zoom" disabled>+</button><button data-act="theme" aria-pressed="false">Modo escuro</button>'+(typeof download==='function'?'<button data-act="download">Baixar</button>':'')+'</div>'+
  '<div class="mo-pdf-scroll"><p role="status" data-status>Carregando PDF privado…</p><canvas hidden aria-label="Página do documento PDF"></canvas></div>';
  const s={dialog:d,focus:document.activeElement,overflow:document.body.style.overflow,p:1,zoom:1,busy:false,doc:null,task:null,render:null};
  current=s;document.body.append(d);document.body.style.overflow='hidden';d.showModal();
@@ -52,7 +52,7 @@ async function open(f,fetchBlob,download){
     await s.render.promise;if(!live())return;
     pageInput.value=String(s.p);canvas.hidden=false;status.hidden=true;area.scrollTop=0;area.scrollLeft=0;
     p.cleanup();
-   }catch(e){if(live()){status.textContent='Não foi possível renderizar esta página. Você pode tentar outra página ou baixar o PDF.';}}
+   }catch(e){if(live()){status.textContent='Não foi possível renderizar esta página. Você pode tentar outra página.';}}
    finally{s.render=null;s.busy=false;if(live())controls();}
  }
  d.addEventListener('cancel',e=>{e.preventDefault();close()});
@@ -79,7 +79,7 @@ async function open(f,fetchBlob,download){
    s.doc=await s.task.promise;if(!live())return;
    pageInput.max=String(s.doc.numPages);$('[data-total]').textContent='/ '+s.doc.numPages;
    await draw();
- }catch(e){if(live()){status.hidden=false;status.textContent='Não foi possível abrir o PDF. Confira a conexão ou use Baixar. '+(e.message||'');controls();}}
+ }catch(e){if(live()){status.hidden=false;status.textContent='Não foi possível abrir o PDF. Confira a conexão e tente novamente. '+(e.message||'');controls();}}
 }
 window.MO_PDF={isPDF,open,close};
 })();

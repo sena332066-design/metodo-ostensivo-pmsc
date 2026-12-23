@@ -20,7 +20,7 @@ function onload(){
  try{const s=doc.createElement('style');s.textContent=INNER;doc.head.appendChild(s)}catch(e){}
  try{const l=doc.createElement('link');l.rel='stylesheet';l.href='calmo-embed.css?v=1';doc.head.appendChild(l)}catch(e){}
  try{w.history.back=home}catch(e){}
- try{doc.addEventListener('click',function(e){const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';if(/^(\.\/)?index\.html(\?.*)?$/.test(h)||h==='./'||h==='/'){e.preventDefault();e.stopImmediatePropagation();home()}},true)}catch(e){}
+ try{doc.addEventListener('click',function(e){const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';try{const u=new URL(h,doc.location.href),id=u.searchParams.get('aula');if(u.origin===location.origin&&/\/index\.html$/.test(u.pathname)&&/^#[0-9]{3}$/.test(id||'')&&window.MO_OPEN_AULA){e.preventDefault();e.stopImmediatePropagation();window.MO_OPEN_AULA(id);return}}catch{}if(/^(\.\/)?index\.html(\?.*)?$/.test(h)||h==='./'||h==='/'){e.preventDefault();e.stopImmediatePropagation();home()}},true)}catch(e){}
  if(ro)ro.disconnect();if(mo)mo.disconnect();
  try{ro=new ResizeObserver(fit);ro.observe(doc.documentElement);mo=new MutationObserver(fit);mo.observe(doc.body,{childList:true,subtree:true,attributes:true})}catch(e){}
  fit();setTimeout(fit,300);setTimeout(fit,1200);

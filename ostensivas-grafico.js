@@ -79,8 +79,8 @@ function html(){
  if(st.sub!=='all'){
   const sr=series(st.sub,st.n);cr=sr;
   if(sr.length){const [a2,n2]=sum(sr),p2=100*a2/n2,[d,tot]=dom();
-   h+=`<div class='oqg-sub'><div class='t'><b>${esc(st.sub)}</b> ${esc(nameOf(st.sub))}</div><div class='v'><b style='color:${col(p2)}'>${Math.round(p2)}%</b><span class='compact muted'>${a2} acertos em ${n2} questões deste assunto (${sr.length} bateria${sr.length>1?'s':''})</span></div><div class='compact'>Estimativa heurística: <b>${d} de ${tot}</b> questões com última resposta certa e estimativa p ≥ 95%; não comprova domínio.</div><button type='button' class='oqg-chip' data-clear='1' style='margin-top:8px'>Ver só o geral</button></div>`}
-  else{const [d,tot]=dom();h+=`<div class='oqg-sub'><div class='t'><b>${esc(st.sub)}</b> ${esc(nameOf(st.sub))}</div><p class='compact muted'>Este assunto ainda não tem baterias respondidas. Domínio: ${d} de ${tot}.</p><button type='button' class='oqg-chip' data-clear='1'>Ver só o geral</button></div>`;cr=[]}
+   h+=`<div class='oqg-sub'><div class='t'><b>${esc(st.sub)}</b> ${esc(nameOf(st.sub))}</div><div class='v'><b style='color:${col(p2)}'>${Math.round(p2)}%</b><span class='compact muted'>${a2} acertos em ${n2} questões deste assunto (${sr.length} bateria${sr.length>1?'s':''})</span></div><div class='compact'>Estimativa heurística: <b>${d} de ${tot}</b> questões com última resposta certa e estimativa p ≥ 95%; não comprova domínio.</div><a class='button' href='index.html?aula=${encodeURIComponent(st.sub)}'>Ler aula</a><button type='button' class='oqg-chip' data-clear='1' style='margin-top:8px'>Ver só o geral</button></div>`}
+  else{const [d,tot]=dom();h+=`<div class='oqg-sub'><div class='t'><b>${esc(st.sub)}</b> ${esc(nameOf(st.sub))}</div><p class='compact muted'>Este assunto ainda não tem baterias respondidas. Domínio: ${d} de ${tot}.</p><a class='button' href='index.html?aula=${encodeURIComponent(st.sub)}'>Ler aula</a><button type='button' class='oqg-chip' data-clear='1'>Ver só o geral</button></div>`;cr=[]}
  }
  if(!cr.length)return h;
  if(st.sel===null||st.sel>=cr.length)st.sel=cr.length-1;
