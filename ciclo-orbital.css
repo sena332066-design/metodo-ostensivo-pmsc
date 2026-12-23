@@ -109,3 +109,59 @@
 @media(prefers-reduced-motion:reduce) {
   .mco-solar * {animation-play-state:paused!important}
 }
+
+/* R3 — sistema de nove órbitas: foco visual, profundidade e leitura. */
+.holo-preview .holo-hero:has(.mco-solar) .holo-orbital{
+ max-width:560px;border-radius:24px;
+ background:radial-gradient(ellipse at 50% 50%,#16444E 0%,#0A303B 29%,#062731 61%,#072B3500 77%);
+}
+.holo-preview .holo-orbital:has(.mco-solar)::before{
+ inset:3%;background-image:radial-gradient(circle,#BED0D555 .7px,transparent 1px),
+ radial-gradient(circle,#FFB74D44 .65px,transparent .95px);
+ background-size:31px 43px,67px 59px;background-position:3px 8px,19px 15px;
+ mask-image:radial-gradient(ellipse,transparent 12%,#000 45%,#000 62%,transparent 76%);
+}
+.mco-solar .sol-orbit{stroke-width:.75;opacity:.36}
+.mco-solar .sol-orbit-current{stroke-width:1.2;opacity:.68}
+.mco-solar .sol-orbit-done{opacity:.52}
+.mco-solar .sol-orbit-dashes{stroke-width:.7;opacity:.24}
+.mco-solar .sol-trail{stroke-width:1.45;opacity:.74;stroke-linecap:round;filter:drop-shadow(0 0 2px #43818B77)}
+.mco-solar .sol-trail-done{stroke-width:1.7;opacity:.9;filter:drop-shadow(0 0 3px #0F8B8D99)}
+.mco-solar .sol-trail-current{stroke-width:2.4;opacity:1;filter:drop-shadow(0 0 3px #F57C00)}
+.mco-solar .sol-leader{stroke-width:.7;opacity:.52;stroke-dasharray:2 2}
+.mco-solar .sol-leader-current{stroke-width:1.1;opacity:.92;stroke-dasharray:none}
+.mco-solar .sol-label text{font-size:15.2px;letter-spacing:0;stroke-width:3.5;fill:#F3F5F7}
+.mco-solar .sol-label-current text{fill:#FFB74D;font-weight:750}
+.mco-solar .sol-label-done text{fill:#DBF2F2}
+.mco-solar .sol-core-glow{filter:blur(5px);opacity:.32}
+.mco-solar .sol-core-gauge{opacity:.68}
+.mco-solar .sol-core-sweep{filter:drop-shadow(0 0 3px #FFB74D);opacity:.9}
+.mco-solar .sol-core-halo{opacity:1}
+.mco-solar .sol-brain-shell{stroke-width:1.8;filter:drop-shadow(0 0 5px #0F8B8D88)}
+.mco-solar .sol-hemisphere[transform^="scale(-"] .sol-brain-shell{filter:drop-shadow(0 0 5px #F57C0088)}
+.mco-solar .sol-brain-rim{stroke-width:.9;opacity:.85}
+.mco-solar .sol-neural-track{opacity:.77}
+.mco-solar .sol-neural-spark{stroke-dasharray:3 97;stroke-width:1.5;opacity:.92}
+.mco-solar .sol-mesh-link{stroke-width:.5;opacity:.31}
+.mco-solar .sol-mesh-node{opacity:.73}
+.mco-solar .sol-impulse{filter:drop-shadow(0 0 2px #FFB74D99)}
+.mco-solar .sol-readout{opacity:.72;stroke:#43818B55}
+.mco-solar .sol-readout-label{font-size:9.5px}
+.mco-solar .sol-count{filter:drop-shadow(0 0 3px #F57C0055)}
+.mco-solar .sol-node{--node-halo:.16;--node-light:.72}
+.mco-solar .sol-done{--node-halo:.26;--node-light:.93}
+.mco-solar .sol-current{--node-halo:.38;--node-light:1}
+.mco-solar .sol-sphere{filter:drop-shadow(0 0 3px var(--node-glow))}
+.mco-solar .sol-current .sol-sphere{filter:drop-shadow(0 0 6px #F57C00bb)}
+.mco-solar .sol-corona{opacity:.48}
+.mco-solar .sol-current .sol-corona{opacity:.88;filter:drop-shadow(0 0 2px #F57C0099)}
+.mco-solar .sol-atmosphere{filter:blur(4px)}
+@media(max-width:700px){
+ .holo-preview .holo-hero:has(.mco-solar) .holo-stage{margin-inline:-13px}
+ .holo-preview .holo-hero:has(.mco-solar) .holo-orbital{max-width:510px}
+ .mco-solar .sol-label text{font-size:15.2px;stroke-width:3.4}
+}
+@media(max-width:360px){
+ .holo-preview .holo-hero:has(.mco-solar) .holo-stage{margin-inline:-14px}
+ .mco-solar .sol-label text{font-size:15.2px}
+}
