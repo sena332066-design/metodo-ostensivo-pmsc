@@ -71,10 +71,6 @@
   paint-order:stroke fill;stroke:#072B35;stroke-width:3;stroke-linejoin:round;
 }
 .mco-solar .sol-current .sol-label text {font-weight:750;fill:#FFB74D}
-.mco-solar .sol-readout {stroke:#43818B35;stroke-width:.6;opacity:.84}
-.mco-solar .sol-readout-label {font-size:9px;letter-spacing:.045em}
-.mco-solar .sol-count {font-variant-numeric:tabular-nums;letter-spacing:1px}
-.mco-solar .sol-stage {font-variant-numeric:tabular-nums}
 .holo-preview .holo-hero:has(.mco-solar) .mco-legend {
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
   gap:10px 16px;margin:0 auto 4px;padding:9px 8px;
@@ -144,9 +140,6 @@
 .mco-solar .sol-mesh-link{stroke-width:.5;opacity:.31}
 .mco-solar .sol-mesh-node{opacity:.73}
 .mco-solar .sol-impulse{filter:drop-shadow(0 0 2px #FFB74D99)}
-.mco-solar .sol-readout{opacity:.72;stroke:#43818B55}
-.mco-solar .sol-readout-label{font-size:9.5px}
-.mco-solar .sol-count{filter:drop-shadow(0 0 3px #F57C0055)}
 .mco-solar .sol-node{--node-halo:.16;--node-light:.72}
 .mco-solar .sol-done{--node-halo:.26;--node-light:.93}
 .mco-solar .sol-current{--node-halo:.38;--node-light:1}
@@ -201,7 +194,6 @@
 .mco-solar .sol-discharge{opacity:.14;animation:sol-discharge 3.5s ease-in-out var(--spark-delay,0s) infinite}
 @keyframes sol-micro{0%,100%{opacity:.24}55%{opacity:.75}}
 @keyframes sol-discharge{0%,60%,100%{opacity:.10}72%{opacity:.75}85%{opacity:.32}}
-.mco-solar .sol-readout{fill:#062731;opacity:.94;stroke:#43818B60}
 .mco-solar .sol-label text{stroke:#062731;stroke-width:4;paint-order:stroke fill;font-size:15.2px}
 .mco-solar .sol-leader{opacity:.65}
 .mco-solar .sol-leader-current{opacity:.96}
@@ -219,10 +211,6 @@
 .mco-solar .sol-neural-track,.mco-solar .sol-mesh-link{opacity:.32!important}
 .mco-solar .sol-neural-spark{opacity:.65!important}
 .mco-solar .sol-discharge{display:none!important}
-.mco-solar .sol-readout{fill:#062731f2!important;stroke:#43818B!important;stroke-width:1.1px!important;opacity:1!important}
-.mco-solar .sol-count{fill:#FFB74D!important;font-weight:800!important;filter:drop-shadow(0 1px 3px #000)!important}
-.mco-solar .sol-stage{fill:#F3F5F7!important;font-weight:700!important}
-.mco-solar .sol-readout-label{fill:#BED0D5!important;font-weight:600!important}
 .mco-solar .sol-label text{
   stroke:#062731!important;stroke-width:4.6px!important;paint-order:stroke fill!important;
   stroke-linejoin:round!important;letter-spacing:.015em!important;filter:drop-shadow(0 2px 4px #000c)!important;
@@ -264,3 +252,32 @@
 .mco-solar .sol-core-halo{opacity:.58!important}
 .mco-solar .sol-discharge{display:inline!important;opacity:.14!important;animation:sol-discharge 3.5s ease-in-out var(--spark-delay,0s) infinite}
 .mco-solar .sol-leader{display:none!important}
+
+/* R6 — Órbita Ostensiva: cabeçalho com progresso real; núcleo neural livre. */
+.mco-card>.mco-orbit-header{
+ display:grid!important;grid-template-columns:minmax(0,1fr) max-content;
+ align-items:start;gap:12px;min-width:0;padding:0 0 12px;
+ border-bottom:1px solid #43818B35;
+}
+.holo-preview .mco-card>.mco-orbit-header .mco-orbit-title,
+.mco-card>.mco-orbit-header .mco-orbit-title{
+ margin:0;padding:3px 0 0;min-width:0;
+ color:#F3F5F7!important;font-size:clamp(11px,2.8vw,15px)!important;
+ line-height:1.4;letter-spacing:.13em;font-weight:750;text-transform:uppercase;
+ background:none!important;text-shadow:none!important;
+}
+.mco-orbit-counters{
+ display:grid;gap:7px;justify-items:end;text-align:right;min-width:0;
+ font-variant-numeric:tabular-nums;
+}
+.mco-orbit-stat{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:8px}
+.mco-orbit-stat>span{font-size:11px;line-height:1.35;color:#BED0D5;white-space:nowrap}
+.mco-orbit-stat>strong{font-size:16px;line-height:1.15;min-width:30px;text-align:right;font-weight:750}
+.mco-orbit-total{color:#FFB74D!important}
+.mco-orbit-step{color:#F3F5F7!important}
+@media(max-width:360px){
+ .mco-card>.mco-orbit-header{gap:7px}
+ .mco-orbit-stat{gap:5px}
+ .mco-orbit-stat>span{font-size:10px}
+ .mco-orbit-stat>strong{font-size:14px;min-width:26px}
+}
