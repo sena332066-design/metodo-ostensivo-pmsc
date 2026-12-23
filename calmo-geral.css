@@ -6,7 +6,17 @@
 .bx-chip::before,.bx-chip.warn::before{animation:none!important}
 .rv-live .card::before,.pf-live .card::before,.pf-live .fill::after{display:none!important}
 .rv-live h2::before,.pf-live h2::before{animation:none!important}
-.holo-ring,.holo-ring-1,.holo-ring-2{animation:none!important}
+/* Orbita do Ciclo: decoracao externa, sem mover a roda ou seus textos. */
+.holo-preview .holo-orbital .holo-ring{inset:auto;left:50%;top:50%;width:calc(100% - 12px);height:auto;aspect-ratio:1;translate:-50% -50%;transform:none;border:1px solid #43818B55;border-top-color:#FFB74D99;border-right-color:transparent;border-radius:50%;box-shadow:none!important;opacity:1;animation:mo-cycle-orbit 36s linear infinite!important}
+.holo-preview .holo-orbital .holo-ring-1{width:calc(100% - 28px);border-style:dashed;border-color:#43818B66;border-top-color:#0F8B8Daa;opacity:.7;animation:mo-cycle-orbit 54s linear infinite reverse!important}
+.holo-preview .holo-orbital .holo-ring-2{width:calc(100% - 44px);border-color:#0F8B8D55;border-bottom-color:#BED0D588;border-left-color:transparent;opacity:.8;animation:mo-cycle-orbit 72s linear infinite!important}
+.holo-preview .holo-orbital .holo-ring::after{content:'';position:absolute;top:50%;right:-2px;width:4px;height:4px;border-radius:50%;background:#FFB74D;box-shadow:none!important;pointer-events:none}
+.holo-preview .holo-orbital .holo-ring-1::after{background:#BED0D5}
+.holo-preview .holo-orbital .holo-ring-2::after{background:#0F8B8D}
+.holo-preview .holo-orbital::after{display:none!important}
+@keyframes mo-cycle-orbit{from{rotate:0deg}to{rotate:360deg}}
+.holo-preview.holo-background .holo-orbital .holo-ring,.holo-preview.holo-still .holo-orbital .holo-ring{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.holo-preview .holo-orbital .holo-ring{animation:none!important}}
 .holo-particle{display:none!important}
 .bx-live tbody tr,.rv-live table tbody tr,.pf-live .discipline,.pf-live table tbody tr{animation-duration:.25s!important;animation-delay:calc(min(var(--i,0),6)*25ms)!important}
 .bx-live tbody tr.bx-seen{animation-duration:.25s!important}
