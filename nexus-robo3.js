@@ -17,6 +17,13 @@ function txt(id){var n=document.getElementById(id);return n?n.textContent.replac
 function fmt(x){return x&&isFinite(Date.parse(x))?new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}).format(new Date(x)):'—'}
 function rel(x){var m=Math.round((Date.now()-Date.parse(x))/60000);if(!isFinite(m))return '';if(m<1)return 'agora há pouco';if(m<60)return 'há '+m+' min';var h=Math.round(m/60);if(h<48)return 'há '+h+' h';return 'há '+Math.round(h/24)+' dias'}
 function plural(n,a,c){return n+' '+(n===1?a:c)}
+function simMode(){
+var s='';
+try{s+=location.search}catch(e){}
+try{if(window.parent&&window.parent!==window)s+='&'+window.parent.location.search}catch(e){}
+var m=s.match(/[?&]simular=(alertas|falhas|antiga|andamento)/);
+return m?m[1]:''
+}
 function pendingCount(){var n=document.getElementById('nxAlertCount');if(!n||n.hidden)return 0;var m=(n.textContent||'').match(/\d+/);return m?+m[0]:0}
 function target(kind){
 if(kind==='alerts'){var l=document.getElementById('nxList');return l?(l.closest('section')||l):null}
@@ -44,10 +51,16 @@ for(i=0;i<rs.length;i++){if(rs[i].concluido_em){last=rs[i];break}}
 var pend=pendingCount();
 var sp=+((txt('nxInfo').match(/(\d+) fontes precisam de atenção/)||[])[1]||0);
 var act=j.estado==='queued'||j.estado==='running';
+var sim=simMode();
+if(sim==='alertas'){pend=3}
+else if(sim==='falhas'){pend=0;sp=2;act=false}
+else if(sim==='antiga'){pend=0;sp=0;act=false;last={estado:'complete',falhas:0,validas:last?last.validas:31,total:last?last.total:31,alteracoes:0,concluido_em:new Date(Date.now()-72*3600000).toISOString()}}
+else if(sim==='andamento'){pend=0;sp=0;act=true;j={estado:'running',processadas:12,total:31,solicitado_em:new Date().toISOString()}}
 var ref=last?rel(last.concluido_em)+' ('+fmt(last.concluido_em)+')':'';
 var age=last?(Date.now()-Date.parse(last.concluido_em))/3600000:null;
 var fails=Math.max(last?(last.falhas||0):0,sp);
 var partial=(last&&last.estado==='partial')||fails>0;
+if(sim==='alertas'||sim==='antiga'||sim==='andamento'){partial=false}
 var first,why,a=[],ctx=null;
 if(rs.length>1){var ok=rs.filter(function(r){return r.estado==='complete'}).length,al=rs.filter(function(r){return r.alteracoes>0}).length;ctx={k:'Contexto',t:'Nas últimas '+rs.length+' varreduras: '+ok+' concluídas e '+al+' com possíveis alterações.'}}
 if(pend>0){
@@ -66,7 +79,8 @@ why=last?'Última varredura concluída em '+fmt(last.concluido_em)+'. Não há p
 first={k:'Recomendação',tone:'ok',t:'Tudo em dia. Última checagem '+rel(last.concluido_em)+', sem pendências.'};
 why='Nenhuma alteração textual pendente. '+last.validas+' de '+last.total+' normas com coleta válida ('+fmt(last.concluido_em)+').'
 }
-a.push(first,{k:'Motivo',t:why});
+if(sim)first.k+=' · simulação';
+a.push(first,{k:sim?'Motivo · simulação':'Motivo',t:why});
 if(ctx)a.push(ctx);
 return a
 }
