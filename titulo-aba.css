@@ -2,8 +2,16 @@
 /* Bloco de titulo das abas nativas, igual ao das Graduacoes. */
 .ta-head{margin:0 0 18px;padding:0 2px}
 .ta-head .eyebrow{margin-bottom:6px}
-.ta-title{margin:0;font-family:'Saira Stencil One','Arial Black',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;font-size:clamp(24px,7vw,34px);background:linear-gradient(90deg,#fff 0%,#8cffe6 55%,#3cb5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ta-title{margin:0;font-family:'Saira Stencil One','Arial Black',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;font-size:clamp(24px,7vw,34px);background:linear-gradient(90deg,#F3F5F7 0%,#FFB74D 55%,#F57C00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 /* Selo de versao de depuracao no canto das telas */
 .lf-stamp{display:none!important}
 /* Atalho para o mini curso de redacao */
-.ta-oro{margin-top:12px;min-height:42px;padding:6px 16px;border:1px solid var(--mo-line-hi,#2a6a82);border-radius:4px 12px 4px 12px;background:#0a1d27;color:#8cffe6;font:600 12px/1.2 system-ui;letter-spacing:.04em}
+.ta-oro{margin-top:12px;min-height:42px;padding:6px 16px;border:1px solid var(--mo-line-hi,#43818B);border-radius:4px 12px 4px 12px;background:#104957;color:#F3F5F7;font:600 12px/1.2 system-ui;letter-spacing:.04em}
+/* Acabamento cromatico do Ciclo. Mesma geometria e mesmas animacoes. */
+.ic-status{color:#F3F5F7}.ic-status b{color:#BED0D5}.ic-dot{background-color:#0F8B8D;box-shadow:0 0 10px #0F8B8D}
+.holo-preview .holo-hero::after{background-image:linear-gradient(#0000,#0F8B8D26,#0000)}
+.holo-orbital::after{background-image:conic-gradient(from 0deg,#0F8B8D00 0deg,#0F8B8D00 250deg,#0F8B8D33 320deg,#FFB74D66 360deg)}
+.ic-ripple{background-color:#FFB74D66}
+@keyframes ic-pulse{50%{filter:drop-shadow(0 0 13px #F57C00d0)}}
+.holo-dashboard .holo-metrics strong{text-shadow:0 0 14px #0F8B8D66}
+.holo-dashboard .holo-analysis .card:hover,.holo-dashboard .holo-metrics .card:hover{border-color:#43818B;box-shadow:inset 0 1px #F3F5F714,0 18px 34px #0006,0 0 16px #0F8B8D1f}

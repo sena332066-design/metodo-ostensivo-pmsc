@@ -1,9 +1,9 @@
-/* Sem brilho neon em todo o app. Carregado por último. */
+/* Sem brilho neon em todo o app. Carregado por ultimo. */
 body *,body *::before,body *::after{text-shadow:none!important}
 body *:not(:focus):not(:focus-visible):not(.primary),body *:not(:focus):not(:focus-visible):not(.primary)::before,body *:not(:focus):not(:focus-visible):not(.primary)::after{box-shadow:none!important;filter:none!important}
-body.holo-preview .primary{box-shadow:inset 0 1px #fff6,0 3px 0 #07645e!important;filter:none!important}
-body.holo-preview #nav button[aria-current=page]{box-shadow:inset 0 -2px #35dfd3!important}
-body.holo-preview .bx-live tbody tr:hover td:first-child{box-shadow:inset 2px 0 var(--dc,#3cf5cf)!important}
+body.holo-preview .primary{box-shadow:inset 0 1px #fff6,0 3px 0 #8A4700!important;filter:none!important}
+body.holo-preview #nav button[aria-current=page]{box-shadow:inset 0 -2px #F57C00!important}
+body.holo-preview .bx-live tbody tr:hover td:first-child{box-shadow:inset 2px 0 var(--dc,#F57C00)!important}
 .holo-preview .bx-chip::before{animation:none!important}
 .holo-preview .bx-scan{top:0!important;will-change:transform;animation:sv-scan 10s linear infinite!important}
 @keyframes sv-scan{from{transform:translateY(-100%)}to{transform:translateY(900%)}}
