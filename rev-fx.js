@@ -33,7 +33,7 @@ function build(){
   const box=mk('div','rv-box');box.dataset.stamp=stamp();
   const hud=mk('div','rv-hud bx-hud');
   [['Revisões hoje',hoje,''],['Últimos 7 dias',sete,''],['Assuntos revisados',subj.size,'/'+BASE.length],['Sequência (dias)',streak,'']].forEach(([l,n,s])=>{
-   const ch=mk('div','bx-chip');const v=mk('strong','','0'+s);v.dataset.n=String(n);v.dataset.s=s;
+   const ch=mk('div','bx-chip');const v=mk('strong','',n.toLocaleString('pt-BR')+s);v.dataset.n=String(n);v.dataset.s=s;
    ch.append(mk('label','',l),v);hud.append(ch);
   });
   const wk=mk('div','rv-week');wk.setAttribute('aria-label','Revisões nos últimos 7 dias');
@@ -55,7 +55,7 @@ function enhance(){
   const old=screen.querySelector('.rv-box');
   if(!old||old.dataset.stamp!==stamp()){
    const b=build();
-   if(b){if(old)old.remove();screen.insertBefore(b,screen.firstChild);b.querySelectorAll('[data-n]').forEach(count)}
+   if(b){if(old)old.remove();screen.insertBefore(b,screen.firstChild)}
   }
   screen.querySelectorAll('table tbody tr').forEach((tr,i)=>{if(tr.dataset.rv)return;tr.dataset.rv='1';tr.style.setProperty('--i',String(Math.min(i,14)))});
  }finally{watch()}

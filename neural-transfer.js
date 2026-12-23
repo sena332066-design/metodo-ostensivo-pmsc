@@ -5,7 +5,7 @@ const palette={current:['#F57C00','#FFB74D','#FFF1D5'],done:['#0F8B8D','#6CB9B9'
 const ns='http://www.w3.org/2000/svg',DURATION=4.85,MAX_QUEUE=3;
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 const role=(s,i)=>i===s.step%9?'current':s.done.includes(i)?'done':'pending';
-function snap(s,v){return {step:s.step,id:s.current.id,version:v,done:Array.from({length:9},(_,i)=>i).filter(i=>s.steps.has(s.round*9+i))}}
+function snap(s,v){return {step:s.step,id:s.current.id,version:v,cycles:s.cycles,done:Array.from({length:9},(_,i)=>i).filter(i=>s.steps.has(s.round*9+i))}}
 function valid(s){return !!s&&Number.isSafeInteger(s.step)&&s.step>=0&&s.step<50000&&Number.isSafeInteger(s.version)&&s.version>=0&&/^#[0-9]{3}$/.test(s.id)&&Array.isArray(s.done)&&s.done.length<=9&&new Set(s.done).size===s.done.length&&s.done.every(i=>Number.isInteger(i)&&i>=0&&i<9)}
 function same(a,b){return a.step===b.step&&a.id===b.id&&a.done.join(',')===b.done.join(',')}
 function plan(old,actual,state){
@@ -50,11 +50,11 @@ function createFX(el){
   for(let i=0;i<8;i++)node('circle',{r:i%3===0?1.5:.85,fill:light},b);
   return b};
  const warm=burst('warm','#F57C00','#FFF1D5'),cool=burst('cool','#0F8B8D','#E0F8F7'),impact=burst('cool','#0F8B8D','#E0F8F7');
- const beam=node('g',{opacity:0},layer),trail=node('path',{fill:'none','stroke-width':9,class:'sol-fx-glow'},beam);
- const ribbons=Array.from({length:6},(_,i)=>node('path',{fill:'none','stroke-width':(0.9+i*.36).toFixed(2),'stroke-linecap':'round',opacity:(.2+i*.11).toFixed(2)},beam));
- const arc=node('path',{fill:'none','stroke-width':.85,opacity:.8},beam);
+ const beam=node('g',{opacity:0},layer),trail=node('path',{fill:'none','stroke-width':11,class:'sol-fx-glow'},beam);
+ const ribbons=Array.from({length:6},(_,i)=>node('path',{fill:'none','stroke-width':(1.3+i*.42).toFixed(2),'stroke-linecap':'round',opacity:(.34+i*.12).toFixed(2)},beam));
+ const arc=node('path',{fill:'none','stroke-width':1.15,opacity:.9},beam);
  const sparks=Array.from({length:12},(_,i)=>node('circle',{r:i%4===0?1.35:.8},beam));
- const head=node('g',{},beam),halo=node('circle',{r:20},head),ball=node('circle',{r:5.6},head),core=node('circle',{r:2.3,fill:'#F3F5F7'},head);
+ const head=node('g',{},beam),halo=node('circle',{r:24},head),ball=node('circle',{r:5.6},head),core=node('circle',{r:2.3,fill:'#F3F5F7'},head);
  return {layer,warm,cool,impact,beam,trail,ribbons,arc,head,halo,ball,core,sparks,lastColor:null};
 }
 function travel(f,a,b,u,bend,blue){
@@ -88,13 +88,13 @@ function setRole(c,state){
  c.group.setAttribute('transform','scale('+((state==='current'?15:state==='done'?13:11)/c.r).toFixed(4)+')');
  for(const p of c.orbit){for(const k of ['current','done','pending']){if(p.classList.contains('sol-orbit'))p.classList.toggle('sol-orbit-'+k,k===state);if(p.classList.contains('sol-trail'))p.classList.toggle('sol-trail-'+k,k===state)}p.setAttribute('stroke',to[1])}
 }
-function paint(s){active.c.forEach((c,i)=>setRole(c,role(s,i)));active.el.dataset.visualStep=String(s.step)}
-function clean(){if(!active)return;active.el.removeAttribute('data-neural-running');active.el.removeAttribute('data-neural-phase');active.c.forEach(c=>c.n.classList.remove('sol-depleted','sol-charging','sol-absorbing'));if(active.fx)active.fx.layer.remove();active=null}
+function paint(s){active.c.forEach((c,i)=>setRole(c,role(s,i)));active.el.dataset.visualStep=String(s.step);const h=active.header;if(h){const step=h.querySelector('.mco-orbit-step'),total=h.querySelector('.mco-orbit-total');if(step)step.textContent=(s.step%9+1)+'/9';if(total&&Number.isSafeInteger(s.cycles)&&s.cycles>=0)total.textContent=String(s.cycles).padStart(3,'0')}}
+function clean(){if(!active)return;active.el.removeAttribute('data-neural-running');active.el.removeAttribute('data-neural-phase');if(active.header){active.header.removeAttribute('data-neural-visual');const label=active.header.querySelector('.mco-orbit-step')?.previousElementSibling;if(label)label.textContent='Etapa atual';}active.c.forEach(c=>c.n.classList.remove('sol-depleted','sol-charging','sol-absorbing'));if(active.fx)active.fx.layer.remove();active=null}
 function settle(){if(!active)return;const a=active;paint(a.actual);const seen=load(a.k);if(!valid(seen)||seen.version<=a.actual.version)save(a.k,a.actual);clean()}
 function attach(el,owner,state,v){
  clean();const actual=snap(state,v),k=key(owner),old=load(k),jobs=plan(old,actual,state);
  if(!jobs.length){if(!valid(old)||old.version<=actual.version)save(k,actual);return}
- const c=cache(el,actual);active={el,k,actual,jobs,c,fx:createFX(el),start:null,index:0};
+ const c=cache(el,actual);active={el,k,actual,jobs,c,fx:createFX(el),header:el.closest('.mco-card'),start:null,index:0};if(active.header){active.header.setAttribute('data-neural-visual','');const label=active.header.querySelector('.mco-orbit-step')?.previousElementSibling;if(label)label.textContent='Etapa visual';}
  paint(jobs[0].from);el.setAttribute('data-neural-running','');show(active.fx.beam,0);
 }
 function frame(el,t,pts){
@@ -119,7 +119,7 @@ function frame(el,t,pts){
  else if(phase==='outbound'){pulse(f.warm,clamp((x-3.62)/.86),warm,.4);travel(f,warm,q,(x-3.62)/.86,.26,false)}
  else pulse(f.warm,(x-4.48)/.37,q,.95);
 }
-function seed(owner,state,v){const k=key(owner);if(!load(k))save(k,snap(state,v))}
+function seed(owner,state,v){const k=key(owner),actual=snap(state,v),old=load(k);if(!valid(old)||old.version<=v&&!plan(old,actual,state).length)save(k,actual)}
 function motion(el,reduce){if(active&&active.el===el&&reduce)settle()}
 root.addEventListener('storage',e=>{if(active&&e.key===active.k){const seen=load(active.k);if(valid(seen)&&seen.version>=active.actual.version&&same(seen,active.actual))settle()}});
 root.MO_NEURAL={attach,frame,motion,seed,detach:clean,snap,plan,valid,role,duration:DURATION};

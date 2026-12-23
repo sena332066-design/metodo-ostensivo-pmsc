@@ -22,7 +22,7 @@ function buildHud(){
    const c=document.createElement('div');c.className='bx-chip'+(warn?' warn':'');
    const l=document.createElement('label');l.textContent=label;
    const v=document.createElement('strong');
-   if(text!==null){v.textContent=text}else{v.dataset.n=String(n);v.dataset.s=suf;v.textContent='0'+suf}
+   if(text!==null){v.textContent=text}else{v.dataset.n=String(n);v.dataset.s=suf;v.textContent=n.toLocaleString('pt-BR')+suf}
    c.append(l,v);hud.append(c);
   });
   return hud;
@@ -63,7 +63,7 @@ function enhance(){
   }
   if(!card.querySelector('.bx-hud')){
    const hud=buildHud();
-   if(hud){card.insertBefore(hud,card.querySelector('.toolbar'));hud.querySelectorAll('[data-n]').forEach(count)}
+   if(hud){card.insertBefore(hud,card.querySelector('.toolbar'))}
   }
   Array.from(rows.children).forEach((tr,i)=>decorate(tr,i));
  }finally{obs.observe(screen,{childList:true,subtree:true})}

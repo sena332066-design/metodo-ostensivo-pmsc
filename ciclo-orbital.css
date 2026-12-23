@@ -336,3 +336,9 @@
 .mco-solar .sol-trail-current{stroke:#FFB74D!important}
 .mco-solar .sol-done .sol-sphere{filter:drop-shadow(0 0 3px #0F8B8D)!important}
 .mco-solar .sol-current .sol-sphere{filter:drop-shadow(0 0 4px #F57C00)!important}
+
+/* R46: energia legível em tela pequena; sem filtros adicionais ou novas partículas. */
+.mco-solar .sol-transfer-layer .sol-fx-glow{opacity:.5}
+.mco-card[data-neural-visual] .mco-orbit-step{color:#FFB74D!important}
+.mco-card[data-neural-visual] .mco-subject::before{content:"Missão homologada · transferência visual em curso ou pendente";display:block;color:#FFB74D;font-size:.75rem;margin-bottom:.4rem}
+@media(max-width:700px){.mco-solar .sol-transfer-layer .sol-fx-glow{opacity:.45;filter:none}}

@@ -54,7 +54,7 @@ function enhance(){
    const b=build();
    if(b){if(old)old.remove();screen.insertBefore(b,screen.firstChild)}
   }
-  screen.querySelectorAll('.metric strong,.pf-pct').forEach(count);
+  // Não interpolar dados contábeis nem percentuais reais.
   screen.querySelectorAll('.discipline,table tbody tr').forEach((el,i)=>{if(el.dataset.pf)return;el.dataset.pf='1';el.style.setProperty('--i',String(Math.min(i,14)))});
  }finally{watch()}
 }

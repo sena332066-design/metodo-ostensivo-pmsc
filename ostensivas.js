@@ -324,6 +324,8 @@ async function homologar(){
   const payload=R.map(r=>({question_id:r.question_id,chosen:r.chosen,conf:r.conf,how:r.how,cmd_ok:r.cmd_ok,cause:r.cause,why:r.why,hit_how:r.hit_how,belief:r.belief,rule:r.rule,struck:r.struck,secs:r.secs,diag:r.diag,p_k:r.p_k,p_f:r.p_f,p_g:r.p_g,retest:!!r.retest}));
   const n=ok_(await client.rpc('mo_homologar_bloco',{p_block:B.id,p_attempts:payload,p_date:today()}));
   localStorage.removeItem(draftKey());
+  // Somente sinal de invalidação; o Início relê a versão oficial, sem confiar em totais do iframe.
+  try{if(window.parent!==window&&window.parent.location.origin===location.origin)window.parent.dispatchEvent(new window.parent.CustomEvent('mo:oq-homologated'))}catch{}
   let ciclo='';try{ciclo=await cicloMsg(B.id)}catch(e){}
   m.dataset.blockId=B.id;m.className='oq-msg oq-ok';m.textContent=`Bloco homologado: ${R.length} questões somadas ao desempenho, em ${n} assunto${n===1?'':'s'}, com +1 revisão em cada um.`+ciclo;
   b.textContent='Voltar';b.disabled=false;b.onclick=()=>home()

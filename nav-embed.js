@@ -41,12 +41,9 @@ d.addEventListener('click',function(e){
  const b=t.closest('#nav button');
  if(b){for(const a in PAGES){if(b.hasAttribute(a)){e.preventDefault();e.stopImmediatePropagation();open(a);return}}}
  if(b&&cur&&fr&&fr.isConnected){
-  /* O app acha que ainda está na tela de origem e ignora o toque; passa por outra aba para forçar o redesenho. */
-  const n=$('nav'),bs=[].slice.call(n.querySelectorAll('button')),i=bs.indexOf(b),j=bs.findIndex(function(x,k){return k!==i&&!x.matches(OWN)});
-  e.preventDefault();e.stopImmediatePropagation();leave();
-  const hit=function(k){const x=n.querySelectorAll('button')[k];if(x)x.click()};
-  if(j>=0)hit(j);
-  hit(i);return;
+  // A navegação nativa reconhece o iframe; não simular cliques em abas intermediárias.
+  leave();
+  return;
  }
  const oro=t.closest('.ta-oro');
  if(oro){e.preventDefault();e.stopImmediatePropagation();open('data-oro');return}

@@ -43,7 +43,7 @@ d.setAttribute('data-ic','1');
 status(d);
 if(reduce)return;
 d.classList.add('ic-in');
-d.querySelectorAll('.holo-metrics strong').forEach(count);
+// Indicadores contábeis permanecem exatos desde o primeiro quadro.
 }
 function queue(){if(!queued){queued=true;requestAnimationFrame(enhance)}}
 new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,characterData:true});
