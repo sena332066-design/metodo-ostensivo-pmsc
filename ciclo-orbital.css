@@ -213,3 +213,31 @@
  .mco-solar .sol-label text{font-size:15.2px;stroke-width:3.8}
  .mco-solar .sol-plasma,.mco-solar .sol-electrons,.mco-solar .sol-trail-rear{filter:none}
 }
+
+/* R5 — Refinamento de nitidez tipográfica, contraste de nós e alívio do ruído visual */
+.mco-solar .sol-brain-shell{opacity:.62!important;stroke-width:1.5!important;filter:drop-shadow(0 0 2px #0F8B8D44)!important}
+.mco-solar .sol-hemisphere[transform^="scale(-"] .sol-brain-shell{filter:drop-shadow(0 0 2px #F57C0044)!important}
+.mco-solar .sol-neural-track,.mco-solar .sol-mesh-link{opacity:.32!important}
+.mco-solar .sol-neural-spark{opacity:.65!important}
+.mco-solar .sol-discharge{display:none!important}
+.mco-solar .sol-readout{fill:#062731f2!important;stroke:#43818B!important;stroke-width:1.1px!important;opacity:1!important}
+.mco-solar .sol-count{fill:#FFB74D!important;font-weight:800!important;filter:drop-shadow(0 1px 3px #000)!important}
+.mco-solar .sol-stage{fill:#F3F5F7!important;font-weight:700!important}
+.mco-solar .sol-readout-label{fill:#BED0D5!important;font-weight:600!important}
+.mco-solar .sol-label text{
+  stroke:#062731!important;stroke-width:4.6px!important;paint-order:stroke fill!important;
+  stroke-linejoin:round!important;letter-spacing:.015em!important;filter:drop-shadow(0 2px 4px #000c)!important;
+}
+.mco-solar .sol-label-current text{
+  fill:#FFB74D!important;font-weight:800!important;
+  filter:drop-shadow(0 2px 5px #000) drop-shadow(0 0 1px #F57C00)!important;
+}
+.mco-solar .sol-label-done text{fill:#E0F8F7!important;font-weight:650!important}
+.mco-solar .sol-label:not(.sol-label-current):not(.sol-label-done) text{fill:#D3E0E4!important;opacity:.92!important}
+.mco-solar .sol-done .sol-sphere{filter:drop-shadow(0 0 3px #0F8B8D)!important}
+.mco-solar .sol-current .sol-sphere{filter:drop-shadow(0 0 5px #F57C00)!important}
+.mco-solar .sol-orbit{opacity:.28!important;stroke-width:.7px!important}
+.mco-solar .sol-orbit-current{opacity:.75!important;stroke-width:1.2px!important}
+.mco-solar .sol-orbit-done{opacity:.45!important}
+.mco-solar .sol-leader{opacity:.45!important}
+.mco-solar .sol-leader-current{opacity:.85!important;stroke-width:1.2px!important}
