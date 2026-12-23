@@ -7,25 +7,19 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0b0c",
-  "theme_color": "#0b0b0c",
+  "background_color": "#072B35",
+  "theme_color": "#072B35",
   "icons": [
     {
-      "src": "mo-icon-192-r08.png",
-      "sizes": "192x192",
-      "type": "image/png",
+      "src": "mo-icon.svg?v=identidade1",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "mo-icon-512-r08.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "mo-maskable-512-r08.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "mo-icon-maskable.svg?v=identidade1",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "maskable"
     }
   ]
