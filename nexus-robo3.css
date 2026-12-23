@@ -10,15 +10,17 @@
 #nxAndroid .nx-head3{transform:translate(var(--hx,0px),var(--hy,0px)) rotate(var(--hr,0deg));transform-origin:50% 64.4%;transition:transform .6s cubic-bezier(.3,.7,.3,1);z-index:1}
 #nxAndroid.nx3-alert .nx-head3{animation:nxr3-alert .5s steps(1) 4}
 @keyframes nxr3-alert{0%{filter:drop-shadow(0 0 14px #ff3b4acc)}50%{filter:drop-shadow(0 0 14px #3a8bffcc)}}
-/* Balao fora do rosto, na base da figura. Fecha no X e troca de informacao na seta. */
-.nx3-say{position:absolute;z-index:6;left:50%;bottom:8px;transform:translate(-50%,8px);width:min(92%,360px);max-height:42%;overflow:auto;box-sizing:border-box;padding:10px 38px 8px 12px;border:1px solid #43818B;border-radius:4px 12px;background:#062731f2;color:#F3F5F7;font:600 12px/1.4 ui-monospace,monospace;text-align:left;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
-.nx3-say.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.nx3-t{margin:0;overflow-wrap:anywhere}
-.nx3-x{position:absolute;top:4px;right:4px;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid #43818B;border-radius:3px 8px;background:#104957;color:#F3F5F7;font:700 20px/1 system-ui,sans-serif;cursor:pointer}
-.nx3-nav{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}
-.nx3-nav[hidden]{display:none}
-.nx3-n{color:#FFB74D;font-size:11px;min-width:30px;text-align:center}
-.nx3-pv,.nx3-nx{width:34px;height:30px;display:grid;place-items:center;padding:0;border:1px solid #43818B;border-radius:3px 8px;background:#104957;color:#F3F5F7;font:700 22px/1 system-ui,sans-serif;cursor:pointer}
+/* Cartao de informacoes: abaixo do robo, sem cobrir a figura. */
+.nx3-say{position:relative;box-sizing:border-box;width:100%;max-width:440px;margin:10px auto 14px;padding:12px 14px;border:1px solid #43818B;border-radius:4px 14px;background:linear-gradient(145deg,#104957,#072B35);color:#F3F5F7;font:500 15px/1.45 inherit;font-family:inherit;text-align:left;animation:nx3-in .25s ease-out}
+.nx3-say[hidden]{display:none}
+.nx3-say::before{content:'';position:absolute;top:-7px;left:50%;width:12px;height:12px;margin-left:-6px;background:#104957;border-left:1px solid #43818B;border-top:1px solid #43818B;transform:rotate(45deg)}
+@keyframes nx3-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nx3-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nx3-k{color:#FFB74D;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.nx3-t{margin:8px 0 0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.nx3-x,.nx3-pv,.nx3-nx{display:grid;place-items:center;min-width:40px;height:40px;padding:0;border:1px solid #43818B;border-radius:4px 10px;background:#0B3C49;color:#F3F5F7;font:700 22px/1 system-ui,sans-serif;cursor:pointer}
+.nx3-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.nx3-n{color:#BED0D5;font-size:13px}
 .nx3-nx{background:#F57C00;border-color:#FFB74D;color:#062731}
 .nx3-say button:focus-visible{outline:2px solid #FFB74D;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#nxAndroid.nx-figure,#nxAndroid.nx3-alert .nx-head3{animation:none!important}.nx3-say{transition:none}}
+@media(prefers-reduced-motion:reduce){#nxAndroid.nx-figure,#nxAndroid.nx3-alert .nx-head3{animation:none!important}.nx3-say{animation:none}}
