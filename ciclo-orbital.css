@@ -328,3 +328,11 @@
 .mco-solar .sol-transfer-layer{pointer-events:none}
 .mco-solar[data-motion-paused] *{animation-play-state:paused!important}
 @media(max-width:700px){.mco-solar .sol-fx-glow{filter:none;opacity:.22}.mco-solar .sol-fx-wave{filter:none}.mco-solar .sol-done .sol-atmosphere,.mco-solar .sol-current .sol-atmosphere{filter:blur(2px)}}
+
+/* L03 — evitar filtros por partícula: preservar núcleos, pulsos e cores. */
+.mco-solar .sol-impulse,.mco-solar .sol-plasma,.mco-solar .sol-electrons,.mco-solar .sol-trail,.mco-solar .sol-core-sweep{filter:none!important}
+.mco-solar .sol-impulse{stroke:#F3F5F7;stroke-width:.3}
+.mco-solar .sol-trail-done{stroke:#6CB9B9!important}
+.mco-solar .sol-trail-current{stroke:#FFB74D!important}
+.mco-solar .sol-done .sol-sphere{filter:drop-shadow(0 0 3px #0F8B8D)!important}
+.mco-solar .sol-current .sol-sphere{filter:drop-shadow(0 0 4px #F57C00)!important}

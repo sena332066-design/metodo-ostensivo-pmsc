@@ -4,3 +4,6 @@ Fontes: MDN SVG, Web Animations, requestAnimationFrame, Page Visibility; web.dev
 
 ## L02 — acabamento
 Plasma ionizado com gradiente radial, rastro segmentado, arco ondulante, 12 partículas limitadas, duas ondas de impacto e descarga localizada. Planeta perde a cor laranja ao liberar o plasma, recupera turquesa na consolidação. A animação espera 35% da área SVG visível. Persistência protegida contra gravação de versões mais antigas. A duração e o motor MCO permanecem intactos. Testes renderizados com registros sintéticos; sem validação em aparelho físico.
+
+## L03 — fluidez
+Arcos SVG analíticos substituem polilinhas amostradas; cache de rótulos com verificação de colisão e limites; escrita de opacidade só quando necessária; filtros redundantes reduzidos sem remover partículas, núcleos ou pulsação. Cadência permite até aproximadamente 60 atualizações/s conforme capacidade do navegador. Teste Chromium local, dados simulados: L02 22,22 e 23,95 atualizações/s; L03 55,48 e 48,10 atualizações/s, em 390 e 1280 px respectivamente. Uma execução por configuração, sem inferência sobre aparelho físico. Sete fases em duas resoluções, sem erro JS ou overflow. Duração visual observada 4,94 e 4,93 s. Motor oficial do ciclo e patrimônio não alterados. Persistência permanece local por conta/navegador. Homologação física pendente.

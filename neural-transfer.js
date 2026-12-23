@@ -26,7 +26,7 @@ function key(id){return 'mo-neural-v1:'+id}
 function load(k){try{const x=JSON.parse(root.localStorage.getItem(k));if(valid(x)){memory.set(k,x);return x}}catch{}return memory.get(k)||null}
 function save(k,s){memory.set(k,s);try{root.localStorage.setItem(k,JSON.stringify(s))}catch{}}
 function node(tag,attrs={},parent){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(parent)parent.appendChild(e);return e}
-function show(e,v){e.setAttribute('opacity',String(clamp(v)))}
+function show(e,v){const value=clamp(v).toFixed(3);if(e.getAttribute('opacity')!==value)e.setAttribute('opacity',value)}
 function point(a,b,u,bend){const dx=b.x-a.x,dy=b.y-a.y,c={x:(a.x+b.x)/2-dy*bend,y:(a.y+b.y)/2+dx*bend},v=1-u;return {x:v*v*a.x+2*v*u*c.x+u*u*b.x,y:v*v*a.y+2*v*u*c.y+u*u*b.y}}
 function pulse(p,t,center,strength){
  t=clamp(t);const e=ease(t);p.setAttribute('transform','translate('+center.x.toFixed(2)+' '+center.y.toFixed(2)+')');
@@ -110,7 +110,7 @@ function frame(el,t,pts){
  const j=a.jobs[a.index],i=j.from.step%9,n=j.to.step%9,old=a.c[i],next=a.c[n],f=a.fx,p=pts[i],q=pts[n],warm={x:37,y:0},cool={x:-37,y:0};
  const phase=x<.55?'gather':x<1.48?'inbound':x<2.12?'process':x<3.12?'return':x<3.62?'consolidate':x<4.48?'outbound':'ignite';
  const changed=a.phase!==phase||a.phaseIndex!==a.index;if(changed){a.phase=phase;a.phaseIndex=a.index;el.dataset.neuralPhase=phase;a.c.forEach(c=>c.n.classList.remove('sol-depleted','sol-charging','sol-absorbing'));if(phase==='gather')old.n.classList.add('sol-absorbing');if(['inbound','process','return'].includes(phase)){setRole(old,'pending');old.n.classList.add('sol-depleted')}if(phase==='consolidate'){setRole(old,'done');old.n.classList.add('sol-charging')}if(phase==='outbound'){setRole(old,'done');if(j.wrap)a.c.forEach(c=>setRole(c,'pending'))}if(phase==='ignite'){paint(j.to);next.n.classList.add('sol-charging')}}
- [f.warm,f.cool,f.impact,f.beam].forEach(e=>show(e,0));
+ if(changed)[f.warm,f.cool,f.impact,f.beam].forEach(e=>show(e,0));
  if(phase==='gather')pulse(f.warm,x/.55,p,.65);
  else if(phase==='inbound')travel(f,p,warm,(x-.55)/.93,.24,false);
  else if(phase==='process'){pulse(f.warm,(x-1.48)/.64,warm,1);pulse(f.cool,clamp((x-1.67)/.45),cool,.9)}

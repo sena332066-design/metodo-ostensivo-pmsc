@@ -112,8 +112,11 @@ function mcoSolarPosition(i,t){
  return {x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a),z,u,scale:1+z/1100};
 }
 function mcoSolarTrail(i,u){
- const [rx,ry]=MCO_SOL_ORBITS[i],paths=['',''];let prev=-1;
- for(let k=0;k<=12;k++){const a=u-.49+k*.49/12,side=Math.sin(a)>=0?1:0,point=rx*Math.cos(a)+' '+ry*Math.sin(a);if(prev!==side&&k>0){const boundary=Math.round(a/Math.PI)*Math.PI,b=rx*Math.cos(boundary)+' '+ry*Math.sin(boundary);paths[prev]+=' L '+b;paths[side]+=' M '+b+' L '+point}else paths[side]+=(k===0?'M ':' L ')+point;prev=side}
+ const [rx,ry]=MCO_SOL_ORBITS[i],paths=['',''],start=u-.49,end=u,cut=Math.floor(end/Math.PI)*Math.PI;
+ const xy=a=>(rx*Math.cos(a)).toFixed(2)+' '+(ry*Math.sin(a)).toFixed(2);
+ const arc=(a,b)=>'M '+xy(a)+' A '+rx+' '+ry+' 0 0 1 '+xy(b);
+ const side=a=>Math.sin(a)>=0?1:0;
+ if(cut>start&&cut<end){paths[side((start+cut)/2)]=arc(start,cut);paths[side((cut+end)/2)]=arc(cut,end)}else paths[side((start+end)/2)]=arc(start,end);
  return paths;
 }
 /* R5: rótulo ancorado no plasma, com alternativas locais e sem linhas de ligação. */
@@ -146,14 +149,25 @@ function mcoSolarLayout(t,current,metrics,previous){
 }
 var mcoSolarObserver=null,mcoSolarNode=null,mcoSolarVisible=true,mcoSolarFrame=0,mcoSolarElapsed=0,mcoSolarLast=0,mcoSolarPaint=0,mcoSolarCache=null;
 const mcoSolarPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+/* Reuse local label anchors only while all collision checks remain valid. */
+function mcoSolarFastLayout(t,current,c){
+ const pts=MCO_SOL_LABELS.map((_,i)=>mcoSolarPosition(i,t));
+ if(c.local&&c.localCurrent===current){
+  const labels=pts.map((p,i)=>({...c.local[i],x:p.x+c.local[i].dx,y:p.y+c.local[i].dy}));
+  const obs=pts.map((p,i)=>({...p,w:(i===current?36:30)*p.scale,h:(i===current?36:30)*p.scale}));obs.push({x:0,y:0,w:160,h:148});
+  const overlap=(a,b)=>Math.abs(a.x-b.x)<(a.w+b.w)/2+3&&Math.abs(a.y-b.y)<(a.h+b.h)/2+3;
+  if(labels.every((q,i)=>Math.abs(q.x)+q.w/2<=249&&Math.abs(q.y)+q.h/2<=249&&!obs.some((o,j)=>j!==i&&overlap(q,o))&&!labels.slice(0,i).some(o=>overlap(q,o))))return {pts,labels,ok:true};
+ }
+ const l=mcoSolarLayout(t,current,c.metrics,c.previous);c.localCurrent=current;c.local=l.ok?l.labels.map((q,i)=>({...q,dx:q.x-l.pts[i].x,dy:q.y-l.pts[i].y})):null;return l;
+}
 function mcoSolarDraw(t){
  const el=mcoSolarNode,c=mcoSolarCache;if(!el||!c)return;
- const l=mcoSolarLayout(t,Number(el.dataset.visualStep??c.current)%9,c.metrics,c.previous);c.previous=l.labels.map(q=>q.angle);
+ const l=mcoSolarFastLayout(t,Number(el.dataset.visualStep??c.current)%9,c);c.previous=l.labels.map(q=>q.angle);
  l.pts.forEach((p,i)=>{
   const q=l.labels[i],n=c.nodes[i],label=c.labels[i],anchor=c.anchors[i],rear=p.z<0,layer=rear?c.back:c.front;
   if(n.parentNode!==layer)layer.appendChild(n);
   n.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+') scale('+p.scale.toFixed(3)+')');
-  n.classList.toggle('sol-rear-node',rear);
+  if(n.classList.contains('sol-rear-node')!==rear)n.classList.toggle('sol-rear-node',rear);
   const [backTrail,frontTrail]=mcoSolarTrail(i,p.u);c.rearTrails[i].setAttribute('d',backTrail);c.frontTrails[i].setAttribute('d',frontTrail);
   anchor.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+')');
   label.setAttribute('transform','translate('+(q.x-p.x).toFixed(2)+' '+(q.y-p.y).toFixed(2)+')');
@@ -163,7 +177,7 @@ function mcoSolarDraw(t){
 function mcoSolarTick(now){
  mcoSolarFrame=0;if(!mcoSolarNode?.isConnected||mcoSolarNode.hasAttribute('data-motion-paused'))return;
  if(mcoSolarLast)mcoSolarElapsed+=Math.min(100,now-mcoSolarLast)/1000;mcoSolarLast=now;
- if(now-mcoSolarPaint>=32){mcoSolarDraw(mcoSolarElapsed);mcoSolarPaint=now}
+ if(now-mcoSolarPaint>=15){mcoSolarDraw(mcoSolarElapsed);mcoSolarPaint=now}
  mcoSolarFrame=requestAnimationFrame(mcoSolarTick);
 }
 function mcoSolarSync(){
