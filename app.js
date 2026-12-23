@@ -116,43 +116,47 @@ function mcoSolarTrail(i,u){
  for(let k=0;k<=12;k++){const a=u-.49+k*.49/12,side=Math.sin(a)>=0?1:0,point=rx*Math.cos(a)+' '+ry*Math.sin(a);if(prev!==side&&k>0){const boundary=Math.round(a/Math.PI)*Math.PI,b=rx*Math.cos(boundary)+' '+ry*Math.sin(boundary);paths[prev]+=' L '+b;paths[side]+=' M '+b+' L '+point}else paths[side]+=(k===0?'M ':' L ')+point;prev=side}
  return paths;
 }
-function mcoSolarLayout(t,current,metrics){
- const pts=MCO_SOL_LABELS.map((_,i)=>mcoSolarPosition(i,t)),boxes=[],out=[];
+/* R5: rótulo ancorado no plasma, com alternativas locais e sem linhas de ligação. */
+function mcoSolarLayout(t,current,metrics,previous){
+ const pts=MCO_SOL_LABELS.map((_,i)=>mcoSolarPosition(i,t)),out=[];
  const overlap=(a,b,p)=>Math.abs(a.x-b.x)<(a.w+b.w)/2+p&&Math.abs(a.y-b.y)<(a.h+b.h)/2+p;
- const obstacles=pts.map((p,i)=>({x:p.x,y:p.y,w:i===current?43:35,h:i===current?43:35}));obstacles.push({x:0,y:0,w:166,h:154});
- const order=[current,...MCO_SOL_LABELS.map((_,i)=>i).filter(i=>i!==current).sort((a,b)=>MCO_SOL_LABELS[b].length-MCO_SOL_LABELS[a].length||a-b)];
- for(const i of order){
-  const p=pts[i],ls=MCO_SOL_LABELS[i],w=metrics?.[i]?.w||Math.max(...ls.map(l=>l.length))*8+10,h=metrics?.[i]?.h||ls.length*16+7;
-  const ang=Math.atan2(p.y,p.x),ux=Math.cos(ang),uy=Math.sin(ang),tx=-uy,ty=ux,ideal=Math.max(164,Math.hypot(p.x,p.y)+38);
-  let best=null;
-  for(const rr of [ideal,Math.max(174,ideal+12),185,200,214,228,240])for(const shift of [0,-14,14,-28,28,-42,42,-58,58,-76,76]){
-   const x=Math.max(-249+w/2,Math.min(249-w/2,ux*rr+tx*shift)),y=Math.max(-249+h/2,Math.min(249-h/2,uy*rr+ty*shift)),q={x,y,w,h};
-   if(obstacles.some(o=>overlap(q,o,4))||boxes.some(o=>overlap(q,o,3)))continue;
-   const cost=Math.abs(rr-ideal)*1.2+Math.abs(shift)+Math.hypot(x-p.x,y-p.y)*.08;
-   if(!best||cost<best.cost)best={...q,cost};
-  }
-  if(!best){out[i]=null;continue}boxes.push(best);out[i]=best;
+ const obs=pts.map((p,i)=>({...p,w:(i===current?36:30)*p.scale,h:(i===current?36:30)*p.scale}));obs.push({x:0,y:0,w:160,h:148});
+ const angles=[90,270,0,180,45,135,225,315,67.5,112.5,247.5,292.5,22.5,157.5,202.5,337.5];
+ const candidates=pts.map((p,i)=>{
+  const ls=MCO_SOL_LABELS[i],w=metrics?.[i]?.w||Math.max(...ls.map(l=>l.length))*7.3+6,h=metrics?.[i]?.h||ls.length*14.5+4,r=(i===current?18:15)*p.scale,cs=[];
+  for(const angle of angles){const a=angle*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a),ex=Math.min(w/2/Math.max(.001,Math.abs(ux)),h/2/Math.max(.001,Math.abs(uy)));
+   for(const gap of [3,7,11,15]){const d=r+ex+gap,q={x:p.x+ux*d,y:p.y+uy*d,w,h,gap,angle};
+    if(Math.abs(q.x)+w/2>249||Math.abs(q.y)+h/2>249||obs.some((o,j)=>j!==i&&overlap(q,o,3)))continue;
+    const change=previous?.[i]!=null&&previous[i]!==angle?7:0;
+    cs.push({...q,cost:gap*4+(angle===90?0:angle===270?5:angle===0||angle===180?9:12)+d*.1+change});
+   }
+  }return cs.sort((a,b)=>a.cost-b.cost)
+ });
+ let tries=0;
+ function solve(todo,placed){
+  if(!todo.length)return true;if(++tries>500)return false;let best=-1,avail;
+  for(const i of todo){const a=candidates[i].filter(q=>!placed.some(o=>overlap(q,o,3)));if(!a.length)return false;if(!avail||a.length<avail.length||(a.length===avail.length&&i===current)){best=i;avail=a}}
+  for(const q of avail){out[best]=q;if(solve(todo.filter(i=>i!==best),[...placed,q]))return true}return false;
  }
- return {pts,labels:out};
+ const ok=solve(MCO_SOL_LABELS.map((_,i)=>i),[]);
+ if(!ok){ // degradação local: nunca ocultar uma disciplina ou deslocá-la para outra esfera
+  pts.forEach((p,i)=>{const ls=MCO_SOL_LABELS[i],w=metrics?.[i]?.w||Math.max(...ls.map(l=>l.length))*7.3+6,h=metrics?.[i]?.h||ls.length*14.5+4,r=(i===current?18:15)*p.scale;out[i]=candidates[i][0]||{x:p.x,y:p.y+(p.y>150?-1:1)*(r+h/2+3),w,h,gap:3,angle:p.y>150?270:90}});
+ }
+ return {pts,labels:out,ok};
 }
 var mcoSolarObserver=null,mcoSolarNode=null,mcoSolarVisible=true,mcoSolarFrame=0,mcoSolarElapsed=0,mcoSolarLast=0,mcoSolarPaint=0,mcoSolarCache=null;
 const mcoSolarPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 function mcoSolarDraw(t){
  const el=mcoSolarNode,c=mcoSolarCache;if(!el||!c)return;
- const l=mcoSolarLayout(t,c.current,c.metrics);
+ const l=mcoSolarLayout(t,c.current,c.metrics,c.previous);c.previous=l.labels.map(q=>q.angle);
  l.pts.forEach((p,i)=>{
-  const q=l.labels[i],n=c.nodes[i],label=c.labels[i],line=c.lines[i],rear=p.z<0,layer=rear?c.back:c.front;
+  const q=l.labels[i],n=c.nodes[i],label=c.labels[i],anchor=c.anchors[i],rear=p.z<0,layer=rear?c.back:c.front;
   if(n.parentNode!==layer)layer.appendChild(n);
   n.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+') scale('+p.scale.toFixed(3)+')');
   n.classList.toggle('sol-rear-node',rear);
   const [backTrail,frontTrail]=mcoSolarTrail(i,p.u);c.rearTrails[i].setAttribute('d',backTrail);c.frontTrails[i].setAttribute('d',frontTrail);
-  if(!q){label.setAttribute('visibility','hidden');line.setAttribute('visibility','hidden');return}
-  label.removeAttribute('visibility');line.removeAttribute('visibility');
-  label.setAttribute('transform','translate('+q.x.toFixed(2)+' '+q.y.toFixed(2)+')');
-  const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,r=(i===c.current?18:15)*p.scale;
-  const ex=Math.min(q.w/2/Math.max(.001,Math.abs(dx/d)),q.h/2/Math.max(.001,Math.abs(dy/d)));
-  const from=Math.min(r,d/2),to=Math.max(from,d-ex-2);
-  line.setAttribute('d','M '+(p.x+dx/d*from).toFixed(2)+' '+(p.y+dy/d*from).toFixed(2)+' L '+(p.x+dx/d*to).toFixed(2)+' '+(p.y+dy/d*to).toFixed(2));
+  anchor.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+')');
+  label.setAttribute('transform','translate('+(q.x-p.x).toFixed(2)+' '+(q.y-p.y).toFixed(2)+')');
  });
 }
 function mcoSolarTick(now){
@@ -174,10 +178,10 @@ function mcoSolarAttach(){
  if(mcoSolarObserver)mcoSolarObserver.disconnect();if(mcoSolarFrame)cancelAnimationFrame(mcoSolarFrame);
  mcoSolarNode=el;mcoSolarFrame=0;mcoSolarElapsed=0;mcoSolarLast=0;mcoSolarPaint=0;mcoSolarVisible=true;
  const sorted=sel=>[...el.querySelectorAll(sel)].sort((a,b)=>Number(a.dataset.orbit)-Number(b.dataset.orbit));
- const nodes=sorted('.sol-node'),labels=[...el.querySelectorAll('.sol-label')],lines=[...el.querySelectorAll('.sol-leader')],rearTrails=sorted('.sol-trail-rear'),frontTrails=sorted('.sol-trail-front'),back=el.querySelector('.sol-back-nodes'),front=el.querySelector('.sol-front-nodes');
- if([nodes,labels,lines,rearTrails,frontTrails].some(x=>x.length!==9)||!back||!front)return;
- const metrics=labels.map((e,i)=>{try{const b=e.getBBox();return {w:Math.max(b.width+10,Math.max(...MCO_SOL_LABELS[i].map(l=>l.length))*8+10),h:Math.max(b.height+8,MCO_SOL_LABELS[i].length*16+7)}}catch(_){return null}});
- mcoSolarCache={current:Number(el.dataset.current),nodes,labels,lines,rearTrails,frontTrails,back,front,metrics};mcoSolarDraw(0);mcoSolarSync();
+ const nodes=sorted('.sol-node'),labels=sorted('.sol-label'),anchors=sorted('.sol-label-anchor'),rearTrails=sorted('.sol-trail-rear'),frontTrails=sorted('.sol-trail-front'),back=el.querySelector('.sol-back-nodes'),front=el.querySelector('.sol-front-nodes');
+ if([nodes,labels,anchors,rearTrails,frontTrails].some(x=>x.length!==9)||!back||!front)return;
+ const metrics=labels.map((e,i)=>{try{const b=e.getBBox();return {w:Math.max(b.width+6,Math.max(...MCO_SOL_LABELS[i].map(l=>l.length))*7.3+6),h:Math.max(b.height+4,MCO_SOL_LABELS[i].length*14.5+4)}}catch(_){return null}});
+ mcoSolarCache={current:Number(el.dataset.current),nodes,labels,anchors,rearTrails,frontTrails,back,front,metrics,previous:null};mcoSolarDraw(0);mcoSolarSync();
  if('IntersectionObserver' in window){mcoSolarObserver=new IntersectionObserver(entries=>{mcoSolarVisible=entries[0].isIntersecting;mcoSolarSync()});mcoSolarObserver.observe(el)}
 }
 document.addEventListener('visibilitychange',mcoSolarSync);
@@ -193,8 +197,7 @@ function mcoGraphic(s){
   const d='M '+rx+' 0 A '+rx+' '+ry+' 0 0 '+arc+' '+(-rx)+' 0',trail=mcoSolarTrail(i,initial.pts[i].u)[front?1:0];
   return `<g transform="rotate(${tilt})"><path class="sol-orbit sol-orbit-${state} sol-plane-${side}" d="${d}" fill="none" stroke="${c[1]}"/><path class="sol-orbit-dashes sol-plane-${side}" d="${d}" fill="none" stroke="${c[1]}" pathLength="100" stroke-dasharray=".18 4.82"/><path class="sol-trail sol-trail-${state} sol-trail-${side}" data-orbit="${i}" d="${trail}" fill="none" stroke="${c[1]}"/></g>`
  }).join('');
- const leaders=labels.map((_,i)=>`<path class="sol-leader sol-leader-${stateAt(i)}" fill="none" stroke="${palette[stateAt(i)][1]}"/>`).join('');
- const labelMarkup=labels.map((lines,i)=>{const q=initial.labels[i],state=stateAt(i);return `<g class="sol-label sol-label-${state}" transform="translate(${q?.x||0} ${q?.y||0})" ${q?'':'visibility="hidden"'} fill="${state==='current'?'#FFB74D':'#F3F5F7'}" font-size="15.2" font-weight="${state==='current'?750:600}" stroke="#072B35" stroke-width="3.5" paint-order="stroke fill" stroke-linejoin="round">${lines.map((line,j)=>`<text x="0" y="${(j-(lines.length-1)/2)*15+5}">${esc(line)}</text>`).join('')}</g>`}).join('');
+ const labelMarkup=labels.map((lines,i)=>{const q=initial.labels[i],p=initial.pts[i],state=stateAt(i);return `<g class="sol-label-anchor" data-orbit="${i}" transform="translate(${p.x} ${p.y})"><g class="sol-label sol-label-${state}" data-orbit="${i}" transform="translate(${q.x-p.x} ${q.y-p.y})" fill="${state==='current'?'#FFB74D':'#F3F5F7'}" font-size="14.5" font-weight="${state==='current'?750:600}" stroke="#072B35" stroke-width="2.4" paint-order="stroke fill" stroke-linejoin="round">${lines.map((line,j)=>`<text x="0" y="${(j-(lines.length-1)/2)*14.5+4.5}">${esc(line)}</text>`).join('')}</g></g>`}).join('');
  const planets=labels.map((lines,i)=>{const {x,y,z,scale}=initial.pts[i],state=stateAt(i),c=palette[state],r=state==='current'?15:12;
  return `<g transform="translate(${x} ${y}) scale(${scale})" class="sol-node sol-${state}${z<0?' sol-rear-node':''}" data-orbit="${i}"><g><circle class="sol-atmosphere" r="${r+10}" fill="${c[0]}"/><circle class="sol-aura" r="${r+6}" fill="none" stroke="${c[1]}" stroke-width=".75"/><circle class="sol-corona" r="${r+9}" fill="none" stroke="${c[1]}" stroke-width=".85" stroke-dasharray="1 4 6 8"><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="${10+i%4*2}s" repeatCount="indefinite"/></circle><circle class="sol-shell" r="${r+3}" fill="none" stroke="${c[1]}" stroke-width=".7" opacity=".65" stroke-dasharray="18 7 4 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${12+i%3*3}s" repeatCount="indefinite"/></circle><circle class="sol-sphere" r="${r}" fill="url(#sol-${state})" stroke="${c[1]}" stroke-width="1.1"/><circle class="sol-sphere-shade" r="${r-.5}" fill="url(#sol-sphere-shade)"/><ellipse class="sol-specular" cx="${-r*.25}" cy="${-r*.34}" rx="${r*.38}" ry="${r*.21}" transform="rotate(-25)" fill="${c[2]}" opacity=".26"/><circle class="sol-rim" r="${r-1.3}" fill="none" stroke="${c[2]}" stroke-width=".6" stroke-dasharray="${r*.85} ${r*5.4}" transform="rotate(-145)"/><g class="sol-plasma"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${19+i%3*4}s" repeatCount="indefinite"/><path d="M ${-r*.83} 0 Q ${-r*.55} ${-r*.66} 0 ${-r*.15} T ${r*.83} 0 M ${-r*.55} ${-r*.56} Q ${r*.1} ${r*.1} ${r*.45} ${r*.58}" fill="none" stroke="${c[2]}" stroke-width=".65"/><path d="M ${-r*.78} ${-r*.24} Q ${-r*.22} ${r*.67} ${r*.29} ${r*.13} T ${r*.82} ${r*.12} M ${-r*.2} ${-r*.88} Q ${r*.6} ${-r*.32} ${r*.13} ${r*.76}" fill="none" stroke="${c[2]}" stroke-width=".75" opacity=".72"/><circle cx="${r*.75}" cy="0" r=".85" fill="${c[2]}"/><circle cx="${-r*.5}" cy="${r*.46}" r=".8" fill="${c[2]}"/></g><path class="sol-filament" d="M ${-r*.72} 2 Q ${-r*.2} ${-r*.8} 0 0 T ${r*.72} -2 M ${-r*.65} ${r*.45} Q 0 ${-r*.45} ${r*.55} ${r*.36}" fill="none" stroke="${c[2]}" stroke-width=".8" opacity=".63"/><circle cx="${-r*.28}" cy="${-r*.35}" r="1.1" fill="${c[2]}"/><g class="sol-electrons"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${5+i%4*1.2}s" repeatCount="indefinite"/><ellipse rx="${r+5}" ry="${r*.62}" fill="none" stroke="${c[1]}" stroke-width=".6" opacity=".55"/><circle cx="${r+5}" cy="0" r="1.45" fill="${c[2]}"/><circle cx="${-r-5}" cy="0" r=".9" fill="${c[1]}"/></g></g></g>`});
  const outline='M -5 -72 C -12 -91 -37 -90 -46 -72 C -63 -75 -76 -60 -74 -46 C -89 -36 -89 -15 -80 -4 C -91 13 -80 31 -70 37 C -72 56 -56 68 -43 65 C -36 81 -16 83 -6 66 C 0 54 -3 33 -3 20 L -3 -52 Q -3 -66 -5 -72 Z';
@@ -204,7 +207,7 @@ function mcoGraphic(s){
  const hemisphere=(mirror,color,light)=>`<g class="sol-hemisphere" transform="scale(${mirror*.94} .94)"><path class="sol-brain-shell" d="${outline}" fill="url(#sol-brain)" stroke="${color}" stroke-width="1.4"/><path class="sol-brain-depth" d="${outline}" transform="translate(-3 4) scale(.94)" fill="none" stroke="${color}" stroke-width="3" opacity=".2"/><path class="sol-brain-contour" d="${outline}" fill="none" stroke="${light}" stroke-width="1.1" pathLength="100" stroke-dasharray="9 91"><animate attributeName="stroke-dashoffset" from="0" to="-100" dur="${mirror===1?13:16}s" repeatCount="indefinite"/></path><path class="sol-brain-rim" d="${outline}" fill="none" stroke="${light}" stroke-width=".6" opacity=".5" transform="scale(.95)"/>${paths.map((d,j)=>`<path class="sol-neural-track" d="${d}" fill="none" stroke="${color}" stroke-width="${j%3===0?1.45:.85}" opacity="${j%3===0?.8:.53}" stroke-linecap="round"/>${j<18?`<path class="sol-neural-spark" d="${d}" fill="none" stroke="${light}" stroke-width="1.6" pathLength="100" style="--spark-delay:-${(j*.41).toFixed(2)}s;--spark-duration:${(1.25+j%5*.27).toFixed(2)}s"/>`:``}${j<18?`<circle class="sol-impulse" r="1.25" fill="${light}" opacity=".75"><animateMotion path="${d}" dur="${1.05+j%5*.25}s" begin="-${(j*.37).toFixed(2)}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".18;.85;.55;.18" dur="${2.6+j%3*.4}s" repeatCount="indefinite"/></circle>`:''}`).join('')}${[[-37,-65],[-42,-45],[-66,-29],[-70,8],[-62,35],[-51,53],[-27,65],[-16,66],[-34,-28],[-37,9],[-32,29]].map(([x,y],j)=>`<circle class="sol-synapse" cx="${x}" cy="${y}" r="${j%3===0?2:1.2}" fill="${light}" opacity=".62" style="--spark-delay:-${(j*.31).toFixed(2)}s"/>`).join('')}${mesh.map(([x,y],j)=>{const next=mesh.filter(([a,b],k)=>k>j&&Math.hypot(a-x,b-y)<24).slice(0,2);return `${next.map(([a,b])=>`<path class="sol-mesh-link" d="M ${x} ${y} L ${a} ${b}" stroke="${color}" fill="none"/>`).join('')}<circle class="sol-mesh-node${j%3===0?' sol-synapse':''}" cx="${x}" cy="${y}" r="${j%5===0?1.3:.68}" fill="${light}" style="--spark-delay:-${(j*.23).toFixed(2)}s"/>`}).join('')}${micro.map(([x,y],j)=>`<circle class="sol-micro-node" cx="${x}" cy="${y}" r="${j%7===0?1.05:.45}" fill="${light}" style="--spark-delay:-${(j*.19).toFixed(2)}s"/>`).join('')}${mesh.filter((_,j)=>j%4===0).map(([x,y],j)=>`<path class="sol-discharge" d="M ${x} ${y} l -3 2 2 2 -4 3 M ${x-3} ${y+2} l -2 -2" fill="none" stroke="${light}" stroke-width=".85" style="--spark-delay:-${(j*.33).toFixed(2)}s"/>`).join('')}</g>`;
  const status=labels.map((_,i)=>`${MCO_DISC[i]}: ${stateAt(i)==='current'?'atual':stateAt(i)==='done'?'concluída':'pendente'}`).join('; ');
  queueMicrotask(mcoSolarAttach);
- return `<svg class="mco-wheel mco-solar" viewBox="0 0 510 510" data-current="${s.position}" role="img" aria-label="${esc(`Ciclo ${s.round+1}, etapa ${s.position+1} de 9, ${s.cycles} ciclos concluídos. ${status}`)}"><style>.holo-orbital:has(.mco-solar){padding:0!important}.holo-orbital:has(.mco-solar) .holo-decoration{display:none!important}.holo-preview .holo-orbital .mco-solar{filter:none!important}.mco-solar text{font-family:inherit;text-anchor:middle}.mco-solar path{stroke-linecap:round}</style><defs>${colors}<radialGradient id="sol-sphere-shade" cx="25%" cy="18%" r="85%"><stop offset=".1" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#03151C" stop-opacity=".66"/></radialGradient><radialGradient id="sol-brain"><stop stop-color="#285966"/><stop offset=".36" stop-color="#17434E"/><stop offset=".74" stop-color="#0A2B35"/><stop offset="1" stop-color="#041B24"/></radialGradient><radialGradient id="sol-halo"><stop stop-color="#0F8B8D" stop-opacity=".2"/><stop offset="1" stop-color="#0F8B8D" stop-opacity="0"/></radialGradient></defs><g transform="translate(255 255)"><circle class="sol-core-halo" r="113" fill="url(#sol-halo)"/>${orbits(false)}<g class="sol-back-nodes">${planets.filter((_,i)=>initial.pts[i].z<0).join('')}</g><circle class="sol-core-glow" r="90" fill="none" stroke="#0F8B8D" stroke-width="8" opacity=".12"/><circle class="sol-core-gauge" r="91" fill="none" stroke="#6CB9B9" stroke-width=".9" stroke-dasharray="1 5"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/><circle class="sol-core-sweep" r="89" fill="none" stroke="#FFB74D" stroke-width="1.7" stroke-dasharray="20 539"/><circle cx="89" cy="0" r="2" fill="#FFB74D"/></g><circle class="sol-core-orbit" r="96" fill="none" stroke="#43818B" stroke-width=".75" opacity=".55" stroke-dasharray="2 5"/>${hemisphere(1,'#6CB9B9','#D2F7F4')}${hemisphere(-1,'#F57C00','#FFB74D')}<path d="M 0 -69 V 67" stroke="#BED0D5" stroke-width=".7" opacity=".38"/>${orbits(true)}<g class="sol-front-nodes">${planets.filter((_,i)=>initial.pts[i].z>=0).join('')}</g>${leaders}<rect class="sol-readout" x="-54" y="-38" width="108" height="82" rx="13" fill="#072B35" opacity=".76"/><g class="sol-readout-label" fill="#BED0D5" font-size="9.6" font-weight="600"><text y="-26">CICLOS CONCLUÍDOS</text><text y="38">ETAPA ATUAL</text></g><text class="sol-count" y="4" fill="#FFB74D" font-size="31" font-weight="750">${String(s.cycles).padStart(3,'0')}</text><path d="M -25 12 H 25" stroke="#43818B" stroke-width=".8"/><text class="sol-stage" y="27" fill="#F3F5F7" font-size="17" font-weight="700">${s.position+1}/9</text>${labelMarkup}</g></svg>`;
+ return `<svg class="mco-wheel mco-solar" viewBox="0 0 510 510" data-current="${s.position}" role="img" aria-label="${esc(`Ciclo ${s.round+1}, etapa ${s.position+1} de 9, ${s.cycles} ciclos concluídos. ${status}`)}"><style>.holo-orbital:has(.mco-solar){padding:0!important}.holo-orbital:has(.mco-solar) .holo-decoration{display:none!important}.holo-preview .holo-orbital .mco-solar{filter:none!important}.mco-solar text{font-family:inherit;text-anchor:middle}.mco-solar path{stroke-linecap:round}</style><defs>${colors}<radialGradient id="sol-sphere-shade" cx="25%" cy="18%" r="85%"><stop offset=".1" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#03151C" stop-opacity=".66"/></radialGradient><radialGradient id="sol-brain"><stop stop-color="#285966"/><stop offset=".36" stop-color="#17434E"/><stop offset=".74" stop-color="#0A2B35"/><stop offset="1" stop-color="#041B24"/></radialGradient><radialGradient id="sol-halo"><stop stop-color="#0F8B8D" stop-opacity=".2"/><stop offset="1" stop-color="#0F8B8D" stop-opacity="0"/></radialGradient></defs><g transform="translate(255 255)"><circle class="sol-core-halo" r="113" fill="url(#sol-halo)"/>${orbits(false)}<g class="sol-back-nodes">${planets.filter((_,i)=>initial.pts[i].z<0).join('')}</g><circle class="sol-core-glow" r="90" fill="none" stroke="#0F8B8D" stroke-width="8" opacity=".12"/><circle class="sol-core-gauge" r="91" fill="none" stroke="#6CB9B9" stroke-width=".9" stroke-dasharray="1 5"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/><circle class="sol-core-sweep" r="89" fill="none" stroke="#FFB74D" stroke-width="1.7" stroke-dasharray="20 539"/><circle cx="89" cy="0" r="2" fill="#FFB74D"/></g><circle class="sol-core-orbit" r="96" fill="none" stroke="#43818B" stroke-width=".75" opacity=".55" stroke-dasharray="2 5"/>${hemisphere(1,'#6CB9B9','#D2F7F4')}${hemisphere(-1,'#F57C00','#FFB74D')}<path d="M 0 -69 V 67" stroke="#BED0D5" stroke-width=".7" opacity=".38"/>${orbits(true)}<g class="sol-front-nodes">${planets.filter((_,i)=>initial.pts[i].z>=0).join('')}</g><rect class="sol-readout" x="-54" y="-38" width="108" height="82" rx="13" fill="#072B35" opacity=".76"/><g class="sol-readout-label" fill="#BED0D5" font-size="9.6" font-weight="600"><text y="-26">CICLOS CONCLUÍDOS</text><text y="38">ETAPA ATUAL</text></g><text class="sol-count" y="4" fill="#FFB74D" font-size="31" font-weight="750">${String(s.cycles).padStart(3,'0')}</text><path d="M -25 12 H 25" stroke="#43818B" stroke-width=".8"/><text class="sol-stage" y="27" fill="#F3F5F7" font-size="17" font-weight="700">${s.position+1}/9</text>${labelMarkup}</g></svg>`;
 }
 function mcoCard(){
  if(!storageOk)return `<section class="card section"><h2>Ciclo Ostensivo 1.0</h2><p class="red">Sincronização indisponível. Recarregue antes de concluir uma etapa.</p></section>`;
