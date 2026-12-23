@@ -165,3 +165,51 @@
  .holo-preview .holo-hero:has(.mco-solar) .holo-stage{margin-inline:-14px}
  .mco-solar .sol-label text{font-size:15.2px}
 }
+
+/* R4 — projeção 3D em camadas reais, plasma volumétrico e núcleo holográfico. */
+.holo-preview .holo-hero:has(.mco-solar) .holo-orbital{
+ max-width:570px;border-radius:24px;
+ background:radial-gradient(ellipse at 50% 50%,#16444E70 0%,#072B3580 31%,#041D2688 58%,#072B3500 77%);
+}
+.mco-solar .sol-orbit{stroke-width:.8;opacity:.43}
+.mco-solar .sol-plane-rear{opacity:.27}
+.mco-solar .sol-orbit-done.sol-plane-rear{opacity:.39}
+.mco-solar .sol-orbit-current.sol-plane-rear{opacity:.53;stroke-width:1.05}
+.mco-solar .sol-plane-front{opacity:.43}
+.mco-solar .sol-orbit-current.sol-plane-front{opacity:.83;stroke-width:1.3}
+.mco-solar .sol-orbit-dashes.sol-plane-front{opacity:.22}
+.mco-solar .sol-orbit-dashes.sol-plane-rear{opacity:.12}
+.mco-solar .sol-trail-rear{opacity:.4;stroke-width:1.1;filter:none}
+.mco-solar .sol-trail-front{opacity:.8;stroke-width:1.65}
+.mco-solar .sol-trail-current.sol-trail-front{opacity:1;stroke-width:2.4}
+.mco-solar .sol-trail-current.sol-trail-rear{opacity:.76;stroke-width:1.8}
+.mco-solar .sol-rear-node{opacity:.78}
+.mco-solar .sol-current.sol-rear-node{opacity:.98}
+.mco-solar .sol-electrons{opacity:var(--node-light)}
+.mco-solar .sol-current .sol-electrons{filter:drop-shadow(0 0 2px #FFB74D88)}
+.mco-solar .sol-specular{opacity:.42}
+.mco-solar .sol-plasma{filter:drop-shadow(0 0 .8px var(--node-glow))}
+.mco-solar .sol-current .sol-plasma{filter:drop-shadow(0 0 1.3px #FFB74Daa)}
+.mco-solar .sol-core-halo{opacity:.9}
+.mco-solar .sol-brain-shell{stroke-width:1.75}
+.mco-solar .sol-brain-depth{opacity:.26}
+.mco-solar .sol-brain-contour{opacity:.85}
+.mco-solar .sol-neural-track{opacity:.69}
+.mco-solar .sol-mesh-link{opacity:.38;stroke-width:.55}
+.mco-solar .sol-neural-spark{stroke-width:1.45;stroke-dasharray:3 97;opacity:.92}
+.mco-solar .sol-micro-node{opacity:.48}
+.mco-solar .sol-micro-node:nth-of-type(5n){animation:sol-micro 2.1s ease-in-out var(--spark-delay,0s) infinite}
+.mco-solar .sol-discharge{opacity:.14;animation:sol-discharge 3.5s ease-in-out var(--spark-delay,0s) infinite}
+@keyframes sol-micro{0%,100%{opacity:.24}55%{opacity:.75}}
+@keyframes sol-discharge{0%,60%,100%{opacity:.10}72%{opacity:.75}85%{opacity:.32}}
+.mco-solar .sol-readout{fill:#062731;opacity:.94;stroke:#43818B60}
+.mco-solar .sol-label text{stroke:#062731;stroke-width:4;paint-order:stroke fill;font-size:15.2px}
+.mco-solar .sol-leader{opacity:.65}
+.mco-solar .sol-leader-current{opacity:.96}
+.holo-preview .holo-hero:has(.mco-solar) .holo-stage{align-self:center}
+@media(max-width:700px){
+ .holo-preview .holo-hero:has(.mco-solar) .holo-stage{margin-inline:-14px}
+ .holo-preview .holo-hero:has(.mco-solar) .holo-orbital{max-width:510px}
+ .mco-solar .sol-label text{font-size:15.2px;stroke-width:3.8}
+ .mco-solar .sol-plasma,.mco-solar .sol-electrons,.mco-solar .sol-trail-rear{filter:none}
+}
