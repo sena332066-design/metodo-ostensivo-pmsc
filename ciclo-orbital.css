@@ -281,3 +281,35 @@
  .mco-orbit-stat>span{font-size:10px}
  .mco-orbit-stat>strong{font-size:14px;min-width:26px}
 }
+
+/* Transferência Neural: diferença permanente entre estados e camada transitória. */
+.mco-solar .sol-pending{--node-halo:.025;--node-light:.30}
+.mco-solar .sol-pending .sol-sphere{filter:none!important;opacity:.54}
+.mco-solar .sol-pending .sol-aura,.mco-solar .sol-pending .sol-corona{opacity:.12!important}
+.mco-solar .sol-pending .sol-specular,.mco-solar .sol-pending .sol-electrons{opacity:.18}
+.mco-solar .sol-done{--node-glow:#6CB9B9;--node-halo:.56;--node-light:1}
+.mco-solar .sol-done.sol-rear-node{opacity:1}
+.mco-solar .sol-done .sol-sphere{filter:drop-shadow(0 0 4px #0F8B8D) drop-shadow(0 0 2px #6CB9B9)!important}
+.mco-solar .sol-done .sol-aura{stroke:#6CB9B9;stroke-width:1.3;transform-box:fill-box;transform-origin:center;animation:neural-done 4s ease-in-out infinite}
+.mco-solar .sol-done .sol-corona{opacity:.8;stroke-width:1.2}
+.mco-solar .sol-done .sol-specular{opacity:.68}
+.mco-solar .sol-current{--node-halo:.61;--node-light:1}
+.mco-solar .sol-current .sol-sphere{filter:drop-shadow(0 0 5px #F57C00) drop-shadow(0 0 3px #FFB74D)!important}
+.mco-solar .sol-current .sol-corona{stroke-width:1.25;opacity:1}
+.mco-solar .sol-label-done text{fill:#BFECE8!important}
+.mco-solar .sol-label-pending text{fill:#C7D8DC!important}
+.mco-solar .sol-depleted{opacity:.28!important;transition:opacity .25s ease}
+.mco-solar .sol-charging .sol-atmosphere,.mco-solar .sol-absorbing .sol-atmosphere{opacity:.95!important}
+.mco-solar .sol-charging .sol-sphere,.mco-solar .sol-absorbing .sol-sphere{filter:drop-shadow(0 0 7px var(--node-glow))!important}
+.mco-solar .sol-fx-glow{filter:blur(2px)}
+.mco-solar .sol-fx-soft{filter:blur(4px)}
+@keyframes neural-done{0%,100%{transform:scale(.98);opacity:.5}50%{transform:scale(1.12);opacity:.95}}
+.mco-solar[data-motion-paused] .sol-aura{animation-play-state:paused!important}
+
+/* Luz localizada nos próprios hemisférios durante o processamento; sem piscar a tela. */
+.mco-solar[data-neural-phase="process"] .sol-hemisphere[transform^="scale(-"] .sol-brain-shell,
+.mco-solar[data-neural-phase="outbound"] .sol-hemisphere[transform^="scale(-"] .sol-brain-shell{opacity:1!important;filter:drop-shadow(0 0 6px #F57C00)!important}
+.mco-solar[data-neural-phase="process"] .sol-hemisphere[transform^="scale(0"] .sol-brain-shell,
+.mco-solar[data-neural-phase="return"] .sol-hemisphere[transform^="scale(0"] .sol-brain-shell{opacity:1!important;filter:drop-shadow(0 0 6px #6CB9B9)!important}
+.mco-solar[data-neural-phase="process"] .sol-hemisphere .sol-neural-track,
+.mco-solar[data-neural-phase="return"] .sol-hemisphere[transform^="scale(0"] .sol-mesh-link{opacity:.9!important}

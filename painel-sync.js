@@ -1,15 +1,23 @@
-/* Painel: relê o ciclo ao voltar para a aba, para refletir blocos homologados em Questões Ostensivas. */
+/* Sincronização somente leitura do ciclo no retorno ao Início, inclusive de iframes. */
 (function(){
- var away=0;
- function recarregar(){
-  if(typeof read!=='function'||typeof render!=='function')return;
-  if(typeof user==='undefined'||!user||typeof view==='undefined'||view!=='home')return;
-  if(typeof busy!=='undefined'&&busy)return;
-  var app=document.getElementById('app');if(!app||app.hidden)return;
-  if(document.querySelector('dialog[open]')||!navigator.onLine)return;
-  read().then(function(ok){if(ok)render()}).catch(function(){})}
- document.addEventListener('visibilitychange',function(){
-  if(document.hidden){away=Date.now();return}
-  if(away&&Date.now()-away>10000)recarregar()});
- window.addEventListener('pageshow',function(e){if(e.persisted)recarregar()});
+'use strict';
+let pending=false,again=false;
+function home(){return typeof user!=='undefined'&&user&&typeof view!=='undefined'&&view==='home'&&!document.querySelector('#screen .mo-embed')&&!document.querySelector('dialog[open]')&&!document.getElementById('app')?.hidden&&!document.hidden}
+async function refresh(){
+ if(!home()||!navigator.onLine||busy)return;
+ if(pending){again=true;return}
+ pending=true;const owner=user.id,old=version;
+ try{
+  const state=requireOK(await client.from('mo_state').select('records,version').eq('user_id',owner).single());
+  mcoState(state.records);
+  if(!home()||user.id!==owner||busy||version!==old||state.version<version)return;
+  if(state.version!==version||!storageOk){records=state.records;version=state.version;storageOk=true;render()}
+ }catch(e){if(home()&&user.id===owner&&!busy&&version===old){storageOk=false;render();notify('Não foi possível sincronizar o ciclo. Recarregue para conferir a etapa.')}}
+ finally{pending=false;if(again){again=false;queueMicrotask(refresh)}}
+}
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-go="home"]'))setTimeout(refresh,0)},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+window.addEventListener('popstate',()=>queueMicrotask(refresh));
+document.addEventListener('mo:home-entry',()=>queueMicrotask(refresh));
 })();

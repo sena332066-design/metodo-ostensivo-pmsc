@@ -13,7 +13,7 @@ let client, user;
 function requireOK(result){if(result.error)throw Error(result.error.message);return result.data;}
 async function read(){try{
  const state= requireOK(await client.from('mo_state').select('records,version').eq('user_id',user.id).single());
- mcoState(state.records);records=state.records;version=state.version;
+ const cycle=mcoState(state.records);window.MO_NEURAL?.seed(user.id,cycle,state.version);records=state.records;version=state.version;
  HIST=requireOK(await client.from('mo_history').select('r,a,e').eq('user_id',user.id).maybeSingle());storageOk=true;return true;
 }catch(e){storageOk=false;notify(e.message);return false}}
 async function commit(next){if(!storageOk||busy){notify('Aguarde ou recarregue a página.');return false}busy=true;try{
@@ -148,7 +148,7 @@ var mcoSolarObserver=null,mcoSolarNode=null,mcoSolarVisible=true,mcoSolarFrame=0
 const mcoSolarPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 function mcoSolarDraw(t){
  const el=mcoSolarNode,c=mcoSolarCache;if(!el||!c)return;
- const l=mcoSolarLayout(t,c.current,c.metrics,c.previous);c.previous=l.labels.map(q=>q.angle);
+ const l=mcoSolarLayout(t,Number(el.dataset.visualStep??c.current)%9,c.metrics,c.previous);c.previous=l.labels.map(q=>q.angle);
  l.pts.forEach((p,i)=>{
   const q=l.labels[i],n=c.nodes[i],label=c.labels[i],anchor=c.anchors[i],rear=p.z<0,layer=rear?c.back:c.front;
   if(n.parentNode!==layer)layer.appendChild(n);
@@ -158,6 +158,7 @@ function mcoSolarDraw(t){
   anchor.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+')');
   label.setAttribute('transform','translate('+(q.x-p.x).toFixed(2)+' '+(q.y-p.y).toFixed(2)+')');
  });
+ window.MO_NEURAL?.frame(el,t,l.pts);
 }
 function mcoSolarTick(now){
  mcoSolarFrame=0;if(!mcoSolarNode?.isConnected||mcoSolarNode.hasAttribute('data-motion-paused'))return;
@@ -166,9 +167,10 @@ function mcoSolarTick(now){
  mcoSolarFrame=requestAnimationFrame(mcoSolarTick);
 }
 function mcoSolarSync(){
- const el=mcoSolarNode;if(!el||!el.isConnected)return;
+ const el=mcoSolarNode;if(!el||!el.isConnected){if(mcoSolarFrame)cancelAnimationFrame(mcoSolarFrame);mcoSolarFrame=0;if(mcoSolarObserver)mcoSolarObserver.disconnect();mcoSolarNode=null;mcoSolarCache=null;window.MO_NEURAL?.detach();return;}
  const stop=document.hidden||mcoSolarPreference.matches||!mcoSolarVisible||document.body.classList.contains('holo-still');
  el.toggleAttribute('data-motion-paused',stop);
+ window.MO_NEURAL?.motion(el,mcoSolarPreference.matches||document.body.classList.contains('holo-still'));
  if(typeof el.pauseAnimations==='function'){if(stop)el.pauseAnimations();else el.unpauseAnimations()}
  if(stop){if(mcoSolarFrame)cancelAnimationFrame(mcoSolarFrame);mcoSolarFrame=0;mcoSolarLast=0}
  else if(!mcoSolarFrame){mcoSolarLast=0;mcoSolarFrame=requestAnimationFrame(mcoSolarTick)}
@@ -181,12 +183,13 @@ function mcoSolarAttach(){
  const nodes=sorted('.sol-node'),labels=sorted('.sol-label'),anchors=sorted('.sol-label-anchor'),rearTrails=sorted('.sol-trail-rear'),frontTrails=sorted('.sol-trail-front'),back=el.querySelector('.sol-back-nodes'),front=el.querySelector('.sol-front-nodes');
  if([nodes,labels,anchors,rearTrails,frontTrails].some(x=>x.length!==9)||!back||!front)return;
  const metrics=labels.map((e,i)=>{try{const b=e.getBBox();return {w:Math.max(b.width+6,Math.max(...MCO_SOL_LABELS[i].map(l=>l.length))*7.3+6),h:Math.max(b.height+4,MCO_SOL_LABELS[i].length*14.5+4)}}catch(_){return null}});
- mcoSolarCache={current:Number(el.dataset.current),nodes,labels,anchors,rearTrails,frontTrails,back,front,metrics,previous:null};mcoSolarDraw(0);mcoSolarSync();
+ mcoSolarCache={current:Number(el.dataset.current),nodes,labels,anchors,rearTrails,frontTrails,back,front,metrics,previous:null};if(user&&storageOk)window.MO_NEURAL?.attach(el,user.id,mcoState(records),version);mcoSolarDraw(0);mcoSolarSync();
  if('IntersectionObserver' in window){mcoSolarObserver=new IntersectionObserver(entries=>{mcoSolarVisible=entries[0].isIntersecting;mcoSolarSync()});mcoSolarObserver.observe(el)}
 }
 document.addEventListener('visibilitychange',mcoSolarSync);
 if(mcoSolarPreference.addEventListener)mcoSolarPreference.addEventListener('change',mcoSolarSync);else if(mcoSolarPreference.addListener)mcoSolarPreference.addListener(mcoSolarSync);
 new MutationObserver(mcoSolarSync).observe(document.body,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if(mcoSolarNode&&!mcoSolarNode.isConnected)mcoSolarSync()}).observe(document.getElementById('screen'),{childList:true});
 function mcoGraphic(s){
  const labels=MCO_SOL_LABELS;
  const palette={current:['#F57C00','#FFB74D','#FFF1D5'],done:['#0F8B8D','#6CB9B9','#E0F8F7'],pending:['#0B3C49','#43818B','#BED0D5']};
@@ -198,7 +201,7 @@ function mcoGraphic(s){
   return `<g transform="rotate(${tilt})"><path class="sol-orbit sol-orbit-${state} sol-plane-${side}" d="${d}" fill="none" stroke="${c[1]}"/><path class="sol-orbit-dashes sol-plane-${side}" d="${d}" fill="none" stroke="${c[1]}" pathLength="100" stroke-dasharray=".18 4.82"/><path class="sol-trail sol-trail-${state} sol-trail-${side}" data-orbit="${i}" d="${trail}" fill="none" stroke="${c[1]}"/></g>`
  }).join('');
  const labelMarkup=labels.map((lines,i)=>{const q=initial.labels[i],p=initial.pts[i],state=stateAt(i);return `<g class="sol-label-anchor" data-orbit="${i}" transform="translate(${p.x} ${p.y})"><g class="sol-label sol-label-${state}" data-orbit="${i}" transform="translate(${q.x-p.x} ${q.y-p.y})" fill="${state==='current'?'#FFB74D':'#F3F5F7'}" font-size="14.5" font-weight="${state==='current'?750:600}" stroke="#072B35" stroke-width="2.4" paint-order="stroke fill" stroke-linejoin="round">${lines.map((line,j)=>`<text x="0" y="${(j-(lines.length-1)/2)*14.5+4.5}">${esc(line)}</text>`).join('')}</g></g>`}).join('');
- const planets=labels.map((lines,i)=>{const {x,y,z,scale}=initial.pts[i],state=stateAt(i),c=palette[state],r=state==='current'?15:12;
+ const planets=labels.map((lines,i)=>{const {x,y,z,scale}=initial.pts[i],state=stateAt(i),c=palette[state],r=state==='current'?15:state==='done'?13:11;
  return `<g transform="translate(${x} ${y}) scale(${scale})" class="sol-node sol-${state}${z<0?' sol-rear-node':''}" data-orbit="${i}"><g><circle class="sol-atmosphere" r="${r+10}" fill="${c[0]}"/><circle class="sol-aura" r="${r+6}" fill="none" stroke="${c[1]}" stroke-width=".75"/><circle class="sol-corona" r="${r+9}" fill="none" stroke="${c[1]}" stroke-width=".85" stroke-dasharray="1 4 6 8"><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="${10+i%4*2}s" repeatCount="indefinite"/></circle><circle class="sol-shell" r="${r+3}" fill="none" stroke="${c[1]}" stroke-width=".7" opacity=".65" stroke-dasharray="18 7 4 7"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${12+i%3*3}s" repeatCount="indefinite"/></circle><circle class="sol-sphere" r="${r}" fill="url(#sol-${state})" stroke="${c[1]}" stroke-width="1.1"/><circle class="sol-sphere-shade" r="${r-.5}" fill="url(#sol-sphere-shade)"/><ellipse class="sol-specular" cx="${-r*.25}" cy="${-r*.34}" rx="${r*.38}" ry="${r*.21}" transform="rotate(-25)" fill="${c[2]}" opacity=".26"/><circle class="sol-rim" r="${r-1.3}" fill="none" stroke="${c[2]}" stroke-width=".6" stroke-dasharray="${r*.85} ${r*5.4}" transform="rotate(-145)"/><g class="sol-plasma"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${19+i%3*4}s" repeatCount="indefinite"/><path d="M ${-r*.83} 0 Q ${-r*.55} ${-r*.66} 0 ${-r*.15} T ${r*.83} 0 M ${-r*.55} ${-r*.56} Q ${r*.1} ${r*.1} ${r*.45} ${r*.58}" fill="none" stroke="${c[2]}" stroke-width=".65"/><path d="M ${-r*.78} ${-r*.24} Q ${-r*.22} ${r*.67} ${r*.29} ${r*.13} T ${r*.82} ${r*.12} M ${-r*.2} ${-r*.88} Q ${r*.6} ${-r*.32} ${r*.13} ${r*.76}" fill="none" stroke="${c[2]}" stroke-width=".75" opacity=".72"/><circle cx="${r*.75}" cy="0" r=".85" fill="${c[2]}"/><circle cx="${-r*.5}" cy="${r*.46}" r=".8" fill="${c[2]}"/></g><path class="sol-filament" d="M ${-r*.72} 2 Q ${-r*.2} ${-r*.8} 0 0 T ${r*.72} -2 M ${-r*.65} ${r*.45} Q 0 ${-r*.45} ${r*.55} ${r*.36}" fill="none" stroke="${c[2]}" stroke-width=".8" opacity=".63"/><circle cx="${-r*.28}" cy="${-r*.35}" r="1.1" fill="${c[2]}"/><g class="sol-electrons"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${5+i%4*1.2}s" repeatCount="indefinite"/><ellipse rx="${r+5}" ry="${r*.62}" fill="none" stroke="${c[1]}" stroke-width=".6" opacity=".55"/><circle cx="${r+5}" cy="0" r="1.45" fill="${c[2]}"/><circle cx="${-r-5}" cy="0" r=".9" fill="${c[1]}"/></g></g></g>`});
  const outline='M -5 -72 C -12 -91 -37 -90 -46 -72 C -63 -75 -76 -60 -74 -46 C -89 -36 -89 -15 -80 -4 C -91 13 -80 31 -70 37 C -72 56 -56 68 -43 65 C -36 81 -16 83 -6 66 C 0 54 -3 33 -3 20 L -3 -52 Q -3 -66 -5 -72 Z';
  const paths=['M -7 -63 Q -22 -78 -37 -65 T -55 -45 Q -66 -42 -66 -29','M -12 -49 Q -30 -60 -42 -45 T -69 -23 Q -83 -7 -70 8','M -7 -34 Q -22 -42 -34 -28 T -58 -20 Q -68 -10 -58 6','M -10 -15 Q -28 -29 -43 -12 T -67 12 Q -78 26 -62 35','M -7 4 Q -25 -6 -37 9 T -57 29 Q -70 42 -51 53','M -8 23 Q -22 15 -32 29 T -45 52 Q -40 65 -27 65','M -8 43 Q -21 33 -22 49 T -16 66','M -48 -66 Q -47 -51 -58 -48 M -72 -36 Q -58 -34 -50 -24','M -79 14 Q -63 17 -60 28 M -63 42 Q -46 37 -44 24','M -37 -59 Q -29 -42 -18 -39 M -40 48 Q -29 46 -24 58','M -43 -72 Q -33 -55 -51 -52 T -61 -38','M -73 -39 Q -58 -44 -45 -35 T -24 -20','M -77 -7 Q -62 -4 -48 7 T -23 3','M -72 29 Q -55 21 -46 36 T -30 52','M -54 57 Q -46 47 -36 43 T -15 38','M -21 -73 Q -32 -64 -21 -55 T -8 -46','M -20 -33 Q -38 -20 -25 -10 T -9 8','M -57 -18 Q -44 -7 -49 11 T -38 25'];
@@ -332,7 +335,7 @@ function navSnapshot(depth=navDepth,extra=null){return {marker:NAV_MARK,view,sub
 function updateBack(){const b=$('#appBack');if(b)b.disabled=navDepth===0||navPending}
 function navInit(restore=false){if(navReady)return;navReady=true;const h=window.history;if(!h)return;h.scrollRestoration='manual';const st=h.state;if(restore&&validNav(st)){navDepth=st.depth;view=st.view;chosen=st.subject;edit=records.some(r=>r.key===st.edit&&r.kind===view)?st.edit:null;}else{navDepth=0;h.replaceState(navSnapshot(0), '');}}
 function saveRoute(){if(navReady&&window.history&&!overlay)window.history.replaceState(navSnapshot(),'')}
-function go(v,id=chosen,entryEdit=null){if(!validView(v)||!topic(id)||navPending)return;navInit();if(view===v&&chosen===id&&edit===entryEdit){return;}saveRoute();view=v;chosen=id;edit=entryEdit;overlay=null;navDepth++;window.history?.pushState(navSnapshot(navDepth),'');notify('');render();window.scrollTo(0,0);saveRoute()}
+function go(v,id=chosen,entryEdit=null){if(!validView(v)||!topic(id)||navPending)return;navInit();if(view===v&&chosen===id&&edit===entryEdit){return;}saveRoute();view=v;chosen=id;edit=entryEdit;overlay=null;navDepth++;window.history?.pushState(navSnapshot(navDepth),'');notify('');render();window.scrollTo(0,0);saveRoute();if(v==='home')document.dispatchEvent(new CustomEvent('mo:home-entry'))}
 function backInApp(){if(navDepth<=0||navPending)return;navPending=true;updateBack();window.history.back()}
 function restoreRoute(st){navDepth=st.depth;view=st.view;chosen=st.subject;edit=records.some(r=>r.key===st.edit&&r.kind===view)?st.edit:null;notify('');render();if(view==='base'){if($('#search'))$('#search').value=st.query||'';if($('#discipline'))$('#discipline').value=st.discipline||'';renderRows()}else if(view==='study'&&st.query){$('#studySearch').value=st.query;renderStudyMatches()}window.scrollTo(0,Number.isFinite(st.scroll)?st.scroll:0)}
 function showSettings(){if($('#settingsDialog'))return;const d=document.createElement('dialog');d.id='settingsDialog';d.className='mco-dialog settings-dialog';d.setAttribute('aria-labelledby','settingsTitle');d.innerHTML='<div class="stack"><div class="row"><h2 id="settingsTitle">Configurações</h2><button type="button" id="settingsClose" class="subtle app-icon" aria-label="Fechar configurações">×</button></div><div class="settings-meta"><span class="muted">Meta de desempenho</span><strong class="yellow">95%</strong></div><div class="settings-meta"><span class="muted">Sessão</span><strong>Acesso privado</strong></div><button type="button" class="subtle danger" id="logout">Sair da conta</button></div>';document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();backInApp()});d.showModal()}
