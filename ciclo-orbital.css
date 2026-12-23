@@ -313,3 +313,18 @@
 .mco-solar[data-neural-phase="return"] .sol-hemisphere[transform^="scale(0"] .sol-brain-shell{opacity:1!important;filter:drop-shadow(0 0 6px #6CB9B9)!important}
 .mco-solar[data-neural-phase="process"] .sol-hemisphere .sol-neural-track,
 .mco-solar[data-neural-phase="return"] .sol-hemisphere[transform^="scale(0"] .sol-mesh-link{opacity:.9!important}
+
+/* L02 — plasma com contraste por intensidade, sem nova superfície de fundo. */
+.mco-solar .sol-pending .sol-sphere{opacity:.47}
+.mco-solar .sol-pending .sol-plasma,.mco-solar .sol-pending .sol-filament{opacity:.22}
+.mco-solar .sol-done .sol-sphere{filter:drop-shadow(0 0 5px #0F8B8D) drop-shadow(0 0 2px #6CB9B9)!important}
+.mco-solar .sol-done .sol-atmosphere{opacity:.72;filter:blur(3px)}
+.mco-solar .sol-done .sol-rim{stroke:#E0F8F7;stroke-width:1}
+.mco-solar .sol-done .sol-corona{stroke:#6CB9B9;opacity:.92}
+.mco-solar .sol-current .sol-atmosphere{opacity:.78;filter:blur(3px)}
+.mco-solar .sol-depleted{opacity:.24!important}
+.mco-solar .sol-depleted .sol-sphere{filter:none!important}
+.mco-solar .sol-fx-wave{filter:drop-shadow(0 0 2px currentColor)}
+.mco-solar .sol-transfer-layer{pointer-events:none}
+.mco-solar[data-motion-paused] *{animation-play-state:paused!important}
+@media(max-width:700px){.mco-solar .sol-fx-glow{filter:none;opacity:.22}.mco-solar .sol-fx-wave{filter:none}.mco-solar .sol-done .sol-atmosphere,.mco-solar .sol-current .sol-atmosphere{filter:blur(2px)}}

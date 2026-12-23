@@ -178,13 +178,13 @@ function mcoSolarSync(){
 function mcoSolarAttach(){
  const el=document.querySelector('#screen .mco-solar');if(!el||el===mcoSolarNode)return;
  if(mcoSolarObserver)mcoSolarObserver.disconnect();if(mcoSolarFrame)cancelAnimationFrame(mcoSolarFrame);
- mcoSolarNode=el;mcoSolarFrame=0;mcoSolarElapsed=0;mcoSolarLast=0;mcoSolarPaint=0;mcoSolarVisible=true;
+ mcoSolarNode=el;mcoSolarFrame=0;mcoSolarElapsed=0;mcoSolarLast=0;mcoSolarPaint=0;mcoSolarVisible=!('IntersectionObserver' in window);
  const sorted=sel=>[...el.querySelectorAll(sel)].sort((a,b)=>Number(a.dataset.orbit)-Number(b.dataset.orbit));
  const nodes=sorted('.sol-node'),labels=sorted('.sol-label'),anchors=sorted('.sol-label-anchor'),rearTrails=sorted('.sol-trail-rear'),frontTrails=sorted('.sol-trail-front'),back=el.querySelector('.sol-back-nodes'),front=el.querySelector('.sol-front-nodes');
  if([nodes,labels,anchors,rearTrails,frontTrails].some(x=>x.length!==9)||!back||!front)return;
  const metrics=labels.map((e,i)=>{try{const b=e.getBBox();return {w:Math.max(b.width+6,Math.max(...MCO_SOL_LABELS[i].map(l=>l.length))*7.3+6),h:Math.max(b.height+4,MCO_SOL_LABELS[i].length*14.5+4)}}catch(_){return null}});
  mcoSolarCache={current:Number(el.dataset.current),nodes,labels,anchors,rearTrails,frontTrails,back,front,metrics,previous:null};if(user&&storageOk)window.MO_NEURAL?.attach(el,user.id,mcoState(records),version);mcoSolarDraw(0);mcoSolarSync();
- if('IntersectionObserver' in window){mcoSolarObserver=new IntersectionObserver(entries=>{mcoSolarVisible=entries[0].isIntersecting;mcoSolarSync()});mcoSolarObserver.observe(el)}
+ if('IntersectionObserver' in window){mcoSolarObserver=new IntersectionObserver(entries=>{mcoSolarVisible=entries[0].intersectionRatio>=.35;mcoSolarSync()},{threshold:[0,.35]});mcoSolarObserver.observe(el)}
 }
 document.addEventListener('visibilitychange',mcoSolarSync);
 if(mcoSolarPreference.addEventListener)mcoSolarPreference.addEventListener('change',mcoSolarSync);else if(mcoSolarPreference.addListener)mcoSolarPreference.addListener(mcoSolarSync);

@@ -28,26 +28,47 @@ function save(k,s){memory.set(k,s);try{root.localStorage.setItem(k,JSON.stringif
 function node(tag,attrs={},parent){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(parent)parent.appendChild(e);return e}
 function show(e,v){e.setAttribute('opacity',String(clamp(v)))}
 function point(a,b,u,bend){const dx=b.x-a.x,dy=b.y-a.y,c={x:(a.x+b.x)/2-dy*bend,y:(a.y+b.y)/2+dx*bend},v=1-u;return {x:v*v*a.x+2*v*u*c.x+u*u*b.x,y:v*v*a.y+2*v*u*c.y+u*u*b.y}}
-function pulse(p,t,center,strength){p.setAttribute('transform','translate('+center.x+' '+center.y+') scale('+(0.65+0.65*t)+')');show(p,Math.sin(Math.PI*clamp(t))*strength)}
+function pulse(p,t,center,strength){
+ t=clamp(t);const e=ease(t);p.setAttribute('transform','translate('+center.x.toFixed(2)+' '+center.y.toFixed(2)+')');
+ const wave=p.children[0],wave2=p.children[1],flash=p.children[2];wave.setAttribute('r',String(15+38*e));wave2.setAttribute('r',String(9+27*e));flash.setAttribute('r',String(15+9*Math.sin(Math.PI*t)));
+ show(wave,(1-t)*.8);show(wave2,(1-t)*.6);show(flash,Math.sin(Math.PI*t)*.86);
+ for(let i=3;i<p.children.length;i++){const a=(i-3)*Math.PI/4+.3,r=10+e*(27+(i%3)*5),d=p.children[i];d.setAttribute('cx',(Math.cos(a)*r).toFixed(2));d.setAttribute('cy',(Math.sin(a)*r).toFixed(2));show(d,(1-t)*.8)}
+ show(p,Math.sin(Math.PI*t)*strength)
+}
 function createFX(el){
  const g=el.querySelector('.sol-front-nodes').parentNode,layer=node('g',{class:'sol-transfer-layer','aria-hidden':'true','pointer-events':'none'});
  g.insertBefore(layer,g.querySelector('.sol-label-anchor'));
- const burst=(color,light)=>{const b=node('g',{opacity:0},layer);node('circle',{r:47,fill:'none',stroke:color,'stroke-width':2,class:'sol-fx-glow'},b);node('circle',{r:30,fill:color,opacity:.19,class:'sol-fx-soft'},b);node('circle',{r:17,fill:light,opacity:.16},b);return b};
- const warm=burst('#F57C00','#FFF1D5'),cool=burst('#0F8B8D','#E0F8F7'),impact=burst('#0F8B8D','#E0F8F7');
- const beam=node('g',{opacity:0},layer),trail=node('path',{fill:'none','stroke-width':8,class:'sol-fx-glow'},beam),line=node('path',{fill:'none','stroke-width':2.6},beam);
- const head=node('g',{},beam),halo=node('circle',{r:15,class:'sol-fx-soft'},head),ball=node('circle',{r:6.3},head),core=node('circle',{r:2.9,fill:'#F3F5F7'},head);
- const sparks=Array.from({length:8},()=>node('circle',{r:1.6,opacity:.7},beam));
- const ring=node('circle',{r:11,fill:'none','stroke-width':1.4,opacity:0},layer);
- return {layer,warm,cool,impact,beam,trail,line,head,halo,ball,core,sparks,ring};
+ const defs=node('defs',{},layer);
+ for(const [name,color,light] of [['warm','#F57C00','#FFF1D5'],['cool','#0F8B8D','#E0F8F7']]){
+  const grad=node('radialGradient',{id:'sol-transfer-'+name},defs);
+  for(const [offset,c,alpha] of [[0,light,1],[.16,light,.98],[.32,color,.94],[.58,color,.44],[1,color,0]])node('stop',{offset,'stop-color':c,'stop-opacity':alpha},grad)
+ }
+ const burst=(name,color,light)=>{const b=node('g',{opacity:0},layer);
+  node('circle',{r:15,fill:'none',stroke:color,'stroke-width':1.8,class:'sol-fx-wave'},b);
+  node('circle',{r:9,fill:'none',stroke:light,'stroke-width':.8,'stroke-dasharray':'3 5'},b);
+  node('circle',{r:15,fill:'url(#sol-transfer-'+name+')'},b);
+  for(let i=0;i<8;i++)node('circle',{r:i%3===0?1.5:.85,fill:light},b);
+  return b};
+ const warm=burst('warm','#F57C00','#FFF1D5'),cool=burst('cool','#0F8B8D','#E0F8F7'),impact=burst('cool','#0F8B8D','#E0F8F7');
+ const beam=node('g',{opacity:0},layer),trail=node('path',{fill:'none','stroke-width':9,class:'sol-fx-glow'},beam);
+ const ribbons=Array.from({length:6},(_,i)=>node('path',{fill:'none','stroke-width':(0.9+i*.36).toFixed(2),'stroke-linecap':'round',opacity:(.2+i*.11).toFixed(2)},beam));
+ const arc=node('path',{fill:'none','stroke-width':.85,opacity:.8},beam);
+ const sparks=Array.from({length:12},(_,i)=>node('circle',{r:i%4===0?1.35:.8},beam));
+ const head=node('g',{},beam),halo=node('circle',{r:20},head),ball=node('circle',{r:5.6},head),core=node('circle',{r:2.3,fill:'#F3F5F7'},head);
+ return {layer,warm,cool,impact,beam,trail,ribbons,arc,head,halo,ball,core,sparks,lastColor:null};
 }
 function travel(f,a,b,u,bend,blue){
  const color=blue?'#0F8B8D':'#F57C00',light=blue?'#E0F8F7':'#FFF1D5';u=ease(u);
- const p=point(a,b,u,bend),start=Math.max(0,u-.36);
- let d='';for(let j=0;j<=10;j++){const q=point(a,b,start+(u-start)*j/10,bend);d+=(j?' L ':'M ')+q.x.toFixed(2)+' '+q.y.toFixed(2)}
- f.trail.setAttribute('d',d);f.line.setAttribute('d',d);f.trail.setAttribute('stroke',color);f.line.setAttribute('stroke',light);
- f.halo.setAttribute('fill',color);f.ball.setAttribute('fill',light);f.head.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+')');
- f.sparks.forEach((s,j)=>{const q=point(a,b,Math.max(0,u-j*.037),bend),v=Math.sin(j*2.4+u*8)*4;s.setAttribute('cx',q.x+v);s.setAttribute('cy',q.y-v);s.setAttribute('fill',light);s.setAttribute('opacity',String(Math.max(0,.9-j*.095)))});
- show(f.beam,1);
+ const p=point(a,b,u,bend),start=Math.max(0,u-.39),pts=Array.from({length:13},(_,j)=>point(a,b,start+(u-start)*j/12,bend));
+ const d=pts.map((q,j)=>(j?' L ':'M ')+q.x.toFixed(2)+' '+q.y.toFixed(2)).join('');
+ f.trail.setAttribute('d',d);
+ for(let i=0;i<6;i++)f.ribbons[i].setAttribute('d',pts.slice(i*2,i*2+3).map((q,j)=>(j?' L ':'M ')+q.x.toFixed(2)+' '+q.y.toFixed(2)).join(''));
+ const amp=2.8*Math.sin(Math.PI*u);
+ f.arc.setAttribute('d',pts.map((q,j)=>{const prev=pts[Math.max(0,j-1)],next=pts[Math.min(12,j+1)],dx=next.x-prev.x,dy=next.y-prev.y,l=Math.hypot(dx,dy)||1,v=Math.sin(j*1.7-u*13)*amp;return (j?' L ':'M ')+(q.x-dy/l*v).toFixed(2)+' '+(q.y+dx/l*v).toFixed(2)}).join(''));
+ if(f.lastColor!==color){f.lastColor=color;f.trail.setAttribute('stroke',color);f.ribbons.forEach((s,i)=>s.setAttribute('stroke',i>=4?light:color));f.arc.setAttribute('stroke',light);f.halo.setAttribute('fill','url(#sol-transfer-'+(blue?'cool':'warm')+')');f.ball.setAttribute('fill',light);f.sparks.forEach(s=>s.setAttribute('fill',light))}
+ f.head.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+')');
+ f.sparks.forEach((s,j)=>{const q=point(a,b,Math.max(0,u-j*.029),bend),v=Math.sin(j*2.4+u*8)*(2+j*.4);s.setAttribute('cx',(q.x+v).toFixed(2));s.setAttribute('cy',(q.y-v).toFixed(2));show(s,Math.max(0,.94-j*.065))});
+ show(f.beam,Math.min(1,u*16+.2,(1-u)*16+.25));
 }
 function cache(el,actual){
  return Array.from({length:9},(_,i)=>{
@@ -69,7 +90,7 @@ function setRole(c,state){
 }
 function paint(s){active.c.forEach((c,i)=>setRole(c,role(s,i)));active.el.dataset.visualStep=String(s.step)}
 function clean(){if(!active)return;active.el.removeAttribute('data-neural-running');active.el.removeAttribute('data-neural-phase');active.c.forEach(c=>c.n.classList.remove('sol-depleted','sol-charging','sol-absorbing'));if(active.fx)active.fx.layer.remove();active=null}
-function settle(){if(!active)return;const a=active;paint(a.actual);save(a.k,a.actual);clean()}
+function settle(){if(!active)return;const a=active;paint(a.actual);const seen=load(a.k);if(!valid(seen)||seen.version<=a.actual.version)save(a.k,a.actual);clean()}
 function attach(el,owner,state,v){
  clean();const actual=snap(state,v),k=key(owner),old=load(k),jobs=plan(old,actual,state);
  if(!jobs.length){if(!valid(old)||old.version<=actual.version)save(k,actual);return}
@@ -82,14 +103,14 @@ function frame(el,t,pts){
  if(root.matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('holo-still')){settle();return}
  if(a.start===null)a.start=t;let x=Math.max(0,t-a.start);
  if(x>=DURATION){
-  const job=a.jobs[a.index];paint(job.to);save(a.k,job.to);a.index++;
+  const job=a.jobs[a.index];paint(job.to);const seen=load(a.k);if(!valid(seen)||seen.version<=job.to.version)save(a.k,job.to);a.index++;
   if(a.index>=a.jobs.length){settle();return}
   a.start=t;x=0;paint(a.jobs[a.index].from)
  }
  const j=a.jobs[a.index],i=j.from.step%9,n=j.to.step%9,old=a.c[i],next=a.c[n],f=a.fx,p=pts[i],q=pts[n],warm={x:37,y:0},cool={x:-37,y:0};
  const phase=x<.55?'gather':x<1.48?'inbound':x<2.12?'process':x<3.12?'return':x<3.62?'consolidate':x<4.48?'outbound':'ignite';
- const changed=a.phase!==phase||a.phaseIndex!==a.index;if(changed){a.phase=phase;a.phaseIndex=a.index;el.dataset.neuralPhase=phase;a.c.forEach(c=>c.n.classList.remove('sol-depleted','sol-charging','sol-absorbing'));if(phase==='gather')old.n.classList.add('sol-absorbing');if(['inbound','process','return'].includes(phase))old.n.classList.add('sol-depleted');if(phase==='consolidate'){setRole(old,'done');old.n.classList.add('sol-charging')}if(phase==='outbound'){setRole(old,'done');if(j.wrap)a.c.forEach(c=>setRole(c,'pending'))}if(phase==='ignite'){paint(j.to);next.n.classList.add('sol-charging')}}
- [f.warm,f.cool,f.impact,f.beam,f.ring].forEach(e=>show(e,0));
+ const changed=a.phase!==phase||a.phaseIndex!==a.index;if(changed){a.phase=phase;a.phaseIndex=a.index;el.dataset.neuralPhase=phase;a.c.forEach(c=>c.n.classList.remove('sol-depleted','sol-charging','sol-absorbing'));if(phase==='gather')old.n.classList.add('sol-absorbing');if(['inbound','process','return'].includes(phase)){setRole(old,'pending');old.n.classList.add('sol-depleted')}if(phase==='consolidate'){setRole(old,'done');old.n.classList.add('sol-charging')}if(phase==='outbound'){setRole(old,'done');if(j.wrap)a.c.forEach(c=>setRole(c,'pending'))}if(phase==='ignite'){paint(j.to);next.n.classList.add('sol-charging')}}
+ [f.warm,f.cool,f.impact,f.beam].forEach(e=>show(e,0));
  if(phase==='gather')pulse(f.warm,x/.55,p,.65);
  else if(phase==='inbound')travel(f,p,warm,(x-.55)/.93,.24,false);
  else if(phase==='process'){pulse(f.warm,(x-1.48)/.64,warm,1);pulse(f.cool,clamp((x-1.67)/.45),cool,.9)}
