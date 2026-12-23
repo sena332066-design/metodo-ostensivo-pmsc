@@ -9,7 +9,7 @@
  function enhance(){
   observer.disconnect();
   try{
-   document.querySelectorAll('img.brand').forEach(img=>{if(img.getAttribute('src')!=='logo-turquesa.svg?v=1')img.setAttribute('src','logo-turquesa.svg?v=1')});
+   // A marca é definida exclusivamente no HTML; o motor visual não altera sua origem.
    const cycle=screen.querySelector(':scope > .mco-card'),isHome=!!cycle||!!screen.querySelector('.holo-dashboard');
    body.classList.toggle('holo-home',isHome);
    if(!cycle||!cycle.querySelector('.mco-wheel')||!cycle.querySelector('.mco-subject')||!cycle.querySelector('#mcoOpen'))return;
