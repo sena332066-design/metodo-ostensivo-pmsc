@@ -1,19 +1,19 @@
 /* Nexus FX: fundo próprio escuro e efeitos futuristas. Só transform/opacity nas animações. */
 :root{color-scheme:dark}
-.nx-bg{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 78% 0,#0c4150 0,transparent 55%),radial-gradient(ellipse at 8% 100%,#082c38 0,transparent 55%),#040b10}
-.nx-bg::before{content:"";position:absolute;left:0;right:0;top:-46px;bottom:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#3cf5cf12 1px,transparent 1px),linear-gradient(90deg,#3cf5cf12 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:linear-gradient(#000 20%,transparent 95%);mask-image:linear-gradient(#000 20%,transparent 95%);animation:nxf-grid 4s linear infinite}
+.nx-bg{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 78% 0,#0c4150 0,transparent 55%),radial-gradient(ellipse at 8% 100%,#0B3C49 0,transparent 55%),#062731}
+.nx-bg::before{content:"";position:absolute;left:0;right:0;top:-46px;bottom:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#0F8B8D12 1px,transparent 1px),linear-gradient(90deg,#0F8B8D12 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:linear-gradient(#000 20%,transparent 95%);mask-image:linear-gradient(#000 20%,transparent 95%);animation:nxf-grid 4s linear infinite}
 @keyframes nxf-grid{to{transform:translateY(46px)}}
-.nx-bg::after{content:"";position:absolute;left:0;right:0;top:-160px;height:160px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#3cf5cf14,transparent);animation:nxf-sweep 8s linear infinite}
+.nx-bg::after{content:"";position:absolute;left:0;right:0;top:-160px;height:160px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#0F8B8D14,transparent);animation:nxf-sweep 8s linear infinite}
 @keyframes nxf-sweep{to{transform:translateY(1900px)}}
 .nx-fx{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.nx-fx i{position:absolute;border-radius:50%;background:#7ffbe6;box-shadow:0 0 6px #3cf5cf;opacity:0;animation:nxf-tw var(--d,6s) ease-in-out infinite;animation-delay:var(--l,0s)}
+.nx-fx i{position:absolute;border-radius:50%;background:#6CB9B9;box-shadow:0 0 6px #0F8B8D;opacity:0;animation:nxf-tw var(--d,6s) ease-in-out infinite;animation-delay:var(--l,0s)}
 @keyframes nxf-tw{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-60px)}}
-.nx-tick{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--ln);background:#06141bcc;font:11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:#7fd8e6}
+.nx-tick{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--ln);background:#062731cc;font:11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:#6CB9B9}
 .nx-tk{display:inline-flex;padding:9px 0;animation:nxf-mq 32s linear infinite}
 .nx-grp{display:inline-flex;gap:46px;padding-right:46px}
 .nx-grp span::before{content:"◆ ";color:var(--ac)}
 @keyframes nxf-mq{to{transform:translateX(-50%)}}
-.nx-hero{box-shadow:0 0 0 1px #3cf5cf14,0 18px 50px -20px #3cf5cf33}
+.nx-hero{box-shadow:0 0 0 1px #0F8B8D14,0 18px 50px -20px #0F8B8D33}
 .cn{position:absolute;width:16px;height:16px;z-index:2;border:2px solid var(--ac);opacity:.8;animation:nxf-cn 2.4s ease-in-out infinite}
 .cn.a{top:8px;left:8px;border-right:0;border-bottom:0}.cn.b{top:8px;right:8px;border-left:0;border-bottom:0}.cn.c{bottom:8px;left:8px;border-right:0;border-top:0}.cn.d{bottom:8px;right:8px;border-left:0;border-top:0}
 @keyframes nxf-cn{50%{opacity:.3}}
@@ -25,7 +25,7 @@
 .nx-rings .r1{stroke:var(--hi);stroke-width:1;stroke-dasharray:3 9;animation:nx-spin 40s linear infinite}
 .nx-rings .r2{stroke:var(--ac);stroke-width:1.4;stroke-dasharray:60 40 6 40;opacity:.55;animation:nx-spin 22s linear infinite reverse}
 .nx-rings .r3{stroke:var(--ac2);stroke-width:2;stroke-dasharray:90 530;stroke-linecap:round;animation:nx-spin 9s linear infinite}
-.nx-co{position:absolute;z-index:3;padding:3px 8px;border:1px solid var(--hi);border-radius:3px 8px 3px 8px;background:#06141bdd;color:var(--ac);font:10px/1.3 ui-monospace,monospace;letter-spacing:.12em;white-space:nowrap;animation:nxf-bob 4.2s ease-in-out infinite}
+.nx-co{position:absolute;z-index:3;padding:3px 8px;border:1px solid var(--hi);border-radius:3px 8px 3px 8px;background:#062731dd;color:var(--ac);font:10px/1.3 ui-monospace,monospace;letter-spacing:.12em;white-space:nowrap;animation:nxf-bob 4.2s ease-in-out infinite}
 .nx-co::before{content:"";position:absolute;top:50%;width:14px;height:1px;background:var(--ac);opacity:.7}
 .nx-co.c1{top:10%;right:-2%}.nx-co.c1::before{right:100%}
 .nx-co.c2{top:44%;left:-3%;animation-delay:-1.4s}.nx-co.c2::before{left:100%}
@@ -42,7 +42,7 @@
 .nx-g{position:relative;width:92px;text-align:center}
 .nx-g svg{width:70px;height:70px;transform:rotate(-90deg)}
 .nx-g circle{fill:none;stroke-width:3}
-.nx-g .t{stroke:#12303f}
+.nx-g .t{stroke:#285865}
 .nx-g .a{stroke:var(--ac);stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:var(--o);animation:nxf-draw 1.6s cubic-bezier(.22,.8,.3,1) both}
 .nx-g .a.spin{stroke:var(--am);transform-box:fill-box;transform-origin:center;animation:nx-spin 3s linear infinite}
 @keyframes nxf-draw{from{stroke-dashoffset:113.1}}
@@ -53,13 +53,13 @@
 @keyframes nxf-ln{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 .nx-st:nth-child(2)::after{animation-delay:-.8s}.nx-st:nth-child(3)::after{animation-delay:-1.6s}.nx-st:nth-child(4)::after{animation-delay:-2.4s}
 .nx-head h2::after{content:"";display:block;width:56px;height:2px;margin-top:5px;background:linear-gradient(90deg,var(--ac),transparent)}
-.nx-panel{box-shadow:0 16px 40px -26px #3cf5cf55}
+.nx-panel{box-shadow:0 16px 40px -26px #0F8B8D55}
 .nx-card{position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
-.nx-card::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(100deg,transparent,#3cf5cf1f,transparent);transform:translateX(-120%);pointer-events:none}
+.nx-card::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(100deg,transparent,#0F8B8D1f,transparent);transform:translateX(-120%);pointer-events:none}
 .nx-card:hover{transform:translateX(3px);border-color:var(--hi);box-shadow:0 0 18px -6px var(--c)}
 .nx-card:hover::after{animation:nxf-shine .9s ease-out}
 @keyframes nxf-shine{to{transform:translateX(420%)}}
 .nx-card.urg .nx-hex{animation:nxf-bar 1.6s ease-in-out infinite}
-.nx-row{transition:background .2s}.nx-row:hover{background:#3cf5cf0d}
+.nx-row{transition:background .2s}.nx-row:hover{background:#0F8B8D0d}
 @media(max-width:760px){.nx-co{display:none}.nx-streams{opacity:.2}}
 @media(prefers-reduced-motion:reduce){.nx-bg::before,.nx-bg::after,.nx-fx i,.nx-tk,.nx-streams span,.nx-rings circle,.nx-co,.head,.flow,.cn,.nx-st::after{animation:none!important}}

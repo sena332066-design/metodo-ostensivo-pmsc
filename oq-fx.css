@@ -4,7 +4,7 @@
 #oq .oq-bar i{animation:oqFill 1s cubic-bezier(.2,.8,.2,1) .15s both}
 @keyframes oqFill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 #oq .card,#oq .discipline{transition:border-color .25s,box-shadow .25s}
-#oq .card:hover,#oq .discipline:hover{border-color:rgba(32,227,208,.55);box-shadow:0 0 0 1px rgba(32,227,208,.2),0 6px 24px rgba(32,227,208,.12)}
+#oq .card:hover,#oq .discipline:hover{border-color:rgba(15,139,141,.55);box-shadow:0 0 0 1px rgba(15,139,141,.2),0 6px 24px rgba(15,139,141,.12)}
 #oq .oq-count{text-shadow:0 0 16px currentColor}
 #oq .oq-alert{box-shadow:0 0 18px rgba(255,77,79,.14)}
 #oq .oq-alert.warn{box-shadow:0 0 18px rgba(255,196,0,.14)}

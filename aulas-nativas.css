@@ -1,13 +1,13 @@
 /* Reuso de oro.css. Somente leitor e acesso no card do ID. */
-.mo-aula-slot{display:grid;gap:7px;padding:12px;border:1px solid var(--mo-line,#1b4a5c);border-radius:10px;min-width:0}
+.mo-aula-slot{display:grid;gap:7px;padding:12px;border:1px solid var(--mo-line,#285865);border-radius:10px;min-width:0}
 .mo-aula-slot button{width:100%;min-height:46px;white-space:normal}
 .mo-aula-slot .tag{line-height:1.5;overflow-wrap:anywhere}
-dialog.mo-native-reader{box-sizing:border-box;width:min(100%,780px);max-width:100%;height:min(100dvh,940px);max-height:100dvh;padding:0;border:1px solid #284651;border-radius:12px;background:#07141d;color:var(--text,#eaf6fa);overflow:hidden;margin:auto}
+dialog.mo-native-reader{box-sizing:border-box;width:min(100%,780px);max-width:100%;height:min(100dvh,940px);max-height:100dvh;padding:0;border:1px solid #285865;border-radius:12px;background:#072B35;color:var(--text,#F3F5F7);overflow:hidden;margin:auto}
 dialog.mo-native-reader[open]{display:flex;flex-direction:column}
 .mo-native-reader::backdrop{background:rgba(0,0,0,.78)}
-.mo-reader-toolbar{padding:12px 16px;margin:0;border-bottom:1px solid #284651;background:#07141d;flex:none}
+.mo-reader-toolbar{padding:12px 16px;margin:0;border-bottom:1px solid #285865;background:#072B35;flex:none}
 .mo-reader-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px}
 .mo-native-reader .oro-leitura{max-width:680px;line-height:1.75}
-.mo-native-reader .oro-leitura a{color:#8cffe6;text-decoration:underline}
+.mo-native-reader .oro-leitura a{color:#6CB9B9;text-decoration:underline}
 .mo-native-reader .oro-title{overflow-wrap:anywhere}
 @media(max-width:600px){dialog.mo-native-reader{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}.mo-reader-scroll{padding:14px}.mo-reader-toolbar{padding:9px 12px}}

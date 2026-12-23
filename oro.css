@@ -1,53 +1,53 @@
 /* ORO - Redacao Ostensiva. Sem animacao continua. Sem selos de canto. */
 .oro{max-width:760px}
-.oro-title{margin:0 0 8px;font-family:'Saira Stencil One','Arial Black',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;font-size:clamp(24px,7vw,34px);background:linear-gradient(90deg,#fff 0%,#8cffe6 55%,#3cb5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.oro-title{margin:0 0 8px;font-family:'Saira Stencil One','Arial Black',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;font-size:clamp(24px,7vw,34px);background:linear-gradient(90deg,#fff 0%,#6CB9B9 55%,#0F8B8D 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .oro-t2{font-size:clamp(20px,5.5vw,28px)}
-.oro-sub,.oro-note{margin:0 0 14px;line-height:1.5;color:var(--muted,#a3bdc8)}
+.oro-sub,.oro-note{margin:0 0 14px;line-height:1.5;color:var(--muted,#BED0D5)}
 .oro-note{font-size:13px;margin:10px 0 0}
-.oro-card{position:relative;margin:0 0 16px;padding:16px;border:1px solid var(--mo-line,#1b4a5c);border-radius:4px 16px 4px 16px;background:linear-gradient(160deg,#071a22ee,#030a0eee)}
+.oro-card{position:relative;margin:0 0 16px;padding:16px;border:1px solid var(--mo-line,#285865);border-radius:4px 16px 4px 16px;background:linear-gradient(160deg,#0B3C49ee,#062731ee)}
 .oro-card h2{margin:0 0 10px;font-size:18px}
 .oro-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
-.oro-stat{text-align:center;padding:10px 4px;border:1px solid #1f4a63;border-radius:4px 12px 4px 12px;background:#050d12}
-.oro-stat b{display:block;font-size:19px;color:#8cffe6;font-variant-numeric:tabular-nums}
-.oro-stat span{display:block;margin-top:2px;font-size:11px;line-height:1.25;color:var(--muted,#a3bdc8)}
-.oro-bar{height:8px;border-radius:6px;background:#0b2530;box-shadow:inset 0 0 0 1px #1f4a63;overflow:hidden}
-.oro-bar i{display:block;height:100%;min-width:4px;background:linear-gradient(90deg,#1a8fd6,#3cf5cf);transform-origin:left center;animation:oro-grow .7s ease-out both}
+.oro-stat{text-align:center;padding:10px 4px;border:1px solid #285865;border-radius:4px 12px 4px 12px;background:#062731}
+.oro-stat b{display:block;font-size:19px;color:#6CB9B9;font-variant-numeric:tabular-nums}
+.oro-stat span{display:block;margin-top:2px;font-size:11px;line-height:1.25;color:var(--muted,#BED0D5)}
+.oro-bar{height:8px;border-radius:6px;background:#062731;box-shadow:inset 0 0 0 1px #285865;overflow:hidden}
+.oro-bar i{display:block;height:100%;min-width:4px;background:linear-gradient(90deg,#0F8B8D,#0F8B8D);transform-origin:left center;animation:oro-grow .7s ease-out both}
 @keyframes oro-grow{from{transform:scaleX(0)}to{transform:none}}
 .oro-fases{display:grid;gap:8px;margin-top:12px}
-.oro-fase{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 12px;text-align:left;color:inherit;font:inherit;line-height:1.3;cursor:pointer;border:1px solid #1f4a63;border-radius:4px 12px 4px 12px;background:#050d12}
-.oro-fase[aria-pressed=true]{border-color:#3cf5cf;background:#0a2a33}
+.oro-fase{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 12px;text-align:left;color:inherit;font:inherit;line-height:1.3;cursor:pointer;border:1px solid #285865;border-radius:4px 12px 4px 12px;background:#062731}
+.oro-fase[aria-pressed=true]{border-color:#0F8B8D;background:#104957}
 .oro-fase:disabled{opacity:.7;cursor:not-allowed}
 .oro-fase .t{flex:1;min-width:0}
 .oro-fase .t b{display:block}
-.oro-fase .t small{display:block;margin-top:2px;line-height:1.35;color:var(--muted,#a3bdc8)}
+.oro-fase .t small{display:block;margin-top:2px;line-height:1.35;color:var(--muted,#BED0D5)}
 .oro-medal{flex:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mc,#a3bdc8);opacity:.55}
 .oro-medal.ok{opacity:1}
-.oro-hex{flex:none;display:grid;place-items:center;width:34px;height:38px;background:var(--c,#3a5a68);color:var(--tc,#02171a);font-weight:800;font-size:13px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.oro-mod{border-top:1px solid #1f4a6355}
+.oro-hex{flex:none;display:grid;place-items:center;width:34px;height:38px;background:var(--c,#43818B);color:var(--tc,#02171a);font-weight:800;font-size:13px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.oro-mod{border-top:1px solid #28586555}
 .oro-rc>.oro-mod:first-child{border-top:0}
-.oro-mod>summary{display:flex;align-items:center;gap:12px;position:relative;list-style:none;min-height:48px;padding:6px 34px 6px 0;cursor:pointer;color:var(--text,#eaf6fa)}
+.oro-mod>summary{display:flex;align-items:center;gap:12px;position:relative;list-style:none;min-height:48px;padding:6px 34px 6px 0;cursor:pointer;color:var(--text,#F3F5F7)}
 .oro-mod>summary::-webkit-details-marker{display:none}
 .oro-mod>summary::marker{content:''}
-.oro-mod>summary::after{content:'';position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid #3cf5cf;border-bottom:2px solid #3cf5cf;transform:rotate(45deg);transition:transform .2s}
+.oro-mod>summary::after{content:'';position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid #0F8B8D;border-bottom:2px solid #0F8B8D;transform:rotate(45deg);transition:transform .2s}
 .oro-mod[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
-.oro-id{position:relative;flex:none;display:grid;place-items:center;width:30px;height:33px;background:var(--oc,#2a6a82);color:#8cffe6;font-size:12px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.oro-id::before{content:'';position:absolute;inset:1.5px;background:#06141d;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.oro-id{position:relative;flex:none;display:grid;place-items:center;width:30px;height:33px;background:var(--oc,#43818B);color:#6CB9B9;font-size:12px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.oro-id::before{content:'';position:absolute;inset:1.5px;background:#062731;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .oro-id span{position:relative;z-index:1}
-.oro-mod[open] .oro-id{--oc:#3cf5cf}
-.oro-id.full{background:#3cf5cf;color:#042326}
+.oro-mod[open] .oro-id{--oc:#0F8B8D}
+.oro-id.full{background:#0F8B8D;color:#042326}
 .oro-id.full::before{display:none}
 .oro-mt{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.3}
-.oro-ct{flex:none;font-size:12px;color:#7fd8e6;font-variant-numeric:tabular-nums}
+.oro-ct{flex:none;font-size:12px;color:#6CB9B9;font-variant-numeric:tabular-nums}
 .oro-mb{padding:0 0 12px}
-.oro-prod{margin:10px 0 0;padding:10px 12px;border:1px dashed #3a5a68;border-radius:8px;font-size:13px;color:var(--muted,#a3bdc8)}
-.oro-aula{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #1f4a6333}
-.oro-aid{flex:none;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:#7fd8e6}
+.oro-prod{margin:10px 0 0;padding:10px 12px;border:1px dashed #43818B;border-radius:8px;font-size:13px;color:var(--muted,#BED0D5)}
+.oro-aula{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #28586533}
+.oro-aid{flex:none;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:#6CB9B9}
 .oro-at{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
-.oro-chip{flex:none;padding:2px 8px;font-size:11px;border:1px solid #3a5a68;border-radius:5px;color:var(--muted,#a3bdc8)}
+.oro-chip{flex:none;padding:2px 8px;font-size:11px;border:1px solid #43818B;border-radius:5px;color:var(--muted,#BED0D5)}
 .oro-chip.prod{border-style:dashed}
-.oro-chip.disp{border-color:#3cf5cf;color:#8cffe6}
+.oro-chip.disp{border-color:#0F8B8D;color:#6CB9B9}
 .oro-chip.lida{border-color:#34f5a0;color:#34f5a0}
-.oro-btn{flex:none;min-height:44px;padding:6px 14px;border:1px solid var(--mo-line-hi,#2a6a82);border-radius:4px 12px 4px 12px;background:#0a1d27;color:#8cffe6;font:600 12px/1.2 system-ui;cursor:pointer}
+.oro-btn{flex:none;min-height:44px;padding:6px 14px;border:1px solid var(--mo-line-hi,#43818B);border-radius:4px 12px 4px 12px;background:#104957;color:#6CB9B9;font:600 12px/1.2 system-ui;cursor:pointer}
 .oro-lista{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
 .oro-lista li{margin:4px 0}
 .oro-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
@@ -55,17 +55,17 @@
 .oro-leitura{max-width:680px;margin:0 auto 16px;font-size:var(--oro-fs,17px);line-height:1.75;overflow-wrap:anywhere}
 .oro-leitura h2,.oro-leitura h3{line-height:1.3;margin:1.4em 0 .5em}
 .oro-leitura table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
-.oro-leitura th,.oro-leitura td{padding:6px 10px;border:1px solid #1f4a63}
-.oro-leitura blockquote{margin:1em 0;padding:8px 14px;border-left:3px solid #3cf5cf;background:#08232d}
+.oro-leitura th,.oro-leitura td{padding:6px 10px;border:1px solid #285865}
+.oro-leitura blockquote{margin:1em 0;padding:8px 14px;border-left:3px solid #0F8B8D;background:#0B3C49}
 .oro-ok{margin:0 0 10px;color:#34f5a0;font-weight:650}
 .oro-conf{width:100%;min-height:48px}
 .oro-next{margin-top:10px;width:100%}
 @media(prefers-reduced-motion:reduce){.oro-bar i{animation:none}.oro-mod>summary::after{transition:none}}
 
 /* ORO: leitura editorial homologada, sem efeitos adicionais. */
-.oro-leitura p{margin:0 0 1em;color:var(--text,#dce8ee)}
+.oro-leitura p{margin:0 0 1em;color:var(--text,#F3F5F7)}
 .oro-leitura h2{font-size:1.18em}
-.oro-reading-card{margin:1em 0 1.25em;padding:clamp(12px,3vw,20px);border:1px solid #284651;border-radius:10px;background:#0a1b23}
+.oro-reading-card{margin:1em 0 1.25em;padding:clamp(12px,3vw,20px);border:1px solid #285865;border-radius:10px;background:#0B3C49}
 .oro-reading-card p:last-child{margin-bottom:0}
 .oro-reading-summary h2{margin-top:0}
 .oro-conf:disabled{opacity:.55;cursor:not-allowed}

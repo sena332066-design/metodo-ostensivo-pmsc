@@ -1,31 +1,31 @@
 /* Gamificação — HUD futurista preto/turquesa. */
-.gm-card,.gm-hero{position:relative;background:linear-gradient(160deg,rgba(8,26,36,.94),rgba(3,10,15,.97));border:1px solid #1f4a63;border-radius:6px 20px 6px 20px;padding:18px;margin-bottom:14px;overflow:hidden;box-shadow:inset 0 0 0 1px #3cf5cf14,0 0 26px #3cf5cf14}
-.gm-card::before,.gm-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#3cf5cf0a 1px,transparent 1px),linear-gradient(90deg,#3cf5cf0a 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
-.gm-card::after,.gm-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#3cf5cf,transparent);opacity:.85;pointer-events:none}
+.gm-card,.gm-hero{position:relative;background:linear-gradient(160deg,rgba(11,60,73,.94),rgba(7,43,53,.97));border:1px solid #285865;border-radius:6px 20px 6px 20px;padding:18px;margin-bottom:14px;overflow:hidden;box-shadow:inset 0 0 0 1px #0F8B8D14,0 0 26px #0F8B8D14}
+.gm-card::before,.gm-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#0F8B8D0a 1px,transparent 1px),linear-gradient(90deg,#0F8B8D0a 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.gm-card::after,.gm-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#0F8B8D,transparent);opacity:.85;pointer-events:none}
 .gm-card>*,.gm-hero>*{position:relative}
 .gm-top,.gm-between,.gm-row,.gm-l{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .gm-top{margin-bottom:12px}.gm-row{justify-content:flex-start;gap:16px}
-.gm-tema{font-size:11px;color:#8cffe6;background:#022b2766;border:1px solid #3a7ea0;border-radius:4px 10px 4px 10px;padding:4px 10px;min-height:30px;letter-spacing:.04em}
+.gm-tema{font-size:11px;color:#6CB9B9;background:#022b2766;border:1px solid #3a7ea0;border-radius:4px 10px 4px 10px;padding:4px 10px;min-height:30px;letter-spacing:.04em}
 .gm-lvl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#3a9fc4;margin-bottom:2px}
-.gm-rk{font-family:'Saira Stencil One','Arial Black',sans-serif;letter-spacing:.05em;text-transform:uppercase;font-size:21px;color:#8cffe6;text-shadow:0 0 12px #3cf5cf88;line-height:1.15}
+.gm-rk{font-family:'Saira Stencil One','Arial Black',sans-serif;letter-spacing:.05em;text-transform:uppercase;font-size:21px;color:#6CB9B9;text-shadow:0 0 12px #0F8B8D88;line-height:1.15}
 .gm-sub{color:var(--muted);font-size:13px}.gm-sub b{color:var(--text)}
-.gm-hex{display:block;filter:drop-shadow(0 0 7px #3cf5cf66);animation:gmPulse 3.2s ease-in-out infinite}
-.gm-bar{position:relative;height:10px;background:#03080d;border:1px solid #1f4a63;border-radius:3px;margin:14px 0 6px;overflow:hidden}
-.gm-bar i{display:block;height:100%;background:linear-gradient(90deg,#1f9bd6,#3cf5cf 70%,#8cffe6);box-shadow:0 0 12px #3cf5cf88;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.gm-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11px,#03080d 11px 13px);pointer-events:none}
+.gm-hex{display:block;filter:drop-shadow(0 0 7px #0F8B8D66);animation:gmPulse 3.2s ease-in-out infinite}
+.gm-bar{position:relative;height:10px;background:#072B35;border:1px solid #285865;border-radius:3px;margin:14px 0 6px;overflow:hidden}
+.gm-bar i{display:block;height:100%;background:linear-gradient(90deg,#0B6468,#0F8B8D 70%,#6CB9B9);box-shadow:0 0 12px #0F8B8D88;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.gm-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11px,#072B35 11px 13px);pointer-events:none}
 .gm-medals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
-.gm-medal{text-align:center;background:#050d12;border:1px solid #1f4a63;border-radius:4px 12px 4px 12px;padding:8px 2px}
+.gm-medal{text-align:center;background:#062731;border:1px solid #285865;border-radius:4px 12px 4px 12px;padding:8px 2px}
 .gm-medal small{display:block;color:var(--muted);font-size:10px;line-height:1.25;margin-top:4px}
 .gm-hero{text-align:center;padding:22px 16px 18px;border-color:#3a7ea0}
 .gm-hero .gm-hex{margin:2px auto 8px}
 .gm-embbig{display:block;margin:2px auto 8px}
-.gm-xpbig{font-size:46px;font-weight:760;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:6px;color:#8cffe6;text-shadow:0 0 14px #3cf5cf66}
+.gm-xpbig{font-size:46px;font-weight:760;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:6px;color:#6CB9B9;text-shadow:0 0 14px #0F8B8D66}
 .gm-xpbig small{font-size:15px;color:var(--muted);font-weight:650;letter-spacing:0}
-.gm-l{padding:9px 0;border-bottom:1px solid #1f4a63;font-size:14px}.gm-l:last-child{border:0}
-.gm-tot{font-weight:760;color:#3cf5cf;font-size:15px}
-.gm-promo{border:1px solid #3cf5cf;background:#022b2788;border-radius:6px 16px 6px 16px;padding:14px;margin-bottom:14px;text-align:center;box-shadow:0 0 18px #3cf5cf33}
-.gm-crate{background:#050d12;border:1px dashed #3a7ea0;border-radius:6px 16px 6px 16px;padding:16px;text-align:center;margin-bottom:14px}
-.gm-crate.open{border-style:solid;border-color:#3cf5cf;background:#022b2766}
-.gm-res-t{color:#8cffe6;font-size:16px;font-weight:700;margin-top:6px}
-@keyframes gmPulse{50%{filter:drop-shadow(0 0 13px #3cf5cfaa)}}
+.gm-l{padding:9px 0;border-bottom:1px solid #285865;font-size:14px}.gm-l:last-child{border:0}
+.gm-tot{font-weight:760;color:#6CB9B9;font-size:15px}
+.gm-promo{border:1px solid #0F8B8D;background:#022b2788;border-radius:6px 16px 6px 16px;padding:14px;margin-bottom:14px;text-align:center;box-shadow:0 0 18px #0F8B8D33}
+.gm-crate{background:#062731;border:1px dashed #3a7ea0;border-radius:6px 16px 6px 16px;padding:16px;text-align:center;margin-bottom:14px}
+.gm-crate.open{border-style:solid;border-color:#0F8B8D;background:#022b2766}
+.gm-res-t{color:#6CB9B9;font-size:16px;font-weight:700;margin-top:6px}
+@keyframes gmPulse{50%{filter:drop-shadow(0 0 13px #0F8B8Daa)}}
 @media(prefers-reduced-motion:reduce){.gm-bar i{transition:none}.gm-hex{animation:none}}

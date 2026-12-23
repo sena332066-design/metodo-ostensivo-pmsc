@@ -20,12 +20,12 @@
 .nx#nx>.nx-panel:nth-of-type(5){animation-delay:.16s}
 /* Minimizar e expandir paineis */
 .nx#nx>.nx-panel>.nx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
-.nx-min{flex:none;width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid var(--hi);border-radius:10px;background:#0a1d27;color:var(--ac)}
+.nx-min{flex:none;width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid var(--hi);border-radius:10px;background:#104957;color:var(--ac)}
 .nx-min::before{content:'';width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg) translate(-2px,-2px);transition:transform .2s}
 .nx-panel.is-min .nx-min::before{transform:rotate(45deg) translate(-2px,-2px)}
 .nx-panel.is-min>:not(.nx-head){display:none!important}
 .nx-toolbar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 4px}
-.nx-toolbar button{min-height:40px;padding:6px 14px;border:1px solid var(--hi);border-radius:8px;background:#0a1d27;color:var(--ac);font:600 12px/1.2 system-ui}
+.nx-toolbar button{min-height:40px;padding:6px 14px;border:1px solid var(--hi);border-radius:8px;background:#104957;color:var(--ac);font:600 12px/1.2 system-ui}
 /* Setas unicas nos itens expansiveis */
 .nx#nx details>summary{display:block;list-style:none;position:relative;min-height:40px;padding:8px 34px 8px 0;cursor:pointer}
 .nx#nx details>summary::-webkit-details-marker{display:none}

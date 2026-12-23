@@ -1,5 +1,5 @@
 /* Policial Nexus: corpo e cabeca em imagens separadas; a cabeca reage ao toque. */
-#nxAndroid .nx-portrait{-webkit-mask-image:none;mask-image:none;object-fit:contain;filter:drop-shadow(0 0 18px #3cf5cf33);translate:none!important;rotate:none!important;transition:none;animation:none}
+#nxAndroid .nx-portrait{-webkit-mask-image:none;mask-image:none;object-fit:contain;filter:drop-shadow(0 0 18px #0F8B8D33);translate:none!important;rotate:none!important;transition:none;animation:none}
 #nxAndroid.hit .nx-portrait{animation:none!important}
 #nxAndroid .nx-android-fx{-webkit-mask-image:none;mask-image:none;translate:none!important;rotate:none!important;transition:none}
 #nxAndroid .nx-android-eye,#nxAndroid .nx-android-core,#nxAndroid .nx-android-scan,#nxAndroid .nx-android-hud,#nxAndroid .nx-radar,#nxAndroid .nx-co,.nx-streams,.nxr2-sp{display:none!important}

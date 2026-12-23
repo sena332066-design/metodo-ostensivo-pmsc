@@ -1,23 +1,23 @@
 /* Painel de patente. Complementa ostensivas-game.css. */
 .gp-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.gp-back{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #3a7ea0;border-radius:6px 14px 6px 14px;color:#8cffe6;background:#022b2766;text-decoration:none;font-size:20px}
+.gp-back{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #3a7ea0;border-radius:6px 14px 6px 14px;color:#6CB9B9;background:#022b2766;text-decoration:none;font-size:20px}
 .gp-title{margin:0;font-family:'Saira Stencil One','Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:26px;color:#fff;line-height:1.1}
 .gp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.gp-stat{background:#050d12;border:1px solid #1f4a63;border-radius:4px 12px 4px 12px;padding:12px 6px;text-align:center}
-.gp-stat b{display:block;font-size:26px;color:#8cffe6;text-shadow:0 0 10px #3cf5cf55}
+.gp-stat{background:#062731;border:1px solid #285865;border-radius:4px 12px 4px 12px;padding:12px 6px;text-align:center}
+.gp-stat b{display:block;font-size:26px;color:#6CB9B9;text-shadow:0 0 10px #0F8B8D55}
 .gp-stat span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.25}
-.gp-rk{display:flex;align-items:center;gap:12px;padding:8px 6px;border-bottom:1px solid #1f4a6355}
+.gp-rk{display:flex;align-items:center;gap:12px;padding:8px 6px;border-bottom:1px solid #28586555}
 .gp-rk:last-child{border:0}
 .gp-ri{flex:none;width:40px}
 .gp-rn{flex:1;font-weight:650}
 .gp-rx{color:var(--muted);font-size:13px}
 .gp-rk .gm-hex{animation:none;filter:none}
-.gp-done .gp-rn{color:#8cffe6}.gp-done .gp-rx{color:#3cf5cf}
-.gp-cur{background:linear-gradient(90deg,#3cf5cf26,transparent);border-left:3px solid #3cf5cf;border-radius:4px}
+.gp-done .gp-rn{color:#6CB9B9}.gp-done .gp-rx{color:#6CB9B9}
+.gp-cur{background:linear-gradient(90deg,#0F8B8D26,transparent);border-left:3px solid #0F8B8D;border-radius:4px}
 .gp-cur .gp-rn{color:#fff}
-.gp-cur .gm-hex{filter:drop-shadow(0 0 8px #3cf5cf99)}
+.gp-cur .gm-hex{filter:drop-shadow(0 0 8px #0F8B8D99)}
 .gp-lock{opacity:.4}
 .gp-meds{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
-.gp-med{text-align:center;background:#050d12;border:1px solid #1f4a63;border-radius:4px 12px 4px 12px;padding:10px 2px}
+.gp-med{text-align:center;background:#062731;border:1px solid #285865;border-radius:4px 12px 4px 12px;padding:10px 2px}
 .gp-med b{display:block;font-size:11px;line-height:1.2;margin-top:4px}
 .gp-med small{display:block;font-size:10px;color:var(--muted);margin-top:2px}

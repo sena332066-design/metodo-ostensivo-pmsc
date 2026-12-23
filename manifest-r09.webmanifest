@@ -7,17 +7,17 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#03080d",
-  "theme_color": "#03080d",
+  "background_color": "#072B35",
+  "theme_color": "#072B35",
   "icons": [
     {
-      "src": "mo-icon.svg?v=r09",
+      "src": "mo-icon.svg?v=identidade1",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "mo-icon-maskable.svg?v=r09",
+      "src": "mo-icon-maskable.svg?v=identidade1",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"

@@ -1,29 +1,29 @@
 /* Inicio/Ciclo: HUD futurista. Anima so transform, opacity e rotate. */
 .holo-home #app{position:relative;z-index:1}
-body.holo-home::before{content:'';position:fixed;left:0;right:0;top:-56px;bottom:0;z-index:0;pointer-events:none;background-image:linear-gradient(#35dfd314 1px,transparent 1px),linear-gradient(90deg,#35dfd314 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(#0000,#000 35%,#0000);mask-image:linear-gradient(#0000,#000 35%,#0000);animation:ic-grid 9s linear infinite}
-body.holo-home::after{content:'';position:fixed;left:0;right:0;top:0;height:2px;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent,#7dfff0aa,transparent);box-shadow:0 0 18px #35dfd3;opacity:.45;animation:ic-beam 11s linear infinite}
+body.holo-home::before{content:'';position:fixed;left:0;right:0;top:-56px;bottom:0;z-index:0;pointer-events:none;background-image:linear-gradient(#0F8B8D14 1px,transparent 1px),linear-gradient(90deg,#0F8B8D14 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(#0000,#000 35%,#0000);mask-image:linear-gradient(#0000,#000 35%,#0000);animation:ic-grid 9s linear infinite}
+body.holo-home::after{content:'';position:fixed;left:0;right:0;top:0;height:2px;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent,#6CB9B9aa,transparent);box-shadow:0 0 18px #0F8B8D;opacity:.45;animation:ic-beam 11s linear infinite}
 @keyframes ic-grid{to{transform:translateY(56px)}}
 @keyframes ic-beam{from{transform:translateY(-4vh)}to{transform:translateY(104vh)}}
-.ic-status{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#69f6e8}
-.ic-status b{margin-left:auto;font-weight:600;letter-spacing:.12em;color:#a3bdc8}
+.ic-status{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#6CB9B9}
+.ic-status b{margin-left:auto;font-weight:600;letter-spacing:.12em;color:#BED0D5}
 .ic-dot{width:8px;height:8px;border-radius:50%;background:#3dffa0;box-shadow:0 0 10px #3dffa0;animation:ic-blink 1.6s ease-in-out infinite}
 @keyframes ic-blink{50%{opacity:.25}}
-.holo-preview .holo-title{background:linear-gradient(90deg,#eaf6fa 0%,#7dfff0 35%,#eaf6fa 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:ic-shine 7s linear infinite}
+.holo-preview .holo-title{background:linear-gradient(90deg,#F3F5F7 0%,#6CB9B9 35%,#F3F5F7 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:ic-shine 7s linear infinite}
 @keyframes ic-shine{to{background-position:-220% 0}}
 .holo-dashboard .card,.holo-dashboard .holo-mission{position:relative}
-.holo-preview .holo-hero::after{content:'';position:absolute;left:0;right:0;top:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(#0000,#35dfd326,#0000);transform:translateY(-100%);animation:ic-scan 7s linear infinite}
+.holo-preview .holo-hero::after{content:'';position:absolute;left:0;right:0;top:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(#0000,#0F8B8D26,#0000);transform:translateY(-100%);animation:ic-scan 7s linear infinite}
 @keyframes ic-scan{to{transform:translateY(1800%)}}
-.holo-orbital::after{content:'';position:absolute;inset:26px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,#35dfd300 0deg,#35dfd300 250deg,#5ffff033 320deg,#a8fff866 360deg);-webkit-mask-image:radial-gradient(circle,transparent 27%,#000 29%);mask-image:radial-gradient(circle,transparent 27%,#000 29%);animation:ic-radar 6s linear infinite}
+.holo-orbital::after{content:'';position:absolute;inset:26px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,#0F8B8D00 0deg,#0F8B8D00 250deg,#0F8B8D33 320deg,#6CB9B966 360deg);-webkit-mask-image:radial-gradient(circle,transparent 27%,#000 29%);mask-image:radial-gradient(circle,transparent 27%,#000 29%);animation:ic-radar 6s linear infinite}
 @keyframes ic-radar{to{rotate:360deg}}
 .holo-dashboard .mco-wheel .mco-current .mco-face{animation:ic-pulse 2.6s ease-in-out infinite}
-@keyframes ic-pulse{50%{filter:drop-shadow(0 0 13px #35dfd3d0)}}
+@keyframes ic-pulse{50%{filter:drop-shadow(0 0 13px #0F8B8Dd0)}}
 .holo-dashboard .holo-mission{animation:ic-glow 4s ease-in-out infinite}
-@keyframes ic-glow{50%{box-shadow:inset 0 1px #caffff18,0 18px 30px #0003,0 0 26px #35dfd338}}
-.holo-dashboard .holo-metrics strong{text-shadow:0 0 14px #35dfd366}
+@keyframes ic-glow{50%{box-shadow:inset 0 1px #F3F5F718,0 18px 30px #0003,0 0 26px #0F8B8D38}}
+.holo-dashboard .holo-metrics strong{text-shadow:0 0 14px #0F8B8D66}
 .holo-preview .holo-metrics .grid>:nth-child(3).card{border-left-color:#3dffa0}
 .holo-preview .holo-metrics .grid>:nth-child(4).card{border-left-color:#ff6b7a}
 .holo-dashboard .primary{animation:ic-btn 2.6s ease-in-out infinite}
-@keyframes ic-btn{50%{box-shadow:inset 0 1px #fff8,0 4px 0 #07645e,0 0 30px #35dfd3aa}}
+@keyframes ic-btn{50%{box-shadow:inset 0 1px #fff8,0 4px 0 #8A4700,0 0 30px #0F8B8Daa}}
 .holo-dashboard .primary,.holo-dashboard .button{position:relative;overflow:hidden}
 .ic-ripple{position:absolute;border-radius:50%;pointer-events:none;background:#9ffff866;transform:scale(0);animation:ic-rip .7s ease-out forwards}
 @keyframes ic-rip{to{transform:scale(1);opacity:0}}
@@ -41,9 +41,9 @@ body.holo-home::after{content:'';position:fixed;left:0;right:0;top:0;height:2px;
 .holo-dashboard.ic-in .holo-analysis>:nth-child(4){animation-delay:490ms}
 @keyframes ic-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .holo-dashboard .card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.holo-dashboard .holo-analysis .card:hover,.holo-dashboard .holo-metrics .card:hover{transform:translateY(-3px);border-color:#4f9aa4;box-shadow:inset 0 1px #c5ffff14,0 18px 34px #0006,0 0 16px #35dfd31f}
+.holo-dashboard .holo-analysis .card:hover,.holo-dashboard .holo-metrics .card:hover{transform:translateY(-3px);border-color:#4f9aa4;box-shadow:inset 0 1px #F3F5F714,0 18px 34px #0006,0 0 16px #0F8B8D1f}
 .holo-background body::before,.holo-background::before,.holo-background::after,.holo-background .holo-dashboard *,.holo-background .holo-dashboard *::before,.holo-background .holo-dashboard *::after,.holo-still .holo-dashboard *,.holo-still .holo-dashboard *::before,.holo-still .holo-dashboard *::after{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){body.holo-home::before,body.holo-home::after,.holo-dashboard.ic-in>*,.holo-dashboard.ic-in .holo-analysis>*,.holo-dashboard *,.holo-dashboard *::before,.holo-dashboard *::after{animation:none!important}.holo-dashboard.ic-in>*{opacity:1;transform:none}.holo-preview .holo-title{-webkit-text-fill-color:#eaf6fa;color:#eaf6fa;background:none}}
+@media(prefers-reduced-motion:reduce){body.holo-home::before,body.holo-home::after,.holo-dashboard.ic-in>*,.holo-dashboard.ic-in .holo-analysis>*,.holo-dashboard *,.holo-dashboard *::before,.holo-dashboard *::after{animation:none!important}.holo-dashboard.ic-in>*{opacity:1;transform:none}.holo-preview .holo-title{-webkit-text-fill-color:#F3F5F7;color:#F3F5F7;background:none}}
 /* Sem cantos em L em nenhuma aba. */
 .bx-live::before,.bx-live::after,.rv-live .card::after,.pf-live .card::after{content:none!important;display:none!important}
 /* Etapas concluidas do ciclo: verde discreto, distinto do turquesa da etapa atual e do azul das pendentes. */

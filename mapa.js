@@ -15,7 +15,7 @@ const ok_=r=>{if(r.error)throw r.error;return r.data};
 const ST={sq:'Sem questões',sc:'Sem contato',fm:'Em formação',rf:'Reforço',cs:'Consolidação',ok:'Meta atingida'};
 const band=v=>v===null?'sc':v<REF?'rf':v<META?'cs':'ok';
 const sty=document.createElement('style');
-sty.textContent='.mp-lc svg{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair;outline:none}.mp-vl{fill:#eafffb;font-size:9px;font-weight:700;paint-order:stroke;stroke:#06121a;stroke-width:3px;pointer-events:none}.mp-sl{stroke:#8cffe6;stroke-opacity:.55;stroke-width:1;stroke-dasharray:3 3}.mp-sc{fill:#06121a;stroke:#fff;stroke-width:2}.mp-rd{margin-top:8px;padding:10px 12px;border-left:3px solid #3cf5cf;border-radius:8px;background:#0a1a24;font-size:13px;line-height:1.5;min-height:44px}.mp-rd b{color:#8cffe6}';
+sty.textContent='.mp-lc svg{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair;outline:none}.mp-vl{fill:#F3F5F7;font-size:9px;font-weight:700;paint-order:stroke;stroke:#062731;stroke-width:3px;pointer-events:none}.mp-sl{stroke:#6CB9B9;stroke-opacity:.55;stroke-width:1;stroke-dasharray:3 3}.mp-sc{fill:#062731;stroke:#fff;stroke-width:2}.mp-rd{margin-top:8px;padding:10px 12px;border-left:3px solid #0F8B8D;border-radius:8px;background:#0B3C49;font-size:13px;line-height:1.5;min-height:44px}.mp-rd b{color:#6CB9B9}';
 document.head.appendChild(sty);
 async function allPages(makeQuery,key){
  const out=[],seen=new Set();let expected=null;

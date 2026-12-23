@@ -22,7 +22,7 @@ const pad=n=>String(n).padStart(2,'0');
 function defs(){if(document.getElementById('gm-defs'))return;
  document.body.insertAdjacentHTML('beforeend','<svg id="gm-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cffe6"/><stop offset=".5" stop-color="#3cf5cf"/><stop offset="1" stop-color="#1a9fc4"/></linearGradient><linearGradient id="gmSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6faff"/><stop offset=".5" stop-color="#9fd8ee"/><stop offset="1" stop-color="#4d86a3"/></linearGradient><linearGradient id="gmBronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".5" stop-color="#2f8fd0"/><stop offset="1" stop-color="#1f4a63"/></linearGradient><linearGradient id="gmSlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c26"/><stop offset="1" stop-color="#050d12"/></linearGradient></defs></svg>')}
 /* Insígnias conforme o Regulamento de Uniformes da PMSC: divisas laranja (graduações) e estrelas douradas (oficiais). */
-const OR='#f28c28',GD='#e3b341';
+const OR='#F57C00',GD='#FFB74D';
 const dv=y=>'<polyline points="18,'+(y+14)+' 32,'+y+' 46,'+(y+14)+'" fill="none" stroke="'+OR+'" stroke-width="4.2" stroke-linejoin="miter"/>';
 function st(cx,r,n,k){let p='';for(let j=0;j<n*2;j++){const a=-Math.PI/2+j*Math.PI/n,q=j%2?r*k:r;p+=(j?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(32+q*Math.sin(a)).toFixed(1)}return '<path d="'+p+'Z" fill="'+GD+'"/>'}
 const s4=(x,r)=>st(x,r,4,.36),s8=(x,r)=>st(x,r,8,.62);
@@ -40,7 +40,7 @@ const INS=[
  ()=>s8(14,10)+s8(32,10)+s4(50,9),
  ()=>s8(14,10)+s8(32,10)+s8(50,10)];
 function emblem(i,sz){
- const mid=tema()==='neutro'?'<text x="32" y="40" font-size="22" font-weight="800" fill="#8cffe6" text-anchor="middle">'+pad(i+1)+'</text>':INS[i]();
+ const mid=tema()==='neutro'?'<text x="32" y="40" font-size="22" font-weight="800" fill="#F3F5F7" text-anchor="middle">'+pad(i+1)+'</text>':INS[i]();
  return '<svg class="gm-ins" width="'+sz+'" height="'+sz+'" viewBox="0 0 64 64" aria-hidden="true">'+mid+'</svg>'}
 function medal(tier,glyph,sz,on){
  const g=tier==='ouro'?'url(#gmGold)':tier==='prata'?'url(#gmSilver)':'url(#gmBronze)';

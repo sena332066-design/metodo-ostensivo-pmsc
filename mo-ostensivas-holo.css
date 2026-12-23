@@ -1,43 +1,43 @@
 /* Questões Ostensivas no visual preto + azul. Acerto verde e erro vermelho preservados. Usa os tokens de mo-azul-v16.css. */
 .holo-preview .oq-head{border-bottom-color:var(--mo-line)}
-.holo-preview .oq-head h1{color:#eafcff;text-shadow:0 0 18px #3cf5cf33}
-.holo-preview .oq-alt:not(.ok):not(.bad),.holo-preview .oq-opt,.holo-preview .oq-an{background:#06111a;border-color:var(--mo-line);box-shadow:inset 0 2px 5px #0008}
+.holo-preview .oq-head h1{color:#F3F5F7;text-shadow:0 0 18px #0F8B8D33}
+.holo-preview .oq-alt:not(.ok):not(.bad),.holo-preview .oq-opt,.holo-preview .oq-an{background:#072B35;border-color:var(--mo-line);box-shadow:inset 0 2px 5px #0008}
 .holo-preview .oq-alt:not(.ok):not(.bad) .oq-mark{border-color:var(--mo-line-hi);color:var(--mo-accent)}
-.holo-preview .oq-alt.sel:not(.ok):not(.bad){border-color:var(--mo-accent);background:#0a2a33}
+.holo-preview .oq-alt.sel:not(.ok):not(.bad){border-color:var(--mo-accent);background:#104957}
 .holo-preview .oq-alt.sel:not(.ok):not(.bad) .oq-mark{background:var(--mo-accent);color:var(--mo-accent-ink);border-color:var(--mo-accent)}
-.holo-preview .oq-alt.struck .oq-txt{color:#6b8794}
-.holo-preview .oq-opt:has(input:checked){border-color:var(--mo-accent);background:#0a2a33}
+.holo-preview .oq-alt.struck .oq-txt{color:#A5BDC3}
+.holo-preview .oq-opt:has(input:checked){border-color:var(--mo-accent);background:#104957}
 .holo-preview .oq-opt input{accent-color:var(--mo-accent)}
-.holo-preview .oq-shell textarea{background:#02070b;border-color:var(--mo-line-hi);color:var(--text)}
-.holo-preview .oq-com{background:#08232d;border-color:var(--mo-line);border-left-color:var(--mo-accent);color:#cdeff5}
-.holo-preview .oq-bar,.holo-preview .gm-bar{background:#02060a;box-shadow:inset 0 2px 6px #000c}
-.holo-preview .oq-bar:not(.red)>i,.holo-preview .gm-bar i{background:linear-gradient(90deg,#1a8fd6,var(--mo-accent))}
-.holo-preview .oq-alert.warn{border-color:var(--mo-line-hi);background:#08232d;color:#bfeaf2}
-.holo-preview .gm-card{background:linear-gradient(145deg,#0f2535,#07121c);border-color:var(--mo-line);box-shadow:inset 0 1px #9fe4ff1c,0 12px 26px #000a}
-.holo-preview .gm-hero{background:radial-gradient(ellipse at 50% 0,#0c6a7a40,transparent 62%),linear-gradient(145deg,#0b2233,#050d16);border-color:var(--mo-line-hi)}
+.holo-preview .oq-shell textarea{background:#062731;border-color:var(--mo-line-hi);color:var(--text)}
+.holo-preview .oq-com{background:#0B3C49;border-color:var(--mo-line);border-left-color:var(--mo-accent);color:#F3F5F7}
+.holo-preview .oq-bar,.holo-preview .gm-bar{background:#062731;box-shadow:inset 0 2px 6px #000c}
+.holo-preview .oq-bar:not(.red)>i,.holo-preview .gm-bar i{background:linear-gradient(90deg,#0F8B8D,var(--mo-accent))}
+.holo-preview .oq-alert.warn{border-color:var(--mo-line-hi);background:#0B3C49;color:#BED0D5}
+.holo-preview .gm-card{background:linear-gradient(145deg,#0B3C49,#072B35);border-color:var(--mo-line);box-shadow:inset 0 1px #F3F5F71c,0 12px 26px #000a}
+.holo-preview .gm-hero{background:radial-gradient(ellipse at 50% 0,#0c6a7a40,transparent 62%),linear-gradient(145deg,#0B3C49,#050d16);border-color:var(--mo-line-hi)}
 .holo-preview .gm-rk,.holo-preview .gm-tot,.holo-preview .gm-res-t{color:var(--mo-accent-soft)}
 .holo-preview .gm-tema{border-color:var(--mo-line-hi)}
-.holo-preview .gm-medal{background:#06111a;border-color:var(--mo-line);box-shadow:inset 0 2px 5px #0008}
-.holo-preview .gm-promo{border-color:var(--mo-line-hi);background:#08232d}
-.holo-preview .gm-crate{background:#06111a;border-color:var(--mo-line-hi);box-shadow:inset 0 2px 5px #0008}
-.holo-preview .gm-crate.open{border-color:var(--mo-accent);background:#0a2a33}
+.holo-preview .gm-medal{background:#072B35;border-color:var(--mo-line);box-shadow:inset 0 2px 5px #0008}
+.holo-preview .gm-promo{border-color:var(--mo-line-hi);background:#0B3C49}
+.holo-preview .gm-crate{background:#072B35;border-color:var(--mo-line-hi);box-shadow:inset 0 2px 5px #0008}
+.holo-preview .gm-crate.open{border-color:var(--mo-accent);background:#104957}
 /* Gráfico de desempenho (.oqg-*): cores fixas no JS substituídas por CSS. Barras mantêm verde/amarelo/vermelho. */
-.holo-preview .oqg-search input{background:#02070b;border-color:var(--mo-line-hi);color:var(--text)}
-.holo-preview .oqg-res,.holo-preview .oqg-chip{background:#06111a;border-color:var(--mo-line-hi);color:#e8f6fc}
+.holo-preview .oqg-search input{background:#062731;border-color:var(--mo-line-hi);color:var(--text)}
+.holo-preview .oqg-res,.holo-preview .oqg-chip{background:#072B35;border-color:var(--mo-line-hi);color:#F3F5F7}
 .holo-preview .oqg-res b,.holo-preview .oqg-sub .t b{color:var(--mo-accent-soft)}
 .holo-preview .oqg-chip.on{background:var(--mo-accent);color:var(--mo-accent-ink);border-color:var(--mo-accent)}
-.holo-preview .oqg-big span,.holo-preview .oqg-leg{color:#a9c6d6}
-.holo-preview .oqg-prog{background:#02060a;box-shadow:inset 0 2px 6px #000c}
+.holo-preview .oqg-big span,.holo-preview .oqg-leg{color:#BED0D5}
+.holo-preview .oqg-prog{background:#062731;box-shadow:inset 0 2px 6px #000c}
 .holo-preview .oqg-prog u{background:var(--mo-accent-soft)}
 .holo-preview .oqg-leg i.dash{border-top-color:var(--mo-accent-soft)}
-.holo-preview .oqg-sub,.holo-preview .oqg-det,.holo-preview .oqg-cz{background:#06111a;border-color:var(--mo-line)}
-.holo-preview .oqg-svg line[stroke='#ffc400']{stroke:#8cffe6}
-.holo-preview .oqg-svg line[stroke='#2a2a30']{stroke:#1f4a63}
-.holo-preview .oqg-svg text[fill='#8f8f99']{fill:#a9c6d6}
-.holo-preview .oqg-svg text[fill='#6f6f78']{fill:#8fb0c0}
+.holo-preview .oqg-sub,.holo-preview .oqg-det,.holo-preview .oqg-cz{background:#072B35;border-color:var(--mo-line)}
+.holo-preview .oqg-svg line[stroke='#ffc400']{stroke:#6CB9B9}
+.holo-preview .oqg-svg line[stroke='#2a2a30']{stroke:#285865}
+.holo-preview .oqg-svg text[fill='#8f8f99']{fill:#BED0D5}
+.holo-preview .oqg-svg text[fill='#6f6f78']{fill:#BED0D5}
 /* Modo leitura: borda cinza escrita no JS */
 .holo-preview #oq div[style*="border:1px solid #2a2a2e"]{border-color:var(--mo-line)!important}
 /* Gamificação: emblema da patente em turquesa; medalhas seguem ouro/prata/bronze */
-.holo-preview .gm-emb [fill='url(#gmGold)'],.holo-preview .gm-embbig [fill='url(#gmGold)']{fill:#3cf5cf}
-.holo-preview .gm-emb [stroke='url(#gmGold)'],.holo-preview .gm-embbig [stroke='url(#gmGold)']{stroke:#8cffe6}
+.holo-preview .gm-emb [fill='url(#gmGold)'],.holo-preview .gm-embbig [fill='url(#gmGold)']{fill:#6CB9B9}
+.holo-preview .gm-emb [stroke='url(#gmGold)'],.holo-preview .gm-embbig [stroke='url(#gmGold)']{stroke:#6CB9B9}
 .holo-preview .gm-emb [stroke='#6b5200'],.holo-preview .gm-embbig [stroke='#6b5200']{stroke:#022b27}

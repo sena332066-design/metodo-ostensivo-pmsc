@@ -5,7 +5,7 @@
 .nx-radar-body{display:grid;gap:10px}
 .nx-radar-body p{margin:0}
 .nx-radar-cards{display:grid;gap:8px}
-.nx-radar-card{border:1px solid var(--ln);border-radius:10px;padding:12px;background:#071821}
+.nx-radar-card{border:1px solid var(--ln);border-radius:10px;padding:12px;background:#072B35}
 .nx-radar-summary{cursor:pointer;display:list-item;list-style-position:inside;line-height:1.4}
 .nx-radar-summary strong,.nx-event-kicker,.nx-event-stage{display:block;max-width:100%;overflow-wrap:anywhere}
 .nx-event-kicker{font-size:11px;color:var(--mu);margin-bottom:5px;letter-spacing:0}
@@ -18,7 +18,7 @@
 .nx-event-title{font-size:14px;line-height:1.4;margin:8px 0 5px}
 .nx-event-text{font-size:13px;line-height:1.5}
 .nx-event-footer{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}
-.nx-source-link,.nx#nx .nx-alert-actions a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:38px;padding:6px 12px;border:1px solid var(--hi);border-radius:6px;color:var(--ac);background:#0a1d27;text-decoration:none;font:600 12px/1.3 system-ui;letter-spacing:0;white-space:normal;overflow-wrap:normal;word-break:normal}
+.nx-source-link,.nx#nx .nx-alert-actions a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:38px;padding:6px 12px;border:1px solid var(--hi);border-radius:6px;color:var(--ac);background:#104957;text-decoration:none;font:600 12px/1.3 system-ui;letter-spacing:0;white-space:normal;overflow-wrap:normal;word-break:normal}
 .nx-history>summary{cursor:pointer;font-weight:650;color:var(--tx);font-size:14px}
 .nx-history-body{font:13px/1.5 system-ui;color:var(--mu);margin-top:10px}
 .nx-history-row{padding:10px 0;border-top:1px solid var(--ln)}

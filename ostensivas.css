@@ -8,11 +8,11 @@
 .oq-count{font-size:clamp(28px,4vw,40px);font-weight:720;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .oq-alert{border:1px solid #7a3236;background:#2a1618;color:#ffb3b6;border-radius:10px;padding:12px 14px;margin-bottom:14px}
 .oq-alert.warn{border-color:#8a700e;background:#292413;color:#f6df8a}
-.oq-alt{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0e0e10;margin:8px 0;box-shadow:inset 0 2px 5px #0005}
+.oq-alt{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:#062731;margin:8px 0;box-shadow:inset 0 2px 5px #0005}
 .oq-mark{flex:0 0 42px;width:42px;height:42px;padding:0;border-radius:50%;border:2px solid #54461c;background:transparent;color:var(--yellow);font-weight:800}
 .oq-alt.sel{border-color:#8a700e;background:#292413}.oq-alt.sel .oq-mark{background:var(--yellow);color:#101010;border-color:var(--yellow)}
 .oq-txt{flex:1;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
-.oq-cut{padding:8px 12px}.oq-alt.struck .oq-txt{text-decoration:line-through;color:#7c7c85}.oq-alt.struck{opacity:.6}.oq-alt.struck .oq-cut{border-color:var(--red);color:var(--red)}
+.oq-cut{padding:8px 12px}.oq-alt.struck .oq-txt{text-decoration:line-through;color:#A5BDC3}.oq-alt.struck{opacity:.6}.oq-alt.struck .oq-cut{border-color:var(--red);color:var(--red)}
 /* Resolução: verde forte na correta, vermelho forte na marcada errada */
 .oq-alt.ok{border:2px solid #2ecc71;background:#14532d;opacity:1}
 .oq-alt.ok .oq-mark{background:#2ecc71;color:#06220f;border-color:#2ecc71}
@@ -28,13 +28,13 @@
 .card:has(.oq-alt.ok):not(:has(.oq-alt.bad)) #post .oq-com,.card:has(.oq-alt.ok):not(:has(.oq-alt.bad)) #rpost .oq-com{border-left-color:#2ecc71}
 .card:has(.oq-alt.ok):not(:has(.oq-alt.bad)) #post .oq-com::before,.card:has(.oq-alt.ok):not(:has(.oq-alt.bad)) #rpost .oq-com::before{content:'✓ Você acertou';color:#4ee08a}
 .oq-fs{border:0;margin:14px 0 0;padding:0;display:grid;gap:6px}.oq-fs legend{font-weight:650;margin-bottom:9px}
-.oq-opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#0e0e10}
+.oq-opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#062731}
 .oq-opt:has(input:checked){border-color:#8a700e;background:#292413}.oq-opt input{width:18px;min-height:18px;height:18px;margin:0;accent-color:#ffc400}
-.oq-shell textarea{width:100%;background:#101011;border:1px solid #39393d;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;box-shadow:inset 0 2px 5px #0003}
+.oq-shell textarea{width:100%;background:#062731;border:1px solid #43818B;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;box-shadow:inset 0 2px 5px #0003}
 .oq-com{background:#211c0e;border:1px solid #4e4218;border-left:3px solid var(--yellow);color:#f6df8a;border-radius:9px;padding:12px 14px;font-size:14px;margin:14px 0}
-.oq-an{background:#0e0e10;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;box-shadow:inset 0 2px 5px #0005}
+.oq-an{background:#062731;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;box-shadow:inset 0 2px 5px #0005}
 .oq-msg{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}.oq-ok{color:var(--green)}
-.oq-bar{height:7px;background:#343439;border-radius:9px;position:relative;margin:12px 0 8px}.oq-bar>i{display:block;height:100%;border-radius:9px;background:var(--yellow)}.oq-bar.red>i{background:var(--red)}
+.oq-bar{height:7px;background:#285865;border-radius:9px;position:relative;margin:12px 0 8px}.oq-bar>i{display:block;height:100%;border-radius:9px;background:var(--yellow)}.oq-bar.red>i{background:var(--red)}
 /* Estatísticas e gráficos */
 .oq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:8px;font-size:14px}.oq-stats span{display:flex;flex-direction:column;gap:2px}
 .oq-hb{display:grid;grid-template-columns:minmax(110px,1.3fr) 3fr 30px;gap:8px;align-items:center;font-size:13px;margin:7px 0}.oq-hb .oq-bar{margin:0}
