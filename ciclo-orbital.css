@@ -9,8 +9,7 @@
 .holo-preview .holo-hero:has(.mco-solar) .holo-orbital {
   width:100%;max-width:510px;padding:0!important;isolation:isolate;
   border-radius:24px;overflow:visible;
-  background:radial-gradient(ellipse at 50% 46%,#0F8B8D18 0%,#072B3500 52%),
-             radial-gradient(ellipse at 50% 50%,#06273180 0%,transparent 74%);
+  background:transparent;
 }
 .holo-preview .holo-orbital:has(.mco-solar)::before {
   content:"";position:absolute;inset:8%;z-index:-1;pointer-events:none;
@@ -113,7 +112,7 @@
 /* R3 — sistema de nove órbitas: foco visual, profundidade e leitura. */
 .holo-preview .holo-hero:has(.mco-solar) .holo-orbital{
  max-width:560px;border-radius:24px;
- background:radial-gradient(ellipse at 50% 50%,#16444E 0%,#0A303B 29%,#062731 61%,#072B3500 77%);
+ background:transparent;
 }
 .holo-preview .holo-orbital:has(.mco-solar)::before{
  inset:3%;background-image:radial-gradient(circle,#BED0D555 .7px,transparent 1px),
@@ -169,7 +168,7 @@
 /* R4 — projeção 3D em camadas reais, plasma volumétrico e núcleo holográfico. */
 .holo-preview .holo-hero:has(.mco-solar) .holo-orbital{
  max-width:570px;border-radius:24px;
- background:radial-gradient(ellipse at 50% 50%,#16444E70 0%,#072B3580 31%,#041D2688 58%,#072B3500 77%);
+ background:transparent;
 }
 .mco-solar .sol-orbit{stroke-width:.8;opacity:.43}
 .mco-solar .sol-plane-rear{opacity:.27}
@@ -241,3 +240,27 @@
 .mco-solar .sol-orbit-done{opacity:.45!important}
 .mco-solar .sol-leader{opacity:.45!important}
 .mco-solar .sol-leader-current{opacity:.85!important;stroke-width:1.2px!important}
+
+/* R5.1 — saneamento: nenhuma superfície circular independente; nomes locais ao plasma. */
+.holo-preview .holo-hero:has(.mco-solar) .holo-orbital,
+.holo-preview .holo-orbital:has(.mco-solar),
+.holo-preview .holo-orbital .mco-solar{
+ background:transparent!important;background-image:none!important;
+ box-shadow:none!important;border:0!important;
+}
+.holo-preview .holo-orbital:has(.mco-solar)::after{display:none!important;content:none!important}
+.holo-preview .holo-orbital:has(.mco-solar)::before{
+ background-color:transparent!important;box-shadow:none!important;
+ mask-image:radial-gradient(ellipse,transparent 10%,#000 42%,#000 62%,transparent 78%);
+}
+.mco-solar .sol-label-anchor{pointer-events:none}
+.mco-solar .sol-label text{
+ font-size:14.5px!important;letter-spacing:0!important;
+ stroke:#0B3C49!important;stroke-width:2.5px!important;
+ paint-order:stroke fill!important;filter:none!important;
+}
+.mco-solar .sol-label-current text{fill:#FFB74D!important;font-weight:750!important;filter:drop-shadow(0 0 1px #F57C0066)!important}
+.mco-solar .sol-label-done text{fill:#E0F8F7!important}
+.mco-solar .sol-core-halo{opacity:.58!important}
+.mco-solar .sol-discharge{display:inline!important;opacity:.14!important;animation:sol-discharge 3.5s ease-in-out var(--spark-delay,0s) infinite}
+.mco-solar .sol-leader{display:none!important}
