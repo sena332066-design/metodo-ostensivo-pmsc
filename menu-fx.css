@@ -2,10 +2,16 @@
 .holo-preview #app>aside>.brand{filter:drop-shadow(0 0 10px #0F8B8D55)}
 .holo-preview #app>aside::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--mo-accent),#0F8B8D,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:mo-line-run 5s linear infinite}
 @keyframes mo-line-run{from{background-position:-100% 0}to{background-position:200% 0}}
-.holo-preview .app-toolbar h1{letter-spacing:.02em;text-shadow:0 0 14px #0F8B8D55}
-.holo-preview .app-icon{border-radius:4px 12px 4px 12px;border-color:var(--mo-line-hi);transition:box-shadow .2s,border-color .2s,transform .15s}
+
+/* Extirpar o nome da aba junto a barra de icones em todas as telas */
+.holo-preview .app-toolbar h1{display:none!important}
+.holo-preview .app-toolbar{justify-content:space-between!important;gap:12px!important;padding:2px 0!important}
+
+/* Icones da seta e de configuracoes menores e mais discretos */
+.holo-preview .app-icon{min-height:34px!important;height:34px!important;width:34px!important;padding:6px!important;border-radius:4px 10px 4px 10px;border-color:var(--mo-line-hi);transition:box-shadow .2s,border-color .2s,transform .15s}
 .holo-preview .app-icon:not(:disabled):hover{border-color:var(--mo-accent);box-shadow:0 0 12px #0F8B8D55;transform:translateY(-1px)}
-.holo-preview .app-icon svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.holo-preview .app-icon svg{width:16px!important;height:16px!important;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 .holo-preview #nav{gap:8px;padding:8px 2px 10px;scrollbar-color:var(--mo-line-hi) transparent}
 .holo-preview #nav button{position:relative;overflow:hidden;gap:9px;min-height:50px;padding:6px 15px 6px 8px;border:1px solid var(--mo-line);border-radius:4px 14px 4px 14px;color:#BED0D5;font-weight:650;letter-spacing:.03em;background:linear-gradient(100deg,transparent 40%,#6CB9B92e 50%,transparent 60%) 130% 0/250% 100% no-repeat,linear-gradient(145deg,#0B3C49,#072B35);transition:background-position .7s ease,border-color .2s,color .2s,transform .15s,box-shadow .2s}
 .holo-preview #nav button:hover{background-position:-30% 0,0 0;border-color:var(--mo-accent);color:#fff;transform:translateY(-1px);box-shadow:0 0 14px #0F8B8D33}
