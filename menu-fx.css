@@ -3,9 +3,10 @@
 .holo-preview #app>aside::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--mo-accent),#0F8B8D,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:mo-line-run 5s linear infinite}
 @keyframes mo-line-run{from{background-position:-100% 0}to{background-position:200% 0}}
 
-/* Extirpar o nome da aba junto a barra de icones em todas as telas */
+/* Seta e configuracoes juntas, no canto direito da linha da logo, em todas as telas */
+.holo-preview #app>aside{position:relative}
+.holo-preview .app-toolbar{position:absolute!important;top:12px;right:12px;display:flex!important;flex-direction:row;align-items:center;justify-content:flex-end!important;gap:8px!important;padding:0!important;margin:0!important;width:auto!important}
 .holo-preview .app-toolbar h1{display:none!important}
-.holo-preview .app-toolbar{justify-content:space-between!important;gap:12px!important;padding:2px 0!important}
 
 /* Icones da seta e de configuracoes menores e mais discretos */
 .holo-preview .app-icon{min-height:34px!important;height:34px!important;width:34px!important;padding:6px!important;border-radius:4px 10px 4px 10px;border-color:var(--mo-line-hi);transition:box-shadow .2s,border-color .2s,transform .15s}
