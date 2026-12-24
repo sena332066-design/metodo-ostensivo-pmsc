@@ -21,7 +21,7 @@ function upd(){var t=new Date();c.textContent=pad(t.getHours())+':'+pad(t.getMin
 upd();
 var id=setInterval(function(){if(!c.isConnected){clearInterval(id);return}if(!document.hidden)upd()},1000);
 
-/* Atualização dos textos de comando, quebra do título e brasão da PMSC */
+/* Atualização dos textos de comando e quebra do título */
 var eyebrow=intro.querySelector('.eyebrow');
 if(eyebrow)eyebrow.textContent='CENTRO DE COMANDO';
 
@@ -32,26 +32,25 @@ if(title){
  title.style.lineHeight='1.25';
 }
 
-/* Onde estava BASE 179 no cabeçalho superior: entra o slogan */
-var brandSub=document.querySelector('#app aside .brand-sub, .app-toolbar .eyebrow');
-if(brandSub&&brandSub.textContent.includes('BASE 179')){
- brandSub.textContent=brandSub.textContent.replace('BASE 179','PREPARAÇÃO EXCLUSIVA PARA A PMSC');
-}
-
-/* Inclusão do brasão da PMSC ao lado da logo oficial na página Início */
+/* Brasão da PMSC posicionado exatamente ao lado da logo oficial no topo */
 var asideBrand=document.querySelector('#app aside .brand');
-if(asideBrand&&!asideBrand.parentNode.querySelector('.pmsc-brand')){
- var wrapper=asideBrand.parentNode;
- asideBrand.style.maxHeight='42px';
- asideBrand.style.width='auto';
- asideBrand.style.objectFit='contain';
- asideBrand.style.objectPosition='0 0';
+if(asideBrand&&!asideBrand.parentNode.classList.contains('mo-brand-row')){
+ var parent=asideBrand.parentNode;
+ var row=document.createElement('div');
+ row.className='mo-brand-row';
+ row.style.cssText='display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:4px 0;';
+ parent.insertBefore(row,asideBrand);
+ row.appendChild(asideBrand);
+ 
+ /* Extirpar o slogan da logo oficial via recorte limpo no topo */
+ asideBrand.style.cssText='height:34px;width:auto;max-width:130px;object-fit:cover;object-position:top left;margin:0;display:block;';
+ 
  var pmscImg=document.createElement('img');
  pmscImg.className='pmsc-brand';
  pmscImg.src='logo-pmsc.svg';
  pmscImg.alt='Brasão PMSC';
- pmscImg.style.cssText='height:42px;width:auto;margin-left:14px;display:inline-block;vertical-align:middle;filter:drop-shadow(0 0 6px rgba(0,0,0,0.5));';
- asideBrand.insertAdjacentElement('afterend',pmscImg);
+ pmscImg.style.cssText='height:36px;width:auto;display:block;filter:drop-shadow(0 0 5px rgba(0,0,0,0.4));';
+ row.appendChild(pmscImg);
 }
 }
 function enhance(){
