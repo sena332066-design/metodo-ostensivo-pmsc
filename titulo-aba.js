@@ -11,7 +11,7 @@ function upd(){
  const nome=t==='Painel Geral'?'Início/Ciclo':t;
  if(!b){
   b=document.createElement('div');b.id='ta-head';b.className='ta-head';
-  const e=document.createElement('div');e.className='eyebrow';e.textContent='Método Ostensivo · Base 179';
+  const e=document.createElement('div');e.className='eyebrow';e.textContent='Método Ostensivo · Preparação exclusiva para a PMSC';
   const h=document.createElement('h2');h.className='ta-title';
   b.append(e,h);screen.parentNode.insertBefore(b,screen);
  }
