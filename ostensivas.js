@@ -25,6 +25,7 @@ function bayes(post,ok,c,h,gap){
  return ok?[w[0]+w[2]*0.15,w[1],w[2]*0.85]:[w[0]+w[1]*0.70+w[2]*0.35,w[1]*0.30,w[2]*0.65];
 }
 // Posição ao marcar -> [confiança, método]. Uma pergunta só, sem combinações contraditórias.
+const TAC=window.MO_TAC;
 const NC=window.MO_NC;if(!NC)throw Error('Núcleo Cognitivo indisponível. Atualize a página.');
 const MIC=window.MO_MIC; if(!MIC)throw Error('Motor cognitivo indisponível. Atualize a página.');
 const PEG=['numero','autoridade','palavra','excecao'];
@@ -268,10 +269,21 @@ function advance(){
  if(t&&!Object.hasOwn(NC.behaviorOptions,t)){m.textContent='Marque uma opção válida.';return}
  const belief=MIC.encode({v:2,f:'p',c:C.c,m:C.method,p,s:s||null,d:d||null,a:alts,cmd,k:k||null,e:1,b:NC.snapshot(C.trace,q),t:t||null});
  const r={question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:cmd!==false,cause:v.cause,why:v.why,hit_how:v.hit,belief,rule:null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag:v.diag,p_k:post[0],p_f:post[1],p_g:post[2]};
- // A resposta e sua investigação entram juntas no rascunho antes de revelar o gabarito.
- R.push(r);try{save()}catch(e){R.pop();m.textContent='Não foi possível salvar o rascunho. Tente novamente.';return}
+ const item=TAC?.eligible(r,R,D.att||[]);
+ if(item){
+  $('#post').innerHTML=`<div class='oq-an mic-panel tac-panel'><div class='eyebrow'>TAC · AFERIÇÃO COMPLEMENTAR</div><b>Teste de autenticidade do conhecimento</b><p class='compact muted'>Uma questão curta de contraste. Sem XP, revisão ou pontuação regular. Você pode pular.</p><p class='tac-stem'>${esc(item.stem)}</p><fieldset class='oq-fs mic-mark'><legend>Marque uma alternativa</legend>${item.alts.map((x,j)=>opt('tacanswer',j,esc(x))).join('')}</fieldset><div id='tacmsg' class='oq-msg' aria-live='polite'></div><button class='primary' id='tacconfirm'>Confirmar aferição</button><button class='subtle' id='tacskip'>Pular aferição</button></div>`;
+  const commit=choice=>{const m=$('#tacmsg');try{completePrimary(q,TAC.attach(r,item,choice),v,s,m)}catch(e){m.textContent=e.message||'Não foi possível registrar. Tente novamente.'}};
+  $('#tacconfirm').onclick=()=>{const a=val('tacanswer');if(a===null){$('#tacmsg').textContent='Marque uma alternativa ou pule a aferição.';return}commit(Number(a))};$('#tacskip').onclick=()=>commit(null);
+  $('#post').scrollIntoView({behavior:'smooth'});return;
+ }
+ completePrimary(q,r,v,s,m)
+}
+function completePrimary(q,r,v,s,m){
+ if(C.saved)return;
+  // A resposta e sua investigação entram juntas no rascunho antes de revelar o gabarito.
+ R.push(r);try{save()}catch(e){R.pop();m.textContent='Não foi possível salvar o rascunho. Tente novamente.';return}C.saved=true;
  q.alts.forEach((a,j)=>{const e=$('#a'+j);if(j===q.gab)e.classList.add('ok');else if(j===C.m)e.classList.add('bad')});
- $('#post').innerHTML=`<div class='oq-com'><b>Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><div class='oq-an mic-panel'><b>${esc(v.label)}</b>${MIC.followLabel(r)?`<p class='compact muted'>Detalhe marcado: ${esc(MIC.followLabel(r))}</p>`:''}<p>${esc(v.action)}</p>${s?`<p class='compact muted'>Também: ${esc(MIC.errors[s][0])}. ${esc(MIC.errors[s][4])}</p>`:''}${(()=>{const t=NC.triangulate(r);return t?.events.length?`<p class='compact muted'>Evidências observadas: ${esc(t.events.join(' · '))}. ${t.notes.map(esc).join(' ')}</p>`:''})()}<p class='compact muted'>Diagnóstico declarado, não comprovação de domínio ou causa clínica.</p><button class='primary' id='adv'>Avançar</button></div>`;$('#adv').onclick=next;$('#post').scrollIntoView({behavior:'smooth'})}
+ $('#post').innerHTML=`<div class='oq-com'><b>Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div>${(()=>{const t=TAC?.result(r);return t&&t.chosen!==null?`<div class='oq-an mic-panel tac-panel'><b>TAC: ${t.ok?'acerto observado':'erro na aferição complementar'}</b><p>Resposta correta: ${esc(t.item.alts[t.item.gab])}.</p><p>${esc(t.item.comment)}</p><p class='compact muted'>Fundamento: ${esc(t.item.art)}. Não comprova retenção nem causa psicológica.</p></div>`:''})()}<div class='oq-an mic-panel'><b>${esc(v.label)}</b>${MIC.followLabel(r)?`<p class='compact muted'>Detalhe marcado: ${esc(MIC.followLabel(r))}</p>`:''}<p>${esc(v.action)}</p>${s?`<p class='compact muted'>Também: ${esc(MIC.errors[s][0])}. ${esc(MIC.errors[s][4])}</p>`:''}${(()=>{const t=NC.triangulate(r);return t?.events.length?`<p class='compact muted'>Evidências observadas: ${esc(t.events.join(' · '))}. ${t.notes.map(esc).join(' ')}</p>`:''})()}<p class='compact muted'>Diagnóstico declarado, não comprovação de domínio ou causa clínica.</p><button class='primary' id='adv'>Avançar</button></div>`;$('#adv').onclick=next;$('#post').scrollIntoView({behavior:'smooth'})}
 // ---------- contra-ataque: refaz os erros no fim do bloco ----------
 function finish(){
  if(B.kind==='normal'&&B.rtStart==null){
