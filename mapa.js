@@ -31,20 +31,20 @@ async function allPages(makeQuery,key){
   if(out.length>expected||rows.length===0)throw Error('Total divergente durante a leitura. Recarregue.');
  }
 }
-async function attempts(c){return allPages(o=>c.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,secs',o).eq('retest',false).order('created_at',{ascending:false}).order('block_id',{ascending:false}).order('question_id'),r=>r.block_id+'|'+r.question_id)}
+async function attempts(c){return allPages(o=>c.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,secs,belief',o).eq('retest',false).order('created_at',{ascending:false}).order('block_id',{ascending:false}).order('question_id'),r=>r.block_id+'|'+r.question_id)}
 async function questions(c){return allPages(o=>c.from('mo_questions').select('id,subject,banco',o).order('id'),r=>r.id)}
 function compute(qs,att,rec){
  const pri=new Set(qs.filter(q=>q.banco==='principal').map(q=>q.id));
  const qsub=new Map(qs.map(q=>[q.id,q.subject]));
  const S=new Map();
- const get=id=>{let s=S.get(id);if(!s)S.set(id,s={tot:0,att:0,err:0,fa:0,fn:0,bl:new Map(),dg:{},tg:{},dom:0,last:new Map(),rec:0,ts:[]});return s};
+ const get=id=>{let s=S.get(id);if(!s)S.set(id,s={tot:0,att:0,err:0,fa:0,fn:0,bl:new Map(),dg:{},tg:{},dom:0,last:new Map(),rec:0,ts:[],mic:[]});return s};
  qs.forEach(q=>{if(q.banco==='principal')get(q.subject).tot++});
  const seen=new Set();
  [...att].reverse().forEach(a=>{
   const s=get(a.subject),isP=pri.has(a.question_id),f=isP&&!seen.has(a.question_id);
-  seen.add(a.question_id);s.last.set(a.question_id,a);s.att++;
+  seen.add(a.question_id);s.last.set(a.question_id,a);s.att++;s.mic.push(a);
   if(a.secs>0)s.ts.push({ok:a.ok,t:a.secs});
-  if(!a.ok){s.err++;if(a.diag)s.dg[a.diag]=(s.dg[a.diag]||0)+1;if(a.diag==='Falso conhecimento'&&a.tag)s.tg[a.tag]=(s.tg[a.tag]||0)+1}
+  if(!a.ok){s.err++;if(a.diag){const k=window.MO_MIC.label(a);s.dg[k]=(s.dg[k]||0)+1};if(a.diag==='Falso conhecimento'&&a.tag)s.tg[a.tag]=(s.tg[a.tag]||0)+1}
   if(f){s.fn++;if(a.ok)s.fa++;
    let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at,id:a.block_id});
    b.n++;if(a.ok)b.a++;if(a.created_at>b.t)b.t=a.created_at}});
@@ -52,7 +52,7 @@ function compute(qs,att,rec){
  const acc=l=>{const n=l.reduce((q,b)=>q+b.n,0);return n?l.reduce((q,b)=>q+b.a,0)/n:null};
  const R=new Map();
  S.forEach((s,id)=>{
-  s.last.forEach((a,qid)=>{if(pri.has(qid)&&a.ok&&a.p_k>=META)s.dom++});
+  s.last.forEach((a,qid)=>{if(pri.has(qid)&&a.ok&&a.p_k>=META&&a.diag==='Domínio')s.dom++});
   const bl=[...s.bl.values()].sort((x,y)=>y.t.localeCompare(x.t)||y.id.localeCompare(x.id));
   s.nb=bl.length;s.first=s.fn?s.fa/s.fn:null;s.real=bl.length>=NBAT?acc(bl.slice(0,NBAT)):null;
   s.st=s.att===0?(s.tot===0?'sq':'sc'):s.real===null?'fm':band(s.real);
@@ -142,11 +142,11 @@ function groups(R){
   return '<details class="card mp-g"'+(open?' open':'')+'><summary><span class="mp-gn">'+esc(d)+'</span><span class="mp-gs">'+xs.length+' assuntos'+(rf?' · <b class="mp-r">'+rf+' reforço</b>':'')+(cs?' · '+cs+' consolidação':'')+(fm?' · '+fm+' em formação':'')+(ok?' · '+ok+' na meta':'')+'</span></summary><div class="mp-grid">'+xs.map(x=>cell(x,R.get(x.id)||empty())).join('')+'</div></details>'}).join('')}
 function detail(id,R){
  const x=TOPIC.get(id),s=R.get(id)||empty();
- const dg=top(s.dg),tg=top(s.tg);
+ const dg=top(s.dg),tg=top(s.tg),cog=window.MO_MIC.aggregate(s.mic||[]);
  return '<section class="card mp-det" id="mp-det"><div class="row"><div class="eyebrow">'+esc(x.disciplina)+'</div><span class="mp-tag mp-'+s.st+'">'+ST[s.st]+'</span></div><h2 class="mp-dt"><span class="id">'+esc(x.id)+'</span> '+esc(x.assunto)+'</h2>'+
- '<div class="mp-stats"><div><b class="num">'+s.att+'</b><span>Tentativas</span></div><div><b class="num">'+s.err+'</b><span>Erros</span></div><div><b class="num">'+pc(s.first)+'</b><span>1ª resposta</span></div><div><b class="num">'+pc(s.real)+'</b><span>Real ('+Math.min(s.nb,NBAT)+'/'+NBAT+' baterias)</span></div><div><b class="num">'+s.rec+'</b><span>Em recuperação</span></div><div><b class="num">'+s.dom+'/'+s.tot+'</b><span>Dominadas</span></div><div><b class="num">'+tf(s.tm)+'</b><span>Tempo médio</span></div><div><b class="num">'+(s.fw===null?'—':s.fw)+'</b><span>Rápido e errou</span></div><div><b class="num">'+(s.sr===null?'—':s.sr)+'</b><span>Demorou e acertou</span></div></div>'+
+ '<div class="mp-stats"><div><b class="num">'+s.att+'</b><span>Tentativas</span></div><div><b class="num">'+s.err+'</b><span>Erros</span></div><div><b class="num">'+pc(s.first)+'</b><span>1ª resposta</span></div><div><b class="num">'+pc(s.real)+'</b><span>Real ('+Math.min(s.nb,NBAT)+'/'+NBAT+' baterias)</span></div><div><b class="num">'+s.rec+'</b><span>Em recuperação</span></div><div><b class="num">'+s.dom+'/'+s.tot+'</b><span>Estimativa heurística</span></div><div><b class="num">'+tf(s.tm)+'</b><span>Tempo médio</span></div><div><b class="num">'+(s.fw===null?'—':s.fw)+'</b><span>Rápido e errou</span></div><div><b class="num">'+(s.sr===null?'—':s.sr)+'</b><span>Demorou e acertou</span></div></div>'+
  (s.tm!==null?'<p class="compact muted">Rápido: menos de metade do tempo médio do assunto. Demorou: mais de 1,5 vez o tempo médio. Aparecem a partir de 5 respostas cronometradas.</p>':'')+
- '<h3 class="mp-h3">Erros por diagnóstico</h3>'+(dg.length?dg.map(([k,v])=>'<div class="mp-l"><span>'+esc(k)+'</span><b class="num">'+v+'</b></div>').join(''):'<p class="compact muted">Sem erros registrados.</p>')+
+ '<h3 class="mp-h3">Confiança declarada · MIC V2</h3><p class="compact muted">'+cog.n+' respostas iniciais com investigação V2. Histórico anterior não reclassificado.</p>'+cog.levels.map((v,i)=>'<div class="mp-l"><span>'+esc(window.MO_MIC.confidence[i])+'</span><b>'+ (v.n?Math.round(100*v.a/v.n)+'% ('+v.a+'/'+v.n+')':'—')+'</b></div>').join('')+'<h3 class="mp-h3">Qualidade dos acertos</h3>'+Object.entries(cog.hits).map(([k,v])=>'<div class="mp-l"><span>'+esc(k)+'</span><b>'+v+'</b></div>').join('')+'<p class="compact muted">Transferência observada em outro item do mesmo tema: 1–2 dias '+cog.delayed.a1+'/'+cog.delayed.d1+'; ≥3 dias '+cog.delayed.a3+'/'+cog.delayed.d3+'. Não é reteste programado nem prova de retenção.</p><h3 class="mp-h3">Erros por diagnóstico</h3>'+(dg.length?dg.map(([k,v])=>'<div class="mp-l"><span>'+esc(k)+'</span><b class="num">'+v+'</b></div>').join(''):'<p class="compact muted">Sem erros registrados.</p>')+
  (tg.length?'<h3 class="mp-h3">Falso conhecimento por tema</h3>'+tg.map(([k,v])=>'<div class="mp-l"><span>'+esc(k)+'</span><b class="num">'+v+'</b></div>').join(''):'')+
  '<div class="file-actions" style="margin-top:14px"><a class="button primary" style="text-decoration:none;display:inline-flex;align-items:center" href="ostensivas.html?assunto='+encodeURIComponent(x.id)+'">Abrir no QO</a><a class="button" style="text-decoration:none;display:inline-flex;align-items:center" href="index.html?aula='+encodeURIComponent(x.id)+'">Ler aula</a></div></section>'}
 let R=null,D=null,sel=null;

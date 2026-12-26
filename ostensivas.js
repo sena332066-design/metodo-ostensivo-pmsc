@@ -25,7 +25,7 @@ function bayes(post,ok,c,h,gap){
  return ok?[w[0]+w[2]*0.15,w[1],w[2]*0.85]:[w[0]+w[1]*0.70+w[2]*0.35,w[1]*0.30,w[2]*0.65];
 }
 // Posição ao marcar -> [confiança, método]. Uma pergunta só, sem combinações contraditórias.
-const POS=[[2,0],[1,2],[1,1],[0,3]];
+const MIC=window.MO_MIC; if(!MIC)throw Error('Motor cognitivo indisponível. Atualize a página.');
 const PEG=['numero','autoridade','palavra','excecao'];
 function diagnose(ok,pos,cmdOk,hit,cause,why){
  if(ok)return(pos===0&&hit==='todas')?'Domínio':'Acerto frágil';
@@ -36,14 +36,14 @@ function diagnose(ok,pos,cmdOk,hit,cause,why){
  if(PEG.includes(cause))return'Troca de termo (pegadinha)';
  return'Lacuna'}
 window.__oq={bayes,diagnose};
-const PRIO=['Falso conhecimento','Confusão entre dispositivos','Troca de termo (pegadinha)','Lacuna','Desatenção'];
-const ACOES={
+const PRIO=['Falso conhecimento','Confusão entre dispositivos','Troca de termo (pegadinha)','Lacuna','Desatenção','Pressa','Chute'];
+const ACOES={'Pressa':'Confira o comando e a opção marcada antes de enviar.','Chute':'Recupere o conceito e teste com questão inédita.',
  'Falso conhecimento':'Prioridade máxima. Abra o artigo, copie o trecho exato e escreva em 1 frase a diferença entre ele e a alternativa que você marcou. A questão volta pela recuperação.',
  'Confusão entre dispositivos':'Monte uma tabela de 2 colunas com os dois artigos (o que você marcou x o correto), só com o que muda. A questão volta pela recuperação.',
  'Troca de termo (pegadinha)':'Grife no artigo o número, o prazo, a autoridade ou a palavra que foi trocada. A questão volta pela recuperação.',
  'Lacuna':'Releia o dispositivo e escreva a regra em 1 frase sem olhar. A questão volta pela recuperação.',
  'Desatenção':'Antes das alternativas, sublinhe o comando (EXCETO, INCORRETA, NÃO) e leia as alternativas com ele em mente.',
- 'Acerto frágil':'Você acertou sem dominar. Explique por que cada alternativa errada está errada; a questão volta no reforço.'};
+ 'Acerto frágil':'O acerto ainda não comprova domínio. Explique por que cada alternativa errada está errada; a questão volta no reforço.'};
 const ORD=d=>{const i=PRIO.indexOf(d);return i<0?PRIO.length:i};
 const opt=(n,v,t)=>`<label class='oq-opt'><input type='radio' name='${n}' value='${v}'> ${t}</label>`;
 // ---------- estado ----------
@@ -74,7 +74,7 @@ async function allPages(makeQuery,key){
   if(out.length>expected||rows.length===0)throw Error('Total divergente durante a leitura. Recarregue.');
  }
 }
-async function allAttempts(){return allPages(o=>client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,retest',o).order('created_at',{ascending:false}).order('block_id',{ascending:false}).order('question_id',{ascending:false}).order('retest',{ascending:false}),r=>r.block_id+'|'+r.question_id+'|'+r.retest)}
+async function allAttempts(){return allPages(o=>client.from('mo_attempts').select('subject,question_id,block_id,ok,created_at,diag,tag,p_k,retest,belief',o).order('created_at',{ascending:false}).order('block_id',{ascending:false}).order('question_id',{ascending:false}).order('retest',{ascending:false}),r=>r.block_id+'|'+r.question_id+'|'+r.retest)}
 function combos(subject){
  const m=new Map();
  D.qs.filter(q=>q.banco==='principal'&&q.subject===subject).forEach(q=>{const b=batOf(q.n);m.set(b+'|'+q.tipo,{b,t:q.tipo})});
@@ -115,7 +115,7 @@ async function home(){
  else{
   const subs=[...new Set(D.qs.filter(q=>q.banco==='principal').map(q=>q.subject))];
   h+=`<section class='card stack'><h2>Novo bloco</h2>${subs.length?`<div class='field'><label for='ss'>Assunto</label><select id='ss'>${subs.map(s=>`<option value='${s}'>${s} — ${esc(TOPIC.get(s)?.assunto||'')}</option>`).join('')}</select></div><div class='field'><label for='bb'>Bateria</label><select id='bb'></select></div><div class='field'><label for='tt'>Tipo (a sequência é A, B, C; depois, a próxima bateria)</label><select id='tt'></select></div><button class='primary' id='go'>Iniciar bloco de até ${BLOCK} questões</button>`:'<p class="muted">Nenhuma questão cadastrada.</p>'}</section>`}
- h+=insights(D.st);root.innerHTML=h;setBack(toPainel);
+ const cog=MIC.aggregate(D.att);h+=`<section class='card'><h2>Inteligência cognitiva</h2><p class='compact muted'>MIC V2: ${cog.n} respostas iniciais investigadas · ${cog.r.a}/${cog.r.n} acertos em contra-ataques V2. Histórico anterior preservado.</p><p class='compact'>Transferência observada (item diferente, mesmo tema): 1–2 dias ${cog.delayed.a1}/${cog.delayed.d1}; ≥3 dias ${cog.delayed.a3}/${cog.delayed.d3}.</p><p class='compact muted'>Sem agendamento automático de D+1/D+3. A estimativa bayesiana não comprova domínio.</p></section>`;h+=insights(D.st);root.innerHTML=h;setBack(toPainel);
  if($('#resume'))$('#resume').onclick=()=>resume(draft);
  if($('#mand'))$('#mand').onclick=()=>startMandatory(lockRec?'rec':'ref');
  if($('#ss')){
@@ -146,11 +146,11 @@ function stats(){
   if(f){s.fn++;if(a.ok)s.fa++;let b=s.bl.get(a.block_id);if(!b)s.bl.set(a.block_id,b={a:0,n:0,t:a.created_at,id:a.block_id});b.n++;if(a.ok)b.a++;if(a.created_at>b.t)b.t=a.created_at}
   else if(isP){s.rn++;if(a.ok)s.ra++}
   let g=BL.get(a.block_id);if(!g)BL.set(a.block_id,g={a:0,n:0,t:a.created_at,id:a.block_id});g.n++;if(a.ok)g.a++;if(a.created_at>g.t)g.t=a.created_at;
-  if(!a.ok){errQ.set(a.question_id,(errQ.get(a.question_id)||0)+1);if(a.tag)tg[a.tag]=(tg[a.tag]||0)+1;if(a.diag==='Falso conhecimento'&&a.tag)fk[a.tag]=(fk[a.tag]||0)+1;if(recent&&a.diag){dg[a.diag]=(dg[a.diag]||0)+1;e30++}}
+  if(!a.ok){errQ.set(a.question_id,(errQ.get(a.question_id)||0)+1);if(a.tag)tg[a.tag]=(tg[a.tag]||0)+1;if(a.diag==='Falso conhecimento'&&a.tag)fk[a.tag]=(fk[a.tag]||0)+1;if(recent&&a.diag){dg[MIC.label(a)]=(dg[MIC.label(a)]||0)+1;e30++}}
   else if(recent&&a.diag==='Acerto frágil')fr30++});
  const dom={},tot={};
  D.qs.forEach(q=>{if(q.banco==='principal')tot[q.subject]=(tot[q.subject]||0)+1});
- last.forEach(a=>{if(pri.has(a.question_id)&&a.ok&&a.p_k>=META)dom[a.subject]=(dom[a.subject]||0)+1});
+ last.forEach(a=>{if(pri.has(a.question_id)&&a.ok&&a.p_k>=META&&a.diag==='Domínio')dom[a.subject]=(dom[a.subject]||0)+1});
  const acc=l=>{const n=l.reduce((q,b)=>q+b.n,0);return n?l.reduce((q,b)=>q+b.a,0)/n:null};
  const rows=[...S].map(([id,s])=>{
   const bl=[...s.bl.values()].sort((x,y)=>y.t.localeCompare(x.t)||x.id.localeCompare(y.id)),l3=bl.slice(0,3),p3=bl.slice(3,6);
@@ -165,7 +165,7 @@ function alerts(st){
  if(sg.length)A.push(['r',`Você insiste em errar: ${sg.map(([id,n])=>{const q=st.qm.get(id);return `${q.subject} nº ${q.n} (${n}×)`}).join(', ')}. Leia o artigo antes de refazer.`]);
  st.rows.forEach(r=>{if(r.real!==null&&r.real<META){const down=r.tr!==null&&r.tr<=-0.03;A.push([down?'r':'y',`Assunto ${r.id} em ${pc(r.real)} nas últimas ${NBAT} baterias, abaixo da meta${down?' e em queda':''}.`])}});
  if(st.fr30>=5)A.push(['y',`${st.fr30} acertos frágeis nos últimos 30 dias. Eles alimentam o Banco Reforço.`]);
- if(st.e30>=8&&(st.dg['Desatenção']||0)/st.e30>0.25)A.push(['y',`Desatenção em ${pc(st.dg['Desatenção']/st.e30)} dos erros recentes. Sublinhe o comando antes de ler as alternativas.`]);
+ if(st.e30>=8&&((st.dg['Desatenção']||0)+(st.dg['Confundi o comando (correta, incorreta, exceto)']||0)+(st.dg['Interpretei mal o enunciado ou uma assertiva']||0))/st.e30>0.25)A.push(['y',`Desatenção em ${pc(st.dg['Desatenção']/st.e30)} dos erros recentes. Sublinhe o comando antes de ler as alternativas.`]);
  return A.map(([c,t])=>`<div class='oq-alert${c==='y'?' warn':''}'>${t}</div>`).join('')}
 function lineChart(st){
  const pts=[...st.BL.values()].sort((x,y)=>x.t.localeCompare(y.t)||x.id.localeCompare(y.id)).slice(-20);
@@ -211,7 +211,11 @@ async function resume(d){if(loadingBlock)return;loadingBlock=true;try{
  }catch(e){alert(e.message||'Falha ao retomar bloco. Rascunho preservado.')}finally{loadingBlock=false}}
 function save(){localStorage.setItem(draftKey(),JSON.stringify({blockId:B.id,kind:B.kind,qids:B.qs.map(q=>q.id),results:R,started:B.started,rtStart:B.rtStart}))}
 // ---------- fluxo da questão ----------
-const cmdOf=s=>/INCORRET|EXCETO|\bN[ÃA]O\b/.test(s)?'inc':'cor';
+// MIC V2: confiança e método independentes, antes do resultado.
+const preFields=()=>`<fieldset class='oq-fs'><legend>1. Qual sua confiança antes de confirmar?</legend>${MIC.confidence.map((t,i)=>opt('micconf',i+1,t)).join('')}</fieldset><fieldset class='oq-fs'><legend>2. Como chegou à resposta?</legend>${Object.entries(MIC.method).map(([v,t])=>opt('micmethod',v,t)).join('')}</fieldset>`;
+const selectField=(id,title,values,empty='Selecione')=>`<label class='mic-field' for='${id}'>${title}<select id='${id}'><option value=''>${empty}</option>${Object.entries(values).map(([k,v])=>`<option value='${esc(k)}'>${esc(v)}</option>`).join('')}</select></label>`;
+const read=id=>$('#'+id)?.value||'';
+const val=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:null};
 function next(){
  const i=R.length;if(i>=B.qs.length)return finish();
  const q=B.qs[i];
@@ -219,7 +223,7 @@ function next(){
  C={m:null,r:[],t0:Date.now(),done:false};
  let h=head(`Bloco · questão ${i+1} de ${B.rtStart!=null?B.rtStart:B.qs.length}`)+`<section class='card'><div class='eyebrow'>${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
  q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div><button class='oq-cut subtle' data-r='${j}'>✂ riscar</button></div>`});
- h+=`<div id='pre'><fieldset class='oq-fs'><legend>1. Qual era a sua posição ao marcar?</legend>${opt('pos',0,'Sei o dispositivo (lembro o artigo ou a regra)')}${opt('pos',1,'Lembro a ideia, mas não o detalhe')}${opt('pos',2,'Fui eliminando até sobrar uma')}${opt('pos',3,'Não sei, apostei')}</fieldset><fieldset class='oq-fs'><legend>2. O que o comando pede?</legend>${opt('cmd','cor','Marcar a CORRETA')}${opt('cmd','inc','Marcar a INCORRETA, EXCETO ou NÃO')}</fieldset><button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div></div><div id='post'></div></section>`;
+ h+=`<div id='pre'>${preFields()}<button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div></div><div id='post'></div></section>`;
  root.innerHTML=h;setBack(home);
  root.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>mk(+e.dataset.m));
  root.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>rs(+e.dataset.r));
@@ -227,29 +231,38 @@ function next(){
 function upd(){B.qs[R.length].alts.forEach((a,j)=>{const e=$('#a'+j);e.classList.toggle('sel',C.m===j);e.classList.toggle('struck',C.r.includes(j))})}
 function mk(j){if(C.done||C.r.includes(j))return;C.m=C.m===j?null:j;upd()}
 function rs(j){if(C.done)return;const p=C.r.indexOf(j);if(p>=0)C.r.splice(p,1);else{C.r.push(j);if(C.m===j)C.m=null}upd()}
-const val=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:null};
+function capture(){
+ const c=Number(val('micconf')),m=val('micmethod');
+ if(C.m===null||c<1||c>5||!m){$('#msg').textContent='Marque uma alternativa e registre confiança e estratégia.';return false}
+ const l=MIC.legacy(c,m);Object.assign(C,{done:true,c,method:m,conf:l.conf,como:l.como,secs:Math.min(86400,Math.round((Date.now()-C.t0)/1000))});return true}
 function resp(){
- const q=B.qs[R.length];const pos=val('pos'),cmd=val('cmd');
- if(C.m===null||pos===null||cmd===null){$('#msg').textContent='Marque uma alternativa e responda às 2 perguntas.';return}
- const [conf,como]=POS[+pos];
- Object.assign(C,{done:true,pos:+pos,conf,como,cmd,secs:Math.min(86400,Math.round((Date.now()-C.t0)/1000)),ok:C.m===q.gab});C.cmdOk=cmd===cmdOf(q.stem);
- $('#pre').querySelectorAll('input,button').forEach(x=>x.disabled=true);
- q.alts.forEach((a,j)=>{const e=$('#a'+j);if(j===q.gab)e.classList.add('ok');else if(j===C.m)e.classList.add('bad')});
- let h=`<div class='oq-com'><b>Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><div class='oq-an'>`;
- if(C.ok)h+=`<b>Análise do acerto</b><fieldset class='oq-fs'><legend>Você saberia dizer por que cada alternativa errada está errada?</legend>${opt('ac','todas','Sim, todas')}${opt('ac','algumas','Só algumas')}${opt('ac','nao','Não, acertei por eliminação ou associação')}</fieldset>`;
- else{h+=`<b>Análise do erro</b><fieldset class='oq-fs'><legend>A. Compare a alternativa ${L[C.m]} (a que você marcou) com a correta. A diferença está em:</legend>${opt('causa','numero','Número ou prazo')}${opt('causa','autoridade','Quem decide (autoridade ou órgão)')}${opt('causa','palavra','Uma palavra trocada (apenas, todos, privativamente...)')}${opt('causa','excecao','Uma exceção ou condição que eu ignorei')}${opt('causa','regra','Eu não sabia essa regra')}${opt('causa','comando','Li errado o comando')}</fieldset><fieldset class='oq-fs'><legend>B. Por que a alternativa ${L[C.m]} pareceu certa?</legend>${opt('why','redacao','Lembrava a redação da lei, mas com uma palavra trocada')}${opt('why','mistura','Misturei com outro artigo ou outra lei')}${opt('why','logica','Achei lógica pelo senso comum')}${opt('why','nada','Não havia nada melhor')}</fieldset>`}
- h+=`<div class='oq-msg' id='msg2'></div><button class='primary' id='adv' style='margin-top:12px'>${R.length+1<(B.rtStart!=null?B.rtStart:B.qs.length)?'Avançar':(B.kind==='normal'&&!(C.ok&&R.every(r=>r.ok))?'Avançar':'Concluir bloco')}</button></div>`;
- $('#post').innerHTML=h;$('#adv').onclick=advance;$('#post').scrollIntoView({behavior:'smooth'})}
+ const q=B.qs[R.length];if(C.done||!capture())return;
+ C.ok=C.m===q.gab;$('#pre').querySelectorAll('input,button').forEach(x=>x.disabled=true);
+ // Resultado sem expor a alternativa correta nem o comentário até concluir a investigação.
+ const choices=C.ok?MIC.hits:MIC.errors,labels=Object.fromEntries(Object.entries(choices).map(([k,v])=>[k,v[0]]));
+ const hint=C.ok?(C.c<=2||['rnd','int'].includes(C.method)?'Você acertou, mas declarou pouca confiança ou uma estratégia incerta. Identifique o que faltava.':'Você acertou. Distinga lembrança, aplicação e eliminação fundamentada.'):(C.c>=4?'Você errou com confiança alta. Investigue se havia uma crença equivocada, falha de aplicação ou de execução.':'Você errou. Identifique a principal dificuldade, sem presumir desconhecimento.');
+ let h=`<div class='oq-an mic-panel'><b>${C.ok?'Acerto — qualidade do raciocínio':'Erro — investigação da causa'}</b><p class='compact muted'>${hint} O gabarito será exibido após este registro.</p>${selectField('micprimary',C.ok?'Qual foi a natureza do seu acerto?':'Qual foi a causa principal do erro?',labels)}`;
+ if(!C.ok)h+=`<div id='micsecondarywrap'>${selectField('micsecondary','Outra causa que contribuiu (opcional)',labels,'Nenhuma')}</div>`;
+ h+=`<details class='mic-details'${!C.ok||C.c<=3?' open':''}><summary>Detalhar a dúvida (opcional)</summary>${selectField('micdetail','Qual detalhe gerou dificuldade?',MIC.details(TOPIC.get(q.subject)?.disciplina||''),'Não identifiquei')}<fieldset class='oq-fs'><legend>Quais outras alternativas geraram dúvida?</legend>${L.split('').map((l,j)=>j===C.m?'':`<label class='oq-opt'><input type='checkbox' name='micalt' value='${l}'> ${l}</label>`).join('')}</fieldset><label class='mic-field'><span id='micprompt'>O que você pensava ou qual era a dúvida?</span><textarea id='micnote' maxlength='500' rows='2' placeholder='Opcional, em suas palavras'></textarea></label></details><div class='oq-msg' id='msg2'></div><button class='primary' id='adv'>Ver correção</button></div>`;
+ $('#post').innerHTML=h;$('#adv').onclick=advance;
+ $('#micprimary').onchange=()=>{const p=read('micprimary');$('#micprompt').textContent=MIC.prompt(p);if(!C.ok){const s=$('#micsecondary');s.disabled=p==='incerto';if(s.disabled||s.value===p)s.value='';Array.from(s.options).forEach(o=>{o.disabled=o.value===p||o.value==='incerto'})}if(p&&!['fundamentado','eliminacao'].includes(p))$('#post').querySelector('.mic-details').open=true};
+ $('#post').scrollIntoView({behavior:'smooth'})}
 function advance(){
- const q=B.qs[R.length],m=$('#msg2');
- if(C.ok){C.hit=val('ac');if(!C.hit){m.textContent='Responda se você saberia explicar as alternativas erradas.';return}}
- else{C.cause=val('causa');C.why=val('why');
-  if(!C.cause||!C.why){m.textContent='Responda as duas perguntas da análise.';return}}
+ const q=B.qs[R.length],m=$('#msg2'),p=read('micprimary'),s=read('micsecondary'),d=read('micdetail'),alts=Array.from(document.querySelectorAll('input[name=micalt]:checked')).map(x=>x.value).sort().join('');
+ if(!p){m.textContent='Escolha uma resposta; se não souber, use a opção de causa indeterminada.';return}
+ if(s&&(s===p||s==='incerto'||p==='incerto')){m.textContent='Escolha uma causa complementar diferente ou nenhuma.';return}
+ const cmd=p==='comando'||s==='comando'?false:null;
+ const v=MIC.classify(C.ok,C.c,C.method,p,s,d,alts,cmd);
  const pr=B.pri.get(q.id),prior=pr?pr.p:PRIOR,gap=pr?Math.max(0,Math.round((Date.now()-new Date(pr.at))/864e5)):0;
- const como=(C.ok&&C.hit!=='todas'&&C.como===0)?2:C.como;
- const diag=diagnose(C.ok,C.pos,C.cmdOk,C.hit,C.cause,C.why),post=bayes(prior,C.ok,C.conf,como,gap);
- R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:C.cmdOk,cause:C.ok?null:C.cause,why:C.ok?null:C.why,hit_how:C.ok?C.hit:null,belief:null,rule:null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag,p_k:post[0],p_f:post[1],p_g:post[2]});
- save();next()}
+ // Mesmos parâmetros históricos (heurística não calibrada); não promover acerto frágil a domínio.
+ const post=bayes(prior,C.ok,C.conf,C.como,gap);
+ if(C.ok&&!v.strong&&post[0]>=.95){const excess=post[0]-.949;post[0]=.949;post[2]+=excess}
+ const belief=MIC.encode({v:2,f:'p',c:C.c,m:C.method,p,s:s||null,d:d||null,a:alts,cmd});
+ const r={question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:cmd!==false,cause:v.cause,why:v.why,hit_how:v.hit,belief,rule:read('micnote').trim()||null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag:v.diag,p_k:post[0],p_f:post[1],p_g:post[2]};
+ // A resposta e sua investigação entram juntas no rascunho antes de revelar o gabarito.
+ R.push(r);try{save()}catch(e){R.pop();m.textContent='Não foi possível salvar o rascunho. Tente novamente.';return}
+ q.alts.forEach((a,j)=>{const e=$('#a'+j);if(j===q.gab)e.classList.add('ok');else if(j===C.m)e.classList.add('bad')});
+ $('#post').innerHTML=`<div class='oq-com'><b>Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><div class='oq-an mic-panel'><b>${esc(v.label)}</b><p>${esc(v.action)}</p>${s?`<p class='compact muted'>Também: ${esc(MIC.errors[s][0])}. ${esc(MIC.errors[s][4])}</p>`:''}<p class='compact muted'>Diagnóstico declarado, não comprovação de domínio ou causa clínica.</p><button class='primary' id='adv'>Avançar</button></div>`;$('#adv').onclick=next;$('#post').scrollIntoView({behavior:'smooth'})}
 // ---------- contra-ataque: refaz os erros no fim do bloco ----------
 function finish(){
  if(B.kind==='normal'&&B.rtStart==null){
@@ -265,19 +278,19 @@ function nextRetest(i,q){
  C={m:null,r:[],t0:Date.now(),done:false};
  let h=head(`Contra-ataque · refazendo ${k+1} de ${t}`)+`<section class='card'><div class='eyebrow'>Contra-ataque · ${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div class='compact muted'>Você errou esta questão neste bloco. Responda de novo, sem consultar.</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
  q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div></div>`});
- h+=`<button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div><div id='post'></div></section>`;
+ h+=`<div id='pre'>${preFields()}<button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div></div><div id='post'></div></section>`;
  root.innerHTML=h;setBack(home);
  root.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>mk(+e.dataset.m));
  $('#resp').onclick=respRetest;window.scrollTo(0,0)}
 function respRetest(){
  const q=B.qs[R.length];
- if(C.m===null){$('#msg').textContent='Marque uma alternativa.';return}
+ if(C.done||!capture())return;
  const o=R.find(r=>r.question_id===q.id&&!r.retest);
  if(!o)return;
  const ok=C.m===q.gab,secs=Math.min(86400,Math.round((Date.now()-C.t0)/1000));
- C.done=true;$('#resp').disabled=true;
+ C.done=true;$('#pre').querySelectorAll('input,button').forEach(x=>x.disabled=true);
  q.alts.forEach((a,j)=>{const e=$('#a'+j);if(j===q.gab)e.classList.add('ok');else if(j===C.m)e.classList.add('bad')});
- R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok,chosen:C.m,conf:o.conf,how:o.how,cmd_ok:o.cmd_ok,cause:null,why:null,hit_how:null,belief:null,rule:null,struck:'',secs,diag:o.diag,p_k:o.p_k,p_f:o.p_f,p_g:o.p_g,retest:true});
+ R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:true,cause:null,why:null,hit_how:null,belief:MIC.encode({v:2,f:'r',c:C.c,m:C.method}),rule:null,struck:'',secs,diag:ok?'Acerto frágil':'Lacuna',p_k:o.p_k,p_f:o.p_f,p_g:o.p_g,retest:true});
  save();
  const fim=R.length>=B.qs.length;
  $('#post').innerHTML=`<div class='oq-com'><b>${ok?'Acertou agora.':'Errou de novo.'} Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><button class='primary' id='adv' style='margin-top:12px'>${fim?'Concluir bloco':'Avançar'}</button>`;
@@ -299,9 +312,9 @@ function counter(){
  const rtHtml=RT.length?`<h3 class='section'>Contra-ataque</h3><p class='compact'>Você refez ${RT.length} questão${RT.length===1?'':'ões'} errada${RT.length===1?'':'s'}: <b class='green'>${rtAc} certa${rtAc===1?'':'s'}</b> e <b class='red'>${RT.length-rtAc} errada${RT.length-rtAc===1?'':'s'}</b>. As respostas do contra-ataque entram no percentual da bateria (${R1.length} + ${RT.length} = ${R.length} respostas). Todas as questões erradas seguem no Banco Recuperação.</p>`:'';
  const cards=ent.map(r=>{const q=qm.get(r.question_id);
   const rt=RT.find(x=>x.question_id===r.question_id);
-  return `<div class='discipline'><div class='row'><span class='id'>Questão ${r.n}</span><span class='tag'>${esc(r.diag)}</span></div><div class='compact' style='margin:8px 0'>${txt(q.stem)}</div><div class='compact'><b class='red'>Você marcou:</b> ${altTxt(q,r.chosen)}</div><div class='compact'><b class='green'>Gabarito:</b> ${altTxt(q,q.gab)}</div>${rt?`<div class='compact'><b>No contra-ataque:</b> ${rt.ok?'acertou':'errou de novo ('+altTxt(q,rt.chosen)+')'}</div>`:''}<div class='oq-com'>${txt(q.comment)}</div><p class='compact'><b>O que fazer:</b> ${esc(ACOES[r.diag]||ACOES['Lacuna'])}</p></div>`}).join('');
+  return `<div class='discipline'><div class='row'><span class='id'>Questão ${r.n}</span><span class='tag'>${esc(MIC.label(r))}</span></div><div class='compact' style='margin:8px 0'>${txt(q.stem)}</div><div class='compact'><b class='red'>Você marcou:</b> ${altTxt(q,r.chosen)}</div><div class='compact'><b class='green'>Gabarito:</b> ${altTxt(q,q.gab)}</div>${rt?`<div class='compact'><b>No contra-ataque:</b> ${rt.ok?'acertou':'errou de novo ('+altTxt(q,rt.chosen)+')'}</div>`:''}<div class='oq-com'>${txt(q.comment)}</div><p class='compact'><b>O que fazer:</b> ${esc(MIC.action(r)||ACOES[r.diag]||ACOES['Lacuna'])}</p></div>`}).join('');
  const motor=`<div class='tablewrap'><table><thead><tr><th>Assunto</th><th>Questões</th><th>Acertos</th><th>Erros</th><th>Revisão</th></tr></thead><tbody>${Object.entries(bySub).map(([k,v])=>`<tr><td><span class='id'>${k}</span></td><td class='num'>${v.a+v.e}</td><td class='num green'>${v.a}</td><td class='num red'>${v.e}</td><td class='num'>+1</td></tr>`).join('')}</tbody></table></div>`;
- const h=head('Contra-ataque dos erros')+`<section class='card'><div class='eyebrow'>Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p>${rtHtml}<h3 class='section'>O que fazer agora</h3>${planHtml}<h3 class='section'>Erros do bloco (${ent.length})</h3>${cards||'<p class="muted">Nenhum.</p>'}<h3 class='section'>Perfil dos erros</h3><div class='tablewrap'><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class='num'>${v}</td></tr>`).join('')}</tbody></table></div><h3 class='section'>Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class='tag'>${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class='section'>Resultado que segue para o motor principal</h3>${motor}<p class='compact muted'>Toda questão respondida soma no desempenho do próprio assunto, e cada assunto do bloco recebe +1 revisão. Confiança, causa e diagnóstico ficam aqui.</p><button class='primary' id='hom' style='margin-top:14px'>Finalizar e homologar</button><div class='oq-msg' id='hm'></div></section>`;
+ const h=head('Contra-ataque dos erros')+`<section class='card'><div class='eyebrow'>Resultado do bloco</div><p><b>${ac}/${R.length}</b> acertos · tempo médio ${Math.round(R.reduce((s,r)=>s+r.secs,0)/R.length)}s</p>${rtHtml}<h3 class='section'>O que fazer agora</h3>${planHtml}<h3 class='section'>Erros do bloco (${ent.length})</h3>${cards||'<p class="muted">Nenhum.</p>'}<h3 class='section'>Perfil cognitivo declarado</h3><p class='compact muted'>${R1.map(r=>esc('Q'+r.n+': '+MIC.label(r))).join(' · ')}</p><h3 class='section'>Categorias de encaminhamento</h3><div class='tablewrap'><table><thead><tr><th>Diagnóstico</th><th>Qtd</th></tr></thead><tbody>${Object.entries(cnt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class='num'>${v}</td></tr>`).join('')}</tbody></table></div><h3 class='section'>Alvos do Banco Reforço (acertos com dúvida)</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class='tag'>${esc(k)} ×${v}</span> `).join(''):'<p class="muted">Sem alvos.</p>'}<h3 class='section'>Resultado que segue para o motor principal</h3>${motor}<p class='compact muted'>Toda questão respondida soma no desempenho do próprio assunto, e cada assunto do bloco recebe +1 revisão. Confiança, causa e diagnóstico ficam aqui.</p><button class='primary' id='hom' style='margin-top:14px'>Finalizar e homologar</button><div class='oq-msg' id='hm'></div></section>`;
  root.innerHTML=h;setBack(home);$('#hom').onclick=homologar;
  window.scrollTo(0,0)}
 const MCO_DISC=['Legislação Institucional','Direito Constitucional','Português','Direito Penal','Direito Processual Penal','Direito Penal Militar','Leis Especiais','Legislação de Trânsito','Informática'];
