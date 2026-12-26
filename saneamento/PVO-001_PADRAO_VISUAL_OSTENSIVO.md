@@ -19,3 +19,6 @@ Camada de CSS isolada e apresentação do Núcleo Cognitivo atualizadas, sem mod
 
 ## Auditoria do celular — acabamento PVO-001
 Evidência: seis capturas do proprietário. Causa do título cortado: grade de três colunas e ocultação do botão Voltar pelo iframe, deslocando título para a coluna de 44px. Cabeçalho flexível; controle de movimento no emblema. Card neural compactado, indicadores de proporção, escala ordinal e retestes em cartões, notas técnicas recolhíveis, hexágonos petrolíferos com distinção de estados e símbolos de ausência. Mantidos seis módulos, 179 IDs, cálculos, regras, RPC, controles e patrimônio. Nenhuma alteração SQL. Sem amostra = travessão; 0/6 = 0%. Cache busting local. Validação física posterior necessária.
+
+## Acabamento cromático — retorno do proprietário
+As duas capturas posteriores confirmaram título íntegro, porém perda de profundidade cromática e riqueza gráfica. Reaproveitar geometria neural da Órbita em SVG estático com dois grupos de movimento CSS, brilho localizado, hemisférios turquesa/âmbar, símbolos hexagonais em módulos, superfícies estratificadas e contraste semântico dos seis estados. Sem significado estatístico nos hemisférios decorativos. Não reduzir qualidade visual para resolver responsividade. Não alterar motor, dados ou regras. Sem bibliotecas novas. Validação física posterior.
