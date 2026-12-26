@@ -2,5 +2,6 @@
 (function(g){'use strict';
 function estimate(a,n){if(!Number.isInteger(n)||!Number.isInteger(a)||n<0||a<0||a>n)throw Error('Amostra inválida');if(!n)return null;const p=a/n,z=1.95996398454,z2=z*z,d=1+z2/n,c=(p+z2/(2*n))/d,h=z*Math.sqrt((p*(1-p)+z2/(4*n))/n)/d;return {mean:(a+1)/(n+2),lo:Math.max(0,c-h),hi:Math.min(1,c+h),a,n}}
 function summarize(queue,answers){const levels={N0:0,N1:0,N2:0,N3:0,N4:0},stages={1:{n:0,a:0},3:{n:0,a:0},7:{n:0,a:0}};let reopened=0,reassessed=0,exhausted=0;const eligible=queue.filter(x=>x.ready).sort((a,b)=>(a.conf==='certeza'?0:1)-(b.conf==='certeza'?0:1)||String(a.due_at).localeCompare(String(b.due_at))||a.source_id.localeCompare(b.source_id));for(const q of queue){if(Object.hasOwn(levels,q.level))levels[q.level]++;if(q.exhausted){exhausted++;reopened++}if(q.at1&&q.recovered){reassessed++;if(!q.ok1)reopened++}if(q.at3&&q.ok1){reassessed++;if(!q.ok3)reopened++}if(q.at7&&q.ok3){reassessed++;if(!q.ok7)reopened++}}for(const a of answers){const z=stages[a.stage];if(z){z.n++;z.a+=+a.ok}}return {levels,stages,eligible,exhausted,reopened,reassessed}}
-g.MO_NCL={estimate,summarize};
+function firstExposure(rows){const seen=new Set();let n=0,a=0;for(const x of rows.filter(r=>!r.retest&&r.question_id&&r.created_at).sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))||String(a.block_id).localeCompare(String(b.block_id)))){if(seen.has(x.question_id))continue;seen.add(x.question_id);n++;a+=+x.ok}return {a,n}}
+g.MO_NCL={estimate,summarize,firstExposure};
 })(typeof window==='undefined'?globalThis:window);
