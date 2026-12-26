@@ -7,52 +7,10 @@ function swap(root){
 var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
 while((n=w.nextNode())){if(n.nodeValue.trim()===OLD)n.nodeValue=n.nodeValue.replace(OLD,NAME)}
 }
-function pad(n){return n<10?'0'+n:''+n}
-function status(d){
-var intro=d.querySelector('.holo-intro');
-if(!intro||intro.querySelector('.ic-status'))return;
-/* Relógio limpo alinhado à direita no topo da área de comando */
-var s=document.createElement('div');
-s.className='ic-status';
-s.innerHTML='<b class="ic-clock"></b>';
-intro.insertBefore(s,intro.firstChild);
-var c=s.querySelector('.ic-clock');
-function upd(){var t=new Date();c.textContent=pad(t.getHours())+':'+pad(t.getMinutes())+':'+pad(t.getSeconds())}
-upd();
-var id=setInterval(function(){if(!c.isConnected){clearInterval(id);return}if(!document.hidden)upd()},1000);
-
-/* Atualização dos textos de comando e quebra do título */
-var eyebrow=intro.querySelector('.eyebrow');
-if(eyebrow)eyebrow.textContent='CENTRO DE COMANDO';
-
-var title=intro.querySelector('.holo-title');
-if(title){
- title.innerHTML='Sua próxima conquista<br>começa aqui.';
- title.style.fontSize='clamp(22px, 5.8vw, 32px)';
- title.style.lineHeight='1.25';
-}
-
-/* Brasão da PMSC posicionado exatamente ao lado da logo oficial no topo */
-var asideBrand=document.querySelector('#app aside .brand');
-if(asideBrand&&!asideBrand.parentNode.classList.contains('mo-brand-row')){
- var parent=asideBrand.parentNode;
- var row=document.createElement('div');
- row.className='mo-brand-row';
- row.style.cssText='display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:4px 0;';
- parent.insertBefore(row,asideBrand);
- row.appendChild(asideBrand);
- 
- /* Extirpar o slogan da logo oficial via recorte limpo no topo */
- asideBrand.style.cssText='height:34px;width:auto;max-width:130px;object-fit:cover;object-position:top left;margin:0;display:block;';
- 
- var pmscImg=document.createElement('img');
- pmscImg.className='pmsc-brand';
- pmscImg.src='logo-pmsc.svg';
- pmscImg.alt='Brasão PMSC';
- pmscImg.style.cssText='height:36px;width:auto;display:block;filter:drop-shadow(0 0 5px rgba(0,0,0,0.4));';
- row.appendChild(pmscImg);
-}
-}
+var clock=document.getElementById('moHeaderClock');
+function updateClock(){if(clock&&!document.hidden){var t=new Date(),v=t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});if(clock.firstChild)clock.firstChild.nodeValue=v;else clock.appendChild(document.createTextNode(v));clock.dateTime=t.toISOString()}}
+updateClock();if(clock)setInterval(updateClock,1000);
+document.addEventListener('visibilitychange',updateClock);
 function enhance(){
 queued=false;
 var nav=document.getElementById('nav'),h=document.getElementById('heading');
@@ -61,7 +19,7 @@ if(h)swap(h);
 var d=document.querySelector('#screen .holo-dashboard');
 if(!d||d.getAttribute('data-ic'))return;
 d.setAttribute('data-ic','1');
-status(d);
+// Cabeçalho e marca são definidos no HTML, sem recortes ou duplicação.
 if(reduce)return;
 d.classList.add('ic-in');
 }

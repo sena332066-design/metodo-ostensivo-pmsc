@@ -151,7 +151,7 @@ function detail(id,R){
  '<div class="file-actions" style="margin-top:14px"><a class="button primary" style="text-decoration:none;display:inline-flex;align-items:center" href="ostensivas.html?assunto='+encodeURIComponent(x.id)+'">Abrir no QO</a><a class="button" style="text-decoration:none;display:inline-flex;align-items:center" href="index.html?aula='+encodeURIComponent(x.id)+'">Ler aula</a></div></section>'}
 let R=null,D=null,sel=null;
 function paint(){
- root.innerHTML='<div class="mp-head"><a class="mp-back" href="index.html" aria-label="Voltar ao Painel Geral">←</a><div><div class="eyebrow">Método Ostensivo · Base 179</div><h1 class="mp-title">Mapa de Erros</h1></div></div>'+summary(R)+(sel?detail(sel,R):'<p class="compact muted mp-hint">Toque num assunto para ver o detalhe.</p>')+groups(R)+'<h2 class="mp-sec">Evolução</h2>'+chartPerDay(D)+chartTime(D)+chartAcc(D)+rings(R)+top5(R);
+ root.innerHTML='<div class="mp-head"><a class="mp-back" href="index.html" aria-label="Voltar ao Painel Geral">←</a><div><h1 class="mp-title">Mapa de Erros</h1></div></div>'+summary(R)+(sel?detail(sel,R):'<p class="compact muted mp-hint">Toque num assunto para ver o detalhe.</p>')+groups(R)+'<h2 class="mp-sec">Evolução</h2>'+chartPerDay(D)+chartTime(D)+chartAcc(D)+rings(R)+top5(R);
  bindCharts();
  root.querySelectorAll('.mp-h').forEach(b=>b.onclick=()=>{sel=b.dataset.id;const open=[...root.querySelectorAll('details')].map(d=>d.open);paint();root.querySelectorAll('details').forEach((d,i)=>{d.open=open[i]});const e=document.getElementById('mp-det');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})})}
 async function load(){

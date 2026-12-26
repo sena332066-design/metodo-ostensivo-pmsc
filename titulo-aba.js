@@ -3,17 +3,16 @@
 'use strict';
 const head=document.getElementById('heading'),screen=document.getElementById('screen');
 if(!head||!screen||!screen.parentNode)return;
-const ON=['Painel Geral','Início/Ciclo','Lançar Questões','Registrar Revisão','Assuntos 179','Desempenho','Aulas e Materiais'];
+const ON=['Lançar Questões','Registrar Revisão','Assuntos 179','Desempenho','Aulas e Materiais'];
 function upd(){
  const t=(head.textContent||'').trim();
  let b=document.getElementById('ta-head');
  if(ON.indexOf(t)<0){if(b)b.remove();return}
- const nome=t==='Painel Geral'?'Início/Ciclo':t;
+ const nome=t;
  if(!b){
   b=document.createElement('div');b.id='ta-head';b.className='ta-head';
-  const e=document.createElement('div');e.className='eyebrow';e.textContent='Método Ostensivo · Preparação exclusiva para a PMSC';
   const h=document.createElement('h2');h.className='ta-title';
-  b.append(e,h);screen.parentNode.insertBefore(b,screen);
+  b.append(h);screen.parentNode.insertBefore(b,screen);
  }
  const h=b.querySelector('.ta-title');
  if(h&&h.textContent!==nome)h.textContent=nome;

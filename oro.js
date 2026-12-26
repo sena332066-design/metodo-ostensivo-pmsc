@@ -34,7 +34,7 @@ var st={view:'painel',fase:1,aula:null,abertos:{},msg:''};
 (function(){var f;for(f=1;f<=NF;f++){st.fase=f;if(!faseOk(f))break}})();
 function topo(){
  var d=el('div');
- d.append(el('p','eyebrow','Método Ostensivo · Base 179'),el('h1','oro-title','Redação Ostensiva'),el('p','oro-sub','ORO · mini curso de leitura progressiva, com foco na AOCP e na PMSC. '+NM+' módulos, '+N+' aulas propostas, cerca de '+M.min+' minutos por aula.'));
+ d.append(el('h1','oro-title','Redação Ostensiva'),el('p','oro-sub','ORO · mini curso de leitura progressiva, com foco na AOCP e na PMSC. '+NM+' módulos, '+N+' aulas propostas, cerca de '+M.min+' minutos por aula.'));
  return d;
 }
 function det(tit,itens){
