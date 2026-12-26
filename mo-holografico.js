@@ -14,7 +14,7 @@
    body.classList.toggle('holo-home',isHome);
    if(!cycle||!cycle.querySelector('.mco-wheel')||!cycle.querySelector('.mco-subject')||!cycle.querySelector('#mcoOpen'))return;
    const original=[...screen.children],dashboard=node('div','holo-dashboard'),intro=node('div','holo-intro');
-   intro.append(node('h2','holo-title','Centro de Comando'));
+   intro.append(node('h2','holo-title','Centro de Comando'),node('p','mo-command-slogan','Preparação exclusiva para a PMSC'));
    const wheel=cycle.querySelector('.mco-wheel'),subject=cycle.querySelector('.mco-subject'),submit=cycle.querySelector('#mcoOpen'),legend=cycle.querySelector('.mco-legend');
    const mission=node('section','holo-mission'),stage=node('div','holo-stage'),visual=node('div','holo-orbital');
    mission.setAttribute('aria-label','Missão atual');mission.append(node('p','eyebrow','MISSÃO ATUAL'),subject,submit);

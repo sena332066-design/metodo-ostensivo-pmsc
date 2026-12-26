@@ -66,14 +66,6 @@ function homeHtml(d){
  +'<div class="gm-bar"><i style="width:'+p.pct+'%"></i></div><div class="gm-between"><span class="gm-sub">'+esc(p.label)+'</span><span class="gm-sub">'+p.left+'</span></div>'
  +'<div class="gm-medals">'+MEDALS.map(m=>'<div class="gm-medal" title="'+esc(t.medals[m[0]])+'">'+medal(m[1],m[2],40,have.has(m[0]))+'<small>'+esc(t.medals[m[0]])+'</small></div>').join('')+'</div>'}
 let lastHome=null;
-async function renderHome(){
- defs();
- const el=document.createElement('section');el.className='card gm-card';el.id='gm-home';el.innerHTML='<p class="muted compact">Carregando graduação…</p>';
- const h=root.querySelector('.oq-head');if(!h)return;h.insertAdjacentElement('afterend',el);
- try{lastHome=await fetchAll(true);el.innerHTML=homeHtml(lastHome);wireTema(el)}
- catch(e){el.innerHTML='<p class="muted compact">Gamificação indisponível: '+esc(e&&e.message||e)+'</p>';console.warn('gamificação (início):',e&&e.message||e)}}
-function wireTema(el){const b=el.querySelector('.gm-tema');if(!b)return;
- b.onclick=()=>{localStorage.setItem('mo_game_tema',tema()==='militar'?'neutro':'militar');el.innerHTML=homeHtml(lastHome);wireTema(el)}}
 function count(el,to){if(RM){el.textContent=to;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
 async function renderResult(hm){
  defs();
@@ -100,7 +92,6 @@ async function renderResult(hm){
   if(ob)ob.onclick=()=>{const c=el.querySelector('#gm-crate');if(!c)return;c.classList.add('open');c.innerHTML='<div class="eyebrow">'+t.box+' aberto</div><div class="gm-res-t">'+(e.box==='xp'?'+'+e.box_xp+' XP extras':e.box==='selo'?'Selo comum desbloqueado':'Selo raro desbloqueado')+'</div>'}
  }catch(err){el.innerHTML='<div class="card"><p class="muted compact">XP não confirmado: '+esc(err&&err.message||err)+'</p></div>';console.warn('gamificação (resultado):',err&&err.message||err)}}
 function tick(){
- if(root.querySelector('.oq-grid')&&!document.getElementById('gm-home')&&!root.dataset.gmBusy){root.dataset.gmBusy='1';renderHome().finally(()=>{delete root.dataset.gmBusy})}
  const hm=document.getElementById('hm');
  if(hm&&hm.classList.contains('oq-ok')&&/^Bloco homologado/.test(hm.textContent)&&!document.getElementById('gm-res')&&!root.dataset.gmRes){root.dataset.gmRes='1';renderResult(hm).finally(()=>{setTimeout(()=>{delete root.dataset.gmRes},500)})}}
 new MutationObserver(tick).observe(root,{childList:true,subtree:true,characterData:true});

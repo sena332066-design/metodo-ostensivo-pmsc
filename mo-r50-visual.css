@@ -55,3 +55,12 @@ body #nx.nx .nx-scan-btn{width:100%!important;min-height:56px!important;font-siz
  body.holo-preview #nav button{flex-basis:calc((100% - 10px)/3)!important;width:calc((100% - 10px)/3)!important;max-width:calc((100% - 10px)/3)!important;font-size:11px!important;min-height:48px!important}
  body.holo-preview #app>aside .mo-brand-row>.brand{width:108px!important}
 }
+
+/* R53: slogan somente no Centro de Comando e título de QO com largura própria. */
+.holo-preview .holo-intro .mo-command-slogan{margin:6px 0 0;color:#BED0D5;font:500 12px/1.35 system-ui,sans-serif;letter-spacing:.035em}
+body.holo-preview #oq .oq-head.oq-head-r53{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding-bottom:12px;margin-bottom:16px}
+body.holo-preview #oq .oq-head-r53 h1{grid-column:1/-1;font-size:clamp(23px,4.5vw,36px)!important;max-width:100%;background:linear-gradient(90deg,#F3F5F7 0%,#F3F5F7 72%,#FFB74D 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+body.holo-preview #oq .oq-head-r53 .viewlabel{margin:0;min-width:0;line-height:1.35}
+body.holo-preview #oq .oq-head-r53 .file-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:0}
+body.holo-preview #oq .oq-back-r53{min-width:44px;min-height:44px;padding:6px 10px;font-size:18px;line-height:1}
+@media(max-width:700px){body.holo-preview #oq .oq-head-r53 h1{font-size:clamp(21px,6.1vw,29px)!important}body.holo-preview #oq .oq-head-r53 .viewlabel{font-size:12px}.holo-preview .holo-intro .mo-command-slogan{font-size:10px}}

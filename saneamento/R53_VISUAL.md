@@ -1,0 +1,2 @@
+# R53 — ajustes pontuais
+Slogan retirado do cabeçalho e login, exibido exclusivamente sob Centro de Comando. Questões Ostensivas: título com largura independente do botão voltar, fonte militar e gradiente oficial. Removido cartão inicial de graduação e seu atalho; resultado XP após homologação, aba global e motor de gamificação preservados. Nenhuma mudança patrimonial. Validação estática; conferência física pendente.
