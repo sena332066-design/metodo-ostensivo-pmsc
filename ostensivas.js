@@ -244,6 +244,7 @@ function resp(){
  let h=`<div class='oq-an mic-panel'><b>${C.ok?'Acerto — qualidade do raciocínio':'Erro — investigação da causa'}</b><p class='compact muted'>${hint} O gabarito será exibido após este registro.</p>${markField('micprimary',C.ok?'Qual foi a natureza do seu acerto?':'Qual foi a causa principal do erro?',labels)}`;
  if(!C.ok)h+=`<details class='mic-details' id='micsecondarywrap'><summary>Outra causa que contribuiu (opcional)</summary>${markField('micsecondary','Marque uma causa complementar',{none:'Nenhuma',...Object.fromEntries(Object.entries(labels).filter(([k])=>k!=='incerto'))})}</details>`;
  h+=`<details class='mic-details' id='micfollow'><summary>Detalhar a causa (opcional)</summary><div id='micfollowbody'></div></details><details class='mic-details'><summary>Detalhar o conteúdo e as alternativas (opcional)</summary>${markField('micdetail','Qual detalhe gerou dificuldade?',MIC.details(TOPIC.get(q.subject)?.disciplina||''))}<fieldset class='oq-fs mic-mark'><legend>Quais outras alternativas geraram dúvida?</legend>${L.split('').map((l,j)=>j===C.m?'':`<label class='oq-opt'><input type='checkbox' name='micalt' value='${l}'> ${l}</label>`).join('')}</fieldset></details><div class='oq-msg' id='msg2'></div><button class='primary' id='adv'>Ver correção</button></div>`;
+ if(C.trace.sw>0)h=h.replace("<div class='oq-msg' id='msg2'>",`<details class='mic-details'><summary>Você mudou de alternativa (opcional)</summary>${markField('micbehavior','O que motivou a mudança?',NC.behaviorOptions)}</details><div class='oq-msg' id='msg2'>`);
  $('#post').innerHTML=h;$('#adv').onclick=advance;
  $('#post').querySelectorAll('input[name=micprimary]').forEach(el=>el.onchange=()=>{
   const p=val('micprimary');if(!p)return;
@@ -263,12 +264,14 @@ function advance(){
  // Mesmos parâmetros históricos (heurística não calibrada); não promover acerto frágil a domínio.
  const post=bayes(prior,C.ok,C.conf,C.como,gap);
  if(C.ok&&!v.strong&&post[0]>=.95){const excess=post[0]-.949;post[0]=.949;post[2]+=excess}
- const belief=MIC.encode({v:2,f:'p',c:C.c,m:C.method,p,s:s||null,d:d||null,a:alts,cmd,k:k||null,e:1,b:NC.snapshot(C.trace,q)});
+ const t=C.trace.sw>0?val('micbehavior'):null;
+ if(t&&!Object.hasOwn(NC.behaviorOptions,t)){m.textContent='Marque uma opção válida.';return}
+ const belief=MIC.encode({v:2,f:'p',c:C.c,m:C.method,p,s:s||null,d:d||null,a:alts,cmd,k:k||null,e:1,b:NC.snapshot(C.trace,q),t:t||null});
  const r={question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:cmd!==false,cause:v.cause,why:v.why,hit_how:v.hit,belief,rule:null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag:v.diag,p_k:post[0],p_f:post[1],p_g:post[2]};
  // A resposta e sua investigação entram juntas no rascunho antes de revelar o gabarito.
  R.push(r);try{save()}catch(e){R.pop();m.textContent='Não foi possível salvar o rascunho. Tente novamente.';return}
  q.alts.forEach((a,j)=>{const e=$('#a'+j);if(j===q.gab)e.classList.add('ok');else if(j===C.m)e.classList.add('bad')});
- $('#post').innerHTML=`<div class='oq-com'><b>Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><div class='oq-an mic-panel'><b>${esc(v.label)}</b>${MIC.followLabel(r)?`<p class='compact muted'>Detalhe marcado: ${esc(MIC.followLabel(r))}</p>`:''}<p>${esc(v.action)}</p>${s?`<p class='compact muted'>Também: ${esc(MIC.errors[s][0])}. ${esc(MIC.errors[s][4])}</p>`:''}<p class='compact muted'>Diagnóstico declarado, não comprovação de domínio ou causa clínica.</p><button class='primary' id='adv'>Avançar</button></div>`;$('#adv').onclick=next;$('#post').scrollIntoView({behavior:'smooth'})}
+ $('#post').innerHTML=`<div class='oq-com'><b>Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><div class='oq-an mic-panel'><b>${esc(v.label)}</b>${MIC.followLabel(r)?`<p class='compact muted'>Detalhe marcado: ${esc(MIC.followLabel(r))}</p>`:''}<p>${esc(v.action)}</p>${s?`<p class='compact muted'>Também: ${esc(MIC.errors[s][0])}. ${esc(MIC.errors[s][4])}</p>`:''}${(()=>{const t=NC.triangulate(r);return t?.events.length?`<p class='compact muted'>Evidências observadas: ${esc(t.events.join(' · '))}. ${t.notes.map(esc).join(' ')}</p>`:''})()}<p class='compact muted'>Diagnóstico declarado, não comprovação de domínio ou causa clínica.</p><button class='primary' id='adv'>Avançar</button></div>`;$('#adv').onclick=next;$('#post').scrollIntoView({behavior:'smooth'})}
 // ---------- contra-ataque: refaz os erros no fim do bloco ----------
 function finish(){
  if(B.kind==='normal'&&B.rtStart==null){
