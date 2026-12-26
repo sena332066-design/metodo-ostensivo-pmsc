@@ -16,3 +16,6 @@ Núcleo Cognitivo: manter seis módulos, Mapa de Erros, 179 IDs, agenda e mecani
 
 ## Registro de aplicação inicial — 26/12/2026
 Camada de CSS isolada e apresentação do Núcleo Cognitivo atualizadas, sem modificações no banco de dados, regras ou RPC. Dezesseis verificações simuladas aprovadas: seis módulos, 179 células, ausência de barras sem amostra, escala de contagem, pausa/retomada persistente, suspensão fora de tela e movimento reduzido. Acesso ao navegador conectado indisponível; teste de overflow nas seis larguras, contraste final e validação em celular físico permanecem pendentes. Sem alegação de homologação visual integral.
+
+## Auditoria do celular — acabamento PVO-001
+Evidência: seis capturas do proprietário. Causa do título cortado: grade de três colunas e ocultação do botão Voltar pelo iframe, deslocando título para a coluna de 44px. Cabeçalho flexível; controle de movimento no emblema. Card neural compactado, indicadores de proporção, escala ordinal e retestes em cartões, notas técnicas recolhíveis, hexágonos petrolíferos com distinção de estados e símbolos de ausência. Mantidos seis módulos, 179 IDs, cálculos, regras, RPC, controles e patrimônio. Nenhuma alteração SQL. Sem amostra = travessão; 0/6 = 0%. Cache busting local. Validação física posterior necessária.
