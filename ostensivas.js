@@ -25,6 +25,7 @@ function bayes(post,ok,c,h,gap){
  return ok?[w[0]+w[2]*0.15,w[1],w[2]*0.85]:[w[0]+w[1]*0.70+w[2]*0.35,w[1]*0.30,w[2]*0.65];
 }
 // Posição ao marcar -> [confiança, método]. Uma pergunta só, sem combinações contraditórias.
+const NC=window.MO_NC;if(!NC)throw Error('Núcleo Cognitivo indisponível. Atualize a página.');
 const MIC=window.MO_MIC; if(!MIC)throw Error('Motor cognitivo indisponível. Atualize a página.');
 const PEG=['numero','autoridade','palavra','excecao'];
 function diagnose(ok,pos,cmdOk,hit,cause,why){
@@ -219,7 +220,7 @@ function next(){
  const i=R.length;if(i>=B.qs.length)return finish();
  const q=B.qs[i];
  if(B.rtStart!=null&&i>=B.rtStart)return nextRetest(i,q);
- C={m:null,r:[],t0:Date.now(),done:false};
+ C={m:null,r:[],t0:Date.now(),done:false,trace:NC.start()};
  let h=head(`Bloco · questão ${i+1} de ${B.rtStart!=null?B.rtStart:B.qs.length}`)+`<section class='card'><div class='eyebrow'>${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
  q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div><button class='oq-cut subtle' data-r='${j}'>✂ riscar</button></div>`});
  h+=`<div id='pre'>${preFields()}<button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div></div><div id='post'></div></section>`;
@@ -228,8 +229,8 @@ function next(){
  root.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>rs(+e.dataset.r));
  $('#resp').onclick=resp}
 function upd(){B.qs[R.length].alts.forEach((a,j)=>{const e=$('#a'+j);e.classList.toggle('sel',C.m===j);e.classList.toggle('struck',C.r.includes(j))})}
-function mk(j){if(C.done||C.r.includes(j))return;C.m=C.m===j?null:j;upd()}
-function rs(j){if(C.done)return;const p=C.r.indexOf(j);if(p>=0)C.r.splice(p,1);else{C.r.push(j);if(C.m===j)C.m=null}upd()}
+function mk(j){if(C.done||C.r.includes(j))return;C.m=C.m===j?null:j;NC.mark(C.trace,C.m);upd()}
+function rs(j){if(C.done)return;const p=C.r.indexOf(j);if(p>=0){C.r.splice(p,1);NC.strike(C.trace,j,false)}else{C.r.push(j);NC.strike(C.trace,j,true);if(C.m===j){C.m=null;NC.mark(C.trace,null)}}upd()}
 function capture(){
  const c=Number(val('micconf')),m=val('micmethod');
  if(C.m===null||c<1||c>5||!m){$('#msg').textContent='Marque uma alternativa e registre confiança e estratégia.';return false}
@@ -262,7 +263,7 @@ function advance(){
  // Mesmos parâmetros históricos (heurística não calibrada); não promover acerto frágil a domínio.
  const post=bayes(prior,C.ok,C.conf,C.como,gap);
  if(C.ok&&!v.strong&&post[0]>=.95){const excess=post[0]-.949;post[0]=.949;post[2]+=excess}
- const belief=MIC.encode({v:2,f:'p',c:C.c,m:C.method,p,s:s||null,d:d||null,a:alts,cmd,k:k||null});
+ const belief=MIC.encode({v:2,f:'p',c:C.c,m:C.method,p,s:s||null,d:d||null,a:alts,cmd,k:k||null,e:1,b:NC.snapshot(C.trace,q)});
  const r={question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:cmd!==false,cause:v.cause,why:v.why,hit_how:v.hit,belief,rule:null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag:v.diag,p_k:post[0],p_f:post[1],p_g:post[2]};
  // A resposta e sua investigação entram juntas no rascunho antes de revelar o gabarito.
  R.push(r);try{save()}catch(e){R.pop();m.textContent='Não foi possível salvar o rascunho. Tente novamente.';return}
@@ -280,7 +281,7 @@ function finish(){
  counter()}
 function nextRetest(i,q){
  const k=i-B.rtStart,t=B.qs.length-B.rtStart;
- C={m:null,r:[],t0:Date.now(),done:false};
+ C={m:null,r:[],t0:Date.now(),done:false,trace:NC.start()};
  let h=head(`Contra-ataque · refazendo ${k+1} de ${t}`)+`<section class='card'><div class='eyebrow'>Contra-ataque · ${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div class='compact muted'>Você errou esta questão neste bloco. Responda de novo, sem consultar.</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
  q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div></div>`});
  h+=`<div id='pre'>${preFields()}<button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div></div><div id='post'></div></section>`;
@@ -295,8 +296,8 @@ function respRetest(){
  const ok=C.m===q.gab,secs=Math.min(86400,Math.round((Date.now()-C.t0)/1000));
  C.done=true;$('#pre').querySelectorAll('input,button').forEach(x=>x.disabled=true);
  q.alts.forEach((a,j)=>{const e=$('#a'+j);if(j===q.gab)e.classList.add('ok');else if(j===C.m)e.classList.add('bad')});
- R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:true,cause:null,why:null,hit_how:null,belief:MIC.encode({v:2,f:'r',c:C.c,m:C.method}),rule:null,struck:'',secs,diag:ok?'Acerto frágil':'Lacuna',p_k:o.p_k,p_f:o.p_f,p_g:o.p_g,retest:true});
- save();
+ R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:true,cause:null,why:null,hit_how:null,belief:MIC.encode({v:2,f:'r',c:C.c,m:C.method,e:1,b:NC.snapshot(C.trace,q)}),rule:null,struck:'',secs,diag:ok?'Acerto frágil':'Lacuna',p_k:o.p_k,p_f:o.p_f,p_g:o.p_g,retest:true});
+ try{save()}catch(e){R.pop();C.done=false;$('#pre').querySelectorAll('input,button').forEach(x=>x.disabled=false);q.alts.forEach((a,j)=>{$('#a'+j).classList.remove('ok','bad')});$('#msg').textContent='Não foi possível salvar o rascunho. Tente novamente.';return}
  const fim=R.length>=B.qs.length;
  $('#post').innerHTML=`<div class='oq-com'><b>${ok?'Acertou agora.':'Errou de novo.'} Gabarito: ${L[q.gab]}.</b> ${txt(q.comment)}</div><button class='primary' id='adv' style='margin-top:12px'>${fim?'Concluir bloco':'Avançar'}</button>`;
  $('#adv').onclick=next;$('#post').scrollIntoView({behavior:'smooth'})}
