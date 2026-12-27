@@ -154,13 +154,21 @@ function mcoSolarLayout(t,current,metrics,previous){
   for(const q of avail){out[best]=q;if(solve(todo.filter(i=>i!==best),[...placed,q]))return true}return false;
  }
  const ok=solve(MCO_SOL_LABELS.map((_,i)=>i),[]);
- if(!ok){ // degradação local: nunca ocultar uma disciplina ou deslocá-la para outra esfera
-  pts.forEach((p,i)=>{const ls=MCO_SOL_LABELS[i],w=metrics?.[i]?.w||Math.max(...ls.map(l=>l.length))*7.3+6,h=metrics?.[i]?.h||ls.length*14.5+4,r=(i===current?18:15)*p.scale;out[i]=candidates[i][0]||{x:p.x,y:p.y+(p.y>150?-1:1)*(r+h/2+3),w,h,gap:3,angle:p.y>150?270:90}});
+ if(!ok){ // degradação limitada: manter cada rótulo no SVG e próximo do próprio plasma.
+  const placed=[],order=[current,...pts.map((_,i)=>i).filter(i=>i!==current)];
+  const clamp=(v,lim)=>Math.max(-lim,Math.min(lim,v));
+  const area=(a,b)=>Math.max(0,(a.w+b.w)/2+3-Math.abs(a.x-b.x))*Math.max(0,(a.h+b.h)/2+3-Math.abs(a.y-b.y));
+  for(const i of order){const p=pts[i],ls=MCO_SOL_LABELS[i],w=metrics?.[i]?.w||Math.max(...ls.map(l=>l.length))*7.3+6,h=metrics?.[i]?.h||ls.length*14.5+4,r=(i===current?18:15)*p.scale;
+   const options=candidates[i].length?candidates[i]:angles.map(angle=>{const a=angle*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),d=r+Math.min(w/2/Math.max(.001,Math.abs(dx)),h/2/Math.max(.001,Math.abs(dy)))+7;return {x:clamp(p.x+dx*d,249-w/2),y:clamp(p.y+dy*d,249-h/2),w,h,gap:7,angle,cost:d}});
+   const score=q=>q.cost+placed.reduce((n,a)=>n+area(q,a)*8,0)+obs.reduce((n,a,j)=>n+(j===i?0:area(q,a)*4),0);
+   out[i]=options.reduce((best,q)=>score(q)<score(best)?q:best,options[0]);placed.push(out[i]);
+  }
  }
  return {pts,labels:out,ok};
 }
 var mcoSolarObserver=null,mcoSolarNode=null,mcoSolarVisible=true,mcoSolarFrame=0,mcoSolarElapsed=0,mcoSolarLast=0,mcoSolarPaint=0,mcoSolarCache=null;
 const mcoSolarPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+let mcoSolarManualPaused=false;try{mcoSolarManualPaused=localStorage.getItem('mo_orbita_pausada')==='1'}catch{}
 /* Reuse local label anchors only while all collision checks remain valid. */
 function mcoSolarFastLayout(t,current,c){
  const pts=MCO_SOL_LABELS.map((_,i)=>mcoSolarPosition(i,t));
@@ -194,9 +202,10 @@ function mcoSolarTick(now){
 }
 function mcoSolarSync(){
  const el=mcoSolarNode;if(!el||!el.isConnected){if(mcoSolarFrame)cancelAnimationFrame(mcoSolarFrame);mcoSolarFrame=0;if(mcoSolarObserver)mcoSolarObserver.disconnect();mcoSolarNode=null;mcoSolarCache=null;window.MO_NEURAL?.detach();return;}
- const stop=document.hidden||mcoSolarPreference.matches||!mcoSolarVisible||document.body.classList.contains('holo-still');
+ const reduced=mcoSolarPreference.matches||document.body.classList.contains('holo-still'),stop=document.hidden||reduced||mcoSolarManualPaused||!mcoSolarVisible;
+ const toggle=el.closest('.mco-card')?.querySelector('[data-orbit-motion]');if(toggle){toggle.disabled=reduced;toggle.setAttribute('aria-pressed',String(reduced||mcoSolarManualPaused));toggle.textContent=reduced?'Movimento reduzido':mcoSolarManualPaused?'Retomar movimento':'Pausar movimento';}
  el.toggleAttribute('data-motion-paused',stop);
- window.MO_NEURAL?.motion(el,mcoSolarPreference.matches||document.body.classList.contains('holo-still'));
+ window.MO_NEURAL?.motion(el,reduced||mcoSolarManualPaused);
  if(typeof el.pauseAnimations==='function'){if(stop)el.pauseAnimations();else el.unpauseAnimations()}
  if(stop){if(mcoSolarFrame)cancelAnimationFrame(mcoSolarFrame);mcoSolarFrame=0;mcoSolarLast=0}
  else if(!mcoSolarFrame){mcoSolarLast=0;mcoSolarFrame=requestAnimationFrame(mcoSolarTick)}
@@ -204,12 +213,12 @@ function mcoSolarSync(){
 function mcoSolarAttach(){
  const el=document.querySelector('#screen .mco-solar');if(!el||el===mcoSolarNode)return;
  if(mcoSolarObserver)mcoSolarObserver.disconnect();if(mcoSolarFrame)cancelAnimationFrame(mcoSolarFrame);
- mcoSolarNode=el;mcoSolarFrame=0;mcoSolarElapsed=0;mcoSolarLast=0;mcoSolarPaint=0;mcoSolarVisible=!('IntersectionObserver' in window);
+ mcoSolarNode=el;mcoSolarFrame=0;mcoSolarLast=0;mcoSolarPaint=0;mcoSolarVisible=!('IntersectionObserver' in window);
  const sorted=sel=>[...el.querySelectorAll(sel)].sort((a,b)=>Number(a.dataset.orbit)-Number(b.dataset.orbit));
  const nodes=sorted('.sol-node'),labels=sorted('.sol-label'),anchors=sorted('.sol-label-anchor'),rearTrails=sorted('.sol-trail-rear'),frontTrails=sorted('.sol-trail-front'),back=el.querySelector('.sol-back-nodes'),front=el.querySelector('.sol-front-nodes');
  if([nodes,labels,anchors,rearTrails,frontTrails].some(x=>x.length!==9)||!back||!front)return;
  const metrics=labels.map((e,i)=>{try{const b=e.getBBox();return {w:Math.max(b.width+6,Math.max(...MCO_SOL_LABELS[i].map(l=>l.length))*7.3+6),h:Math.max(b.height+4,MCO_SOL_LABELS[i].length*14.5+4)}}catch(_){return null}});
- mcoSolarCache={current:Number(el.dataset.current),nodes,labels,anchors,rearTrails,frontTrails,back,front,metrics,previous:null};if(user&&storageOk)window.MO_NEURAL?.attach(el,user.id,mcoState(records),version);mcoSolarDraw(0);mcoSolarSync();
+ mcoSolarCache={current:Number(el.dataset.current),nodes,labels,anchors,rearTrails,frontTrails,back,front,metrics,previous:null};const toggle=el.closest('.mco-card')?.querySelector('[data-orbit-motion]');if(toggle)toggle.onclick=()=>{mcoSolarManualPaused=!mcoSolarManualPaused;try{localStorage.setItem('mo_orbita_pausada',mcoSolarManualPaused?'1':'0')}catch{}mcoSolarSync()};if(user&&storageOk)window.MO_NEURAL?.attach(el,user.id,mcoState(records),version);mcoSolarDraw(mcoSolarElapsed);mcoSolarSync();
  if('IntersectionObserver' in window){mcoSolarObserver=new IntersectionObserver(entries=>{mcoSolarVisible=entries[0].intersectionRatio>=.35;mcoSolarSync()},{threshold:[0,.35]});mcoSolarObserver.observe(el)}
 }
 document.addEventListener('visibilitychange',mcoSolarSync);
@@ -221,7 +230,7 @@ function mcoGraphic(s){
  const palette={current:['#F57C00','#FFB74D','#FFF1D5'],done:['#0F8B8D','#6CB9B9','#E0F8F7'],pending:['#0B3C49','#43818B','#BED0D5']};
  const stateAt=i=>i===s.position?'current':s.steps.has(s.round*9+i)?'done':'pending';
  const colors=Object.entries(palette).map(([key,c])=>`<radialGradient id="sol-${key}" cx="35%" cy="30%" r="75%"><stop stop-color="${c[2]}"/><stop offset=".20" stop-color="${c[1]}"/><stop offset=".62" stop-color="${c[0]}"/><stop offset="1" stop-color="#072B35"/></radialGradient>`).join('');
- const initial=mcoSolarLayout(0,s.position);
+ const initial=mcoSolarLayout(mcoSolarElapsed,s.position);
  const orbits=front=>MCO_SOL_ORBITS.map(([rx,ry,tilt],i)=>{const state=stateAt(i),c=palette[state],side=front?'front':'rear',arc=front?1:0;
   const d='M '+rx+' 0 A '+rx+' '+ry+' 0 0 '+arc+' '+(-rx)+' 0',trail=mcoSolarTrail(i,initial.pts[i].u)[front?1:0];
   return `<g transform="rotate(${tilt})"><path class="sol-orbit sol-orbit-${state} sol-plane-${side}" d="${d}" fill="none" stroke="${c[1]}"/><path class="sol-orbit-dashes sol-plane-${side}" d="${d}" fill="none" stroke="${c[1]}" pathLength="100" stroke-dasharray=".18 4.82"/><path class="sol-trail sol-trail-${state} sol-trail-${side}" data-orbit="${i}" d="${trail}" fill="none" stroke="${c[1]}"/></g>`
@@ -242,7 +251,7 @@ function mcoCard(){
  if(!storageOk)return `<section class="card section"><h2>Órbita Ostensiva</h2><p class="red">Sincronização indisponível. Recarregue antes de concluir uma etapa.</p></section>`;
  let s;try{s=mcoState(records)}catch(e){return `<section class="card section"><h2>Órbita Ostensiva</h2><p class="red">${esc(e.message)}</p></section>`}
  const x=s.current,st=stat(x.id);let following=s.step+1;while(s.steps.has(following))following++;
- return `<section class="card mco-card"><div class="row mco-orbit-header"><h2 class="eyebrow mco-orbit-title">Órbita Ostensiva</h2><div class="mco-orbit-counters" aria-label="Progresso do ciclo"><div class="mco-orbit-stat"><span>Ciclos concluídos</span><strong class="num mco-orbit-total">${String(s.cycles).padStart(3,'0')}</strong></div><div class="mco-orbit-stat"><span>Etapa atual</span><strong class="num mco-orbit-step">${s.position+1}/9</strong></div></div></div>${mcoGraphic(s)}<div class="mco-legend"><span><i class="mco-dot current"></i>Atual</span><span><i class="mco-dot done"></i>Concluída</span><span><i class="mco-dot pending"></i>Pendente</span></div><div class="mco-subject"><div class="compact muted">${s.assigned.has(s.step)?'Etapa reaberta · ID preservado':'Disciplina atual'}</div><h2 class="yellow">${esc(x.disciplina)}</h2><button type="button" class="link strong" data-open="${x.id}"><span class="id">${x.id}</span> — ${esc(x.assunto)}</button><div class="compact muted">${fmt(st.r)} revisões · ${fmt(st.q)} questões · ${pct(st.p)}</div><button type="button" class="button mco-theory" data-theory="${esc(x.id)}">Ler aula</button></div><button type="button" class="primary mco-submit" id="mcoOpen">Concluir assunto</button><div class="row compact muted"><span>Próxima disciplina</span><strong>${esc(MCO_DISC[following%9])}</strong></div></section>`;
+ return `<section class="card mco-card"><div class="row mco-orbit-header"><h2 class="eyebrow mco-orbit-title">Órbita Ostensiva</h2><div class="mco-orbit-counters" aria-label="Progresso do ciclo"><div class="mco-orbit-stat"><span>Ciclos concluídos</span><strong class="num mco-orbit-total">${String(s.cycles).padStart(3,'0')}</strong></div><div class="mco-orbit-stat"><span>Etapa atual</span><strong class="num mco-orbit-step">${s.position+1}/9</strong></div></div></div>${mcoGraphic(s)}<div class="mco-legend"><span><i class="mco-dot current"></i>Atual</span><span><i class="mco-dot done"></i>Concluída</span><span><i class="mco-dot pending"></i>Pendente</span><button type="button" class="button mco-motion" data-orbit-motion aria-pressed="false">Pausar movimento</button></div><div class="mco-subject"><div class="compact muted">${s.assigned.has(s.step)?'Etapa reaberta · ID preservado':'Disciplina atual'}</div><h2 class="yellow">${esc(x.disciplina)}</h2><button type="button" class="link strong" data-open="${x.id}"><span class="id">${x.id}</span> — ${esc(x.assunto)}</button><div class="compact muted">${fmt(st.r)} revisões · ${fmt(st.q)} questões · ${pct(st.p)}</div><button type="button" class="button mco-theory" data-theory="${esc(x.id)}">Ler aula</button></div><button type="button" class="primary mco-submit" id="mcoOpen">Concluir assunto</button><div class="row compact muted"><span>Próxima disciplina</span><strong>${esc(MCO_DISC[following%9])}</strong></div></section>`;
 }
 function mcoModal(){
  const s=mcoState(records);mcoDraft={step:s.step,subject:s.current.id};

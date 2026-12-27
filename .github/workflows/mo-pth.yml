@@ -31,6 +31,8 @@ jobs:
           node nexus-operacional.test.cjs
           node nexus-dispatch.test.cjs
           node --check nexus-command-browser.cjs
+          node --check app.js
+          node tests/orbit-core.cjs
       - name: Instalar navegador de teste
         run: |
           npm install --prefix "$RUNNER_TEMP/mo-pth" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
