@@ -1,0 +1,2 @@
+# R75 — Órbita Ostensiva
+Intervenção visual: preservar fase entre renderizações, pausa manual independente, respeito a movimento reduzido e fundo transparente. Nomes mantêm âncoras próprias; fallback limita rótulos ao SVG e minimiza sobreposição, sem prometer ausência absoluta de colisões. Nenhuma alteração em mcoState/mcoPlan/mcoTransition, dados, XP, revisões ou questões. Teste geométrico e ciclo sintético no runner. Teste físico e desempenho real permanecem pendentes.

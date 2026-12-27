@@ -342,3 +342,10 @@
 .mco-card[data-neural-visual] .mco-orbit-step{color:#FFB74D!important}
 .mco-card[data-neural-visual] .mco-subject::before{content:"Missão homologada · transferência visual em curso ou pendente";display:block;color:#FFB74D;font-size:.75rem;margin-bottom:.4rem}
 @media(max-width:700px){.mco-solar .sol-transfer-layer .sol-fx-glow{opacity:.45;filter:none}}
+
+/* R75: controle visual independente do motor contábil; sem novo fundo. */
+.mco-card .mco-motion{min-height:44px;padding:6px 10px;border:1px solid var(--mo-edge-hi,#43818B);border-radius:8px;color:var(--mo-warm,#FFB74D);font:600 12px/1.35 system-ui;animation:none!important;white-space:normal}
+.mco-card .mco-motion:focus-visible{outline:2px solid var(--mo-warm,#FFB74D);outline-offset:2px}
+.mco-card .mco-motion:disabled{opacity:.65;cursor:default}
+.mco-card .mco-legend{flex-wrap:wrap}
+.mco-solar[data-motion-paused] *::before,.mco-solar[data-motion-paused] *::after{animation-play-state:paused!important}
