@@ -28,4 +28,6 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/mo-pth" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
           "$RUNNER_TEMP/mo-pth/node_modules/.bin/playwright-core" install --with-deps chromium
       - name: Executar testes de navegador
-        run: NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
+        run: |
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
+          MO_LAB_BUILD=1 NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs

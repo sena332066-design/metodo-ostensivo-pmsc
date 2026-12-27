@@ -5,11 +5,12 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
-const root=path.resolve(__dirname,'..');
+const lab=process.env.MO_LAB_BUILD==='1';
+const root=path.resolve(__dirname,'..',...(lab?['mo-preview']:[]));
 const types={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'application/javascript; charset=utf-8',svg:'image/svg+xml',png:'image/png',webp:'image/webp',webmanifest:'application/manifest+json'};
 const server=http.createServer((req,res)=>{
  const name=new URL(req.url,'http://127.0.0.1').pathname.slice(1);
- if(name==='config.js'){res.writeHead(200,{'Content-Type':types.js});return res.end('window.MO_CONFIG={url:"http://127.0.0.1:1",publishableKey:"synthetic-only"};')}
+ if(!lab&&name==='config.js'){res.writeHead(200,{'Content-Type':types.js});return res.end('window.MO_CONFIG={url:"http://127.0.0.1:1",publishableKey:"synthetic-only"};')}
  if(!/^[A-Za-z0-9_.-]+$/.test(name)||!types[name.split('.').pop()]||!fs.existsSync(path.join(root,name))){res.writeHead(404);return res.end();}
  res.writeHead(200,{'Content-Type':types[name.split('.').pop()],'Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,name)));
 });
@@ -17,10 +18,10 @@ const q={id:'synthetic-question',subject:'#023',tipo:'A',n:1,banco:'principal',s
 async function run(browser,width,mode,origin){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',serviceWorkers:'block'});
  page.setDefaultTimeout(10000);
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(new URL(r.url()).origin!==origin)external.push(r.url())});
  let checks=0;const ck=(name,ok)=>{assert.ok(ok,width+' '+mode+' '+name);checks++};
  const fixture=mode==='ref'?{...q,id:'synthetic-ref',n:101,banco:'reforco'}:q;
- await page.addInitScript(({fixture,mode})=>{
+ if(!lab)await page.addInitScript(({fixture,mode})=>{
   const bank=mode==='rec'?Array.from({length:20},(_,i)=>({...fixture,id:'synthetic-recovery-'+i,n:i+1})): [fixture];
   const tables={mo_questions:bank,mo_attempts:[],mo_state:[{records:[],version:1}],mo_recuperacao:mode==='rec'?bank.map(x=>({question_id:x.id,subject:x.subject,pendente:true,tag:x.tag})):[],mo_reforco_pendente:mode==='ref'?[{question_id:fixture.id,subject:fixture.subject,tag:fixture.tag}]:[],mo_reforco_necessidade:mode==='ref'?[{subject:fixture.subject,tag:fixture.tag,necessidades:20}]:[],mo_game_state:[],mo_game_medals:[],mo_game_events:[]};
   window.__pthMockCalls=[];
@@ -43,11 +44,12 @@ async function run(browser,width,mode,origin){
  });
  const loc=s=>page.locator(s);
  const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1);
- const draft=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('oq_draft_synthetic-test-user')));
+ const draft=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),lab?'oq_draft_pth-demo-'+mode:'oq_draft_synthetic-test-user');
  const select=async()=>{await loc('input[name=micconf][value="4"]').check();await loc('input[name=micmethod][value="rec"]').check()};
  const visible=async s=>{await loc(s).waitFor({state:'visible'});return true};
  try{
-  await page.goto(origin+'/ostensivas.html');
+  await page.goto(origin+'/ostensivas.html'+(lab?'?mode='+mode:''));
+  if(lab){ck('aviso laboratório',await loc('.lab-banner').isVisible());ck('CSP bloqueia rede',await page.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes("connect-src 'none'")));ck('sem banco TAC real',await page.evaluate(()=>window.MO_TAC.bank.length===0&&Object.keys(window.MO_NC_CATALOG).length===0));}
   await loc(mode==='normal'?'#go':'#mand').click();
   await visible('#a0');
   ck('cinco alternativas',await loc('.oq-alt').count()===5);
@@ -89,6 +91,7 @@ async function run(browser,width,mode,origin){
    ck('erro inicial preservado e CA separado',d.results.length===2&&d.results[0].ok===false&&!d.results[0].retest&&d.results[1].ok===true&&d.results[1].retest===true);
   }
   ck('zero RPC no teste',await page.evaluate(()=>window.__pthMockCalls.length===0));
+  if(lab){ck('configuração sem Supabase',await page.evaluate(()=>window.MO_CONFIG.publishableKey==='synthetic-only'));ck('nenhuma chamada ao banco real',external.every(u=>!u.includes('supabase.co')));const denied=await page.evaluate(async()=>{try{await fetch(location.origin+'/config.js');return false}catch{return true}});ck('fetch bloqueado pelo CSP',denied);ck('RPC local rejeitada',await page.evaluate(async()=>!!(await window.MO_SESSION_CLIENT.rpc('mo_homologar_bloco',{})).error));}
   ck('sem exceções JS',errors.length===0);
   console.log('PTH_CASE',width,mode,checks,'OK');
   return checks;

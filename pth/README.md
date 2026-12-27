@@ -1,3 +1,4 @@
 # PTH — laboratório isolado
 Build: node pth/build-preview.cjs (saída mo-preview, diretório vazio).
 Apenas interface Questões Ostensivas e dependências explicitamente permitidas. Configuração/SDK Supabase não são copiados; CSP bloqueia conexões; cliente local fictício rejeita toda RPC. O catálogo cognitivo e banco TAC reais são substituídos por vazios. Cenários normal/ref/rec têm identificadores de rascunho distintos. O motor e CSS de origem são usados sem modificações. A página inicial aponta somente para os cenários. Não publicar mo-preview no GitHub Pages. Não usar como material de estudo. Testes de navegador e comparação com aparelho físico são distintos. Outros motores não cobertos.
+A mesma suíte de navegador é executada duas vezes: no código original com mocks injetados pelo runner e no pacote de laboratório com seu próprio mock e CSP. A última verifica também a ausência do banco TAC real, o bloqueio de fetch e a rejeição local da RPC de homologação.
