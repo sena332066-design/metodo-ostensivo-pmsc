@@ -71,3 +71,23 @@ body:has(#nx) .nx-radar-card,body:has(#nx) .nx-info-item{background:var(--mo-bg-
 body:has(#nx) .nx-st{background-image:linear-gradient(135deg,var(--mo-raised),var(--mo-bg-deep))}
 body:has(#nx) .nx#nx .nx-head h2::after{background-image:linear-gradient(90deg,var(--mo-tech),transparent)!important}
 /* Não introduzir nova grade, fundo duplicado ou animação nos iframes. */
+
+/* Acabamento minimalista: preservar a identidade e reduzir apenas a decoração concorrente. */
+body.holo-preview #nav button:not([aria-current=page]){
+ background-image:none!important;background-color:var(--mo-bg-deep)!important;box-shadow:none!important
+}
+body.holo-preview #nav button[aria-current=page]::after{content:none!important;animation:none!important}
+body.holo-preview #nav button:not([aria-current=page]):not(:disabled):hover{
+ border-color:var(--mo-edge-hi)!important;color:var(--mo-ink)!important
+}
+body.holo-preview .holo-dashboard .holo-metrics .card,
+body.holo-preview .holo-dashboard .holo-analysis .card{
+ box-shadow:0 2px 8px #02181F33!important
+}
+body.holo-preview .holo-dashboard .holo-metrics .card:hover,
+body.holo-preview .holo-dashboard .holo-analysis .card:hover{
+ transform:none!important
+}
+body.holo-preview dialog.mo-native-reader[data-pvo="standard"] .oro-reading-card::before{
+ animation:none!important;opacity:.10!important
+}
