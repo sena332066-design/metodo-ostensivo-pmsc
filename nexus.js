@@ -107,6 +107,8 @@ async function dispatchQueued(id){
 }
 async function requestScan(){
  if(acting)return;
+ // Reconectar é uma consulta, não uma autorização para iniciar nova coleta.
+ if(!available){await load();return;}
  if(available&&lastJob&&lastJob.estado==='running'){await load();return;}
  // A leitura em curso não pode descartar nem sobrescrever uma ação do usuário.
  ++seq;loading=false;clearTimeout(timer);acting=true;$('nxScan').disabled=true;

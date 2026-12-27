@@ -1,44 +1,38 @@
-const {chromium}=require('playwright-core'),fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict');
-const base=Array.from({length:31},(_,i)=>({cod:'X'+i,titulo:'Fonte fictícia '+i,ultima_valida:new Date().toISOString(),ultima_auto:new Date().toISOString(),estado_auto:'BASELINE'}));
-const allowed=new Set(['nexus.html','nexus.js','nexus.css','nexus-fx.css','nexus-fx.js','nexus-sentinel.css','nexus-robo2.css','nexus-robo3.css','nexus-robo2.js','nexus-command.css','nexus-policial.svg','mo-icon.svg']);
-const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://localhost').pathname.slice(1);
- if(name==='config.js'){res.writeHead(200,{'Content-Type':'application/javascript'});res.end("window.MO_CONFIG={url:location.origin.replace('127.0.0.1','127.0.0.1'),publishableKey:'test'};localStorage.setItem('sb-127-auth-token',JSON.stringify({access_token:'TEST'}));");return}
- if(!allowed.has(name)){res.writeHead(404);res.end();return}
- const ext=name.split('.').pop();res.writeHead(200,{'Content-Type':({html:'text/html; charset=utf-8',js:'application/javascript; charset=utf-8',css:'text/css',svg:'image/svg+xml'})[ext]});res.end(fs.readFileSync(name));
-});
-const makeJob=(estado,n=0,v=0)=>({id:'test',estado,total:31,processadas:n,validas:v,falhas:n-v,alteracoes:0,solicitado_em:new Date().toISOString(),concluido_em:['complete','partial'].includes(estado)?new Date().toISOString():null});
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;try{
- browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- let n=0;
- for(const [width,mode] of [[360,'idle'],[390,'idle'],[768,'running'],[1280,'idle'],[390,'alert'],[390,'offline'],[390,'partial']]){
-  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});let j=mode==='running'?makeJob('running',15,14):mode==='partial'?makeJob('partial',29,27):null,acked=false,posts=0;
-  const err=[];page.on('pageerror',e=>err.push(e.message));
-  await page.route('**/*',async route=>{
-   const u=new URL(route.request().url());if(u.hostname!=='127.0.0.1')return route.abort();
-   if(!u.pathname.startsWith('/rest/v1/'))return route.continue();
-   const path=u.pathname.slice(9);if(mode==='offline')return route.fulfill({status:503,body:'{}'});
-   let rows=[];const a={consulta:'test-alert',cod:'LI-03',titulo:'Norma fictícia',criado_em:new Date().toISOString(),conferido_em:acked?new Date().toISOString():null,fonte:'https://example.com/',diferencas:{escopo:'documento_integral',ids:['#002'],trecho_anterior:'<script>não executar</script>',trecho_atual:'Exemplo '.repeat(40)}};
-   if(route.request().method()==='POST'){posts++;if(path==='rpc/nexus_solicitar_varredura'){j=makeJob('queued');return route.fulfill({json:{resultado:'aceita'}})}if(path==='nexus_alertas_conferidos'){acked=true;return route.fulfill({status:201,body:''})}return route.fulfill({status:400,body:'{}'})}
-   if(path==='nexus_status_geral')rows=base;
-   if(path==='nexus_varredura_status')rows=j?[j]:[];
-   if(path==='nexus_alertas_painel'&&mode==='alert'&&(u.searchParams.get('conferido_em')==='is.null'?!acked:acked))rows=[a];
-   return route.fulfill({status:200,headers:{'content-type':'application/json','content-range':'0-0/'+rows.length},body:JSON.stringify(rows)});
-  });
-  await page.goto('http://127.0.0.1:'+server.address().port+'/nexus.html');
-  await page.waitForFunction(()=>document.querySelector('#nxAlertCount').textContent!=='—'||document.querySelector('#nxAndroid').getAttribute('data-health')==='unknown'&&document.querySelector('#nxScan span').textContent==='Tentar novamente');
-  const c=(name,ok)=>{assert.ok(ok,width+' '+mode+' '+name);n++};
-  c('no overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
-  c('three panels',await page.locator('main > section').count()===3);
-  c('robot loads',await page.locator('.nx-portrait').evaluate(e=>e.complete&&e.naturalWidth>0));
-  c('controls fit',await page.locator('#nxScan').evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth+1}));
-  c('no page errors',err.length===0);
-  c('no redundant panels',await page.locator('#nxHistoryFold,#nxNormFold,#nxCov,.nx-gauges').count()===0);
-  if(mode==='idle'){c('ready',await page.locator('#nxScan').isEnabled());c('idle visual restrained',await page.locator('.nx-android-scan').evaluate(e=>getComputedStyle(e).display==='none'));await page.locator('#nxScan').click();await page.waitForFunction(()=>document.querySelector('#nxScan span').textContent==='Acompanhar varredura');c('request persisted in mock',posts===1);c('queue not running',await page.locator('#nxAndroid').getAttribute('data-scan')==='idle');c('button remains responsive',await page.locator('#nxScan').isEnabled())}
-  if(mode==='running'){c('real progress',await page.locator('#nxProgressBar').evaluate(e=>e.value===15));c('running state',await page.locator('#nxAndroid').getAttribute('data-scan')==='running');await page.emulateMedia({reducedMotion:'no-preference'});c('scan animation',await page.locator('.nx-android-scan').evaluate(e=>getComputedStyle(e).animationDuration==='2.2s'&&getComputedStyle(e).display!=='none'));await page.emulateMedia({reducedMotion:'reduce'});c('reduced motion',await page.locator('.nx-android-scan').evaluate(e=>getComputedStyle(e).animationName==='none'))}
-  if(mode==='alert'){await page.locator('.nx-alert-card summary').click();c('literal markup',await page.locator('.nx-before').textContent()==='<script>não executar</script>');c('alert fits',await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));await page.getByRole('button',{name:'Marcar como conferido'}).click();await page.waitForFunction(()=>document.querySelector('#nxAlertCount').textContent==='0 pendentes');c('ack persisted',posts===1);await page.locator('#nxReviewed').click();await page.locator('.nx-alert-card').waitFor();c('history retained',(await page.locator('.nx-alert-card').textContent()).includes('Conferido em'))}
-  if(mode==='offline'){c('retry possible',await page.locator('#nxScan').isEnabled());c('unknown',await page.locator('#nxAndroid').getAttribute('data-health')==='unknown')}
-  if(mode==='partial'){c('partial state',(await page.locator('#nxScanMessage').textContent()).includes('parcial'));c('missing remains missing',(await page.locator('#nxInfo').textContent()).includes('27/31'))}
-  console.log('BROWSER_CASE',width,mode,'OK');await page.close()
- }
- console.log('COMMAND_BROWSER_PASS: '+n+' checks / 7 scenarios')
- }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+'use strict';
+/* Full Nexus UI, real scripts and CSS, entirely synthetic auth and responses. */
+const {chromium}=require('playwright-core'),fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict'),path=require('node:path');
+const html=fs.readFileSync('nexus.html','utf8');
+const allowed=new Set(['nexus.html',...Array.from(html.matchAll(/(?:href|src)="([^"]+)"/g),m=>m[1].split('?')[0]).filter(p=>/^[a-zA-Z0-9_.-]+$/.test(p))]);
+const mock="window.MO_CONFIG={url:location.origin,publishableKey:'synthetic-only'};window.MO_SESSION_CLIENT={auth:{getSession:async()=>({data:{session:{access_token:'TEST'}},error:null})},from(table){let q={};const c={select(){return c},order(){return c},limit(v){q.limit=v;return c},then(ok,bad){const u=new URL('/rest/v1/'+table,location.origin);if(q.limit)u.searchParams.set('limit',q.limit);return fetch(u).then(async r=>({data:r.ok?await r.json():null,error:r.ok?null:{message:'fixture'}})).then(ok,bad)}};return c}};";
+const server=http.createServer((req,res)=>{const p=new URL(req.url,'http://localhost').pathname.slice(1);if(p==='config.js'){res.writeHead(200,{'Content-Type':'application/javascript; charset=utf-8'});return res.end(mock)}if(!allowed.has(p)||!fs.existsSync(p)){res.writeHead(404);return res.end()}const ext=path.extname(p);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'})[ext]||'application/octet-stream'});res.end(fs.readFileSync(p))});
+const now=()=>new Date().toISOString(),base=()=>Array.from({length:31},(_,i)=>({cod:'X'+i,titulo:'Fonte fictícia '+i,ultima_valida:now(),ultima_auto:now(),estado_auto:'BASELINE'}));
+const job=(estado,n=0,v=0)=>({id:'synthetic-job',estado,total:31,processadas:n,validas:v,falhas:n-v,alteracoes:0,solicitado_em:now(),iniciado_em:estado==='queued'?null:now(),concluido_em:['complete','partial'].includes(estado)?now():null});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;let browser,total=0;
+try{browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined});
+for(const [width,mode] of [[320,'idle'],[390,'idle'],[768,'running'],[1280,'idle'],[390,'alert'],[390,'offline'],[390,'partial'],[390,'complete']]){
+ const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',serviceWorkers:'block'});page.setDefaultTimeout(10000);let n=0,j=mode==='running'?job('running',15,14):mode==='partial'?job('partial',29,27):mode==='complete'?job('complete',31,31):null,acked=false,offline=mode==='offline',posts=0,dispatch=0;const err=[];
+ const c=(name,ok)=>{assert.ok(ok,width+' '+mode+' '+name);n++};const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1);
+ page.on('pageerror',e=>err.push(e.message));await page.route('**/*',async route=>{const u=new URL(route.request().url());if(u.hostname==='cdn.jsdelivr.net'&&u.pathname.includes('supabase'))return route.fulfill({contentType:'application/javascript',body:'/* synthetic client from config.js */'});if(u.origin!==origin)return route.abort();
+ if(u.pathname==='/functions/v1/nexus-dispatch'){dispatch++;const body=route.request().postDataJSON();assert.equal(body.id,'synthetic-job');return route.fulfill({json:{estado:'aceito'}})}
+ if(!u.pathname.startsWith('/rest/v1/'))return route.continue();
+ const p=u.pathname.slice(9),a={consulta:'test-alert',cod:'LI-03',titulo:'Norma fictícia',criado_em:now(),conferido_em:acked?now():null,fonte:'https://example.com/',diferencas:{escopo:'documento_integral',ids:['#002'],trecho_anterior:'<script>não executar</script>',trecho_atual:'Exemplo '.repeat(40)}};
+ if(route.request().method()==='POST'){posts++;if(p==='rpc/nexus_solicitar_varredura'){j=job('queued');return route.fulfill({json:{resultado:'aceita',id:j.id,estado:j.estado}})}if(p==='nexus_alertas_conferidos'){acked=true;return route.fulfill({status:201,body:''})}return route.fulfill({status:400,body:'{}'})}
+ if(offline)return route.fulfill({status:503,body:'{}'});
+ let rows=[];if(p==='nexus_status_geral')rows=base();if(p==='nexus_varredura_status')rows=j?[j]:[];if(p==='nexus_alertas_painel'&&mode==='alert'&&(u.searchParams.get('conferido_em')==='is.null'?!acked:acked))rows=[a];
+ if(p==='nexus_legislativo_status')rows=['CAMARA','SENADO','CONGRESSO'].map(fonte=>({fonte,estado:'OK',ultima_tentativa:now()}));
+ return route.fulfill({status:200,headers:{'content-type':'application/json; charset=utf-8','content-range':'0-0/'+rows.length},body:JSON.stringify(rows)})});
+ await page.goto(origin+'/nexus.html');const l=s=>page.locator(s);await page.waitForFunction(()=>document.querySelector('#nxAlertCount').textContent!=='—'||document.querySelector('#nxScan span').textContent==='Tentar novamente');await l('#nxRadarLegislativo .nx-min').waitFor();
+ c('sem overflow',await fit());c('robot real',await l('.nx-portrait').first().evaluate(e=>e.complete&&e.naturalWidth>0));c('painéis reais',await l('#nxRadarLegislativo,#nxOperationalHistory,#nxInfo,#nxList').count()===4);
+ c('um controle radar',await l('#nxRadarLegislativo .nx-min').count()===1&&await l('#nxRadarLegislativo .mo-fold-toggle').count()===0);
+ c('alvo 44px',await l('.nx-min').first().evaluate(e=>e.getBoundingClientRect().width>=44&&e.getBoundingClientRect().height>=44));
+ await l('#nxRadarLegislativo .nx-min').click();c('minimiza radar',await l('#nxRadarLegislativo .nx-radar-body').isHidden());await l('#nxRadarLegislativo .nx-min').click();c('expande radar',await l('#nxRadarLegislativo .nx-radar-body').isVisible());
+ c('zero escritas ao abrir',posts===0&&dispatch===0);
+ if(mode==='idle'){c('pronto',await l('#nxScan').isEnabled());await l('#nxScan').click();await page.waitForFunction(()=>document.querySelector('#nxScan span').textContent==='Acompanhar varredura'&&!document.querySelector('#nxScan').disabled);c('fila registrada',posts===1&&dispatch===1);c('fila sem progresso falso',await l('#nxProgress').isHidden()&&await l('#nxAndroid').getAttribute('data-scan')==='idle');await l('#nxScan').click();await page.waitForFunction(()=>!document.querySelector('#nxScan').disabled);c('sem duplicar fila',posts===1&&dispatch===2)}
+ if(mode==='running'){c('progresso real',await l('#nxProgressBar').evaluate(e=>e.value===15));c('coleta ativa',await l('#nxAndroid').getAttribute('data-scan')==='running');c('movimento reduzido',await l('.nx-android-scan').isHidden());await l('#nxScan').click();c('acompanhar sem escrever',posts===0&&dispatch===0)}
+ if(mode==='offline'){c('estado desconhecido',await l('#nxAndroid').getAttribute('data-health')==='unknown');offline=false;await l('#nxScan').click();await page.waitForFunction(()=>document.querySelector('#nxScan span').textContent==='Iniciar varredura');c('reconexão somente leitura',posts===0&&dispatch===0)}
+ if(mode==='alert'){await l('.nx-alert-card summary').click();c('texto literal seguro',await l('.nx-before').textContent()==='<script>não executar</script>');await page.getByRole('button',{name:'Marcar como conferido',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#nxAlertCount').textContent==='0 pendentes');c('conferência única',posts===1);await l('#nxReviewed').click();await l('.nx-alert-card.reviewed').waitFor();c('alerta histórico preservado',(await l('.nx-alert-card.reviewed').textContent()).includes('Conferido em'))}
+ if(mode==='partial')c('parcial não é sucesso',(await l('#nxScanMessage').textContent()).includes('parcial')&&(await l('#nxInfo').textContent()).includes('27/31'));
+ if(mode==='complete')c('tempo real e estado concluído',(await l('#nxScanTime').textContent()).includes('Total:')&&(await l('#nxScanMessage').textContent()).includes('Nenhuma alteração'));
+ c('sem overflow após interação',await fit());c('sem exceções JS',err.length===0);total+=n;console.log('NEXUS_CASE',width,mode,n,'OK');await page.close();
+}console.log('NEXUS_BROWSER_PASS',total,'checks / 8 scenarios');
+}finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});

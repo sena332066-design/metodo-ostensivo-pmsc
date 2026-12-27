@@ -27,6 +27,10 @@ jobs:
           node --check mo-mic.js
           node --check mo-nc-core.js
           node --check mo-tac.js
+          node nexus-command.test.cjs
+          node nexus-operacional.test.cjs
+          node nexus-dispatch.test.cjs
+          node --check nexus-command-browser.cjs
       - name: Instalar navegador de teste
         run: |
           npm install --prefix "$RUNNER_TEMP/mo-pth" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
@@ -36,3 +40,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
           MO_LAB_BUILD=1 NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/native-reader.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node nexus-command-browser.cjs
