@@ -85,3 +85,8 @@ body.holo-preview dialog.mo-native-reader[data-pvo="standard"] .mo-reader-toolba
 .mo-native-reader .oro-leitura table{max-width:100%;overflow-x:auto}
 .mo-native-reader .oro-leitura a{overflow-wrap:anywhere}
 @media(max-width:360px){body.holo-preview dialog.mo-native-reader[data-pvo="standard"] .mo-reader-toolbar{padding:8px 10px;gap:5px}.mo-native-reader .oro-fz{gap:4px}}
+
+/* R73: retomada local, sem nova área de navegação. */
+.mo-native-reader .mo-reader-restart{flex:none;min-width:44px;min-height:44px;padding:4px 8px;border:1px solid var(--mo-edge-hi,#43818B);border-radius:8px;background:var(--mo-raised,#104957);color:var(--mo-warm,#FFB74D);font:600 12px/1.2 system-ui;cursor:pointer}
+.mo-native-reader .mo-reader-restart:focus-visible{outline:2px solid var(--mo-warm,#FFB74D);outline-offset:2px}
+.mo-native-reader .mo-reader-progress{gap:6px;padding:2px 10px 4px}
