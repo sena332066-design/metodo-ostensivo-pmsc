@@ -19,7 +19,7 @@ function groups(events){
  }).sort((a,b)=>String(b.head.data_evento).localeCompare(String(a.head.data_evento))||(rank[b.head.etapa]||0)-(rank[a.head.etapa]||0));
 }
 let panel,body,busy=false,open=new Set(),signature='',expanded=false;
-function ensure(){if(panel)return true;const a=document.getElementById('nxInfo')?.closest('section');if(!a)return false;panel=el('section','nx-panel nx-radar-panel');panel.id='nxRadarLegislativo';const h=el('div','nx-head');h.append(el('h2','','Radar legislativo'));panel.append(h);body=el('div','nx-radar-body','Carregando…');panel.append(body);a.after(panel);return true}
+function ensure(){if(panel)return true;const a=document.getElementById('nxInfo')?.closest('section');if(!a)return false;panel=el('section','nx-panel nx-radar-panel');panel.id='nxRadarLegislativo';panel.dataset.moFold='nx-legislative';const h=el('div','nx-head');h.append(el('h2','','Radar legislativo'));panel.append(h);body=el('div','nx-radar-body','Carregando…');panel.append(body);a.after(panel);return true}
 function item(x){const n=el('article','nx-event');const meta=el('div','nx-event-meta');meta.append(el('span','nx-event-badge',labels[x.etapa]||x.etapa),el('time','',fmt(x.data_evento)));n.append(meta,el('h3','nx-event-title',x.titulo),el('p','nx-event-text',x.resumo));const foot=el('div','nx-event-footer');foot.append(el('span','nx-mu',(x.ids||[]).join(' · ')+' · '+(x.origem==='VERIFICACAO_DOCUMENTAL'?'Verificação documental':'Coleta automática')));const a=link(x.fonte);if(a)foot.append(a);n.append(foot);return n}
 function render(events,status,force=false){
  const sig=JSON.stringify([events,status]);if(!force&&sig===signature)return;signature=sig;
