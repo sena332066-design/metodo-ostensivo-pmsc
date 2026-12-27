@@ -17,3 +17,8 @@ Validar as duas camadas CSS, referência de cache no index.html, contraste, cabe
 
 ## Adendo — revogação do limite editorial (27/12/2026)
 Removidas no Supabase as restrições de máximo de 14.000 caracteres visíveis e 100.000 caracteres HTML em mo_aulas_nativas, mantendo mínimo técnico de 200 caracteres, título, integridade, RLS e versionamento. Esta determinação prevalece sobre referências históricas ao teto; não constitui meta de aulas longas. Aplicação inicial: #023. Não contabilizar produção como estudo realizado.
+
+## R73 — candidato à homologação
+O seletor compartilhado data-pvo=standard substitui os três IDs fixos no leitor nativo. Indicador de posição de rolagem não representa leitura comprovada, revisão ou XP. A escala de fonte mantém 14–26 px, com limite visível e tentativa de recarregar a aula sem sair do leitor. Não altera texto, versões das aulas, PDF original, registro patrimonial ou regras de ciclo. Homologação dependente de testes de navegador e inspeção física.
+
+Retomada local R73: posição de rolagem por ID e versão; restauração automática na mesma versão, opção Início, versão nova começa no topo. Fonte 14–26 px; falhas de armazenamento não impedem leitura. Não sincroniza entre dispositivos e não é evidência de revisão, XP ou conclusão.
