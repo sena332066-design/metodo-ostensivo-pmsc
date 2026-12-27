@@ -27,6 +27,6 @@ await page.evaluate(({id,content})=>MO_AULA.open({id,disciplina:'Sintética'},{v
 ck('somente chaves de leitura',await page.evaluate(()=>Object.keys(localStorage).every(k=>k==='mo_aula_fonte'||k.startsWith('mo_aula_pos_v1:'))));
 ck('nenhuma gravação de patrimônio',await page.evaluate(()=>sessionStorage.length===0&&!window.MO_SESSION_CLIENT&&!window.supabase));
 await page.evaluate(({id,content})=>{let fail=true;return MO_AULA.open({id,disciplina:'Sintética'},{version:1,title:'Falha fictícia'},async()=>{if(fail){fail=false;throw Error('fixture')}return content})},{id,content});ck('falha oferece retry',await page.getByRole('button',{name:'Tentar novamente'}).isVisible());await page.getByRole('button',{name:'Tentar novamente'}).click();await d.locator('h2').waitFor();ck('retry recupera',await d.locator('.mo-reader-progress').isVisible());
-await d.getByRole('button',{name:'Voltar'}).click();ck('sem exceções JS',errors.length===0);ck('sem chamada ao Supabase',external.every(u=>!u.includes('supabase')));total+=n;console.log('READER_CASE',width,id,n,'OK');await page.close();}
+await d.getByRole('button',{name:'← Voltar',exact:true}).click();ck('botão voltar fecha leitor',await d.count()===0);ck('sem exceções JS',errors.length===0);ck('sem chamada ao Supabase',external.every(u=>!u.includes('supabase')));total+=n;console.log('READER_CASE',width,id,n,'OK');await page.close();}
 console.log('READER_PASS',total,'checks / 6 scenarios');
 }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
