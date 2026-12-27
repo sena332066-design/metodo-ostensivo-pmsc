@@ -217,20 +217,22 @@ function save(pending=null){localStorage.setItem(draftKey(),JSON.stringify({bloc
 const preFields=()=>`<fieldset class='oq-fs mic-compact'><legend>1. Confiança na resposta</legend><div class='mic-choice-grid'>${MIC.confidence.map((t,i)=>opt('micconf',i+1,t)).join('')}</div></fieldset><fieldset class='oq-fs mic-compact'><legend>2. Estratégia utilizada</legend><div class='mic-choice-grid'>${Object.entries(MIC.method).map(([v,t])=>opt('micmethod',v,t)).join('')}</div></fieldset>`;
 const markField=(name,title,values)=>`<fieldset class='oq-fs mic-mark'><legend>${esc(title)}</legend>${Object.entries(values).map(([k,v])=>opt(name,esc(k),esc(v))).join('')}</fieldset>`;
 const val=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:null};
+const renderAlternative=(a,j)=>`<div class='oq-alt${String(a).length>85?' oq-alt-long':''}' id='a${j}'><button type='button' class='oq-mark' data-m='${j}' aria-label='Marcar alternativa ${L[j]}' aria-pressed='false'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div><button type='button' class='oq-cut subtle' data-r='${j}' aria-label='Riscar alternativa ${L[j]}' aria-pressed='false' title='Riscar alternativa ${L[j]}'><span class='oq-cut-icon' aria-hidden='true'>✂</span><span class='oq-cut-label' aria-hidden='true'>Riscar</span></button></div>`;
+const questionMeta=q=>q.banco==='reforco'?`${q.subject} · Reforço · Tipo ${q.tipo} · Questão ${q.n} · Cód. ${q.subject}-${q.tipo}-${q.n}`:B.kind==='obrigatorio-rec'?`${q.subject} · Recuperação · Tipo ${q.tipo} · Questão ${q.n} · Cód. ${q.subject}-${q.tipo}-${q.n}`:`${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}`;
 function next(pending=null){
  const i=R.length;if(i>=B.qs.length)return finish();
  const q=B.qs[i];
  if(B.rtStart!=null&&i>=B.rtStart)return nextRetest(i,q);
  C={m:null,r:[],t0:Date.now(),done:false,trace:NC.start()};
- let h=head(`Bloco · questão ${i+1} de ${B.rtStart!=null?B.rtStart:B.qs.length}`)+`<section class='card'><div class='eyebrow'>${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
- q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div><button class='oq-cut subtle' data-r='${j}'>✂ riscar</button></div>`});
+ let h=head(`Bloco · questão ${i+1} de ${B.rtStart!=null?B.rtStart:B.qs.length}`)+`<section class='card'><div class='eyebrow'>${questionMeta(q)}</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
+ q.alts.forEach((a,j)=>{h+=renderAlternative(a,j)});
  h+=`<div id='pre'>${preFields()}<button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div></div><div id='feedback'></div><div id='post'></div></section>`;
  root.innerHTML=h;setBack(home);
  root.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>mk(+e.dataset.m));
  root.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>rs(+e.dataset.r));
  $('#resp').onclick=resp;
  if(pending?.qid===q.id&&pending.index===i){const x=pending.c;if(pending.fp!==NC.fingerprint(q)||!x||!Number.isInteger(x.m)||x.m<0||x.m>=q.alts.length||!Number.isInteger(x.c)||x.c<1||x.c>5||!Object.hasOwn(MIC.method,x.method)||!Array.isArray(x.r)||!NC.snapshot(x.trace,q))throw Error('Resposta pendente incompatível; rascunho preservado.');C={...x,done:true,saved:false,stage:null,ok:x.m===q.gab};upd();renderPrimaryReview(q)}}
-function upd(){B.qs[R.length].alts.forEach((a,j)=>{const e=$('#a'+j);e.classList.toggle('sel',C.m===j);e.classList.toggle('struck',C.r.includes(j))})}
+function upd(){B.qs[R.length].alts.forEach((a,j)=>{const e=$('#a'+j),struck=C.r.includes(j),mark=e.querySelector('.oq-mark'),cut=e.querySelector('.oq-cut');e.classList.toggle('sel',C.m===j);e.classList.toggle('struck',struck);mark.setAttribute('aria-pressed',String(C.m===j));cut.setAttribute('aria-pressed',String(struck));const label=(struck?'Restaurar':'Riscar')+' alternativa '+L[j];cut.setAttribute('aria-label',label);cut.title=label;cut.querySelector('.oq-cut-icon').textContent=struck?'↶':'✂';cut.querySelector('.oq-cut-label').textContent=struck?'Desfazer':'Riscar'})}
 function mk(j){if(C.done||C.r.includes(j))return;C.m=C.m===j?null:j;NC.mark(C.trace,C.m);upd()}
 function rs(j){if(C.done)return;const p=C.r.indexOf(j);if(p>=0){C.r.splice(p,1);NC.strike(C.trace,j,false)}else{C.r.push(j);NC.strike(C.trace,j,true);if(C.m===j){C.m=null;NC.mark(C.trace,null)}}upd()}
 function capture(){
@@ -311,8 +313,8 @@ function finish(){
 function nextRetest(i,q){
  const k=i-B.rtStart,t=B.qs.length-B.rtStart;
  C={m:null,r:[],t0:Date.now(),done:false,trace:NC.start()};
- let h=head(`Contra-ataque · refazendo ${k+1} de ${t}`)+`<section class='card'><div class='eyebrow'>Contra-ataque · ${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div class='compact muted'>Você errou esta questão neste bloco. Responda de novo, sem consultar.</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
- q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div><button class='oq-cut subtle' data-r='${j}'>✂ riscar</button></div>`});
+ let h=head(`Contra-ataque · refazendo ${k+1} de ${t}`)+`<section class='card'><div class='eyebrow'>Contra-ataque · ${questionMeta(q)}</div><div class='compact muted'>Você errou esta questão neste bloco. Responda de novo, sem consultar.</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
+ q.alts.forEach((a,j)=>{h+=renderAlternative(a,j)});
  h+=`<div id='pre'>${preFields()}<button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div></div><div id='post'></div></section>`;
  root.innerHTML=h;setBack(home);
  root.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>mk(+e.dataset.m));
