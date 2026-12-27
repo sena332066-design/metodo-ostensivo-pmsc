@@ -1,0 +1,28 @@
+name: PTH - homologacao isolada
+on:
+  push:
+    branches: [pth-homologacao]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verificar sintaxe
+        run: |
+          node --check tests/oq-browser.cjs
+          node --check ostensivas.js
+          node --check mo-mic.js
+          node --check mo-nc-core.js
+          node --check mo-tac.js
+      - name: Instalar navegador de teste
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mo-pth" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-pth/node_modules/.bin/playwright-core" install --with-deps chromium
+      - name: Executar testes de navegador
+        run: NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
