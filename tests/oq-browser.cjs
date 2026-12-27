@@ -51,6 +51,7 @@ async function run(browser,width,mode,origin){
   await loc(mode==='normal'?'#go':'#mand').click();
   await visible('#a0');
   ck('cinco alternativas',await loc('.oq-alt').count()===5);
+  ck('SDO medidas computadas',await loc('#a0').evaluate(e=>{const s=getComputedStyle(e),t=getComputedStyle(e.querySelector('.oq-txt')),r=getComputedStyle(e.querySelector('.oq-cut'));return s.gap==='8px'&&s.padding==='7px'&&s.borderRadius==='10px'&&t.fontSize==='16px'&&r.width==='48px'&&r.height==='44px'}));
   ck('sem rolagem horizontal',await fit());
   ck('alvo de toque',await loc('#a0 .oq-cut').evaluate(e=>e.getBoundingClientRect().width>=44&&e.getBoundingClientRect().height>=44));
   ck('alternativa curta sem linha extra',await loc('#a0').evaluate(e=>getComputedStyle(e).gridTemplateAreas==='"letter answer cut"'));
@@ -69,6 +70,7 @@ async function run(browser,width,mode,origin){
   await select();await loc('#resp').click();
   await visible('.oq-result-bad');
   ck('feedback vermelho e verde',await loc('#a1.bad').count()===1&&await loc('#a0.ok').count()===1);
+  ck('SDO cores computadas de feedback',await page.evaluate(()=>getComputedStyle(document.querySelector('#a0')).backgroundColor==='rgb(18, 60, 48)'&&getComputedStyle(document.querySelector('#a1')).backgroundColor==='rgb(67, 39, 44)'));
   ck('comentário imediato',/Comentário sintético/.test(await loc('.oq-result-comment').textContent()));
   ck('escolha salva antes da homologação',(await draft()).pending.c.m===1&&(await draft()).results.length===0);
   ck('controles eliminatórios inativos',await loc('#a1 .oq-cut').isHidden());

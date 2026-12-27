@@ -16,6 +16,7 @@ jobs:
       - name: Verificar sintaxe
         run: |
           node --check tests/oq-browser.cjs
+          node tests/sdo-tokens.cjs
           node --check ostensivas.js
           node --check mo-mic.js
           node --check mo-nc-core.js
