@@ -18,6 +18,8 @@ jobs:
           node --check tests/oq-browser.cjs
           node tests/sdo-tokens.cjs
           node --check mapa.js
+          node --check aulas-nativas.js
+          node --check tests/native-reader.cjs
           node tests/nc-coverage.cjs
           node --check pth/lab-mock.js
           node pth/build-preview.cjs
@@ -33,3 +35,4 @@ jobs:
         run: |
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
           MO_LAB_BUILD=1 NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/native-reader.cjs
