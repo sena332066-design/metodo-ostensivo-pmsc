@@ -44,3 +44,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/native-reader.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node nexus-command-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/acabamento-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/plo-reader.cjs
