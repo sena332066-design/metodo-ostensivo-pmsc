@@ -32,3 +32,37 @@ body.holo-preview #mp .nc-synthesis{margin:12px 0 16px;padding:0;background:radi
 #mp #nc-content .nc-guide p{font-size:13px;line-height:1.55;padding:8px 0}
 #mp .nc-synthesis summary:focus-visible,#mp .nc-guide summary:focus-visible{outline:2px solid #FFB74D;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#mp .nc-syn-chevron{transition:none}}
+
+/* R71 — saneamento de densidade mobile. Escopo: questões e aferições, não aulas. */
+body.holo-preview #oq .card:has(>.oq-alt){min-width:0;padding:clamp(10px,2.8vw,20px)}
+body.holo-preview #oq .card:has(>.oq-alt)>.eyebrow{line-height:1.45;letter-spacing:.015em}
+body.holo-preview #oq .card:has(>.oq-alt)>div[style*="line-height:1.6"]{margin:12px 0 14px!important;line-height:1.6!important}
+body.holo-preview #oq .oq-alt{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-template-areas:"letter answer cut";grid-template-rows:auto;align-items:center;gap:8px;padding:7px;margin:6px 0;min-height:0;border-radius:10px;box-sizing:border-box;overflow:visible}
+body.holo-preview #oq .oq-mark{grid-area:letter;align-self:start;justify-self:center;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;font-size:15px}
+body.holo-preview #oq .oq-txt{grid-area:answer;min-width:0;padding:4px 0;line-height:1.5;font-size:16px;overflow-wrap:anywhere;word-break:normal}
+body.holo-preview #oq .oq-cut{grid-area:cut;align-self:center;justify-self:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;width:48px;min-width:48px;max-width:48px;min-height:44px;height:44px;padding:2px;margin:0;border-radius:8px;line-height:1.1;box-shadow:none;white-space:nowrap}
+body.holo-preview #oq .oq-cut-icon{font-size:18px;line-height:1}
+body.holo-preview #oq .oq-cut-label{font-size:10px;letter-spacing:0;line-height:1.1}
+body.holo-preview #oq .oq-alt.struck:not(.ok):not(.bad) .oq-cut{color:#FFB74D;border-color:#FFB74D}
+body.holo-preview #oq .oq-alt:has(>.oq-cut:disabled){grid-template-columns:48px minmax(0,1fr);grid-template-areas:"letter answer";grid-template-rows:auto;align-items:start}
+body.holo-preview #oq .oq-alt>.oq-cut:disabled{display:none}
+body.holo-preview #oq .oq-cut:focus-visible,body.holo-preview #oq .oq-mark:focus-visible,body.holo-preview #oq .oq-opt:has(input:focus-visible),body.holo-preview #mp .nc-long-task .oq-opt:has(input:focus-visible){outline:2px solid #FFB74D;outline-offset:2px}
+body.holo-preview #oq #pre .mic-compact{min-width:0;margin:12px 0 0;gap:5px}
+body.holo-preview #oq #pre .mic-compact legend{font-size:15px;line-height:1.35;margin:0 0 7px;color:#F3F5F7}
+body.holo-preview #oq .mic-choice-grid{gap:5px}
+body.holo-preview #oq .mic-choice-grid .oq-opt,body.holo-preview #oq .mic-panel .oq-opt,body.holo-preview #mp .nc-long-task .oq-opt{box-sizing:border-box;min-width:0;min-height:44px;margin:0;padding:6px 9px;gap:8px;align-items:center;font-size:14px;line-height:1.4;border-radius:8px;overflow-wrap:anywhere}
+body.holo-preview #oq .oq-opt input:is([type=radio],[type=checkbox]),body.holo-preview #mp .nc-long-task .oq-opt input[type=radio]{flex:0 0 18px;width:18px;height:18px;min-height:18px;max-height:18px;padding:0;margin:0;accent-color:#F57C00}
+body.holo-preview #oq .mic-panel{padding:11px;margin-top:10px}
+body.holo-preview #oq .mic-panel .mic-details{margin:6px 0;padding:7px 9px}
+body.holo-preview #oq .mic-panel .mic-details summary{min-height:44px;padding:7px 0;display:list-item}
+body.holo-preview #oq .mic-panel .mic-mark{gap:5px;margin:8px 0}
+body.holo-preview #oq .tac-panel .tac-stem{margin:8px 0;line-height:1.55}
+body.holo-preview #mp .nc-long-task .oq-opt{margin:5px 0}
+body.holo-preview #oq #resp,body.holo-preview #oq #adv{min-height:44px;white-space:normal;line-height:1.35}
+@media(max-width:640px){
+ body.holo-preview #oq .oq-alt.oq-alt-long:not(:has(>.oq-cut:disabled)){grid-template-columns:48px minmax(0,1fr);grid-template-areas:"letter answer" "cut answer";grid-template-rows:44px minmax(44px,1fr);align-items:start;row-gap:4px}
+ body.holo-preview #oq .oq-alt.oq-alt-long:not(:has(>.oq-cut:disabled))>.oq-cut{align-self:start}
+ body.holo-preview #oq .oq-alt.oq-alt-long>.oq-txt{align-self:start}
+}
+@media(max-width:520px){body.holo-preview #oq .mic-choice-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){body.holo-preview #oq .oq-alt,body.holo-preview #oq .oq-opt{transition:none!important;animation:none!important}}
