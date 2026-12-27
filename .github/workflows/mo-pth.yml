@@ -17,6 +17,8 @@ jobs:
         run: |
           node --check tests/oq-browser.cjs
           node tests/sdo-tokens.cjs
+          node --check mapa.js
+          node tests/nc-coverage.cjs
           node --check pth/lab-mock.js
           node pth/build-preview.cjs
           node --check ostensivas.js

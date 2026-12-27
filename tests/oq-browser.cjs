@@ -23,7 +23,7 @@ async function run(browser,width,mode,origin){
  const fixture=mode==='ref'?{...q,id:'synthetic-ref',n:101,banco:'reforco'}:q;
  if(!lab)await page.addInitScript(({fixture,mode})=>{
   const bank=mode==='rec'?Array.from({length:20},(_,i)=>({...fixture,id:'synthetic-recovery-'+i,n:i+1})): [fixture];
-  const tables={mo_questions:bank,mo_attempts:[],mo_state:[{records:[],version:1}],mo_recuperacao:mode==='rec'?bank.map(x=>({question_id:x.id,subject:x.subject,pendente:true,tag:x.tag})):[],mo_reforco_pendente:mode==='ref'?[{question_id:fixture.id,subject:fixture.subject,tag:fixture.tag}]:[],mo_reforco_necessidade:mode==='ref'?[{subject:fixture.subject,tag:fixture.tag,necessidades:20}]:[],mo_game_state:[],mo_game_medals:[],mo_game_events:[]};
+  const tables={mo_questions:bank,mo_attempts:[],mo_state:[{records:[],version:1}],mo_recuperacao:mode==='rec'?bank.map(x=>({question_id:x.id,subject:x.subject,pendente:true,tag:x.tag})):[],mo_reforco_pendente:mode==='ref'?[{question_id:fixture.id,subject:fixture.subject,tag:fixture.tag}]:[],mo_reforco_necessidade:mode==='ref'?[{subject:fixture.subject,tag:fixture.tag,necessidades:20}]:mode==='normal'?[{subject:fixture.subject,tag:fixture.tag,necessidades:28}]:[],mo_game_state:[],mo_game_medals:[],mo_game_events:[]};
   window.__pthMockCalls=[];
   const cl={auth:{getSession:async()=>({data:{session:{user:{id:'synthetic-test-user'}}}}),getUser:async()=>({data:{user:{id:'synthetic-test-user'}}})},
     from(table){let rows=[...(tables[table]||[])];let count=rows.length;
@@ -50,6 +50,7 @@ async function run(browser,width,mode,origin){
  try{
   await page.goto(origin+'/ostensivas.html'+(lab?'?mode='+mode:''));
   if(lab){ck('aviso laboratório',await loc('.lab-banner').isVisible());ck('CSP bloqueia rede',await page.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes("connect-src 'none'")));ck('sem banco TAC real',await page.evaluate(()=>window.MO_TAC.bank.length===0&&Object.keys(window.MO_NC_CATALOG).length===0));}
+  if(mode==='normal'){await visible('#ref-waiting');ck('reforço pendente sem bloqueio',await loc('#go').isEnabled()&&await loc('#mand').count()===0&&/28 necessidades/.test(await loc('#ref-waiting').textContent()));}
   await loc(mode==='normal'?'#go':'#mand').click();
   await visible('#a0');
   ck('cinco alternativas',await loc('.oq-alt').count()===5);
