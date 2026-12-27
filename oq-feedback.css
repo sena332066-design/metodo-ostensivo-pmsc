@@ -1,22 +1,22 @@
 /* PVO: feedback imediato, sem perder semântica na cascata temática. */
-body.holo-preview #oq .oq-alt.ok{border:2px solid #36D17A!important;background:#123C30!important;box-shadow:inset 3px 0 #36D17A!important;opacity:1!important}
-body.holo-preview #oq .oq-alt.bad{border:2px solid #FF6B70!important;background:#43272C!important;box-shadow:inset 3px 0 #FF6B70!important;opacity:1!important}
-body.holo-preview #oq .oq-alt.ok .oq-mark{background:#36D17A!important;border-color:#36D17A!important;color:#08251A!important}
-body.holo-preview #oq .oq-alt.bad .oq-mark{background:#FF6B70!important;border-color:#FF6B70!important;color:#2B0C12!important}
-body.holo-preview #oq .oq-alt.ok .oq-txt,body.holo-preview #oq .oq-alt.bad .oq-txt{color:#F3F5F7!important;text-decoration:none!important}
+body.holo-preview #oq .oq-alt.ok{border:2px solid var(--green,#36D17A)!important;background:var(--sdo-success-bg,#123C30)!important;box-shadow:inset 3px 0 var(--green,#36D17A)!important;opacity:1!important}
+body.holo-preview #oq .oq-alt.bad{border:2px solid var(--red,#FF6B70)!important;background:var(--sdo-error-bg,#43272C)!important;box-shadow:inset 3px 0 var(--red,#FF6B70)!important;opacity:1!important}
+body.holo-preview #oq .oq-alt.ok .oq-mark{background:var(--green,#36D17A)!important;border-color:var(--green,#36D17A)!important;color:#08251A!important}
+body.holo-preview #oq .oq-alt.bad .oq-mark{background:var(--red,#FF6B70)!important;border-color:var(--red,#FF6B70)!important;color:#2B0C12!important}
+body.holo-preview #oq .oq-alt.ok .oq-txt,body.holo-preview #oq .oq-alt.bad .oq-txt{color:var(--mo-ink,#F3F5F7)!important;text-decoration:none!important}
 body.holo-preview #oq .oq-alt.ok .oq-mark:disabled,body.holo-preview #oq .oq-alt.bad .oq-mark:disabled{opacity:1!important}
-body.holo-preview #oq .oq-alt.ok::before{background:#36D17A!important;transform:scaleY(1)!important}
-body.holo-preview #oq .oq-alt.bad::before{background:#FF6B70!important;transform:scaleY(1)!important}
+body.holo-preview #oq .oq-alt.ok::before{background:var(--green,#36D17A)!important;transform:scaleY(1)!important}
+body.holo-preview #oq .oq-alt.bad::before{background:var(--red,#FF6B70)!important;transform:scaleY(1)!important}
 #oq #pre[hidden]{display:none!important}
 #oq #feedback{scroll-margin-top:12px}
-body.holo-preview #oq .oq-result{--result:#36D17A;--shade:#123C30;min-width:0;margin:16px 0;padding:16px;border:1px solid var(--result);border-left:4px solid var(--result);border-radius:12px;background:linear-gradient(145deg,var(--shade),#072B35 82%)!important;color:#F3F5F7!important;overflow-wrap:anywhere;line-height:1.65;box-shadow:0 4px 16px #02181F44}
-body.holo-preview #oq .oq-result-bad{--result:#FF6B70;--shade:#43272C}
+body.holo-preview #oq .oq-result{--result:var(--green,#36D17A);--shade:var(--sdo-success-bg,#123C30);min-width:0;margin:16px 0;padding:16px;border:1px solid var(--result);border-left:4px solid var(--result);border-radius:var(--sdo-radius-panel,12px);background:linear-gradient(145deg,var(--shade),var(--mo-bg-deep,#072B35) 82%)!important;color:var(--mo-ink,#F3F5F7)!important;overflow-wrap:anywhere;line-height:1.65;box-shadow:0 4px 16px #02181F44}
+body.holo-preview #oq .oq-result-bad{--result:var(--red,#FF6B70);--shade:var(--sdo-error-bg,#43272C)}
 #oq .oq-result-title{color:var(--result);font-size:20px;font-weight:800;margin:0 0 10px}
-#oq .oq-result-choices{padding:8px 0;border-bottom:1px solid #43818B}
+#oq .oq-result-choices{padding:8px 0;border-bottom:1px solid var(--mo-edge-hi,#43818B)}
 #oq .oq-result-choices p{margin:5px 0;font-size:14px}
 #oq .oq-result-choices p:last-child b{color:#83E7A7}
 #oq .oq-result-bad .oq-result-choices p:first-child b{color:#FF999D}
-#oq .oq-result h3{font-size:16px;color:#FFB74D;margin:14px 0 8px}
-#oq .oq-result-comment{font-size:15px;line-height:1.7;color:#F3F5F7}
-#oq .mic-panel #adv{min-height:44px;white-space:normal;line-height:1.35}
+#oq .oq-result h3{font-size:16px;color:var(--mo-warm,#FFB74D);margin:14px 0 8px}
+#oq .oq-result-comment{font-size:15px;line-height:1.7;color:var(--mo-ink,#F3F5F7)}
+#oq .mic-panel #adv{min-height:var(--sdo-touch-min,44px);white-space:normal;line-height:1.35}
 @media(prefers-reduced-motion:reduce){#oq .oq-result{animation:none!important;transition:none!important}}
