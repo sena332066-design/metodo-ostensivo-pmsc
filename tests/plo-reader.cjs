@@ -9,7 +9,7 @@ const d=p.locator('dialog.mo-native-reader'),a=d.locator('article'),scroll=d.loc
 ck('23 dispositivos',await a.locator('blockquote').count()===23);
 ck('17 comentários',await a.locator('.oro-reading-card h3').count()===17);
 ck('literalidade e ordem conservadas pelo sanitizador',await p.evaluate(f=>{const ref=new DOMParser().parseFromString(f,'text/html');const texts=d=>[...d.querySelectorAll('blockquote')].map(e=>e.textContent);return JSON.stringify(texts(ref))===JSON.stringify(texts(document.querySelector('dialog article')))},fixture));
-ck('6 dispositivos secos',await a.locator('blockquote').evaluateAll(es=>es.filter(e=>!e.nextElementSibling?.matches('.oro-reading-card')).length===6);
+ck('6 dispositivos secos',await a.locator('blockquote').evaluateAll(es=>es.filter(e=>!e.nextElementSibling?.matches('.oro-reading-card')).length===6));
 ck('negrito seletivo',await a.locator('blockquote strong').evaluateAll(es=>es.length>20&&es.every(e=>Number(getComputedStyle(e).fontWeight)>=600)));
 ck('hierarquia e cards preservados',await a.locator('blockquote').evaluateAll(es=>es.every(e=>getComputedStyle(e).borderLeftStyle!=='none'&&e.getBoundingClientRect().width>0)));
 for(const target of [17,26,14]){let label=await d.locator('.mo-reader-font').textContent();while(parseInt(label,10)!==target){await d.locator('button[aria-label="'+(parseInt(label,10)<target?'Aumentar fonte':'Diminuir fonte')+'"]').click();label=await d.locator('.mo-reader-font').textContent()}ck('fonte '+target,await a.evaluate((e,t)=>parseFloat(getComputedStyle(e).fontSize)===t,target));ck('sem overflow '+target,await scroll.evaluate(e=>e.scrollWidth<=e.clientWidth+1));ck('blocos legíveis '+target,await a.locator('blockquote').evaluateAll(es=>es.every(e=>e.scrollWidth<=e.clientWidth+1)));}

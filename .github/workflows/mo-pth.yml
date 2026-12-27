@@ -20,6 +20,7 @@ jobs:
           node --check mapa.js
           node --check aulas-nativas.js
           node --check tests/native-reader.cjs
+          node --check tests/plo-reader.cjs
           node tests/nc-coverage.cjs
           node --check pth/lab-mock.js
           node pth/build-preview.cjs
@@ -39,9 +40,9 @@ jobs:
           "$RUNNER_TEMP/mo-pth/node_modules/.bin/playwright-core" install --with-deps chromium
       - name: Executar testes de navegador
         run: |
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/plo-reader.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
           MO_LAB_BUILD=1 NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/native-reader.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node nexus-command-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/acabamento-browser.cjs
-          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/plo-reader.cjs
