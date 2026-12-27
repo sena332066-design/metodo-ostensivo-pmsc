@@ -214,7 +214,7 @@ async function resume(d){if(loadingBlock)return;loadingBlock=true;try{
 function save(pending=null){localStorage.setItem(draftKey(),JSON.stringify({blockId:B.id,kind:B.kind,qids:B.qs.map(q=>q.id),results:R,started:B.started,rtStart:B.rtStart,pending}))}
 // ---------- fluxo da questão ----------
 // MIC V2: confiança e método independentes, antes do resultado.
-const preFields=()=>`<fieldset class='oq-fs'><legend>1. Qual sua confiança antes de confirmar?</legend>${MIC.confidence.map((t,i)=>opt('micconf',i+1,t)).join('')}</fieldset><fieldset class='oq-fs'><legend>2. Como chegou à resposta?</legend>${Object.entries(MIC.method).map(([v,t])=>opt('micmethod',v,t)).join('')}</fieldset>`;
+const preFields=()=>`<fieldset class='oq-fs mic-compact'><legend>1. Confiança na resposta</legend><div class='mic-choice-grid'>${MIC.confidence.map((t,i)=>opt('micconf',i+1,t)).join('')}</div></fieldset><fieldset class='oq-fs mic-compact'><legend>2. Estratégia utilizada</legend><div class='mic-choice-grid'>${Object.entries(MIC.method).map(([v,t])=>opt('micmethod',v,t)).join('')}</div></fieldset>`;
 const markField=(name,title,values)=>`<fieldset class='oq-fs mic-mark'><legend>${esc(title)}</legend>${Object.entries(values).map(([k,v])=>opt(name,esc(k),esc(v))).join('')}</fieldset>`;
 const val=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:null};
 function next(pending=null){
@@ -243,13 +243,18 @@ function resp(){
  // Persistir a escolha original antes de revelar a solução, sem homologar nem contar tentativa.
  try{save({qid:q.id,index:R.length,fp:NC.fingerprint(q),c:C})}catch(e){C.done=false;$('#msg').textContent='Não foi possível salvar sua resposta. Tente novamente.';return}
  renderPrimaryReview(q)}
+function primaryChoices(ok,labels){
+ if(ok)return markField('micprimary','Como você acertou?',labels);
+ const common=['esqueci','parcial','confusao','crenca','aplicacao','leitura','incerto'],first=Object.fromEntries(common.map(k=>[k,labels[k]])),rest=Object.fromEntries(Object.entries(labels).filter(([k])=>!common.includes(k)));
+ return markField('micprimary','Qual foi a causa principal?',first)+`<details class='mic-details' id='micmore'><summary>Outras causas possíveis</summary>${markField('micprimary','Outros motivos — escolha apenas um',rest)}</details>`
+}
 function renderPrimaryReview(q){
  $('#pre').querySelectorAll('input,button').forEach(x=>x.disabled=true);$('#pre').hidden=true;
  q.alts.forEach((a,j)=>{const el=$('#a'+j);el.classList.remove('sel');if(j===q.gab)el.classList.add('ok');else if(j===C.m)el.classList.add('bad');el.querySelectorAll('button').forEach(b=>b.disabled=true)});
  $('#feedback').innerHTML=primaryFeedback(q,C.ok,C.m);
  const choices=C.ok?MIC.hits:MIC.errors,labels=Object.fromEntries(Object.entries(choices).map(([k,v])=>[k,v[0]]));
  const hint=C.ok?(C.c<=2||['rnd','int'].includes(C.method)?'Você acertou, mas declarou pouca confiança ou uma estratégia incerta. Identifique o que faltava.':'Você acertou. Distinga lembrança, aplicação e eliminação fundamentada.'):(C.c>=4?'Você errou com confiança alta. Investigue se havia uma crença equivocada, falha de aplicação ou de execução.':'Você errou. Identifique a principal dificuldade, sem presumir desconhecimento.');
- let h=`<div class='oq-an mic-panel'><b>${C.ok?'Acerto — qualidade do raciocínio':'Erro — investigação da causa'}</b><p class='compact muted'>${hint} Após ler a resolução acima, marque o que melhor descreve seu raciocínio original.</p>${markField('micprimary',C.ok?'Qual foi a natureza do seu acerto?':'Qual foi a causa principal do erro?',labels)}`;
+ let h=`<div class='oq-an mic-panel'><b>${C.ok?'Acerto — qualidade do raciocínio':'Erro — investigação da causa'}</b><p class='compact muted'>${hint} Após ler a resolução acima, marque o que melhor descreve seu raciocínio original.</p>${primaryChoices(C.ok,labels)}`;
  if(!C.ok)h+=`<details class='mic-details' id='micsecondarywrap'><summary>Outra causa que contribuiu (opcional)</summary>${markField('micsecondary','Marque uma causa complementar',{none:'Nenhuma',...Object.fromEntries(Object.entries(labels).filter(([k])=>k!=='incerto'))})}</details>`;
  h+=`<details class='mic-details' id='micfollow'><summary>Detalhar a causa (opcional)</summary><div id='micfollowbody'></div></details><details class='mic-details'><summary>Detalhar o conteúdo e as alternativas (opcional)</summary>${markField('micdetail','Qual detalhe gerou dificuldade?',MIC.details(TOPIC.get(q.subject)?.disciplina||''))}<fieldset class='oq-fs mic-mark'><legend>Quais outras alternativas geraram dúvida?</legend>${L.split('').map((l,j)=>j===C.m?'':`<label class='oq-opt'><input type='checkbox' name='micalt' value='${l}'> ${l}</label>`).join('')}</fieldset></details><div class='oq-msg' id='msg2'></div><button class='primary' id='adv'>Registrar investigação e continuar</button></div>`;
  if(C.trace.sw>0)h=h.replace("<div class='oq-msg' id='msg2'>",`<details class='mic-details'><summary>Você mudou de alternativa (opcional)</summary>${markField('micbehavior','O que motivou a mudança?',NC.behaviorOptions)}</details><div class='oq-msg' id='msg2'>`);
@@ -257,7 +262,8 @@ function renderPrimaryReview(q){
  $('#post').querySelectorAll('input[name=micprimary]').forEach(el=>el.onchange=()=>{
   const p=val('micprimary');if(!p)return;
   const f=MIC.followup(C.ok,p);$('#micfollowbody').innerHTML=markField('micfollowchoice',f.title,f.options);
-  $('#micfollow').open=!C.ok||C.c<=3||!['fundamentado','eliminacao'].includes(p);
+  // Aprofundamento voluntário; não abrir automaticamente.
+  const more=$('#micmore');if(more){const selected=more.querySelector('input[name=micprimary]:checked');more.querySelector('summary').textContent=selected?'Outra causa: '+labels[p]:'Outras causas possíveis'}
   if(!C.ok){const wrap=$('#micsecondarywrap');wrap.querySelectorAll('input').forEach(o=>{o.disabled=p==='incerto'||o.value===p;if(o.disabled)o.checked=false});if(p==='incerto')wrap.open=false}
  });
  $('#feedback').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -278,9 +284,9 @@ function advance(){
  if(t&&!Object.hasOwn(NC.behaviorOptions,t)){m.textContent='Marque uma opção válida.';return}
  const belief=MIC.encode({v:2,f:'p',c:C.c,m:C.method,p,s:s||null,d:d||null,a:alts,cmd,k:k||null,e:1,b:NC.snapshot(C.trace,q),t:t||null,pf:1});
  const r={question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok:C.ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:cmd!==false,cause:v.cause,why:v.why,hit_how:v.hit,belief,rule:null,struck:C.r.map(x=>L[x]).sort().join(''),secs:C.secs,diag:v.diag,p_k:post[0],p_f:post[1],p_g:post[2]};
- const item=TAC?.eligible(r,R,D.att||[]);
+ const item=TAC?.eligible(r,R,D.att||[],B.rtStart??B.qs.length);
  if(item){
-  C.stage='tac';$('#post').innerHTML=`<div class='oq-an mic-panel tac-panel'><div class='eyebrow'>TAC · AFERIÇÃO COMPLEMENTAR</div><b>Teste de autenticidade do conhecimento</b><p class='compact muted'>Questão de contraste após a correção: verifica recuperação imediata, não conhecimento anterior ao feedback. Sem XP, revisão ou pontuação regular. Você pode pular.</p><p class='tac-stem'>${esc(item.stem)}</p><fieldset class='oq-fs mic-mark'><legend>Marque uma alternativa</legend>${item.alts.map((x,j)=>opt('tacanswer',j,esc(x))).join('')}</fieldset><div id='tacmsg' class='oq-msg' aria-live='polite'></div><button class='primary' id='tacconfirm'>Confirmar aferição</button><button class='subtle' id='tacskip'>Pular aferição</button></div>`;
+  C.stage='tac';$('#post').innerHTML=`<div class='oq-an mic-panel tac-panel'><div class='eyebrow'>TAC · AFERIÇÃO COMPLEMENTAR</div><b>Contraste rápido · TAC</b><p class='compact muted'>Verifica recuperação após a correção. Opcional, sem pontuação regular ou XP.</p><p class='tac-stem'>${esc(item.stem)}</p><fieldset class='oq-fs mic-mark'><legend>Marque uma alternativa</legend>${item.alts.map((x,j)=>opt('tacanswer',j,esc(x))).join('')}</fieldset><div id='tacmsg' class='oq-msg' aria-live='polite'></div><button class='primary' id='tacconfirm'>Confirmar aferição</button><button class='subtle' id='tacskip'>Pular aferição</button></div>`;
   const commit=choice=>{const m=$('#tacmsg');try{completePrimary(q,TAC.attach(r,item,choice),v,s,m)}catch(e){m.textContent=e.message||'Não foi possível registrar. Tente novamente.'}};
   $('#tacconfirm').onclick=()=>{const a=val('tacanswer');if(a===null){$('#tacmsg').textContent='Marque uma alternativa ou pule a aferição.';return}commit(Number(a))};$('#tacskip').onclick=()=>commit(null);
   $('#post').scrollIntoView({behavior:'smooth'});return;
@@ -291,7 +297,7 @@ function completePrimary(q,r,v,s,m){
  if(C.saved)return;
   // Finaliza a resposta e a investigação no rascunho; limpa a pendência sem duplicar a resposta.
  R.push(r);try{save()}catch(e){R.pop();m.textContent='Não foi possível salvar o rascunho. Tente novamente.';return}C.saved=true;
- $('#post').innerHTML=`${(()=>{const t=TAC?.result(r);return t&&t.chosen!==null?`<div class='oq-an mic-panel tac-panel'><b>TAC pós-correção: ${t.ok?'acerto observado':'erro na aferição complementar'}</b><p>Resposta correta: ${esc(t.item.alts[t.item.gab])}.</p><p>${esc(t.item.comment)}</p><p class='compact muted'>Fundamento: ${esc(t.item.art)}. Não comprova retenção nem causa psicológica.</p></div>`:''})()}<div class='oq-an mic-panel'><b>${esc(v.label)}</b>${MIC.followLabel(r)?`<p class='compact muted'>Detalhe marcado: ${esc(MIC.followLabel(r))}</p>`:''}<p>${esc(v.action)}</p>${s?`<p class='compact muted'>Também: ${esc(MIC.errors[s][0])}. ${esc(MIC.errors[s][4])}</p>`:''}${(()=>{const t=NC.triangulate(r,window.MO_NC_CATALOG||{});return t?.events.length?`<p class='compact muted'>Evidências observadas: ${esc(t.events.join(' · '))}. ${t.notes.map(esc).join(' ')}</p>`:''})()}<p class='compact muted'>Diagnóstico declarado, não comprovação de domínio ou causa clínica.</p><button class='primary' id='adv'>Avançar</button></div>`;$('#adv').onclick=next;$('#post').scrollIntoView({behavior:'smooth'})}
+ $('#post').innerHTML=`${(()=>{const t=TAC?.result(r);return t&&t.chosen!==null?`<div class='oq-an mic-panel tac-panel'><b>TAC pós-correção: ${t.ok?'acerto observado':'erro na aferição complementar'}</b><p>Resposta correta: ${esc(t.item.alts[t.item.gab])}.</p><p>${esc(t.item.comment)}</p><p class='compact muted'>Fundamento: ${esc(t.item.art)}. Não comprova retenção nem causa psicológica.</p></div>`:''})()}<div class='oq-an mic-panel'><b>${esc(v.label)}</b>${MIC.followLabel(r)?`<p class='compact muted'>Detalhe marcado: ${esc(MIC.followLabel(r))}</p>`:''}<p>${esc(v.action)}</p>${s?`<p class='compact muted'>Também: ${esc(MIC.errors[s][0])}. ${esc(MIC.errors[s][4])}</p>`:''}${(()=>{const t=NC.triangulate(r,window.MO_NC_CATALOG||{});return t?.events.length?`<p class='compact muted'>Evidências observadas: ${esc(t.events.join(' · '))}. ${t.notes.map(esc).join(' ')}</p>`:''})()}<p class='compact muted'>Diagnóstico declarado, não comprovação de domínio ou causa clínica.</p><button class='primary' id='adv'>Avançar</button></div>`;$('#adv').onclick=()=>next();$('#post').scrollIntoView({behavior:'smooth'})}
 // ---------- contra-ataque: refaz os erros no fim do bloco ----------
 function finish(){
  if(B.kind==='normal'&&B.rtStart==null){
@@ -306,10 +312,11 @@ function nextRetest(i,q){
  const k=i-B.rtStart,t=B.qs.length-B.rtStart;
  C={m:null,r:[],t0:Date.now(),done:false,trace:NC.start()};
  let h=head(`Contra-ataque · refazendo ${k+1} de ${t}`)+`<section class='card'><div class='eyebrow'>Contra-ataque · ${q.subject} · Bateria ${batOf(q.n)} · Tipo ${q.tipo} · Questão ${q.n}</div><div class='compact muted'>Você errou esta questão neste bloco. Responda de novo, sem consultar.</div><div style='line-height:1.6;margin:10px 0 14px'>${txt(q.stem)}</div>`;
- q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div></div>`});
+ q.alts.forEach((a,j)=>{h+=`<div class='oq-alt' id='a${j}'><button class='oq-mark' data-m='${j}'>${L[j]}</button><div class='oq-txt' data-m='${j}'>${esc(a)}</div><button class='oq-cut subtle' data-r='${j}'>✂ riscar</button></div>`});
  h+=`<div id='pre'>${preFields()}<button class='primary' id='resp' style='margin-top:16px'>Responder</button><div class='oq-msg' id='msg'></div></div><div id='post'></div></section>`;
  root.innerHTML=h;setBack(home);
  root.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>mk(+e.dataset.m));
+ root.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>rs(+e.dataset.r));
  $('#resp').onclick=respRetest;window.scrollTo(0,0)}
 function respRetest(){
  const q=B.qs[R.length];
@@ -318,12 +325,12 @@ function respRetest(){
  if(!o)return;
  const ok=C.m===q.gab,secs=Math.min(86400,Math.round((Date.now()-C.t0)/1000));
  C.done=true;$('#pre').querySelectorAll('input,button').forEach(x=>x.disabled=true);
- q.alts.forEach((a,j)=>{const e=$('#a'+j);if(j===q.gab)e.classList.add('ok');else if(j===C.m)e.classList.add('bad')});
- R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:true,cause:null,why:null,hit_how:null,belief:MIC.encode({v:2,f:'r',c:C.c,m:C.method,e:1,b:NC.snapshot(C.trace,q)}),rule:null,struck:'',secs,diag:ok?'Acerto frágil':'Lacuna',p_k:o.p_k,p_f:o.p_f,p_g:o.p_g,retest:true});
- try{save()}catch(e){R.pop();C.done=false;$('#pre').querySelectorAll('input,button').forEach(x=>x.disabled=false);q.alts.forEach((a,j)=>{$('#a'+j).classList.remove('ok','bad')});$('#msg').textContent='Não foi possível salvar o rascunho. Tente novamente.';return}
+ q.alts.forEach((a,j)=>{const e=$('#a'+j);e.classList.remove('sel');e.querySelectorAll('button').forEach(b=>b.disabled=true);if(j===q.gab)e.classList.add('ok');else if(j===C.m)e.classList.add('bad')});
+ R.push({question_id:q.id,subject:q.subject,tag:q.tag,art:q.art,n:q.n,ok,chosen:C.m,conf:CONF[C.conf],how:COMO[C.como],cmd_ok:true,cause:null,why:null,hit_how:null,belief:MIC.encode({v:2,f:'r',c:C.c,m:C.method,e:1,b:NC.snapshot(C.trace,q)}),rule:null,struck:C.r.map(x=>L[x]).sort().join(''),secs,diag:ok?'Acerto frágil':'Lacuna',p_k:o.p_k,p_f:o.p_f,p_g:o.p_g,retest:true});
+ try{save()}catch(e){R.pop();C.done=false;$('#pre').querySelectorAll('input,button').forEach(x=>x.disabled=false);q.alts.forEach((a,j)=>{const e=$('#a'+j);e.classList.remove('ok','bad');e.querySelectorAll('button').forEach(b=>b.disabled=false)});upd();$('#msg').textContent='Não foi possível salvar o rascunho. Tente novamente.';return}
  const fim=R.length>=B.qs.length;
  $('#post').innerHTML=primaryFeedback(q,ok,C.m)+`<button class='primary' id='adv' style='margin-top:12px'>${fim?'Concluir bloco':'Avançar'}</button>`;
- $('#adv').onclick=next;$('#post').scrollIntoView({behavior:'smooth'})}
+ $('#adv').onclick=()=>next();$('#post').scrollIntoView({behavior:'smooth'})}
 // ---------- contra-ataque (resultado) e homologação ----------
 const altTxt=(q,j)=>`${L[j]}) ${esc(q.alts[j])}`;
 function counter(){

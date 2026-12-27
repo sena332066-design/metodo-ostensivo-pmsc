@@ -4,7 +4,20 @@ const bank=[{"id":"T007-B01","v":1,"source":"407df16e-4073-492f-bf3f-9bf05bf1f39
 const bySource=new Map(bank.map(x=>[x.source,x])),byId=new Map(bank.map(x=>[x.id,x]));
 function raw(row){const x=g.MO_MIC.decode(row?.belief);return x?.f==='p'&&!row.retest&&x.u&&typeof x.u==='object'?x.u:null}
 function result(row){const x=raw(row),item=x&&byId.get(x.id),b=g.MO_NC.evidence(row||{});if(!item||x.v!==item.v||item.source!==row.question_id||!b||b.fp!==item.fp||!(x.a===null||Number.isInteger(x.a)&&x.a>=0&&x.a<item.alts.length))return null;return {item,chosen:x.a,ok:x.a===null?null:x.a===item.gab}}
-function eligible(row,completed=[],history=[]){const b=g.MO_NC.evidence(row),item=bySource.get(row.question_id);if(!item||!b||item.fp!==b.fp||row.retest)return null;const tri=g.MO_NC.triangulate(row,g.MO_NC_CATALOG||{});if(!tri||!tri.needsTac&&!(!row.ok&&b.cm))return null;const initial=completed.filter(x=>!x.retest),group=initial.slice(Math.floor(initial.length/10)*10);if(group.filter(x=>result(x)).length>=3)return null;if(completed.some(x=>result(x)?.item.id===item.id)||history.some(x=>{const a=result(x);return a&&a.item.id===item.id&&a.chosen!==null}))return null;return item}
+function eligible(row,completed=[],history=[],total=10){
+ const b=g.MO_NC.evidence(row),item=bySource.get(row.question_id);if(!item||!b||item.fp!==b.fp||row.retest)return null;
+ const tri=g.MO_NC.triangulate(row,g.MO_NC_CATALOG||{}),x=g.MO_MIC.decode(row.belief);
+ if(!tri||!tri.needsTac&&!(!row.ok&&b.cm))return null;
+ const initial=completed.filter(x=>!x.retest),offset=Math.floor(initial.length/10)*10,group=initial.slice(offset),position=group.length+1;
+ const end=Math.min(10,Math.max(position,Number.isSafeInteger(total)?total-offset:10));
+ const start=position<=5?1:6,last=position<=5?Math.min(5,end):end;
+ if(position<Math.max(start,last-2)||position>last)return null;
+ if(group.filter(x=>result(x)).length>=2||group.slice(start-1,last).some(x=>result(x)))return null;
+ const priority=!row.ok&&(x.c>=4||b.cm||tri.status==='divergente');
+ if(!priority&&position!==last)return null;
+ if(completed.some(x=>result(x)?.item.id===item.id)||history.some(x=>{const a=result(x);return a&&a.item.id===item.id&&a.chosen!==null}))return null;
+ return item
+}
 function attach(row,item,choice){if(!item||byId.get(item.id)!==item||!(choice===null||Number.isInteger(choice)&&choice>=0&&choice<item.alts.length))throw Error('Marcação TAC inválida');const x=g.MO_MIC.decode(row.belief);if(!x||x.u)throw Error('Registro TAC inválido');const updated={...row,belief:g.MO_MIC.encode({...x,u:{id:item.id,v:item.v,a:choice}})};if(!result(updated))throw Error('Vínculo TAC inválido');return updated}
 function summarize(rows){let n=0,a=0,skip=0,invalid=0;const seen=new Set(),details=[];for(const row of rows){if(!raw(row))continue;const x=result(row);if(!x){invalid++;continue}const key=row.block_id+'|'+row.question_id+'|'+x.item.id;if(seen.has(key))continue;seen.add(key);if(x.chosen===null)skip++;else{n++;a+=+x.ok}details.push({row,...x})}return {n,a,skip,invalid,details}}
 g.MO_TAC={bank,eligible,attach,result,summarize};
