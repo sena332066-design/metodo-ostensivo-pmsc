@@ -53,9 +53,9 @@
   },
   {
     "code": "N82-STJ-SUMULAS",
-    "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?l=649&ordenacao=%40NUM&tipo=%28SUMULA+OU+SU%29",
+    "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?l=1000&ordenacao=%40NUM&tipo=%28SUMULA+OU+SU%29",
     "kind": "stj_records",
     "status": "candidate",
-    "scope": "Registros numerados e cancelamento explícito no índice; limite de 649 não certifica novas súmulas posteriores."
+    "scope": "Candidata de sequência ampla; deve coincidir com índice recente, sem presumir completude por limite fixo."
   }
 ]

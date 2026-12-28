@@ -68,16 +68,20 @@ def capture(spec):
     if mime!="text/html":raise ValueError("TIPO_HTML")
     txt=text_of(raw,enc)
     if re.search(r"access denied|request rejected|just a moment|captcha",txt[:1000],re.I):raise ValueError("BLOQUEIO")
-    if k=="ce_html":return {**ce(txt),"records":{"documento":{"text":txt}}}
+    if k=="ce_html":return {**ce(txt),"records":mem.ce_records(txt)}
     if k=="stj_records":
-        rows=mem.stj(txt)
-        return {"records":rows,"scope":"REGISTROS_1_A_649","canceladas_explicitas":sum(r["status"]=="CANCELADA_EXPLICITA" for r in rows.values())}
+        recent,encoding,kind=fetch({"url":"https://scon.stj.jus.br/SCON/pesquisar.jsp?b=SUMU"})
+        if kind!="text/html":raise ValueError("STJ_INDICE_TIPO")
+        latest=mem.stj_latest(text_of(recent,encoding))
+        rows=mem.stj(txt,latest)
+        return {"records":rows,"scope":"SEQUENCIA_CONFERIDA_COM_INDICE_RECENTE","latest":latest,"canceladas_explicitas":sum(r["status"]=="CANCELADA_EXPLICITA" for r in rows.values())}
     if k=="lcp_html":return {"records":mem.lcp(txt),"scope":"LCP_TEXTO_CANDIDATO"}
     if k=="bopm_index":
         if "Boletim Oficial" not in txt:raise ValueError("IDENTIDADE_BOPM")
         entries=set(re.findall(r"(?:BOPM|BEPM)\s*/\s*\d{4}\s*/\s*\d+",txt,re.I))
         if len(entries)<5:raise ValueError("INDICE_BOPM_INCOMPLETO")
-        return {"entries":len(entries),"sha256":sha("\n".join(sorted(entries)).encode()),"scope":"INDICE_PAGINA_INICIAL"}
+        rows=mem.bopm(txt)
+        return {"entries":len(rows),"records":rows,"scope":"INDICE_PAGINA_INICIAL_COM_DATAS"}
     if spec["identity"].casefold() not in txt.casefold() or len(txt)<500:raise ValueError("IDENTIDADE_HTML")
     return {"chars":len(txt),"sha256":sha(txt.encode()),"scope":"HTML_IDENTIDADE_APENAS"}
 def qualify(s):
