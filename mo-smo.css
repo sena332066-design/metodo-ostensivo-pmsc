@@ -1,0 +1,36 @@
+/* SMO — one visual layer, scoped and independent from the study engine. */
+html[data-smo]{--smo-ease:cubic-bezier(.22,.8,.24,1);--smo-fast:140ms;--smo-panel:260ms}
+html[data-smo]::after{display:none!important}
+html[data-smo] #screen,html[data-smo] #screen .holo-hero,html[data-smo] #screen .mco-card,html[data-smo] #screen .lf-item{animation:none!important;opacity:1;transform:none}
+html[data-smo] #screen .lf-wait,html[data-smo] #screen .bx-wait{opacity:1!important;transform:none!important}
+html[data-smo] #screen .bx-wait .bx-bar b{transform:scaleX(1)!important}
+html[data-smo] #login .login-card,html[data-smo] #login .brand,html[data-smo] #login h1,html[data-smo] #login form{animation:none!important}
+html[data-smo] .mo-sweep{display:none!important}
+html[data-smo] #oq .oq-alt,html[data-smo] #oq .oq-mark,html[data-smo] #oq .oq-opt,html[data-smo] #oq .card,html[data-smo] .oro-leitura,html[data-smo] .oro-leitura *{animation:none!important}
+html[data-smo] #oq .oq-alt,html[data-smo] #oq .oq-mark{transition:border-color var(--smo-fast),background-color var(--smo-fast),color var(--smo-fast)}
+html[data-smo] #gp .gm-card,html[data-smo] #gp .gp-stat,html[data-smo] #gp .gp-rk,html[data-smo] #gp .gp-med{animation:none!important;opacity:1;transform:none}
+html[data-smo] #gp .gm-bar i{animation:none!important;transform:none}
+html[data-smo] #gp .gm-bar i::after,html[data-smo] #gp .gp-cur::after,html[data-smo] #gp .gp-med::after{display:none!important}
+html[data-smo] #gp .gm-emb{animation:none!important}
+html[data-smo] #gp .gm-emb::before,html[data-smo] #gp .gm-emb::after{animation:none!important}
+html[data-smo] #mp .nc-panel,html[data-smo] #mp .nc-tabs,html[data-smo] #mp #nc-content{animation:none!important}
+html[data-smo] dialog[open]:not(.mo-native-reader){animation:smo-dialog 220ms var(--smo-ease) both!important}
+@keyframes smo-dialog{from{opacity:.85;transform:translateY(5px) scale(.985)}to{opacity:1;transform:none}}
+html[data-smo] #nav button,html[data-smo] #settingsOpen,html[data-smo] #settingsClose{position:relative;overflow:hidden;transition:border-color var(--smo-fast),background-color var(--smo-fast),box-shadow var(--smo-fast)}
+.smo-wave{position:absolute;z-index:2;inset:-20%;border:1px solid var(--mo-warm,#FFB74D);border-radius:50%;background:radial-gradient(ellipse,#F57C0026,transparent 65%);pointer-events:none}
+.smo-loading{display:grid;gap:10px;padding:8px 0;min-width:0}
+.smo-loading p{margin:0}
+.smo-skeleton{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+.smo-placeholder{height:72px;display:block;position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--mo-edge,#285865);background:var(--mo-surface,#0B3C49)}
+.smo-placeholder::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent,#6CB9B929,transparent);transform:translateX(-100%)}
+html[data-smo="immersive"] .smo-placeholder::after,html[data-smo="balanced"] .smo-placeholder::after{animation:smo-shimmer 1.45s ease-in-out 3}
+@keyframes smo-shimmer{to{transform:translateX(100%)}}
+.smo-loading[data-kind="reader"] .smo-skeleton{grid-template-columns:1fr}
+.smo-loading[data-kind="reader"] .smo-placeholder{height:13px;width:100%;border-radius:5px}
+.smo-loading[data-kind="reader"] .smo-placeholder:nth-child(3n){width:65%}
+.settings-dialog #settingsMotionProfile{width:min(150px,48%);min-width:105px}
+html[data-smo="minimal"] dialog[open],html[data-smo="off"] dialog[open]{animation:none!important}
+html[data-smo="minimal"] #gp *,html[data-smo="minimal"] #gp *::before,html[data-smo="minimal"] #gp *::after{animation:none!important}
+html[data-smo="off"] *,html[data-smo="off"] *::before,html[data-smo="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-smo="off"] .smo-wave,html[data-smo="off"] .mo-sweep{display:none!important}
+@media(prefers-reduced-motion:reduce){html[data-smo] *,html[data-smo] *::before,html[data-smo] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

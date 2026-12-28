@@ -57,7 +57,7 @@ let D=null;
 function paint(){root.innerHTML=html(D.s,D.m,D.e);const b=root.querySelector('.gm-tema');
  if(b)b.onclick=()=>{localStorage.setItem('mo_game_tema',tema()==='militar'?'neutro':'militar');paint()}}
 async function load(){
- defs();root.innerHTML='<p class="muted">Carregando painel…</p>';
+ defs();if(window.MO_MOTION)MO_MOTION.skeleton(root,'Carregando painel…');else root.innerHTML='<p class="muted">Carregando painel…</p>';
  try{
   const c=mk();const session=await c.auth.getSession();if(session.error||!session.data.session)throw Error('Entre no Painel Geral para consultar a gamificação.');
   const day=d=>{const t=new Date(d);return Number.isFinite(+t)?new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/Sao_Paulo'}).format(t):null};

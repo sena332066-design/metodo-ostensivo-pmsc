@@ -133,7 +133,7 @@ function mcoSolarTick(now){
 function mcoSolarSync(){
  syncSettingsMotion();
  const el=mcoSolarNode;if(!el||!el.isConnected){if(mcoSolarFrame)cancelAnimationFrame(mcoSolarFrame);mcoSolarFrame=0;if(mcoSolarObserver)mcoSolarObserver.disconnect();mcoSolarNode=null;mcoSolarCache=null;window.MO_NEURAL?.detach();return;}
- const reduced=mcoSolarPreference.matches||document.body.classList.contains('holo-still'),stop=document.hidden||reduced||mcoSolarManualPaused||!mcoSolarVisible;
+ const reduced=mcoSolarPreference.matches||window.MO_MOTION?.effective()==='off'||window.MO_MOTION?.effective()==='minimal'||document.body.classList.contains('holo-still'),stop=document.hidden||reduced||mcoSolarManualPaused||!mcoSolarVisible;
 
  el.toggleAttribute('data-motion-paused',stop);
  window.MO_NEURAL?.motion(el,reduced||mcoSolarManualPaused);
@@ -152,7 +152,7 @@ function mcoSolarAttach(){
  mcoSolarCache={current:Number(el.dataset.current),nodes,labels,anchors,rearTrails,frontTrails,back,front,metrics,previous:null};if(user&&storageOk)window.MO_NEURAL?.attach(el,user.id,mcoState(records),version);mcoSolarDraw(mcoSolarElapsed);mcoSolarSync();
  if('IntersectionObserver' in window){mcoSolarObserver=new IntersectionObserver(entries=>{mcoSolarVisible=entries[0].intersectionRatio>=.35;mcoSolarSync()},{threshold:[0,.35]});mcoSolarObserver.observe(el)}
 }
-document.addEventListener('visibilitychange',mcoSolarSync);
+document.addEventListener('visibilitychange',mcoSolarSync);window.addEventListener('mo:motion',mcoSolarSync);
 if(mcoSolarPreference.addEventListener)mcoSolarPreference.addEventListener('change',mcoSolarSync);else if(mcoSolarPreference.addListener)mcoSolarPreference.addListener(mcoSolarSync);
 new MutationObserver(mcoSolarSync).observe(document.body,{attributes:true,attributeFilter:['class']});
 new MutationObserver(()=>{if(mcoSolarNode&&!mcoSolarNode.isConnected)mcoSolarSync()}).observe(document.getElementById('screen'),{childList:true});
@@ -229,7 +229,7 @@ function backInApp(){if(navDepth<=0||navPending)return;navPending=true;updateBac
 function restoreRoute(st){navDepth=st.depth;view=st.view;chosen=st.subject;edit=records.some(r=>r.key===st.edit&&r.kind===view)?st.edit:null;notify('');render();if(view==='base'){if($('#search'))$('#search').value=st.query||'';if($('#discipline'))$('#discipline').value=st.discipline||'';renderRows()}else if(view==='study'&&st.query){$('#studySearch').value=st.query;renderStudyMatches()}window.scrollTo(0,Number.isFinite(st.scroll)?st.scroll:0)}
 function syncSettingsMotion(){
  const toggle=$('#settingsOrbitMotion'),status=$('#settingsOrbitStatus');if(!toggle||!status)return;
- const reduced=mcoSolarPreference.matches||document.body.classList.contains('holo-still');
+ const reduced=mcoSolarPreference.matches||['off','minimal'].includes(window.MO_MOTION?.effective())||document.body.classList.contains('holo-still');
  toggle.checked=!reduced&&!mcoSolarManualPaused;toggle.disabled=reduced;
  const msg=reduced?'Redução de movimento ativa no sistema ou na interface.':mcoSolarManualPaused?'Pausado por sua preferência.':'Movimento habilitado quando a Órbita estiver visível.';
  if(status.textContent!==msg)status.textContent=msg;
@@ -238,11 +238,12 @@ function showSettings(){
  if($('#settingsDialog'))return;const d=document.createElement('dialog');d.id='settingsDialog';d.className='mco-dialog settings-dialog';d.setAttribute('aria-labelledby','settingsTitle');
  d.innerHTML=`<div class="stack"><div class="row settings-head"><h2 id="settingsTitle">Configurações</h2><button type="button" id="settingsClose" class="subtle app-icon" aria-label="Fechar configurações">×</button></div>
  <p class="settings-note">Preferências deste navegador. Não alteram seu progresso.</p>
- <section class="settings-group" aria-labelledby="settingsVisual"><h3 id="settingsVisual">Interface</h3><label class="settings-control" for="settingsOrbitMotion"><span><strong>Movimento da Órbita</strong><small>Órbita e transferência neural visual</small></span><input id="settingsOrbitMotion" type="checkbox" role="switch" aria-describedby="settingsOrbitStatus"></label><p id="settingsOrbitStatus" class="settings-note" role="status"></p></section>
+ <section class="settings-group" aria-labelledby="settingsVisual"><h3 id="settingsVisual">Interface</h3><label class="settings-control" for="settingsMotionProfile"><span><strong>Movimento da interface</strong><small>Experiência tecnológica</small></span><select id="settingsMotionProfile"><option value="immersive">Imersivo</option><option value="balanced">Equilibrado</option><option value="minimal">Minimalista</option><option value="off">Estático</option></select></label><p id="settingsMotionStatus" class="settings-note" role="status"></p><label class="settings-control" for="settingsOrbitMotion"><span><strong>Movimento da Órbita</strong><small>Órbita e transferência neural visual</small></span><input id="settingsOrbitMotion" type="checkbox" role="switch" aria-describedby="settingsOrbitStatus"></label><p id="settingsOrbitStatus" class="settings-note" role="status"></p></section>
  <section class="settings-group" aria-labelledby="settingsRead"><h3 id="settingsRead">Leitura</h3><label class="settings-control" for="settingsFont"><span><strong>Fonte das aulas</strong><small>Também ajustável durante a leitura</small></span><select id="settingsFont">${Array.from({length:13},(_,i)=>'<option value="'+(14+i)+'">'+(14+i)+' px</option>').join('')}</select></label></section>
  <section class="settings-group" aria-labelledby="settingsAccount"><h3 id="settingsAccount">Conta e método</h3><div class="settings-meta"><span class="muted">Meta de desempenho</span><strong class="yellow">95%</strong></div><div class="settings-meta"><span class="muted">Sessão</span><strong>Acesso privado</strong></div><button type="button" class="subtle danger" id="logout">Sair da conta</button></section>
  <p id="settingsFeedback" class="settings-note" role="status"></p></div>`;
  document.body.append(d);const font=d.querySelector('#settingsFont'),toggle=d.querySelector('#settingsOrbitMotion'),feedback=d.querySelector('#settingsFeedback');
+ const profile=d.querySelector('#settingsMotionProfile'),motionStatus=d.querySelector('#settingsMotionStatus');profile.value=window.MO_MOTION?.get()||'immersive';const profileText=()=>{motionStatus.textContent=matchMedia('(prefers-reduced-motion: reduce)').matches?'Redução de movimento do aparelho prevalece.':({'immersive':'Experiência tecnológica completa, sem atrasar o estudo.','balanced':'Transições seletivas e suaves.','minimal':'Somente interações essenciais.','off':'Movimento decorativo desativado.'})[profile.value]};profileText();profile.addEventListener('change',()=>{const saved=window.MO_MOTION?.set(profile.value);feedback.textContent=saved?'Perfil de movimento salvo.':'Perfil aplicado nesta sessão.';profileText();syncSettingsMotion()});
  let size=17;try{size=Math.min(26,Math.max(14,parseInt(localStorage.getItem('mo_aula_fonte'),10)||17))}catch{}font.value=String(size);
  toggle.addEventListener('change',()=>{if(toggle.disabled)return;mcoSolarManualPaused=!toggle.checked;try{localStorage.setItem('mo_orbita_pausada',mcoSolarManualPaused?'1':'0');feedback.textContent='Preferência salva neste navegador.'}catch{feedback.textContent='Alteração aplicada nesta sessão; armazenamento local indisponível.'}mcoSolarSync()});
  font.addEventListener('change',()=>{const n=Number(font.value);if(!Number.isInteger(n)||n<14||n>26)return;try{localStorage.setItem('mo_aula_fonte',String(n));feedback.textContent='Fonte salva para a próxima abertura de aula.'}catch{font.value=String(size);feedback.textContent='Não foi possível salvar a fonte neste navegador.';return}size=n});
