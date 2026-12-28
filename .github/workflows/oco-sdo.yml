@@ -1,0 +1,22 @@
+name: OCO - equivalencia visual SDO
+on:
+  push:
+    branches: [oco-auditoria]
+    paths: ['auditoria/sdo-equivalence.cjs','.github/workflows/oco-sdo.yml','mo-identidade.css','nexus-juris.css','nexus-calmo.css']
+permissions:
+  contents: read
+jobs:
+  equivalence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Chromium isolado
+        run: |
+          export OCO_TOOLS="$RUNNER_TEMP/oco-sdo"
+          npm install --prefix "$OCO_TOOLS" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$OCO_TOOLS/node_modules/.bin/playwright-core" install chromium --with-deps
+          node auditoria/sdo-equivalence.cjs
