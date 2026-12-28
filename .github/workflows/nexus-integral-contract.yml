@@ -1,0 +1,29 @@
+name: R82 - contrato de integracao isolada
+on:
+  push:
+    branches: [nexus-integral-r82]
+    paths:
+      - 'nexus-sentinel/integral-memory-worker.py'
+      - 'nexus-sentinel/integral-memory-edge.ts'
+      - '.github/workflows/nexus-integral-contract.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52338910838
+          name: nexus-integral-r82-candidatos
+          path: ${{ runner.temp }}/r82-verified
+      - name: Validar snapshots reais sem gravacao
+        run: |
+          python3 -m py_compile nexus-sentinel/integral-memory-worker.py
+          python3 nexus-sentinel/integral-memory-worker.py --offline "$RUNNER_TEMP/r82-verified"

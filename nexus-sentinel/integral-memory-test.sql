@@ -1,5 +1,6 @@
 -- Run after candidate DDL, inside the same explicit transaction, then ROLLBACK.
 -- Synthetic technical fixtures only. Transaction must be rolled back.
+set local role service_role;
 do $test$
 declare a text;b text;ah text;bh text;t timestamptz:=now()-interval '1 hour';r jsonb;n int:=0;
 j jsonb; k jsonb; st jsonb; st2 jsonb; x text; xh text; y text; yh text;
@@ -40,6 +41,7 @@ begin
  if has_table_privilege('authenticated','public.nexus_r82_documents','INSERT') or has_table_privilege('anon','public.nexus_r82_documents','SELECT') or has_table_privilege('service_role','public.nexus_r82_documents','DELETE') then raise exception 'table grants';end if;n:=n+1;
  if n<>22 then raise exception 'test count %',n;end if;
 end $test$;
+reset role;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',true);
 select set_config('request.jwt.claim.role','authenticated',true);
 set local role authenticated;
