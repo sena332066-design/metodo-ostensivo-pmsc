@@ -1,0 +1,14 @@
+{
+  "name": "mo-oco-auditoria",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ferramentas locais de diagnostico, sem dependencia de runtime do MO",
+  "devDependencies": {
+    "eslint": "9.39.1",
+    "stylelint": "16.26.1",
+    "jscpd": "4.0.5",
+    "prettier": "3.6.2",
+    "axe-core": "4.10.3",
+    "playwright-core": "1.66.1"
+  }
+}

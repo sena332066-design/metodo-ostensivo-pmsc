@@ -1,0 +1,49 @@
+name: OCO - auditoria tecnologica gratuita
+on:
+  push:
+    branches: [oco-auditoria]
+    paths: ['auditoria/**', '.github/workflows/oco-auditoria.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oco-auditoria
+  cancel-in-progress: true
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OCO_TOOLS: ${{ runner.temp }}/oco-tools
+      OCO_REPORT_DIR: ${{ runner.temp }}/oco-report
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Preparar ferramentas temporarias sem scripts de instalacao
+        run: |
+          mkdir -p "$OCO_TOOLS" "$OCO_REPORT_DIR"
+          cp auditoria/package.json "$OCO_TOOLS/"
+          npm install --prefix "$OCO_TOOLS" --ignore-scripts --no-audit --no-fund --package-lock
+          node --version
+          npm --version
+          npm ls --prefix "$OCO_TOOLS" --depth=0
+      - name: Auditoria estatica sem correcao automatica
+        run: node auditoria/oco-static.cjs
+      - name: Chromium e acessibilidade inicial
+        if: success() || failure()
+        run: |
+          "$OCO_TOOLS/node_modules/.bin/playwright-core" install chromium --with-deps
+          node auditoria/oco-axe.cjs
+      - name: Verificar ausencia de alteracoes
+        if: always()
+        run: git diff --exit-code && git diff --cached --exit-code
+      - name: Guardar relatorios de diagnostico
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: oco-baseline
+          path: ${{ runner.temp }}/oco-report/*.json
+          retention-days: 7
+          if-no-files-found: warn
