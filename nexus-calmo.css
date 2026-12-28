@@ -20,7 +20,7 @@
 .nx#nx>.nx-panel:nth-of-type(5){animation-delay:.16s}
 /* Minimizar e expandir paineis */
 .nx#nx>.nx-panel>.nx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
-.nx-min{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--hi);border-radius:10px;background:#104957;color:var(--ac)}
+.nx-min{flex:none;width:var(--sdo-touch-min,44px);height:var(--sdo-touch-min,44px);padding:0;display:grid;place-items:center;border:1px solid var(--hi);border-radius:var(--sdo-radius-alternative,10px);background:var(--mo-raised,#104957);color:var(--ac)}
 .nx-min::before{content:'';width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg) translate(-2px,-2px);transition:transform .2s}
 .nx-panel.is-min .nx-min::before{transform:rotate(45deg) translate(-2px,-2px)}
 .nx-panel.is-min>:not(.nx-head){display:none!important}
@@ -36,4 +36,4 @@
 @media(prefers-reduced-motion:reduce){.nx#nx>.nx-panel{animation:none!important}.nx-min::before,.nx#nx details>summary::after{transition:none}}
 
 .nx#nx .nx-btn,.nx#nx .nx-alert-actions .nx-btn{min-height:44px}
-.nx#nx .nx-min:focus-visible,.nx#nx .nx-toolbar button:focus-visible{outline:2px solid #FFB74D;outline-offset:2px}
+.nx#nx .nx-min:focus-visible,.nx#nx .nx-toolbar button:focus-visible{outline:2px solid var(--mo-warm,#FFB74D);outline-offset:2px}

@@ -13,10 +13,10 @@ body.holo-preview #oq .oq-result{--result:var(--green,#36D17A);--shade:var(--sdo
 body.holo-preview #oq .oq-result-bad{--result:var(--red,#FF6B70);--shade:var(--sdo-error-bg,#43272C)}
 #oq .oq-result-title{color:var(--result);font-size:20px;font-weight:800;margin:0 0 10px}
 #oq .oq-result-choices{padding:8px 0;border-bottom:1px solid var(--mo-edge-hi,#43818B)}
-#oq .oq-result-choices p{margin:5px 0;font-size:14px}
+#oq .oq-result-choices p{margin:5px 0;font-size:var(--sdo-type-choice,14px)}
 #oq .oq-result-choices p:last-child b{color:#83E7A7}
 #oq .oq-result-bad .oq-result-choices p:first-child b{color:#FF999D}
-#oq .oq-result h3{font-size:16px;color:var(--mo-warm,#FFB74D);margin:14px 0 8px}
-#oq .oq-result-comment{font-size:15px;line-height:1.7;color:var(--mo-ink,#F3F5F7)}
+#oq .oq-result h3{font-size:var(--sdo-type-answer,16px);color:var(--mo-warm,#FFB74D);margin:14px 0 8px}
+#oq .oq-result-comment{font-size:var(--sdo-type-body,15px);line-height:1.7;color:var(--mo-ink,#F3F5F7)}
 #oq .mic-panel #adv{min-height:var(--sdo-touch-min,44px);white-space:normal;line-height:1.35}
 @media(prefers-reduced-motion:reduce){#oq .oq-result{animation:none!important;transition:none!important}}

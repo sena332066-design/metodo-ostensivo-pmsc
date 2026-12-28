@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": "SDO-R71",
+  "revision": "SDO-OCO-01",
   "figma": "https://www.figma.com/design/NPKP73SVXTDTL03MnLJrKB?node-id=2-61",
-  "productionReference": "6685b548251a7cf722579a115eb216b7064fe6d7",
+  "productionReference": "3b886fdcbcec9533761213cf4f6462728f5595e0",
   "tokens": [
     {
       "name": "color/command",
@@ -206,11 +206,98 @@
       "css": "--sdo-type-choice",
       "figmaId": "VariableID:1:32",
       "source": "mo-cognitive-flow.css"
+    },
+    {
+      "name": "color/teal-readable",
+      "value": "#0B6468",
+      "css": "--mo-teal-readable",
+      "figmaId": "VariableID:6:45",
+      "source": "mo-identidade.css"
+    },
+    {
+      "name": "color/action-depth",
+      "value": "#8A4700",
+      "css": "--mo-action-depth",
+      "figmaId": "VariableID:6:46",
+      "source": "mo-identidade.css"
+    },
+    {
+      "name": "padding/control-x",
+      "value": "12px",
+      "css": "--sdo-padding-control-x",
+      "figmaId": "VariableID:6:47",
+      "source": "mo-identidade.css"
+    },
+    {
+      "name": "padding/control-y",
+      "value": "11px",
+      "css": "--sdo-padding-control-y",
+      "figmaId": "VariableID:6:48",
+      "source": "mo-identidade.css"
+    },
+    {
+      "name": "type/body",
+      "value": "15px",
+      "css": "--sdo-type-body",
+      "figmaId": "VariableID:6:49",
+      "source": "mo-identidade.css"
+    },
+    {
+      "name": "type/meta",
+      "value": "12px",
+      "css": "--sdo-type-meta",
+      "figmaId": "VariableID:6:50",
+      "source": "mo-identidade.css"
+    },
+    {
+      "name": "stroke/default",
+      "value": "1px",
+      "css": "--sdo-stroke-default",
+      "figmaId": "VariableID:6:51",
+      "source": "mo-identidade.css"
     }
   ],
   "notes": [
     "15 cores já existentes; 2 fundos de feedback e 12 medidas agora centralizados.",
     "Inter e botão sólido são referência Figma; produção mantém system-ui e gradiente vigente.",
-    "Sem alterar a lógica, conteúdo ou dados."
+    "Sem alterar a lógica, conteúdo ou dados.",
+    "OCO: preservar os IDs Figma anteriores; novas medidas representam valores de produção. Campos, painéis e estados são componentes de referência, não prova de migração integral. Inter é referência Figma, não fonte web nova."
+  ],
+  "components": [
+    {
+      "name": "SDO / Alternativa",
+      "id": "2:57",
+      "variants": 6
+    },
+    {
+      "name": "SDO / Escolha cognitiva",
+      "id": "2:58",
+      "variants": 2
+    },
+    {
+      "name": "SDO / Comando",
+      "id": "2:59",
+      "variants": 2
+    },
+    {
+      "name": "SDO / Feedback",
+      "id": "2:60",
+      "variants": 2
+    },
+    {
+      "name": "SDO / Campo",
+      "id": "6:58",
+      "variants": 3
+    },
+    {
+      "name": "SDO / Painel",
+      "id": "6:65",
+      "variants": 2
+    },
+    {
+      "name": "SDO / Estado de vigilância",
+      "id": "6:72",
+      "variants": 3
+    }
   ]
 }

@@ -34,6 +34,9 @@ jobs:
           node nexus-dispatch.test.cjs
           node --check nexus-command-browser.cjs
           node --check app.js
+          node --check mo-cycle-core.js
+          node --check mo-search-core.js
+          node --check tests/nexus-juris-browser.cjs
           node tests/orbit-core.cjs
       - name: Instalar navegador de teste
         run: |
@@ -47,4 +50,5 @@ jobs:
           MO_LAB_BUILD=1 NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/native-reader.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node nexus-command-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/nexus-juris-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/acabamento-browser.cjs
