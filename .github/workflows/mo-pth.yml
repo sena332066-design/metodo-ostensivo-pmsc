@@ -16,6 +16,8 @@ jobs:
           persist-credentials: false
       - name: Verificar sintaxe
         run: |
+          node --check mo-smo.js
+          node --check tests/smo-browser.cjs
           node --check tests/oq-browser.cjs
           node tests/sdo-tokens.cjs
           node --check mapa.js
@@ -46,6 +48,7 @@ jobs:
           "$RUNNER_TEMP/mo-pth/node_modules/.bin/playwright-core" install --with-deps chromium
       - name: Executar testes de navegador
         run: |
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/smo-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node auditoria/seg81-oro.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/perf-nc.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/settings-browser.cjs
