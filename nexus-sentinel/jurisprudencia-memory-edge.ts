@@ -2,7 +2,7 @@
 const ISS="https://token.actions.githubusercontent.com";
 const AUD="nexus-juris-pemauuutnwqepxmdxrge";
 const REPO="sena332066-design/metodo-ostensivo-pmsc";
-const WORKFLOW=REPO+"/.github/workflows/nexus-juris-memory.yml@refs/heads/nexus-integral-homologacao";
+const WORKFLOW=REPO+"/.github/workflows/nexus-juris-memory.yml@refs/heads/main";
 const te=new TextEncoder(),td=new TextDecoder("utf-8",{fatal:true});
 const reply=(status:number,data:Record<string,unknown>)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json","cache-control":"no-store"}});
 function b64(s:string):Uint8Array {
@@ -16,9 +16,9 @@ async function verify(raw:string){
  const now=Math.floor(Date.now()/1000);
  if(head.alg!=="RS256"||typeof head.kid!=="string"||claim.iss!==ISS||claim.aud!==AUD||
   claim.repository!==REPO||claim.repository_id!=="1496364434"||claim.repository_owner_id!=="364361844"||
-  claim.ref!=="refs/heads/nexus-integral-homologacao"||claim.workflow_ref!==WORKFLOW||
+  claim.ref!=="refs/heads/main"||claim.workflow_ref!==WORKFLOW||
   (claim.job_workflow_ref&&claim.job_workflow_ref!==WORKFLOW)||
-  !["workflow_dispatch","push"].includes(claim.event_name)||claim.runner_environment!=="github-hosted"||
+  !["workflow_dispatch","push","schedule"].includes(claim.event_name)||claim.runner_environment!=="github-hosted"||
   !Number.isInteger(claim.exp)||!Number.isInteger(claim.iat)||!Number.isInteger(claim.nbf)||
   claim.exp<=now||claim.iat>now+30||claim.nbf>now+30||now-claim.iat>600||claim.exp-claim.iat>600||
   !/^\d{1,20}$/.test(claim.run_id)||!/^\d{1,6}$/.test(claim.run_attempt))throw Error("claims");
@@ -41,16 +41,17 @@ async function bodyLimited(req:Request){
 }
 
 
-// Only the qualification branch may send STJ groups. No access to study tables.
+// Only the official main workflow may send STJ groups and checks.
 Deno.serve(async(req:Request)=>{
  if(req.method!=="POST")return reply(405,{error:"method"});
  let claim;try{claim=await verify(req.headers.get("x-nexus-oidc")||"")}catch{return reply(401,{error:"unauthorized"})}
  let b;try{b=await bodyLimited(req)}catch{return reply(400,{error:"body_invalid"})}
- if(!b||Object.keys(b).sort().join(",")!=="action,data"||!["begin","chunk","finish"].includes(b.action)||b.data===null||typeof b.data!=="object")return reply(400,{error:"schema"});
+ if(!b||Object.keys(b).sort().join(",")!=="action,data"||!["begin","chunk","finish","start","compare","success","failure"].includes(b.action)||b.data===null||typeof b.data!=="object")return reply(400,{error:"schema"});
  const url=Deno.env.get("SUPABASE_URL"),key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
  if(!url||!key)return reply(503,{error:"server_config"});
  try{
- const r=await fetch(url+"/rest/v1/rpc/nexus_juris_ingest",{method:"POST",headers:{"content-type":"application/json",apikey:key,Authorization:"Bearer "+key},body:JSON.stringify({p_run:claim.run_id+"-"+claim.run_attempt,p_action:b.action,p_data:b.data}),signal:AbortSignal.timeout(30000)});
+ const rpc=["start","compare","success","failure"].includes(b.action)?"nexus_juris_check":"nexus_juris_ingest";
+ const r=await fetch(url+"/rest/v1/rpc/"+rpc,{method:"POST",headers:{"content-type":"application/json",apikey:key,Authorization:"Bearer "+key},body:JSON.stringify({p_run:claim.run_id+"-"+claim.run_attempt,p_action:b.action,p_data:b.data}),signal:AbortSignal.timeout(30000)});
  if(!r.ok)return reply(502,{error:"database_rejected"});
  return reply(200,await r.json());
  }catch{return reply(503,{error:"database_unavailable"})}

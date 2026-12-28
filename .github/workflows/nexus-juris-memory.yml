@@ -1,9 +1,11 @@
 name: Nexus Integral - memoria jurisprudencial
 on:
-  push:
-    branches: [nexus-integral-homologacao]
-    paths: ['.github/workflows/nexus-juris-memory.yml','nexus-sentinel/jurisprudencia-memory-worker.py']
+  schedule:
+    - cron: '43 14 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nexus-juris-memory.yml','nexus-sentinel/jurisprudencia-memory-worker.py','nexus-sentinel/jurisprudencia-probe.py','nexus-sentinel/jurisprudencia-registry.json']
 permissions:
   contents: read
   id-token: write
@@ -11,7 +13,7 @@ concurrency:
   group: nexus-juris-stj-memory
   cancel-in-progress: false
 jobs:
-  baseline:
+  memory:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

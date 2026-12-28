@@ -40,19 +40,26 @@ def collect():
     if mime not in ("text/csv","application/octet-stream","application/csv","text/plain"):raise ValueError("TIPO_CSV")
     rows,_=probe.csv_rows(s,probe.decode(raw,enc))
     return rows
-def main():
+def run():
     probe.tests()
     try:send("begin",{},False)
     except HTTPError as e:
         if e.code!=401:raise
     else:raise ValueError("AUTH_NOT_ENFORCED")
     print("JURIS_MEMORY_AUTH_PASS",flush=True)
+    start=send("start",{})
+    if start["status"]!="RUNNING":raise ValueError("TENTATIVA_ENCERRADA")
     a=collect();b=collect()
     if probe.digest(a)!=probe.digest(b):raise ValueError("CAPTURAS_DIVERGENTES")
     rows=sum(map(len,b.values()))
     items=[{"key":k,"payload":canonical(b[k])} for k in sorted(b)]
     manifest=hashtext("\n".join(x["key"]+":"+hashtext(x["payload"]) for x in items))
     info={"captured_at":datetime.now(timezone.utc).isoformat(),"groups":len(items),"rows":rows,"manifest":manifest}
+    cmp=send("compare",info)
+    if cmp["status"]=="SEM_ALTERACAO":
+        if cmp.get("groups")!=len(items) or cmp.get("rows")!=rows:raise ValueError("CONTAGEM")
+        print("JURIS_UNCHANGED_PASS",json.dumps({**cmp,"manifest":manifest,"no_duplicate_snapshot":True}),flush=True);return
+    if cmp["status"]!="IMPORTAR":raise ValueError("COMPARACAO")
     start=send("begin",info)
     if start["status"]!="STAGING":raise ValueError("INICIO")
     batches=[];batch=[]
@@ -73,5 +80,14 @@ def main():
     if end.get("status") not in ("BASELINE","SEM_ALTERACAO","POSSIVEL_ALTERACAO") or end.get("groups")!=len(items) or end.get("rows")!=rows:raise ValueError("FINAL")
     replay=send("finish",{})
     if replay.get("replay") is not True or replay.get("status")!=end["status"]:raise ValueError("FINAL_REPLAY")
+    observed=send("success",{})
+    if observed.get("status")!=end["status"]:raise ValueError("OBSERVACAO")
     print("JURIS_MEMORY_PASS",json.dumps({**end,"manifest":manifest,"dataset_hash":probe.digest(b),"batches":len(batches)},ensure_ascii=False),flush=True)
-if __name__=="__main__":main()
+if __name__=="__main__":
+    try:run()
+    except Exception as e:
+        try:
+            code="CAPTURAS_DIVERGENTES" if str(e)=="CAPTURAS_DIVERGENTES" else "COLETA_FALHOU" if isinstance(e,(HTTPError,URLError,TimeoutError)) else "IMPORTACAO_FALHOU"
+            send("failure",{"code":code})
+        except Exception:print("JURIS_FAILURE_NOT_RECORDED",flush=True)
+        raise
