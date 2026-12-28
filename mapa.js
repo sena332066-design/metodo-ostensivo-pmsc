@@ -241,9 +241,9 @@ async function load(){
  root.innerHTML='<p class="muted">Carregando Núcleo Cognitivo…</p>';
  try{
   const c=mk();const session=await c.auth.getSession();if(session.error||!session.data.session)throw Error('Entre no painel para usar o Núcleo Cognitivo.');
-  const [qs,att,rec]=await Promise.all([questions(c),attempts(c),allPages(o=>c.from('mo_recuperacao').select('question_id,pendente',o).order('question_id'),r=>r.question_id)]);
+  const [qs,att,rec]=await Promise.all([questions(c),attempts(c),allPages(o=>c.from('mo_recuperacao').select('question_id,pendente',o).order('question_id'),r=>r.question_id),refreshLong()]);
   all=att;catalog=window.MO_NC_CATALOG||{};const primary=att.filter(a=>!a.retest);R=compute(qs,primary,rec);D=days(primary);const requested=new URLSearchParams(location.search).get('modulo');if(Object.hasOwn(modules,requested))active=requested;
-  await refreshLong();paint();
+  paint();
  }catch(err){root.innerHTML='<p class="muted">Núcleo Cognitivo indisponível: '+esc(err&&err.message||err)+'</p><p><a href="index.html">Voltar ao Painel Geral</a></p>'}}
 load();
 })();
