@@ -1,0 +1,76 @@
+name: OCO - auditoria complementar
+on:
+  push:
+    branches: [oco-auditoria-complementar]
+permissions:
+  contents: read
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SEMGREP_SEND_METRICS: 'off'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Regras locais de seguranca
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sg"
+          "$RUNNER_TEMP/sg/bin/pip" install --disable-pip-version-check semgrep==1.144.0
+          "$RUNNER_TEMP/sg/bin/semgrep" scan --config auditoria/semgrep-local.yml --metrics=off --disable-version-check --json --output "$RUNNER_TEMP/mo-semgrep.json" ./*.js
+          node auditoria/complementar.cjs semgrep
+  knip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Inventario de referencias
+        run: |
+          npm install --prefix "$RUNNER_TEMP/knip-tools" --ignore-scripts --no-fund --no-audit knip@5.70.2
+          node auditoria/complementar.cjs knip-prepare
+          cd "$RUNNER_TEMP/mo-knip"
+          "$RUNNER_TEMP/knip-tools/node_modules/.bin/knip" --config knip.json --include files --reporter json --no-exit-code > "$RUNNER_TEMP/mo-knip.json"
+          cd "$GITHUB_WORKSPACE"
+          node auditoria/complementar.cjs knip
+  sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Auditoria da dependencia declarada
+        run: |
+          mkdir -p "$RUNNER_TEMP/mo-sdk"
+          cd "$RUNNER_TEMP/mo-sdk"
+          printf '%s' '{"name":"mo-sdk-audit","version":"1.0.0","private":true,"dependencies":{"@supabase/supabase-js":"2.49.4"}}' > package.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          rc=0
+          npm audit --omit=dev --json > "$RUNNER_TEMP/mo-sdk-audit.json" || rc=$?
+          test "$rc" -le 1
+          cd "$GITHUB_WORKSPACE"
+          node auditoria/complementar.cjs sdk
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Medir PTH isolado em tres repeticoes
+        run: |
+          node pth/build-preview.cjs
+          npm install --prefix "$RUNNER_TEMP/lh" --ignore-scripts --no-audit --no-fund lighthouse@12.8.2
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROME_PATH"
+          node auditoria/perf-server.cjs > "$RUNNER_TEMP/mo-perf-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS 'http://127.0.0.1:4173/ostensivas.html?mode=normal' -o /dev/null && break; sleep 1; done
+          for i in 1 2 3; do
+            "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" 'http://127.0.0.1:4173/ostensivas.html?mode=normal' --only-categories=performance --output=json --output-path="$RUNNER_TEMP/mo-lh-$i.json" --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage --disable-background-networking --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE localhost"' --quiet
+          done
+          node auditoria/complementar.cjs lighthouse

@@ -1,0 +1,4 @@
+'use strict';
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve('mo-preview'),types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8'};
+http.createServer((q,r)=>{const name=new URL(q.url,'http://127.0.0.1').pathname.slice(1)||'index.html';if(q.method!=='GET'||!/^[\w.-]+\.(html|js|css)$/.test(name)||!fs.existsSync(path.join(root,name))){r.writeHead(404);return r.end()}r.setHeader('Content-Type',types[path.extname(name)]);r.setHeader('Cache-Control','no-store');r.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; frame-src 'none'");r.end(fs.readFileSync(path.join(root,name)))}).listen(4173,'127.0.0.1',()=>console.log('MO_PERF_SERVER_READY'));
