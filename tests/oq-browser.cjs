@@ -18,9 +18,9 @@ const q={id:'synthetic-question',subject:'#023',tipo:'A',n:1,banco:'principal',s
 async function run(browser,width,mode,origin){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',serviceWorkers:'block'});
  page.setDefaultTimeout(10000);
- const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(new URL(r.url()).origin!==origin)external.push(r.url())});
+ const errors=[],external=[],unexpected=[];page.on('request',r=>{if(r.url().includes('unexpected-security'))unexpected.push(r.url())});page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(new URL(r.url()).origin!==origin)external.push(r.url())});
  let checks=0;const ck=(name,ok)=>{assert.ok(ok,width+' '+mode+' '+name);checks++};
- const fixture=mode==='ref'?{...q,id:'synthetic-ref',n:101,banco:'reforco'}:q;
+ const seed={...q,stem:q.stem+' <img src="/unexpected-security.png" onerror="window.__unsafe=true">',comment:q.comment+' <svg onload="window.__unsafe=true"></svg>'};const fixture=mode==='ref'?{...seed,id:'synthetic-ref',n:101,banco:'reforco'}:seed;
  if(!lab)await page.addInitScript(({fixture,mode})=>{
   const bank=mode==='rec'?Array.from({length:20},(_,i)=>({...fixture,id:'synthetic-recovery-'+i,n:i+1})): [fixture];
   const tables={mo_questions:bank,mo_attempts:[],mo_state:[{records:[],version:1}],mo_recuperacao:mode==='rec'?bank.map(x=>({question_id:x.id,subject:x.subject,pendente:true,tag:x.tag})):[],mo_reforco_pendente:mode==='ref'?[{question_id:fixture.id,subject:fixture.subject,tag:fixture.tag}]:[],mo_reforco_necessidade:mode==='ref'?[{subject:fixture.subject,tag:fixture.tag,necessidades:20}]:mode==='normal'?[{subject:fixture.subject,tag:fixture.tag,necessidades:28}]:[],mo_game_state:[],mo_game_medals:[],mo_game_events:[]};
@@ -53,7 +53,7 @@ async function run(browser,width,mode,origin){
   if(mode==='normal'){await visible('#ref-waiting');ck('reforço pendente sem bloqueio',await loc('#go').isEnabled()&&await loc('#mand').count()===0&&/28 necessidades/.test(await loc('#ref-waiting').textContent()));}
   await loc(mode==='normal'?'#go':'#mand').click();
   await visible('#a0');
-  ck('cinco alternativas',await loc('.oq-alt').count()===5);
+  if(!lab)ck('enunciado como texto',await loc('.card:has(>.oq-alt)').textContent().then(t=>t.includes('<img src='))&&await loc('.card:has(>.oq-alt) img[src*="unexpected-security"]').count()===0);ck('cinco alternativas',await loc('.oq-alt').count()===5);
   ck('SDO medidas computadas',await loc('#a0').evaluate(e=>{const s=getComputedStyle(e),t=getComputedStyle(e.querySelector('.oq-txt')),r=getComputedStyle(e.querySelector('.oq-cut'));return s.gap==='8px'&&s.padding==='7px'&&s.borderRadius==='10px'&&t.fontSize==='16px'&&r.width==='48px'&&r.height==='44px'}));
   ck('sem rolagem horizontal',await fit());
   ck('alvo de toque',await loc('#a0 .oq-cut').evaluate(e=>e.getBoundingClientRect().width>=44&&e.getBoundingClientRect().height>=44));
@@ -74,7 +74,7 @@ async function run(browser,width,mode,origin){
   await visible('.oq-result-bad');
   ck('feedback vermelho e verde',await loc('#a1.bad').count()===1&&await loc('#a0.ok').count()===1);
   ck('SDO cores computadas de feedback',await page.evaluate(()=>getComputedStyle(document.querySelector('#a0')).backgroundColor==='rgb(18, 60, 48)'&&getComputedStyle(document.querySelector('#a1')).backgroundColor==='rgb(67, 39, 44)'));
-  ck('comentário imediato',/Comentário sintético/.test(await loc('.oq-result-comment').textContent()));
+  if(!lab)ck('comentário como texto',await loc('.oq-result-comment').textContent().then(t=>t.includes('<svg onload='))&&await loc('.oq-result-comment svg').count()===0);ck('comentário imediato',/Comentário sintético/.test(await loc('.oq-result-comment').textContent()));
   ck('escolha salva antes da homologação',(await draft()).pending.c.m===1&&(await draft()).results.length===0);
   ck('controles eliminatórios inativos',await loc('#a1 .oq-cut').isHidden());
   ck('correção cabe no viewport',await fit());
@@ -93,7 +93,7 @@ async function run(browser,width,mode,origin){
   }
   ck('zero RPC no teste',await page.evaluate(()=>window.__pthMockCalls.length===0));
   if(lab){ck('configuração sem Supabase',await page.evaluate(()=>window.MO_CONFIG.publishableKey==='synthetic-only'));ck('nenhuma chamada ao banco real',external.every(u=>!u.includes('supabase.co')));const denied=await page.evaluate(async()=>{try{await fetch(location.origin+'/config.js');return false}catch{return true}});ck('fetch bloqueado pelo CSP',denied);ck('RPC local rejeitada',await page.evaluate(async()=>!!(await window.MO_SESSION_CLIENT.rpc('mo_homologar_bloco',{})).error));}
-  ck('sem exceções JS',errors.length===0);
+  ck('sem execução ou requisição do conteúdo',unexpected.length===0&&await page.evaluate(()=>!window.__unsafe));ck('sem exceções JS',errors.length===0);
   console.log('PTH_CASE',width,mode,checks,'OK');
   return checks;
  }finally{await page.close()}

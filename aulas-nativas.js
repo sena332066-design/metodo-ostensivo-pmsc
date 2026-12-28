@@ -5,16 +5,16 @@ let active=null;
 const allowed=new Set(['P','H2','H3','H4','STRONG','B','EM','I','DIV','SECTION','UL','OL','LI','BLOCKQUOTE','A','BR','TABLE','THEAD','TBODY','TR','TH','TD']);
 const origins=new Set(['https://planalto.gov.br','https://www.planalto.gov.br','https://www2.camara.leg.br','https://normas.leg.br']);
 function safeBody(html){
- const src=new DOMParser().parseFromString(String(html),'text/html'),f=document.createDocumentFragment();
+ const src=document.createElement('template'),f=document.createDocumentFragment();src.innerHTML=String(html);
  function copy(n,to){
   if(n.nodeType===3){to.append(document.createTextNode(n.textContent));return}
-  if(n.nodeType!==1||!allowed.has(n.tagName))return;
+  if(n.nodeType!==1||n.namespaceURI!=='http://www.w3.org/1999/xhtml'||!allowed.has(n.tagName))return;
   const x=document.createElement(n.tagName.toLowerCase());
   const classes=String(n.className||'').split(/\s+/).filter(c=>['oro-reading-card','oro-reading-summary','oro-note'].includes(c));if(classes.length)x.className=classes.join(' ');
-  if(n.tagName==='A'){try{const u=new URL(n.getAttribute('href'));if(origins.has(u.origin)){x.href=u.href;x.target='_blank';x.rel='noopener noreferrer'}}catch{}}
+  if(n.tagName==='A'){try{const u=new URL(n.getAttribute('href'));if(origins.has(u.origin)&&!u.username&&!u.password){x.href=u.href;x.target='_blank';x.rel='noopener noreferrer'}}catch{}}
   Array.from(n.childNodes).forEach(k=>copy(k,x));to.append(x);
  }
- Array.from(src.body.childNodes).forEach(n=>copy(n,f));return f;
+ Array.from(src.content.childNodes).forEach(n=>copy(n,f));return f;
 }
 const el=(t,c,v)=>{const n=document.createElement(t);if(c)n.className=c;if(v!==undefined)n.textContent=v;return n};
 function close(notify=true){const s=active;if(!s)return;active=null;s.savePosition?.();s.deactivate?.();s.observer?.disconnect();window.removeEventListener('pagehide',s.savePosition);s.d.close();s.d.remove();document.body.style.overflow=s.overflow;try{s.focus?.focus()}catch{}if(notify)document.dispatchEvent(new CustomEvent('mo:aulaclose'))}

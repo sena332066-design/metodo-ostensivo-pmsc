@@ -1,0 +1,23 @@
+rules:
+  - id: mo-review-html-assignment
+    languages: [javascript]
+    severity: WARNING
+    message: Revisar origem do HTML e sanitizacao; nao demonstra XSS.
+    pattern-either:
+      - pattern: $EL.innerHTML = $V
+      - pattern: $EL.outerHTML = $V
+      - pattern: $EL.insertAdjacentHTML($POS, $V)
+      - pattern: document.write(...)
+  - id: mo-review-dynamic-code
+    languages: [javascript]
+    severity: WARNING
+    message: Revisar execucao dinamica.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: Function(...)
+  - id: mo-review-message-target
+    languages: [javascript]
+    severity: WARNING
+    message: Revisar destino aberto de mensagem e validacao da origem.
+    pattern: $W.postMessage($M, "*")

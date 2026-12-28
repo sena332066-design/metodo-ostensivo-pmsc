@@ -119,6 +119,34 @@ function painel(){
  ]));
  root.append(rc);
 }
+/* Conteúdo editorial inerte: reconstruir somente marcações permitidas, sem HTML ativo. */
+function safeLesson(html){
+ var tags=new Set(['P','H2','H3','H4','STRONG','B','EM','I','DIV','SECTION','UL','OL','LI','BLOCKQUOTE','BR','TABLE','THEAD','TBODY','TR','TH','TD','A']);
+ var classes=new Set(['oro-reading-card','oro-reading-summary','oro-note']);
+ var tpl=document.createElement('template'),out=document.createDocumentFragment();
+ tpl.innerHTML=String(html);
+ function copy(n,parent){
+  if(n.nodeType===3){parent.append(document.createTextNode(n.textContent));return}
+  if(n.nodeType!==1||n.namespaceURI!=='http://www.w3.org/1999/xhtml'||!tags.has(n.tagName))return;
+  var x=document.createElement(n.tagName),c=(n.getAttribute('class')||'').split(/\s+/).filter(function(v){return classes.has(v)});
+  if(c.length)x.className=c.join(' ');
+  var label=n.getAttribute('aria-label');if(label!==null)x.setAttribute('aria-label',label);
+  if(n.tagName==='A'){try{var u=new URL(n.getAttribute('href'));if(['https://www.planalto.gov.br','https://planalto.gov.br','https://www2.camara.leg.br','https://normas.leg.br'].includes(u.origin)&&!u.username&&!u.password){x.href=u.href;x.target='_blank';x.rel='noopener noreferrer'}}catch(e){}}
+  Array.from(n.childNodes).forEach(function(k){copy(k,x)});parent.append(x);
+ }
+ Array.from(tpl.content.childNodes).forEach(function(n){copy(n,out)});
+ if(!out.textContent.trim())throw Error('Aula vazia');
+ return out;
+}
+async function fetchLesson(id){
+ if(!/^M\d{2}-A\d{2}$/.test(id)||CAT[id]?.f!=='oro/aulas/'+id+'.html')throw Error('Caminho de aula inválido');
+ var u=new URL(CAT[id].f,location.href);
+ if(u.origin!==location.origin)throw Error('Origem inválida');
+ var response=await fetch(u.href,{cache:'no-cache',redirect:'error',credentials:'same-origin'});
+ if(!response.ok||response.url!==u.href)throw Error('Aula indisponível');
+ return safeLesson(await response.text());
+}
+
 function leitor(){
  var id=st.aula,a=A[pos[id]],F=M.fases[st.fase-1];
  var top=el('div','oro-top'),back=el('button','oro-btn','← Painel');
@@ -131,7 +159,7 @@ function leitor(){
  h.append(el('p','eyebrow',id+' · Fase '+F.rom),el('h1','oro-title oro-t2',titulo(a)));
  root.append(h);
  var box=el('article','oro-leitura','Carregando aula…');root.append(box);
- fetch(CAT[id].f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){box.innerHTML=t;if(cb&&box.isConnected)cb.disabled=false}).catch(function(){box.textContent='Não foi possível abrir esta aula agora. Volte ao painel e tente novamente.'});
+ fetchLesson(id).then(function(fragment){if(!box.isConnected)return;box.replaceChildren(fragment);if(cb)cb.disabled=false}).catch(function(){if(box.isConnected)box.textContent='Não foi possível abrir esta aula agora. Volte ao painel e tente novamente.'});
  var ft=el('div','oro-card');
  if(st.msg)ft.append(el('p','oro-ok',st.msg));
  if(done(st.fase,id)){
