@@ -1,0 +1,21 @@
+name: OCO - configuracoes R78
+on:
+  push:
+    branches: [oco-configuracoes-r78]
+permissions:
+  contents: read
+jobs:
+  settings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Contratos e Chromium isolado
+        run: |
+          node --check app.js
+          node --check auditoria/settings-r78.cjs
+          npm install --prefix "$RUNNER_TEMP/mo-oco" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-oco/node_modules/.bin/playwright-core" install chromium --with-deps
+          NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node auditoria/settings-r78.cjs
