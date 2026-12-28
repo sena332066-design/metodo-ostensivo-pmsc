@@ -14,9 +14,12 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
       - name: Regras locais de seguranca
         run: |
-          python3.12 -m venv "$RUNNER_TEMP/sg"
+          python -m venv "$RUNNER_TEMP/sg"
           "$RUNNER_TEMP/sg/bin/pip" install --disable-pip-version-check semgrep==1.144.0 pydantic==2.11.10 pydantic-settings==2.10.1
           "$RUNNER_TEMP/sg/bin/semgrep" scan --config auditoria/semgrep-local.yml --metrics=off --disable-version-check --json --output "$RUNNER_TEMP/mo-semgrep.json" ./*.js
           node auditoria/complementar.cjs semgrep
