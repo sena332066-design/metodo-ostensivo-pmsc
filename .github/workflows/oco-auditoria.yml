@@ -14,8 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      OCO_TOOLS: ${{ runner.temp }}/oco-tools
-      OCO_REPORT_DIR: ${{ runner.temp }}/oco-report
       CI: 'true'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -23,6 +21,8 @@ jobs:
           persist-credentials: false
       - name: Preparar ferramentas temporarias sem scripts de instalacao
         run: |
+          export OCO_TOOLS="$RUNNER_TEMP/oco-tools" OCO_REPORT_DIR="$RUNNER_TEMP/oco-report"
+          printf 'OCO_TOOLS=%s\nOCO_REPORT_DIR=%s\n' "$OCO_TOOLS" "$OCO_REPORT_DIR" >> "$GITHUB_ENV"
           mkdir -p "$OCO_TOOLS" "$OCO_REPORT_DIR"
           cp auditoria/package.json "$OCO_TOOLS/"
           npm install --prefix "$OCO_TOOLS" --ignore-scripts --no-audit --no-fund --package-lock
