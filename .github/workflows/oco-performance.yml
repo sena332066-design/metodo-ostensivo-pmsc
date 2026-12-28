@@ -1,0 +1,26 @@
+name: OCO - desempenho NC e QO
+on:
+  push:
+    branches: [oco-performance]
+permissions:
+  contents: read
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verificar catalogo e interfaces
+        run: |
+          node --check mo-nc-catalog.js
+          node --check auditoria/performance.cjs
+          node tests/nc-coverage.cjs
+          node pth/build-preview.cjs
+          npm install --prefix "$RUNNER_TEMP/mo-oco" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-oco/node_modules/.bin/playwright-core" install chromium --with-deps
+          NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node auditoria/performance.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node tests/oq-browser.cjs
+          MO_LAB_BUILD=1 NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node tests/oq-browser.cjs
