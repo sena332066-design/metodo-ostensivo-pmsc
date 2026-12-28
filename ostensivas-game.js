@@ -62,8 +62,8 @@ function homeHtml(d){
  const t=T[tema()],xp=d.s.xp||0,r=rankIdx(xp),p=progress(xp),have=new Set(d.m.map(x=>x.medal));
  const circ=tema()==='militar'?' · '+(r<=5?'Graduações':'Oficiais'):'';
  return '<div class="gm-top"><span class="eyebrow">Graduação e sequência</span><button class="gm-tema" type="button">Tema: '+tema()+'</button></div>'
- +'<div class="gm-row"><div class="gm-emb">'+emblem(r,76)+'</div><div class="gm-info"><div class="gm-lvl">Nível '+pad(r+1)+' / '+LIM.length+circ+'</div><div class="gm-rk">'+esc(t.ranks[r])+'</div><div class="gm-sub"><b class="num">'+xp+'</b> XP · 🔥 '+(d.s.streak||0)+' '+t.sk+'</div></div></div>'
- +'<div class="gm-bar"><i style="width:'+p.pct+'%"></i></div><div class="gm-between"><span class="gm-sub">'+esc(p.label)+'</span><span class="gm-sub">'+p.left+'</span></div>'
+ +'<div class="gm-row"><div class="gm-emb">'+emblem(r,76)+'</div><div class="gm-info"><div class="gm-lvl">Nível '+pad(r+1)+' / '+LIM.length+circ+'</div><div class="gm-rk">'+esc(t.ranks[r])+'</div><div class="gm-sub"><b class="num">'+esc(xp)+'</b> XP · 🔥 '+esc((d.s.streak||0))+' '+t.sk+'</div></div></div>'
+ +'<div class="gm-bar"><i style="width:'+p.pct+'%"></i></div><div class="gm-between"><span class="gm-sub">'+esc(p.label)+'</span><span class="gm-sub">'+esc(p.left)+'</span></div>'
  +'<div class="gm-medals">'+MEDALS.map(m=>'<div class="gm-medal" title="'+esc(t.medals[m[0]])+'">'+medal(m[1],m[2],40,have.has(m[0]))+'<small>'+esc(t.medals[m[0]])+'</small></div>').join('')+'</div>'}
 let lastHome=null;
 function count(el,to){if(RM){el.textContent=to;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
@@ -79,17 +79,17 @@ async function renderResult(hm){
   const e=ev.data,t=T[tema()],nx=d.s.xp||0,delta=e.xp||0,r1=rankIdx(nx),p=progress(nx);
   const rev=e&&e.kind==='revisao';
   let h='';
-  h+='<div class="card gm-hero"><div class="gm-embbig">'+emblem(r1,92)+'</div><div class="gm-lvl">Nível '+pad(r1+1)+' / '+LIM.length+'</div><div class="gm-rk">'+esc(t.ranks[r1])+'</div><div class="gm-xpbig">+<span id="gm-n">0</span><small> XP</small></div><div class="gm-sub">'+(rev?t.rev:t.op)+' · total '+nx+' XP · 🔥 '+(d.s.streak||0)+' '+t.sk+'</div><div class="gm-bar"><i id="gm-pb" style="width:0"></i></div><div class="gm-between"><span class="gm-sub">'+esc(p.label)+'</span><span class="gm-sub">'+p.left+'</span></div></div>';
+  h+='<div class="card gm-hero"><div class="gm-embbig">'+emblem(r1,92)+'</div><div class="gm-lvl">Nível '+pad(r1+1)+' / '+LIM.length+'</div><div class="gm-rk">'+esc(t.ranks[r1])+'</div><div class="gm-xpbig">+<span id="gm-n">0</span><small> XP</small></div><div class="gm-sub">'+(rev?t.rev:t.op)+' · total '+esc(nx)+' XP · 🔥 '+esc((d.s.streak||0))+' '+t.sk+'</div><div class="gm-bar"><i id="gm-pb" style="width:0"></i></div><div class="gm-between"><span class="gm-sub">'+esc(p.label)+'</span><span class="gm-sub">'+esc(p.left)+'</span></div></div>';
   if(e){
    const L=[];
    if(!rev){L.push(['Acertos ('+e.correct+' certas)',e.base]);L.push(['Bônus de bateria perfeita',e.combo]);L.push(['Bônus de precisão ('+Math.round(e.pct)+'%)',e.prec]);if(e.box_xp)L.push([t.box,e.box_xp])}
    else L.push(['Bloco de revisão',e.xp]);
-   h+='<div class="card"><div class="eyebrow" style="margin-bottom:8px">XP deste bloco (conquistas do ciclo no saldo total)</div>'+L.map(x=>'<div class="gm-l"><span>'+esc(x[0])+'</span><span class="num">'+(x[1]?'+'+x[1]:'—')+'</span></div>').join('')+'<div class="gm-l gm-tot"><span>Total</span><span class="num">+'+delta+' XP</span></div></div>';
+   h+='<div class="card"><div class="eyebrow" style="margin-bottom:8px">XP deste bloco (conquistas do ciclo no saldo total)</div>'+L.map(x=>'<div class="gm-l"><span>'+esc(x[0])+'</span><span class="num">'+(x[1]?'+'+esc(x[1]):'—')+'</span></div>').join('')+'<div class="gm-l gm-tot"><span>Total</span><span class="num">+'+esc(delta)+' XP</span></div></div>';
    if(!rev&&e.box)h+='<div class="gm-crate" id="gm-crate"><div class="eyebrow">'+t.box+' disponível</div><div style="font-size:32px;margin:6px 0">🎁</div><button class="primary" type="button" id="gm-open">'+t.open+'</button></div>'}
   el.innerHTML=h;
   const gn=el.querySelector('#gm-n');if(gn)count(gn,delta);setTimeout(()=>{const b=el.querySelector('#gm-pb');if(b)b.style.width=p.pct+'%'},60);
   const ob=el.querySelector('#gm-open');
-  if(ob)ob.onclick=()=>{const c=el.querySelector('#gm-crate');if(!c)return;c.classList.add('open');c.innerHTML='<div class="eyebrow">'+t.box+' aberto</div><div class="gm-res-t">'+(e.box==='xp'?'+'+e.box_xp+' XP extras':e.box==='selo'?'Selo comum desbloqueado':'Selo raro desbloqueado')+'</div>'}
+  if(ob)ob.onclick=()=>{const c=el.querySelector('#gm-crate');if(!c)return;c.classList.add('open');c.innerHTML='<div class="eyebrow">'+t.box+' aberto</div><div class="gm-res-t">'+(e.box==='xp'?'+'+esc(e.box_xp)+' XP extras':e.box==='selo'?'Selo comum desbloqueado':'Selo raro desbloqueado')+'</div>'}
  }catch(err){el.innerHTML='<div class="card"><p class="muted compact">XP não confirmado: '+esc(err&&err.message||err)+'</p></div>';console.warn('gamificação (resultado):',err&&err.message||err)}}
 function tick(){
  const hm=document.getElementById('hm');
