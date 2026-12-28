@@ -1,0 +1,21 @@
+name: OCO - saneamento tecnico
+on:
+  push:
+    branches: [oco-debito-tecnico]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Sintaxe e navegador isolado
+        run: |
+          for f in app.js inicio-ciclo.js mo-transicao.js nav-embed.js mo-motion.js; do node --check "$f"; done
+          npm install --prefix "$RUNNER_TEMP/mo-oco" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-oco/node_modules/.bin/playwright-core" install chromium --with-deps
+          NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node auditoria/debito-browser.cjs

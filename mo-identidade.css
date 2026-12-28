@@ -92,3 +92,12 @@ body.holo-preview .holo-dashboard .holo-analysis .card:hover{
 body.holo-preview dialog.mo-native-reader[data-pvo="standard"] .oro-reading-card::before{
  animation:none!important;opacity:.10!important
 }
+
+/* OCO: redução de movimento é uma preferência do usuário, não um efeito visual. */
+@media(prefers-reduced-motion:reduce){
+ html,body,body *,body *::before,body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ html::before,html::after{animation:none!important;transition:none!important}
+ html::after,.mo-sweep,.ic-ripple{display:none!important}
+ #screen.lf-live .lf-item.lf-wait,.bx-live tbody tr.bx-wait{opacity:1!important;transform:none!important}
+ .bx-live tbody tr.bx-wait .bx-bar b{transform:scaleX(1)!important}
+}
