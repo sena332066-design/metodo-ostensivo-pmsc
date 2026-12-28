@@ -16,3 +16,10 @@ jobs:
         run: |
           python3 -m py_compile nexus-sentinel/integral-probe.py
           python3 nexus-sentinel/integral-probe.py
+      - name: Preservar snapshots candidatos fora da producao
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-integral-r82-candidatos
+          path: ${{ runner.temp }}/nexus-integral-r82/*.json
+          if-no-files-found: warn
+          retention-days: 7

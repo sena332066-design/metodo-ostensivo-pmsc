@@ -1,10 +1,15 @@
 """Nexus Integral R82: qualification only; no credentials, persistence or alerts."""
-import json,re,hashlib,sys,unicodedata
+import json,re,hashlib,sys,unicodedata,os
+
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request,build_opener,HTTPRedirectHandler
 from concurrent.futures import ThreadPoolExecutor
 from probe import Reader,clean
+import importlib.util as _il
+_mem=_il.spec_from_file_location('integral_memory',Path(__file__).with_name('integral-memory.py'))
+mem=_il.module_from_spec(_mem)
+_mem.loader.exec_module(mem)
 import importlib.util
 _spec=importlib.util.spec_from_file_location('juris_probe',Path(__file__).with_name('jurisprudencia-probe.py'))
 juris=importlib.util.module_from_spec(_spec)
@@ -63,7 +68,11 @@ def capture(spec):
     if mime!="text/html":raise ValueError("TIPO_HTML")
     txt=text_of(raw,enc)
     if re.search(r"access denied|request rejected|just a moment|captcha",txt[:1000],re.I):raise ValueError("BLOQUEIO")
-    if k=="ce_html":return ce(txt)
+    if k=="ce_html":return {**ce(txt),"records":{"documento":{"text":txt}}}
+    if k=="stj_records":
+        rows=mem.stj(txt)
+        return {"records":rows,"scope":"REGISTROS_1_A_649","canceladas_explicitas":sum(r["status"]=="CANCELADA_EXPLICITA" for r in rows.values())}
+    if k=="lcp_html":return {"records":mem.lcp(txt),"scope":"LCP_TEXTO_CANDIDATO"}
     if k=="bopm_index":
         if "Boletim Oficial" not in txt:raise ValueError("IDENTIDADE_BOPM")
         entries=set(re.findall(r"(?:BOPM|BEPM)\s*/\s*\d{4}\s*/\s*\d+",txt,re.I))
@@ -75,6 +84,13 @@ def qualify(s):
     try:
         a,b=capture(s),capture(s)
         if a!=b:raise ValueError("CAPTURAS_DIVERGENTES")
+        records=b.pop("records",None)
+        if records is not None:
+            snap=mem.snapshot(s["code"],records)
+            target=Path(os.environ["RUNNER_TEMP"])/"nexus-integral-r82"
+            target.mkdir(parents=True,exist_ok=True)
+            (target/(s["code"]+".json")).write_text(mem.canon(snap),encoding="utf-8")
+            b.update(snapshot_hash=snap["hash"],record_count=snap["count"])
         result={"code":s["code"],"status":"CAPTURA_CANDIDATA_VALIDADA",**b}
     except Exception as e:result={"code":s["code"],"status":"PENDENTE","reason":type(e).__name__+":"+str(e)[:160]}
     print("INTEGRAL_SOURCE "+json.dumps(result,ensure_ascii=False),flush=True)
@@ -101,10 +117,11 @@ def tests():
     print("INTEGRAL_CONTRACT_PASS 15",flush=True)
 def main():
     tests()
+    mem.tests()
     with ThreadPoolExecutor(max_workers=2) as pool:
         results=list(pool.map(qualify,SPECS))
     # Reuse original official STF/STJ index qualification. These are not complete datasets.
-    j=[s for s in juris.SPECS if s["kind"]=="html"]
+    j=[]  # STF bloqueado; não repetir 403. STJ já possui qualificador por registro.
     with ThreadPoolExecutor(max_workers=2) as pool:
         for r in pool.map(juris.qualify,j):
             print("INTEGRAL_JURIS "+json.dumps(r,ensure_ascii=False),flush=True)

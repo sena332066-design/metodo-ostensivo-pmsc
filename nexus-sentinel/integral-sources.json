@@ -15,11 +15,11 @@
   },
   {
     "code": "N82-LCP",
-    "url": "https://planalto.gov.br/ccivil_03/decreto-lei/del3688.htm",
-    "kind": "html_identity",
+    "url": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3688-3-outubro-1941-413573-normaatualizada-pe.html",
+    "kind": "lcp_html",
     "identity": "contravenções penais",
     "status": "candidate",
-    "scope": "#054; texto integral a homologar."
+    "scope": "Texto atualizado Câmara; qualificação por identidade, artigos 1 e 72, e sequência de artigos; não ativa produção."
   },
   {
     "code": "N82-CNMP",
@@ -50,5 +50,12 @@
     "kind": "pdf_download",
     "status": "candidate",
     "scope": "Documento separado de canceladas; extração por número ainda pendente."
+  },
+  {
+    "code": "N82-STJ-SUMULAS",
+    "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?l=649&ordenacao=%40NUM&tipo=%28SUMULA+OU+SU%29",
+    "kind": "stj_records",
+    "status": "candidate",
+    "scope": "Registros numerados e cancelamento explícito no índice; limite de 649 não certifica novas súmulas posteriores."
   }
 ]
