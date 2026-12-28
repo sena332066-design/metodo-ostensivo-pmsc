@@ -34,3 +34,16 @@ html[data-smo="minimal"] #gp *,html[data-smo="minimal"] #gp *::before,html[data-
 html[data-smo="off"] *,html[data-smo="off"] *::before,html[data-smo="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html[data-smo="off"] .smo-wave,html[data-smo="off"] .mo-sweep{display:none!important}
 @media(prefers-reduced-motion:reduce){html[data-smo] *,html[data-smo] *::before,html[data-smo] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* SMO: visible signal independent of legacy card transforms and menu replacement. */
+html[data-smo="immersive"] .app-toolbar{position:relative}
+.smo-command-rail{display:none;pointer-events:none;position:absolute;left:0;right:0;bottom:-3px;height:3px;border-radius:3px;background:linear-gradient(90deg,#0F8B8D33,#43818B99,#0F8B8D33);overflow:hidden;z-index:4}
+html[data-smo="immersive"] .smo-command-rail{display:block}
+.smo-command-rail i{position:absolute;left:0;width:26%;height:100%;background:linear-gradient(90deg,transparent,#F57C00,#FFE0A8,transparent);opacity:0;border-radius:4px}
+.smo-orbit-signal{display:none;pointer-events:none}
+html[data-smo="immersive"] .mco-solar .smo-orbit-signal{display:block}
+html[data-smo="immersive"] .smo-orbit-signal circle{opacity:.85;animation:smo-orbit-arc 5.8s linear infinite}
+html[data-smo="immersive"] .smo-orbit-signal circle:nth-child(2){animation-duration:7.2s;animation-direction:reverse}
+@keyframes smo-orbit-arc{to{stroke-dashoffset:-100}}
+.mco-solar[data-motion-paused] .smo-orbit-signal circle,.holo-background .smo-orbit-signal circle{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.smo-command-rail,.smo-orbit-signal{display:none!important}}
