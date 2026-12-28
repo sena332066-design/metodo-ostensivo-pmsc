@@ -2,12 +2,13 @@
 (function(){
 'use strict';
 if(window.__moTr)return;window.__moTr=1;
-const d=document,root=d.documentElement;
+const d=document,root=d.documentElement,reduce=window.matchMedia('(prefers-reduced-motion: reduce)'),active=new WeakMap();
 function ready(f){if(d.body)f();else d.addEventListener('DOMContentLoaded',f)}
 ready(function(){
  const screen=d.getElementById('screen'),head=d.getElementById('heading'),nav=d.getElementById('nav');
- function replay(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(cls);el.removeEventListener('animationend',f)})}
+ function replay(el,cls){if(!el)return;active.get(el)?.();if(reduce.matches){el.classList.remove(cls);return}el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);let timer;const clear=()=>{clearTimeout(timer);el.removeEventListener('animationend',end);el.classList.remove(cls);active.delete(el)};const end=e=>{if(e.target===el)clear()};active.set(el,clear);el.addEventListener('animationend',end);timer=setTimeout(clear,1800)}
  function sweep(){
+  if(reduce.matches)return;
   const bar=d.createElement('div');bar.className='mo-sweep';
   const a=d.querySelector('#app>aside');
   bar.style.top=(a?Math.max(0,Math.round(a.getBoundingClientRect().bottom)):0)+'px';
@@ -36,7 +37,7 @@ ready(function(){
  if(nav){
   nav.addEventListener('pointerdown',function(e){
    const b=e.target.closest&&e.target.closest('button');
-   if(!b||!nav.contains(b))return;
+   if(reduce.matches||!b||!nav.contains(b))return;
    const r=b.getBoundingClientRect();
    b.style.setProperty('--rx',(e.clientX-r.left)+'px');
    b.style.setProperty('--ry',(e.clientY-r.top)+'px');
@@ -71,12 +72,12 @@ ready(function(){
   const a=e.target.closest&&e.target.closest('a[href]');
   if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute('download'))return;
   let u;try{u=new URL(a.href,location.href)}catch(x){return}
-  if(u.origin!==location.origin||u.pathname===location.pathname)return;
+  if(reduce.matches||u.origin!==location.origin||u.pathname===location.pathname)return;
   e.preventDefault();
   root.classList.add('mo-leaving');
   setTimeout(()=>{location.href=u.href},230);
  },false);
  window.addEventListener('pageshow',function(e){if(e.persisted)root.classList.remove('mo-leaving')});
- window.addEventListener('beforeunload',function(){root.classList.add('mo-leaving')});
+ window.addEventListener('beforeunload',function(){if(!reduce.matches)root.classList.add('mo-leaving')});
 });
 })();

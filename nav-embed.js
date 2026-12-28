@@ -34,7 +34,7 @@ function open(attr,url){
  s.replaceChildren(fr);
  if(h)h.textContent=P[1];
  mark();
- try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
+ try{window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){window.scrollTo(0,0)}
 }
 d.addEventListener('click',function(e){
  const t=e.target;if(!t||!t.closest)return;
