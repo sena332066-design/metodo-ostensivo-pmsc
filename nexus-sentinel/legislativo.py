@@ -2,6 +2,7 @@
 import json,re,unicodedata,hashlib
 from datetime import datetime,timezone,timedelta,date
 from html.parser import HTMLParser
+from transport import bounded_fetch, classify
 from urllib.request import Request,urlopen
 from urllib.parse import urlencode,urlsplit
 API="https://dadosabertos.camara.leg.br/api/v2/proposicoes"
@@ -18,6 +19,7 @@ class Text(HTMLParser):
         if t in ("script","style"):self.skip=max(0,self.skip-1)
     def handle_data(self,d):
         if not self.skip:self.parts.append(d)
+@bounded_fetch
 def fetch(url,kind):
     with urlopen(Request(url,headers={"User-Agent":"NexusRadar/1.0 (monitoramento legislativo)","Accept":kind}),timeout=20) as r:
         if r.status!=200 or urlsplit(r.geturl()).scheme!="https" or urlsplit(r.geturl()).hostname!=urlsplit(url).hostname:raise ValueError("fonte")
@@ -88,7 +90,7 @@ def run(request,token):
         try:
             events=fn();body=dict(fonte=source,estado="OK",eventos=events,detalhe=f"{len(events)} eventos analisados; não equivale a vigência.")
         except Exception as e:
-            body=dict(fonte=source,estado="FALHA",eventos=[],detalhe="Coleta não validada: "+type(e).__name__)
+            body=dict(fonte=source,estado="FALHA",eventos=[],detalhe="Coleta não validada: "+classify(e))
         if body["estado"]!="OK":successful=False
         try:
             r=request(SENDA,{"Content-Type":"application/json","x-nexus-oidc":token()},json.dumps(body,ensure_ascii=False).encode())

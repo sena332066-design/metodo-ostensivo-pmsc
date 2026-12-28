@@ -8,6 +8,9 @@ on:
     paths:
       - '.github/workflows/nexus-command.yml'
       - 'nexus-sentinel/command_worker.py'
+      - 'nexus-sentinel/legislativo.py'
+      - 'nexus-sentinel/transport.py'
+      - 'nexus-sentinel/transport_test.py'
 permissions:
   contents: read
   id-token: write
@@ -33,6 +36,7 @@ jobs:
           node nexus-operacional.test.cjs
           node nexus-dispatch.test.cjs
           python3 -m py_compile nexus-sentinel/legislativo.py
+          python3 nexus-sentinel/transport_test.py
           python3 nexus-sentinel/command_test.py
       - name: Atender fila real
         run: python3 nexus-sentinel/command_worker.py
