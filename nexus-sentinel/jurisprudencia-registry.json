@@ -48,7 +48,34 @@
     "resource_id": "df29da13-7d6b-41ba-ad96-cd1a5bbd191c",
     "package_id": "4238da2f-c07b-4c1a-b345-4402accacdcf",
     "kind": "csv_resource",
-    "min_ids": 1000,
-    "key": "sequencialPrecedente"
+    "min_ids": 2403,
+    "key": "sequencialPrecedente",
+    "delimiter": ",",
+    "required_fields": [
+      "sequencialPrecedente",
+      "tipoPrecedente",
+      "numeroPrecedente",
+      "dataPrimeiraAfetacao",
+      "dataJulgamento",
+      "dataPublicacaoAcordao",
+      "situacao",
+      "informacoesComplementares",
+      "questaoSubmetidaAJulgamento",
+      "teseFirmada",
+      "anotacoesNUGEPNAC",
+      "delimitacaoJulgado",
+      "entendimentoAnterior",
+      "referenciaLegislativa",
+      "referenciaSumular",
+      "sumulaOriginada",
+      "audienciaPublica",
+      "dataAudienciaPublica",
+      "orgaoJulgador",
+      "Assuntos",
+      "numeroRepercussaoGeralSTF",
+      "descricaoRepercussaoGeral"
+    ],
+    "min_rows": 2447,
+    "grouped": true
   }
 ]
