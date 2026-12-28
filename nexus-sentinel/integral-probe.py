@@ -5,7 +5,10 @@ from urllib.parse import urlsplit
 from urllib.request import Request,build_opener,HTTPRedirectHandler
 from concurrent.futures import ThreadPoolExecutor
 from probe import Reader,clean
-import jurisprudencia_probe as juris
+import importlib.util
+_spec=importlib.util.spec_from_file_location('juris_probe',Path(__file__).with_name('jurisprudencia-probe.py'))
+juris=importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(juris)
 
 ROOT=Path(__file__).parent
 SPECS=json.loads((ROOT/"integral-sources.json").read_text(encoding="utf-8"))
