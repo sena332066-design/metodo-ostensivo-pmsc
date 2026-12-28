@@ -42,78 +42,8 @@ function moAlerts(items){
 function moCoverageCard(c,s){return `<section class="card" data-mo-fold="home-coverage"><h2>Seu estudo atual</h2><div class="section row"><span>Assuntos revisados</span><strong class="num">${fmt(c.covered)}/${fmt(c.n)}</strong></div><div class="bar" role="progressbar" aria-label="Cobertura de assuntos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.coverage}"><div class="fill" style="width:${c.coverage}%;background:var(--yellow)"></div></div><div class="row compact muted"><span>Cobertura: ${pct(c.coverage)}</span><span>Meta 100%</span></div><div class="section row"><span>Média de revisões por assunto</span><strong class="num yellow">${c.average.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></div><div class="bar" role="progressbar" aria-label="Progresso da meta de revisões" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.progress}"><div class="fill" style="width:${c.progress}%;background:var(--yellow)"></div></div><div class="row compact muted"><span>${fmt(s.r)} de ${fmt(c.goal)} revisões</span><span>Meta 5,00</span></div><div class="file-actions section">${quick('Registrar revisão','rev','primary')}${quick('Lançar questões','quiz')}</div></section>`}
 function moErrorCard(items){const alerts=moAlerts(items),eligible=items.filter(x=>x.s.q>=50).length;const row=x=>`<div class="discipline"><div class="row"><span class="id">${esc(x.id)}</span><strong class="red num">${x.s.p>=79.995?'&lt; 80%':pct(x.s.p)}</strong></div><div class="strong">${esc(x.assunto)}</div><div class="compact muted">${esc(x.disciplina)} · ${fmt(x.s.q)} questões · ${fmt(x.s.a)} acertos · ${fmt(x.s.e)} erros</div><div class="file-actions"><button type="button" class="primary" data-open="${esc(x.id)}">Revisar assunto</button></div></div>`;return `<section class="card section" data-mo-fold="home-error-intelligence"><div class="row"><h2>Inteligência de Erros</h2><span class="${alerts.length?'red':'muted'} compact">${alerts.length?fmt(alerts.length)+' alerta(s)':'Sem alertas ativos'}</span></div><p class="compact muted">Revisão prioritária: abaixo de 80% com pelo menos 50 questões acumuladas por ID.</p><div class="compact muted">${fmt(eligible)} de ${fmt(items.length)} assuntos com amostra suficiente.</div>${alerts.length?alerts.slice(0,3).map(row).join('')+(alerts.length>3?`<details class="section"><summary>Ver mais ${fmt(alerts.length-3)} alerta(s)</summary>${alerts.slice(3).map(row).join('')}</details>`:''):`<p class="section muted">${eligible?'Nenhum assunto elegível abaixo do limite.':'Aguardando amostra mínima para análise.'}</p>`}</section>`}
 // MCO 1.0 — cycle credits live in the same canonical records as reviews/questions.
-const MCO_DISC=['Legislação Institucional','Direito Constitucional','Português','Direito Penal','Direito Processual Penal','Direito Penal Militar','Leis Especiais','Legislação de Trânsito','Informática'];
-const MCO_LABELS=[['Legislação','Institucional'],['Direito','Constitucional'],['Português'],['Direito','Penal'],['Direito','Processual','Penal'],['Direito Penal','Militar'],['Leis','Especiais'],['Código de','Trânsito'],['Informática']];
-const MCO_QUEUES=MCO_DISC.map(d=>BASE.filter(x=>x.disciplina===d));
+const {MCO_DISC,MCO_LABELS,mcoLink,mcoState,mcoTransition,mcoDelete,mcoPlan,mcoEntryPlan}=window.MO_CYCLE.create(BASE,topic,uid);
 let mcoDraft=null;
-// The immutable record key also contains the link, so an older client cannot
-// silently lose cycle credit by omitting optional JSON fields on correction.
-function mcoMarker(x){return /^mco-(0|[1-9]\d*)-(\d{3})-(rev|quiz|void)-[A-Za-z0-9-]+$/.exec(x.key||'');}
-function mcoLink(x){const m=mcoMarker(x);return m?Number(m[1]):undefined;}
-// A zero-value tombstone retains the assignment when the last activity is deleted.
-// It is not a review, question, or completed step.
-function mcoState(rs){
- if(!Array.isArray(rs)||rs.length>50000)throw Error('Limite ou formato de registros inválido.');
- const steps=new Map(), assigned=new Map(), totals=new Map(), kinds=new Map(), keys=new Set();
- for(const x of rs){
-  if(!x||!topic(x.subject)||typeof x.key!=='string'||!/^[A-Za-z0-9-]{1,100}$/.test(x.key)||keys.has(x.key))throw Error('Registro inválido ou duplicado.');keys.add(x.key);
-  const marker=mcoMarker(x), n=marker?Number(marker[1]):undefined;
-  if(!['rev','quiz','void'].includes(x.kind)||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Number.isFinite(Date.parse(x.date))||new Date(x.date).toISOString().slice(0,10)!==x.date||!Number.isSafeInteger(x.r)||!Number.isSafeInteger(x.a)||!Number.isSafeInteger(x.e)||Math.min(x.r,x.a,x.e)<0||Math.max(x.r,x.a,x.e)>100000|| (x.kind==='void'?(x.r!==0||x.a!==0||x.e!==0||!marker):x.r<1||(x.kind==='rev'?(x.a!==0||x.e!==0):(x.r!==1||x.a+x.e===0))))throw Error('Quantidades ou modalidade inválidas.');
-  totals.set(x.subject,(totals.get(x.subject)||0)+x.r);
-  if(!marker){if(Object.hasOwn(x,'cycleStep')||x.key.startsWith('mco-'))throw Error('Chave do ciclo inválida.');continue;}
-  if(marker[2]!==x.subject.slice(1)||marker[3]!==x.kind||(Object.hasOwn(x,'cycleStep')&&x.cycleStep!==n)||!Number.isSafeInteger(n)||n>=50000||topic(x.subject).disciplina!==MCO_DISC[n%9])throw Error('Vínculo do ciclo inválido.');
-  if(assigned.has(n)&&assigned.get(n)!==x.subject)throw Error('Etapa vinculada a assuntos diferentes.');
-  const ks=kinds.get(n)||new Set();if(ks.has(x.kind)||ks.has('void')||(x.kind==='void'&&ks.size))throw Error('Modalidade duplicada ou etapa reaberta incompatível.');
-  ks.add(x.kind);kinds.set(n,ks);assigned.set(n,x.subject);if(x.kind!=='void')steps.set(n,x.subject);
- }
- for(let n=0;n<assigned.size;n++)if(!assigned.has(n))throw Error('Etapa futura sem vínculo histórico.');
- let step=0;while(steps.has(step))step++;
- const groups=new Map();for(const n of steps.keys()){const g=Math.floor(n/9);groups.set(g,(groups.get(g)||0)+1)}
- const cycles=[...groups.values()].filter(n=>n===9).length;
- const queue=MCO_QUEUES[step%9];
- const current=assigned.has(step)?topic(assigned.get(step)):queue.reduce((best,x)=>(totals.get(x.id)||0)<(totals.get(best.id)||0)?x:best,queue[0]);
- return {step,position:step%9,round:Math.floor(step/9),cycles,completed:steps.size,steps,assigned,current,covered:BASE.filter(x=>(totals.get(x.id)||0)>0).length};
-}
-function mcoTransition(before,after){
- const old=mcoState(before),next=mcoState(after),oldKeys=new Set(before.map(x=>x.key));
- for(const [n,id] of old.assigned)if(next.assigned.get(n)!==id)throw Error('A identidade histórica da etapa deve ser preservada.');
- for(const [n,id] of next.assigned)if(!old.assigned.has(n)&&(n!==old.step||id!==old.current.id||!next.steps.has(n)))throw Error('Nova etapa fora da ordem do ciclo.');
- for(const x of after){const n=mcoLink(x);if(n!==undefined&&!oldKeys.has(x.key)&&x.kind!=='void'&&(n!==old.step||x.subject!==old.current.id))throw Error('Lançamento fora da etapa atual.');}
- return next;
-}
-function mcoDelete(rs,key,keygen=uid){
- const old=rs.find(x=>x.key===key);if(!old||old.kind==='void')throw Error('Atividade inexistente.');
- const next=rs.filter(x=>x.key!==key),n=mcoLink(old);
- if(n!==undefined&&!next.some(x=>mcoLink(x)===n))next.push({key:`mco-${n}-${old.subject.slice(1)}-void-${keygen()}`,kind:'void',subject:old.subject,date:old.date,r:0,a:0,e:0,cycleStep:n});
- mcoTransition(rs,next);return next;
-}
-function mcoPlan(rs,expected,mode,theory,a,e,date,keygen=uid){
- const state=mcoState(rs);
- if(!expected||state.step!==expected.step||state.current.id!==expected.subject)throw Error('A etapa mudou. Feche o formulário e confira o ciclo.');
- if(!['t','a','b'].includes(mode))throw Error('Selecione a modalidade.');
- const t=mode!=='a',q=mode!=='t',valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=100000;
- if(t&&(!valid(theory)||theory<1)||q&&(!valid(a)||!valid(e)||a+e<1))throw Error('Informe quantidades inteiras válidas; uma bateria deve ter questões.');
- if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('Data inválida.');
- const base={subject:state.current.id,date,cycleStep:state.step}, added=[];
- const makeKey=kind=>`mco-${state.step}-${state.current.id.slice(1)}-${kind}-${keygen()}`;
- if(t)added.push({...base,key:makeKey('rev'),kind:'rev',r:theory,a:0,e:0});
- if(q)added.push({...base,key:makeKey('quiz'),kind:'quiz',r:1,a,e});
- const next=[...rs.filter(x=>!(x.kind==='void'&&mcoLink(x)===state.step)),...added];
- if(next.length>50000)throw Error('Limite de registros da versão atual atingido. Não houve lançamento.');
- if(new Set(next.map(x=>x.key)).size!==next.length)throw Error('Identificador duplicado.');
- mcoTransition(rs,next);return {next,added};
-}
-// Entrada universal: a atividade nova do ID vigente usa o mesmo plano do botão Início.
-function mcoEntryPlan(rs,x,old,keygen=uid){
- const before=mcoState(rs);
- if(old){const next=rs.map(y=>y.key===old.key?{...x,key:old.key}:y);mcoTransition(rs,next);return {next,advanced:false}}
- if(!['rev','quiz'].includes(x.kind))throw Error('Modalidade inválida.');
- if(x.subject===before.current.id){
-  const p=mcoPlan(rs,{step:before.step,subject:before.current.id},x.kind==='rev'?'t':'a',x.r,x.a,x.e,x.date,keygen);
-  return {next:p.next,advanced:true};
- }
- const next=[...rs,{...x,key:keygen()}];mcoTransition(rs,next);return {next,advanced:false};
-}
 /* MCO R4: projeção ortográfica de nove círculos em planos 3D, com fase visual protegida. */
 const MCO_SOL_ORBITS=[[171,98,-76],[179,118,-56],[189,91,-35],[175,132,-15],[184,83,8],[192,120,29],[177,94,49],[186,138,68],[195,105,87]];
 const MCO_SOL_LABELS=MCO_LABELS.map((lines,i)=>i===7?['Legislação','de Trânsito']:lines);
@@ -270,7 +200,7 @@ async function mcoSubmit(f){
 }
 
 function home(){let s=stats(records),items=BASE.map(x=>({...x,s:stat(x.id)}));return mcoCard()+`<div class="section">${metrics(s)}</div>`+progress(s)+(storageOk?moErrorCard(items):`<section class="card section"><h2>Inteligência de Erros</h2><p class="red">Dados indisponíveis. Recarregue a página antes de interpretar os indicadores.</p></section>`)+`<div class="section">${moCoverageCard(moCoverage(items,s.r),s)}</div><section class="card section" data-mo-fold="home-historical" data-mo-fold-default="closed"><div class="row"><h2>Patrimônio histórico</h2><span class="tag">Separado da nova base</span></div><div class="grid four section">${(HIST?[['Revisões',fmt(HIST.r)],['Questões',fmt(HIST.a+HIST.e)],['Acertos',fmt(HIST.a)],['Desempenho',pct(HIST.a+HIST.e?100*HIST.a/(HIST.a+HIST.e):null)]]:[['Histórico','Não informado']]).map(([l,v])=>`<div class="metric"><label>${l}</label><strong>${v}</strong></div>`).join('')}</div></section>`}
-function opts(){return BASE.map(x=>`<option value="${x.id}" ${x.id===chosen?'selected':''}>${x.id} — ${esc(x.assunto)}</option>`).join('')}function dOpts(){return '<option value="">Todas as disciplinas</option>'+DISC.map(d=>`<option>${esc(d)}</option>`).join('')}function baseScreen(){return `<section class="card"><div class="toolbar"><input id="search" placeholder="ID, disciplina, lei ou artigo" aria-label="Buscar ID, disciplina, lei ou artigo"><select id="discipline" aria-label="Filtrar disciplina">${dOpts()}</select></div><div class="row compact muted"><span id="found"></span><span id="baseOrder">Ordem oficial</span></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>Assunto / disciplina</th><th>Rev.</th><th>Questões</th><th>Desempenho</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>`}function norm(x){return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}function renderRows(){const term=$('#search').value.trim();const d=$('#discipline').value;const items=intelligentSearch(term,d);$('#baseOrder').textContent=term?'Por relevância':'Ordem oficial';$('#found').textContent=`${items.length} de 179 assuntos`;$('#rows').innerHTML=items.map(x=>{const s=stat(x.id);return `<tr><td class="id">${x.id}</td><td><button class="link strong" data-open="${x.id}">${esc(x.assunto)}</button><div class="tag">${esc(x.disciplina)}</div></td><td class="num">${fmt(s.r)}</td><td class="num">${fmt(s.q)}</td><td class="num ${color(s.p)}">${s.p===null?'—':pct(s.p)}</td><td><button class="subtle mini" data-open="${x.id}">Abrir</button></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">Nenhum assunto encontrado.</td></tr>'}
+function opts(){return BASE.map(x=>`<option value="${x.id}" ${x.id===chosen?'selected':''}>${x.id} — ${esc(x.assunto)}</option>`).join('')}function dOpts(){return '<option value="">Todas as disciplinas</option>'+DISC.map(d=>`<option>${esc(d)}</option>`).join('')}function baseScreen(){return `<section class="card"><div class="toolbar"><input id="search" placeholder="ID, disciplina, lei ou artigo" aria-label="Buscar ID, disciplina, lei ou artigo"><select id="discipline" aria-label="Filtrar disciplina">${dOpts()}</select></div><div class="row compact muted"><span id="found"></span><span id="baseOrder">Ordem oficial</span></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>Assunto / disciplina</th><th>Rev.</th><th>Questões</th><th>Desempenho</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>`}function renderRows(){const term=$('#search').value.trim();const d=$('#discipline').value;const items=intelligentSearch(term,d);$('#baseOrder').textContent=term?'Por relevância':'Ordem oficial';$('#found').textContent=`${items.length} de 179 assuntos`;$('#rows').innerHTML=items.map(x=>{const s=stat(x.id);return `<tr><td class="id">${x.id}</td><td><button class="link strong" data-open="${x.id}">${esc(x.assunto)}</button><div class="tag">${esc(x.disciplina)}</div></td><td class="num">${fmt(s.r)}</td><td class="num">${fmt(s.q)}</td><td class="num ${color(s.p)}">${s.p===null?'—':pct(s.p)}</td><td><button class="subtle mini" data-open="${x.id}">Abrir</button></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">Nenhum assunto encontrado.</td></tr>'}
 function oqProtected(x){return /^oq-/.test(x?.key||'')||/^mco-(0|[1-9]\d*)-\d{3}-quiz-[0-9a-f]{32}$/.test(x?.key||'')}
 function historyList(kind){const all=records.filter(x=>kind==='rev'?(x.kind==='rev'||x.kind==='quiz'):x.kind==='quiz').reverse(),total=all.length,pages=Math.max(1,Math.ceil(total/HISTORY_PAGE_SIZE)),page=Math.max(0,Math.min(historyPages[kind]||0,pages-1));historyPages[kind]=page;const rows=all.slice(page*HISTORY_PAGE_SIZE,(page+1)*HISTORY_PAGE_SIZE);const pager=pages>1?`<div class="row section compact" aria-label="Paginação do histórico"><span class="muted">${fmt(page*HISTORY_PAGE_SIZE+1)}–${fmt(Math.min((page+1)*HISTORY_PAGE_SIZE,total))} de ${fmt(total)} lançamentos · Página ${fmt(page+1)}/${fmt(pages)}</span><div class="file-actions"><button type="button" class="subtle" data-history-kind="${kind}" data-history-page="0" ${page===0?'disabled':''}>Início</button><button type="button" class="subtle" data-history-kind="${kind}" data-history-page="${page-1}" ${page===0?'disabled':''}>Anterior</button><button type="button" class="subtle" data-history-kind="${kind}" data-history-page="${page+1}" ${page===pages-1?'disabled':''}>Próxima</button><button type="button" class="subtle" data-history-kind="${kind}" data-history-page="${pages-1}" ${page===pages-1?'disabled':''}>Fim</button></div></div>`:'';return `<section class="card history" data-mo-fold="history-${kind}" data-mo-fold-default="closed"><h2>Histórico de ${kind==='rev'?'revisões':'questões'}</h2>${!rows.length?'<div class="empty">Nenhum lançamento registrado.</div>':`<div class="tablewrap"><table><thead><tr><th>Data</th><th>Assunto</th>${kind==='rev'?'<th>Modalidade</th>':''}<th>Revisões</th>${kind==='quiz'?'<th>Acertos</th><th>Erros</th>':''}<th>Ações</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.date.split('-').reverse().join('/'))}</td><td><span class="id">${x.subject}</span><div class="tag">${esc(topic(x.subject).assunto)}</div>${mcoLink(x)!==undefined?`<div class="tag yellow">Ciclo ${Math.floor(mcoLink(x)/9)+1} · etapa ${mcoLink(x)%9+1}</div>`:''}</td>${kind==='rev'?`<td>${x.kind==='quiz'?'Ativa (questões)':'Teórica'}</td>`:''}<td>${x.r}</td>${kind==='quiz'?`<td>${x.a}</td><td>${x.e}</td>`:''}<td><div class="hist-actions">${oqProtected(x)?'<span class="tag">Bloco homologado · protegido</span>':kind==='rev'&&x.kind==='quiz'?`<button class="subtle" data-edit="${x.key}">Corrigir bateria</button><div class="tag">Exclusão em Questões</div>`:`<button class="subtle" data-edit="${x.key}">Corrigir</button><button class="subtle danger" data-delete="${x.key}">Excluir</button>`}</div></td></tr>`).join('')}</tbody></table></div>${pager}`}</section>`}
 function entry(kind){const old=records.find(x=>x.key===edit&&x.kind===kind);return `<section class="card form"><form id="entry" class="stack"><div class="row"><h2>${old?'Corrigir lançamento':kind==='rev'?'Registrar revisão teórica':'Registrar bateria de questões'}</h2>${old?'<button type="button" class="subtle" id="cancel">Cancelar</button>':''}</div><div class="field"><label for="subject">Assunto</label><select id="subject" required ${old&&mcoLink(old)!==undefined?'disabled':''}>${opts()}</select><button type="button" class="button" data-aula-selected="1">Ler aula do assunto</button>${!old?'<button type="button" class="subtle" data-cycle-subject="1">Usar ID vigente do ciclo</button><p id="cycleEntryHint" class="compact muted" aria-live="polite"></p>':''}${old&&mcoLink(old)!==undefined?'<p class="compact muted">Vinculado ao ciclo: o assunto é fixo. Corrija as quantidades ou exclua a atividade.</p>':''}</div><div class="field"><label for="date">Data</label><input type="date" id="date" required value="${old?.date||today()}"></div>${kind==='rev'?`<div class="field"><label for="r">Revisões concluídas</label><input id="r" type="number" min="1" max="100000" step="1" required value="${old?.r||1}"></div><div class="notice">Cada revisão teórica concluída soma uma revisão.</div>`:`<div class="grid two"><div class="field"><label for="a">Acertos</label><input id="a" type="number" min="0" max="100000" step="1" required value="${old?.a??''}"></div><div class="field"><label for="e">Erros</label><input id="e" type="number" min="0" max="100000" step="1" required value="${old?.e??''}"></div></div><div id="preview"></div>`}<button class="primary" type="submit" ${storageOk?'':'disabled'}>${old?'Salvar correção':'Confirmar lançamento'}</button></form></section>${historyList(kind)}`}
@@ -279,85 +209,7 @@ function quizPreview(){const a=Number($('#a').value)||0,e=Number($('#e').value)|
 function rank(title,items){return `<section class="card" data-mo-fold="${title==='Melhores desempenhos'?'perf-best':'perf-worst'}"><div class="row"><h2>${title}</h2><span class="tag">TOP 10</span></div>${items.length?items.map((x,i)=>`<div class="rankrow"><span class="muted num">${i+1}º</span><div><button class="link strong" data-open="${x.id}"><span class="id">${x.id}</span> ${esc(x.assunto)}</button><div class="tag">${fmt(x.s.a)}/${fmt(x.s.q)} acertos · ${esc(x.disciplina)}</div></div><strong class="num ${color(x.s.p)}">${pct(x.s.p)}</strong></div>`).join(''):'<div class="empty">Aguardando questões.</div>'}</section>`}
 function perf(){let items=BASE.map(x=>({...x,s:stat(x.id)})).filter(x=>x.s.q>0);let best=items.slice().sort((a,b)=>b.s.p-a.s.p||b.s.q-a.s.q||a.id.localeCompare(b.id)).slice(0,10),worst=items.slice().sort((a,b)=>a.s.p-b.s.p||b.s.q-a.s.q||a.id.localeCompare(b.id)).slice(0,10);let ds=DISC.map(d=>[d,stats(records.filter(x=>topic(x.subject).disciplina===d))]);return metrics(stats(records))+progress(stats(records))+`<section class="card section" data-mo-fold="perf-disciplines"><h2>Por disciplina</h2>${ds.map(([d,s])=>`<div class="discipline"><div class="row"><span class="strong">${esc(d)}</span><strong class="${color(s.p)} num">${pct(s.p)}</strong></div><div class="bar"><div class="fill" style="width:${s.p||0}%;background:var(--${s.p===null?'yellow':color(s.p)})"></div><div class="marker"></div></div><div class="compact muted">${fmt(s.r)} revisões · ${fmt(s.q)} questões · ${fmt(s.a)} acertos · ${fmt(s.e)} erros</div></div>`).join('')}</section><div class="grid two section">${rank('Melhores desempenhos',best)}${rank('Piores desempenhos',worst)}</div><p class="tag section">Somente assuntos com questões. Empates: maior amostra, depois ID. Confira o número de questões antes de concluir domínio.</p>`}
 function study(){const x=topic(chosen),s=stat(chosen);return `<section class="card stack"><div class="field study-search"><label for="studySearch">Pesquisar assunto</label><input id="studySearch" type="search" placeholder="ID, disciplina, lei ou artigo" autocomplete="off" spellcheck="false" aria-describedby="studySearchStatus"><div id="studySearchStatus" class="compact muted" aria-live="polite">179 assuntos disponíveis · Ex.: 14751, CPP, CF art 144</div><div id="studyMatches" class="study-matches" hidden></div></div><div class="field"><label for="subject">Selecionar assunto</label><select id="subject">${opts()}</select></div><div><div class="id">${x.id}</div><h2>${esc(x.assunto)}</h2><div class="muted compact">${esc(x.disciplina)}</div></div><div class="grid four">${[['Revisões',fmt(s.r)],['Questões',fmt(s.q)],['Acertos',fmt(s.a)],['Desempenho',pct(s.p)]].map(([l,v])=>`<div class="metric"><label>${l}</label><strong style="font-size:23px">${v}</strong></div>`).join('')}</div>${lessonSlot(x.id)}<div class="file-actions">${quick('Registrar revisão','rev','primary')}${quick('Lançar questões','quiz')}</div></section>`}// Pesquisa 2.0: apenas metadados da matriz oficial, sem alterar IDs ou patrimônio.
-function searchNorm(value){return norm(String(value??'')).replace(/[ºª°]/g,'').replace(/\b\d{1,3}(?:\.\d{3})+\b/g,m=>m.replace(/\./g,'' )).replace(/[–—−]/g,'-').replace(/\b(\d+)\s*\/\s*pmsc\s*\/\s*(\d{4})\b/g,'$1/$2').trim();}
-function searchWords(value){return searchNorm(value).match(/[a-z]+|\d+[a-z]?(?:-\d*[a-z])?/g)||[];}
-const SEARCH_ALIASES=[
- ['Legislação Institucional',['legislacao institucional','institucional']],
- ['Direito Constitucional',['direito constitucional','constitucional']],
- ['Português',['portugues','lingua portuguesa']],
- ['Direito Penal',['direito penal','penal']],
- ['Direito Processual Penal',['direito processual penal','direito processo penal','processual penal','processo penal']],
- ['Direito Penal Militar',['direito penal militar','penal militar']],
- ['Leis Especiais',['leis especiais','legislacao especial','legislacao penal especial']],
- ['Legislação de Trânsito',['legislacao de transito','legislacao transito','transito']],
- ['Informática',['informatica','tecnologia da informacao']]
-].flatMap(([d,aliases])=>aliases.map(a=>({d,a}))).sort((a,b)=>b.a.length-a.a.length);
-const SEARCH_CODES=[['cf','constituicao federal'],['ce/sc','constituicao estadual de santa catarina','constituicao estadual','ce sc'],['cpp','codigo de processo penal','codigo processo penal'],['cpm','codigo penal militar'],['cp','codigo penal'],['ctb','codigo de transito brasileiro','codigo de transito'],['eca','estatuto da crianca e do adolescente'],['lgpd','lei geral de protecao de dados']];
-const SEARCH_CODE_TERMS=SEARCH_CODES.flatMap(([code,...aliases])=>aliases.map(a=>({code,a}))).sort((a,b)=>b.a.length-a.a.length);
-function searchArticleRanges(value){const text=searchNorm(value),out=[];const pat=/\b(?:artigos?|arts?)\.?\s*(\d+)(?:\s*-\s*([a-z])\b)?(?:\s*(?:a|-)\s*(\d+)(?:\s*-\s*([a-z])\b)?)?/g;for(const m of text.matchAll(pat)){const lo=Number(m[1]),hi=m[3]?Number(m[3]):lo;out.push({lo,hi,ls:m[2]||'',hs:m[4]||(!m[3]?m[2]||'':'')});let rest=text.slice(m.index+m[0].length);const list=/^\s*(?:e|,)\s*(\d+)(?:\s*-\s*([a-z])\b)?/.exec(rest);if(list)out.push({lo:Number(list[1]),hi:Number(list[1]),ls:list[2]||'',hs:list[2]||''});}return out;}
-const SEARCH_INDEX=BASE.map(x=>{const title=searchNorm(x.assunto),d=searchNorm(x.disciplina),code=SEARCH_CODES.find(([c])=>new RegExp('^'+c+'(?=\\s|,|$)').test(title))?.[0]||'';const laws=Array.from(title.matchAll(/\b(?:lei(?:\s+(?:estadual|complementar))?|decreto|portaria)\s*(?:n[.o]?\s*)?(\d+)\s*\/\s*(\d{4})/g),m=>({n:m[1],y:m[2]}));return {x,title,d,code,laws,words:searchWords(title+' '+d),articles:searchArticleRanges(title)};});
-function searchArticleMatch(r,n,suffix){if(n<r.lo||n>r.hi)return false;if(!suffix)return !(n===r.lo&&r.ls);if(r.lo===r.hi){return r.ls!==''&&suffix>=r.ls&&suffix<=r.hs;}return (n===r.lo&&r.ls&&suffix>=r.ls)||(n===r.hi&&r.hs&&suffix<=r.hs);}
-// Pesquisa 2.1: listas de artigos no mesmo contexto legal; busca somente na matriz.
-function searchArticleQuery(value){
- const refs=[],text=value;
- const one=String.raw`(\d+)(?:\s*-\s*([a-z])\b|([a-z])\b|[ \t]+([a-z])\b(?!\s*(?:\d|(?:artigos?|arts?)\b)))?(?![a-z0-9])`;
- const prefix=/\b(?:artigos?|arts?)\.?\s*/g;
- const parseAt=(pos)=>{const m=new RegExp('^'+one).exec(text.slice(pos));if(!m)return null;const n=Number(m[1]),suffix=m[2]||m[3]||m[4]||'';return {n,suffix,end:pos+m[0].length};};
- let rest='',last=0,m;
- while((m=prefix.exec(text))){
-  let r=parseAt(prefix.lastIndex);if(!r)continue;
-  rest+=text.slice(last,m.index)+' ';let end=r.end;
-  for(;;){
-   const range=/^\s*(?:a|-)\s*(?=\d)/.exec(text.slice(end));
-   if(range){const hi=parseAt(end+range[0].length);if(hi&&hi.n>=r.n){refs.push({n:r.n,suffix:r.suffix,hi:hi.n,hs:hi.suffix});end=hi.end;}else refs.push({n:r.n,suffix:r.suffix});}
-   else refs.push({n:r.n,suffix:r.suffix});
-   const sep=/^\s*(?:,|;|\be\b)\s*(?=\d)/.exec(text.slice(end));if(!sep)break;
-   const next=parseAt(end+sep[0].length);if(!next)break;r=next;end=r.end;
-  }
-  last=end;prefix.lastIndex=end;
- }
- rest+=text.slice(last);return {refs:[...new Map(refs.map(r=>[JSON.stringify(r),r])).values()],rest:rest.trim()};
-}
-function searchReferenceMatch(r,a){
- if(a.hi===undefined)return searchArticleMatch(r,a.n,a.suffix);
- if(a.n===a.hi){if(!a.suffix&&!a.hs)return searchArticleMatch(r,a.n,'');if(a.suffix&&a.hs)return Array.from({length:26},(_,i)=>String.fromCharCode(97+i)).some(s=>s>=a.suffix&&s<=a.hs&&searchArticleMatch(r,a.n,s));}
- const lo=Math.max(r.lo,a.n),hi=Math.min(r.hi,a.hi);if(lo>hi)return false;
- if(lo<hi)return true;
- if(lo===a.n&&a.suffix){return Array.from({length:26},(_,i)=>String.fromCharCode(97+i)).some(s=>s>=a.suffix&&searchArticleMatch(r,lo,s));}
- if(lo===a.hi&&a.hs){return searchArticleMatch(r,lo,'')||Array.from({length:26},(_,i)=>String.fromCharCode(97+i)).some(s=>s<=a.hs&&searchArticleMatch(r,lo,s));}
- return searchArticleMatch(r,lo,'')||Array.from({length:26},(_,i)=>String.fromCharCode(97+i)).some(s=>searchArticleMatch(r,lo,s));
-}
-function intelligentSearch(value,discipline=''){
- const raw=searchNorm(value);const pool=SEARCH_INDEX.filter(e=>!discipline||e.x.disciplina===discipline);
- if(!raw)return pool.map(e=>e.x);
- const id=/^#\s*(\d{1,3})$/.exec(raw);if(id)return pool.filter(e=>e.x.id==='#'+id[1].padStart(3,'0')).map(e=>e.x);
- if(raw.startsWith('#'))return [];
- const exact= /^\d{1,3}$/.test(raw)?'#'+raw.padStart(3,'0'):null;
- const dis=SEARCH_ALIASES.find(({a})=>raw===a);if(dis)return pool.filter(e=>e.x.disciplina===dis.d).map(e=>e.x);
- let q=raw,scope='',code='';
- // Recognise compound names before shorter phrases; avoid interpreting "penal" in a law title as a scope.
- const prefix=SEARCH_ALIASES.find(({a})=>a.includes(' ')&&q.startsWith(a+' '));if(prefix){scope=prefix.d;q=q.slice(prefix.a.length).trim();}
- for(const alias of SEARCH_CODE_TERMS){if(q===alias.a||q.startsWith(alias.a+' ')){q=alias.code+q.slice(alias.a.length);break;}}
- const codeHit=SEARCH_CODES.find(([c])=>q===c||q.startsWith(c+' ')||q.startsWith(c+','));if(codeHit){code=codeHit[0];q=q.slice(code.length).replace(/^\s*,?\s*/,'');}
- const parsedArticles=searchArticleQuery(q),articles=parsedArticles.refs;q=parsedArticles.rest;const article=articles.length>0;
- const law=/\b(\d+)\s*\/\s*(\d{4})\b/.exec(q);if(law)q=q.replace(law[0],' ').trim();
- const tokens=searchWords(q).filter(w=>!['de','da','do','das','dos','e','n','no','numero'].includes(w));
- if(!tokens.length&&!scope&&!code&&!article&&!law)return [];
- const scores=[];for(const e of pool){if(scope&&e.x.disciplina!==scope)continue;if(code&&e.code!==code&&!(code==='lgpd'&&e.title.includes('lgpd')))continue;
-  const matched=articles.filter(a=>e.articles.some(r=>searchReferenceMatch(r,a)));if(article&&!matched.length)continue;
-  if(law&&!e.laws.some(l=>l.n===law[1]&&l.y===law[2]))continue;
-  const exactId=!article&&!law&&!scope&&!code&&e.x.id===exact;
-  const words=tokens.every(w=>/^\d/.test(w)?e.words.includes(w):e.words.some(t=>t===w||t.startsWith(w))||e.title.includes(w));
-  if(!exactId&&!words)continue;
-  let score=exactId?1000:0;
-  if(article)score+=matched.length*120+matched.filter(a=>a.hi===undefined&&e.articles.some(r=>r.lo===a.n&&r.hi===a.n&&r.ls===a.suffix)).length*100;
-  if(law)score+=100;else if(tokens.some(w=>e.laws.some(l=>l.n===w)))score+=80;
-  if(q&&e.title.includes(q))score+=35;
-  score+=tokens.reduce((s,w)=>s+(e.title.split(/[^a-z0-9]+/).includes(w)?8:e.words.includes(w)?3:0),0);
-  scores.push({x:e.x,score});
- }
- return scores.sort((a,b)=>b.score-a.score||a.x.id.localeCompare(b.x.id)).map(e=>e.x);
-}
+const intelligentSearch=window.MO_SEARCH.create(BASE);
 
 function studyMatches(query){return intelligentSearch(query);}
 function renderStudyMatches(){const input=$('#studySearch'),list=$('#studyMatches'),status=$('#studySearchStatus');if(!input||!list||!status)return;const q=input.value.trim(),items=studyMatches(q);status.textContent=`${items.length} de ${BASE.length} assuntos`;list.hidden=!q;list.innerHTML=q?(items.length?items.map(x=>`<button type="button" class="study-match" data-open="${x.id}"><span class="id">${x.id}</span><span><strong>${esc(x.assunto)}</strong><small>${esc(x.disciplina)}</small></span></button>`).join(''):'<p class="compact muted study-empty">Nenhum assunto encontrado. Tente outro termo.</p>'):'';}

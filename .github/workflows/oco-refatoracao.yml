@@ -1,0 +1,28 @@
+name: OCO - regressao refatoracao
+on:
+  push:
+    branches: [oco-refatoracao]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Equivalencia de contratos
+        run: |
+          node --check app.js
+          node --check mo-cycle-core.js
+          node --check mo-search-core.js
+          node auditoria/refactor-equivalence.cjs
+          node auditoria/refactor-orbit.cjs
+      - name: Navegador isolado
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mo-oco" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-oco/node_modules/.bin/playwright-core" install chromium --with-deps
+          NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node auditoria/refactor-browser.cjs
