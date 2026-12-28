@@ -1,0 +1,22 @@
+name: OCO - equivalencia componentes compartilhados
+on:
+  push:
+    branches: [oco-auditoria]
+    paths: ['auditoria/sdo-shared.cjs','.github/workflows/oco-sdo-shared.yml','*.css']
+permissions:
+  contents: read
+jobs:
+  shared:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Testar equivalencia visual em sete contextos
+        run: |
+          export OCO_TOOLS="$RUNNER_TEMP/oco-sdo-shared"
+          npm install --prefix "$OCO_TOOLS" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$OCO_TOOLS/node_modules/.bin/playwright-core" install chromium --with-deps
+          node auditoria/sdo-shared.cjs
