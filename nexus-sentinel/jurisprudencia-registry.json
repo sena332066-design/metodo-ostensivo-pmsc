@@ -1,0 +1,54 @@
+[
+  {
+    "cod": "JU-STF-01",
+    "tribunal": "STF",
+    "classe": "sumula_vinculante",
+    "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26",
+    "kind": "html",
+    "identity": "Aplicação das Súmulas no STF",
+    "pattern": "(?im)\\bSúmula\\s+Vinculante\\s+(\\d+)\\b",
+    "min_ids": 50
+  },
+  {
+    "cod": "JU-STF-02",
+    "tribunal": "STF",
+    "classe": "sumula",
+    "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30",
+    "kind": "html",
+    "identity": "Aplicação das Súmulas no STF",
+    "pattern": "(?im)\\bSúmula\\s+(\\d+)\\b",
+    "min_ids": 700
+  },
+  {
+    "cod": "JU-STF-03",
+    "tribunal": "STF",
+    "classe": "repercussao_geral",
+    "url": "https://portal.stf.jus.br/repercussaogeral/teses.asp",
+    "kind": "html",
+    "identity": "repercussão geral",
+    "pattern": "(?im)\\bTema\\s+(\\d+)\\b",
+    "min_ids": 100
+  },
+  {
+    "cod": "JU-STJ-01",
+    "tribunal": "STJ",
+    "classe": "sumula",
+    "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?l=649&ordenacao=%40NUM&tipo=%28SUMULA+OU+SU%29",
+    "kind": "html",
+    "identity": "Súmulas do STJ",
+    "pattern": "(?im)\\bSúmula\\s+(\\d+)\\b",
+    "min_ids": 600,
+    "completeness_pending": true
+  },
+  {
+    "cod": "JU-STJ-02",
+    "tribunal": "STJ",
+    "classe": "precedentes_qualificados",
+    "url": "https://dadosabertos.web.stj.jus.br/api/3/action/resource_show?id=df29da13-7d6b-41ba-ad96-cd1a5bbd191c",
+    "resource_id": "df29da13-7d6b-41ba-ad96-cd1a5bbd191c",
+    "package_id": "4238da2f-c07b-4c1a-b345-4402accacdcf",
+    "kind": "csv_resource",
+    "min_ids": 1000,
+    "key": "sequencialPrecedente"
+  }
+]
