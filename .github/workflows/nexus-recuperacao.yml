@@ -1,0 +1,22 @@
+name: Nexus - recuperacao isolada
+on:
+  push:
+    branches: [nexus-recuperacao]
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Contratos e testes de transporte
+        run: |
+          cd nexus-sentinel
+          python3 transport_test.py
+          python3 command_test.py
+          python3 -c 'import probe,institutional;probe.tests();institutional.tests()'
+      - name: Captura real sem gravacao
+        run: python3 nexus-sentinel/recovery_probe.py

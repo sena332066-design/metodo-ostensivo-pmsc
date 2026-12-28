@@ -2,6 +2,7 @@
 import hashlib, json, re, sys, unicodedata
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from transport import bounded_fetch, classify
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
 
@@ -71,6 +72,7 @@ def compare(old,new):
         if a!=b:
             result.append({"article":key,"ids":ids(key),"review_scope":"ID" if ids(key) else "SEM_ID_DIRETO","type":"added" if a is None else "removed" if b is None else "changed","old_hash":digest(a) if a else None,"new_hash":digest(b) if b else None})
     return {"status":"SEM_ALTERACAO" if snapshot(old)==snapshot(new) else "POSSIVEL_ALTERACAO","articles":result,"metadata_changed":old["metadata"]!=new["metadata"],"annexes_changed":old["annexes"]!=new["annexes"]}
+@bounded_fetch
 def fetch():
     req=Request(URL,headers={"User-Agent":"NexusSentinel/0.1 (read-only legal monitoring pilot)","Accept":"text/html"})
     with urlopen(req,timeout=30) as r:

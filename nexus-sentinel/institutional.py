@@ -2,6 +2,7 @@
 Sem interpretação jurídica automática. Preserva texto, tabelas e marcas de tachado.
 """
 import re, json, hashlib, time
+from transport import bounded_fetch, classify
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
 from probe import Reader, clean, ARTICLE
@@ -36,6 +37,7 @@ def validate(cod,text):
         if not re.search(r"(?im)^"+r"\s+".join(re.escape(x) for x in a.split())+r"(?:\s|$)",plain):raise ValueError("ANEXO_AUSENTE: "+a)
     if clean(tail).casefold() not in clean(plain[-1500:]).casefold():raise ValueError("FINAL_AUSENTE")
     return len(numbers)
+@bounded_fetch
 def fetch(cod):
     path=SPECS[cod][0]
     req=Request(url(cod),headers={"User-Agent":"NexusSentinel/0.5 (read-only legal monitoring)","Accept":"text/html"})

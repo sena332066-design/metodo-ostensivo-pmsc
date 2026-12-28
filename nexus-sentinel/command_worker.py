@@ -7,6 +7,7 @@ from urllib.request import Request,urlopen
 from urllib.parse import urlencode
 from urllib.error import HTTPError,URLError
 import probe,institutional,federal,legislativo
+from transport import classify
 spec=importlib.util.spec_from_file_location("v1",Path(__file__).with_name("collect-v1.py"))
 v1=importlib.util.module_from_spec(spec);spec.loader.exec_module(v1)
 REG={s["cod"]:s for s in v1.SPECS if s["mode"]=="daily"}
@@ -51,7 +52,7 @@ def process(job,cod):
     try:d,h=capture(cod)
     except Exception as e:
         err="CAPTURAS_DIVERGENTES" if str(e)=="CAPTURAS_DIVERGENTES" else "COLETA_FALHOU"
-        print("COMMAND_CAPTURE_FAILURE",cod,type(e).__name__,flush=True)
+        print("COMMAND_CAPTURE_FAILURE",cod,classify(e),flush=True)
     data={"action":"record","id":job,"cod":cod,"fonte":source(cod),"bruto":h,"documento":d,"erro":err,"coletado":datetime.now(timezone.utc).isoformat()}
     try:
         r=rpc(data)
