@@ -1,0 +1,28 @@
+name: OCO - otimizacao NC e QO
+on:
+  push:
+    branches: [oco-otimizacao]
+permissions:
+  contents: read
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Equivalencia integral de dados
+        run: |
+          node --check mapa.js
+          node tests/perf-catalog.cjs
+          node tests/nc-coverage.cjs
+          node pth/build-preview.cjs
+      - name: Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mo-oco" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-oco/node_modules/.bin/playwright-core" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node tests/perf-nc.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node tests/oq-browser.cjs
+          MO_LAB_BUILD=1 NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node tests/oq-browser.cjs
