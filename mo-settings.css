@@ -1,0 +1,21 @@
+/* Configurações: preferências locais, sem motor ou contabilidade novos. */
+body .settings-dialog{box-sizing:border-box;width:min(440px,calc(100% - 24px));max-width:440px;padding:clamp(14px,4vw,22px);background:#072B35;color:#F3F5F7;border:1px solid #43818B;border-radius:16px;box-shadow:0 12px 36px #0006}
+body .settings-dialog .stack{gap:14px}
+.settings-dialog .settings-head h2{margin:0;font-size:21px;line-height:1.2}
+.settings-dialog #settingsClose{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;font-size:24px}
+.settings-dialog .settings-group{display:grid;gap:8px;padding-top:10px;border-top:1px solid #285865;min-width:0}
+.settings-dialog .settings-group h3{margin:0;color:#FFB74D;font:650 13px/1.4 system-ui}
+.settings-dialog .settings-control{display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:52px;margin:0;padding:4px 0;color:#F3F5F7;font-size:15px}
+.settings-dialog .settings-control span{min-width:0;display:grid;gap:3px}
+.settings-dialog .settings-control small,.settings-dialog .settings-note{font:400 12px/1.5 system-ui;color:#BED0D5;margin:0}
+.settings-dialog .settings-control input[type=checkbox]{appearance:none;flex:none;width:52px;height:44px;min-width:52px;margin:0;padding:0;background:transparent;border:0;position:relative;cursor:pointer}
+.settings-dialog .settings-control input[type=checkbox]::before{content:"";position:absolute;inset:8px 0;background:#285865;border:1px solid #43818B;border-radius:999px}
+.settings-dialog .settings-control input[type=checkbox]::after{content:"";position:absolute;left:5px;top:13px;width:18px;height:18px;border-radius:50%;background:#BED0D5}
+.settings-dialog .settings-control input[type=checkbox]:checked::before{background:#F57C00;border-color:#FFB74D}
+.settings-dialog .settings-control input[type=checkbox]:checked::after{left:29px;background:#072B35}
+.settings-dialog .settings-control input:disabled{opacity:.6;cursor:default}
+.settings-dialog .settings-control select{width:91px;min-width:85px;min-height:44px;padding:7px;background:#0B3C49;color:#F3F5F7;border:1px solid #43818B;border-radius:8px;font-size:16px}
+.settings-dialog .settings-meta{padding:6px 0;font-size:13px;border:0}
+.settings-dialog #logout{min-height:44px;margin:6px 0 0}
+.settings-dialog :is(button,input,select):focus-visible{outline:2px solid #FFB74D!important;outline-offset:2px}
+#settingsFeedback:empty{display:none}

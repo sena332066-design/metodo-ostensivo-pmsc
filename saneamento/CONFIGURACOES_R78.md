@@ -1,0 +1,2 @@
+# Central de Configurações Ostensivas — R78
+Solicitação 27/12/2026: retirar controle de pausa da Órbita da tela principal e reunir ajustes na engrenagem existente. Preferências locais: chave mo_orbita_pausada preservada, redução de movimento do sistema respeitada pela Órbita, fonte nativa 14–26px (mo_aula_fonte). Sem alterar PDF, outros efeitos, motor de ciclo, meta de 95%, autenticação, XP ou patrimônio. A+/A− continuam no leitor por ergonomia. Fechar configurações preserva rota e DOM no retorno à mesma página. Sem novo motor. Testes isolados com usuário fictício.
