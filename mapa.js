@@ -238,7 +238,7 @@ function paint(){
  if(active==='mapa'){bindCharts();root.querySelectorAll('.mp-h').forEach(b=>b.onclick=()=>{sel=b.dataset.id;const open=[...root.querySelectorAll('details')].map(d=>d.open);paint();root.querySelectorAll('details').forEach((d,i)=>{d.open=open[i]});const e=document.getElementById('mp-det');if(e)e.scrollIntoView({behavior:'auto',block:'start'})})}
 }
 async function load(){
- root.innerHTML='<p class="muted">Carregando Núcleo Cognitivo…</p>';
+ if(window.MO_MOTION)MO_MOTION.skeleton(root,'Carregando Núcleo Cognitivo…');else root.innerHTML='<p class="muted">Carregando Núcleo Cognitivo…</p>';
  try{
   const c=mk();const session=await c.auth.getSession();if(session.error||!session.data.session)throw Error('Entre no painel para usar o Núcleo Cognitivo.');
   const [qs,att,rec]=await Promise.all([questions(c),attempts(c),allPages(o=>c.from('mo_recuperacao').select('question_id,pendente',o).order('question_id'),r=>r.question_id),refreshLong()]);

@@ -1,0 +1,61 @@
+name: SMO - homologacao macro imersiva
+on:
+  push:
+    branches: [smo-imersivo]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verificar sintaxe
+        run: |
+          node --check mo-smo.js
+          node --check tests/smo-browser.cjs
+          node --check tests/oq-browser.cjs
+          node tests/sdo-tokens.cjs
+          node --check mapa.js
+          node --check aulas-nativas.js
+          node --check tests/native-reader.cjs
+          node --check tests/plo-reader.cjs
+          node --check tests/settings-browser.cjs
+          node tests/nc-coverage.cjs
+          node tests/perf-catalog.cjs
+          node --check pth/lab-mock.js
+          node pth/build-preview.cjs
+          node --check ostensivas.js
+          node --check mo-mic.js
+          node --check mo-nc-core.js
+          node --check mo-tac.js
+          node nexus-command.test.cjs
+          node nexus-operacional.test.cjs
+          node nexus-dispatch.test.cjs
+          node --check nexus-command-browser.cjs
+          node --check app.js
+          node --check mo-cycle-core.js
+          node --check mo-search-core.js
+          node --check tests/nexus-juris-browser.cjs
+          node tests/orbit-core.cjs
+      - name: Instalar navegador de teste
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mo-pth" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-pth/node_modules/.bin/playwright-core" install --with-deps chromium
+      - name: Executar testes de navegador
+        run: |
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/smo-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node auditoria/seg81-oro.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/perf-nc.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/settings-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/plo-reader.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
+          MO_LAB_BUILD=1 NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/native-reader.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node nexus-command-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/nexus-juris-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/acabamento-browser.cjs
