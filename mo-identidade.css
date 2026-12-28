@@ -9,6 +9,7 @@
  --mo-panel-face:linear-gradient(145deg,var(--mo-surface),var(--mo-bg-deep));
  --mo-tech-face:linear-gradient(90deg,var(--mo-teal-readable),var(--mo-tech-text));
  --mo-glow-tech:#0F8B8D33;--mo-glow-command:#F57C0033;
+ --sdo-padding-control-x:12px;--sdo-padding-control-y:11px;--sdo-type-body:15px;--sdo-type-meta:12px;--sdo-stroke-default:1px;
  --sdo-raised:var(--mo-raised);--sdo-recessed:var(--mo-recess);--sdo-glow-soft:0 0 14px var(--mo-glow-tech);
 }
 html{background-color:var(--mo-bg-deep)}

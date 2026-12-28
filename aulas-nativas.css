@@ -1,45 +1,45 @@
 /* Reuso de oro.css. Somente leitor e acesso no card do ID. */
-.mo-aula-slot{display:grid;gap:7px;padding:12px;border:1px solid var(--mo-line,#285865);border-radius:10px;min-width:0}
+.mo-aula-slot{display:grid;gap:7px;padding:12px;border:1px solid var(--mo-line,#285865);border-radius:var(--sdo-radius-alternative,10px);min-width:0}
 .mo-aula-slot button{width:100%;min-height:46px;white-space:normal}
 .mo-aula-slot .tag{line-height:1.5;overflow-wrap:anywhere}
-dialog.mo-native-reader{box-sizing:border-box;width:min(100%,780px);max-width:100%;height:min(100dvh,940px);max-height:100dvh;padding:0;border:1px solid #285865;border-radius:12px;background:#072B35;color:var(--text,#F3F5F7);overflow:hidden;margin:auto}
+dialog.mo-native-reader{box-sizing:border-box;width:min(100%,780px);max-width:100%;height:min(100dvh,940px);max-height:100dvh;padding:0;border:1px solid var(--mo-edge,#285865);border-radius:var(--sdo-radius-panel,12px);background:var(--mo-bg-deep,#072B35);color:var(--text,#F3F5F7);overflow:hidden;margin:auto}
 dialog.mo-native-reader[open]{display:flex;flex-direction:column}
 .mo-native-reader::backdrop{background:rgba(0,0,0,.78)}
-.mo-reader-toolbar{padding:12px 16px;margin:0;border-bottom:1px solid #285865;background:#072B35;flex:none}
+.mo-reader-toolbar{padding:12px 16px;margin:0;border-bottom:1px solid var(--mo-edge,#285865);background:var(--mo-bg-deep,#072B35);flex:none}
 .mo-reader-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px}
 .mo-native-reader .oro-leitura{max-width:680px;line-height:1.75}
-.mo-native-reader .oro-leitura a{color:#6CB9B9;text-decoration:underline}
+.mo-native-reader .oro-leitura a{color:var(--mo-tech-text,#6CB9B9);text-decoration:underline}
 .mo-native-reader .oro-title{overflow-wrap:anywhere}
 @media(max-width:600px){dialog.mo-native-reader{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}.mo-reader-scroll{padding:14px}.mo-reader-toolbar{padding:9px 12px}}
 
 /* Aulas #007 e #001: padrão visual homologado compartilhado. Só CSS, texto intacto. */
 dialog.mo-native-reader[data-pvo="standard"]{timeline-scope:--mo007}
-dialog.mo-native-reader[data-pvo="standard"] .oro-leitura h2{position:relative;margin:1.7em 0 .6em;padding:2px 0 9px 14px;font-size:1.26em;letter-spacing:.01em;border-left:3px solid #0F8B8D;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#0F8B8D26,transparent 70%)}
-dialog.mo-native-reader[data-pvo="standard"] .oro-leitura h2::after{content:"";position:absolute;left:14px;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#6CB9B9,transparent)}
-dialog.mo-native-reader[data-pvo="standard"] .oro-leitura h3{margin:1.2em 0 .4em;font-size:.92em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6CB9B9}
-dialog.mo-native-reader[data-pvo="standard"] .oro-reading-card{position:relative;margin:1.4em 0 1.6em;border:1px solid #2f7c86;border-left:4px solid #0F8B8D;border-radius:4px 14px 4px 14px;background:linear-gradient(150deg,#0F8B8D2e,#0B3C49 55%,#062731);box-shadow:0 10px 26px #0006}
-dialog.mo-native-reader[data-pvo="standard"] .oro-reading-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 22px #0F8B8D;opacity:.15;animation:mo007-pulse 4.5s ease-in-out infinite}
+dialog.mo-native-reader[data-pvo="standard"] .oro-leitura h2{position:relative;margin:1.7em 0 .6em;padding:2px 0 9px 14px;font-size:1.26em;letter-spacing:.01em;border-left:3px solid var(--mo-tech,#0F8B8D);border-radius:0 8px 8px 0;background:linear-gradient(90deg,#0F8B8D26,transparent 70%)}
+dialog.mo-native-reader[data-pvo="standard"] .oro-leitura h2::after{content:"";position:absolute;left:14px;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--mo-tech-text,#6CB9B9),transparent)}
+dialog.mo-native-reader[data-pvo="standard"] .oro-leitura h3{margin:1.2em 0 .4em;font-size:.92em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mo-tech-text,#6CB9B9)}
+dialog.mo-native-reader[data-pvo="standard"] .oro-reading-card{position:relative;margin:1.4em 0 1.6em;border:1px solid #2f7c86;border-left:4px solid var(--mo-tech,#0F8B8D);border-radius:4px 14px 4px 14px;background:linear-gradient(150deg,#0F8B8D2e,var(--mo-surface,#0B3C49) 55%,var(--mo-recess,#062731));box-shadow:0 10px 26px #0006}
+dialog.mo-native-reader[data-pvo="standard"] .oro-reading-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 22px var(--mo-tech,#0F8B8D);opacity:.15;animation:mo007-pulse 4.5s ease-in-out infinite}
 dialog.mo-native-reader[data-pvo="standard"] .oro-reading-card>:first-child{margin-top:0}
-dialog.mo-native-reader[data-pvo="standard"] .oro-leitura .oro-note{margin:0 0 1.2em;padding:10px 14px;font-size:.84em;line-height:1.6;color:#BED0D5;border-left:2px dashed #43818B;border-radius:0 8px 8px 0;background:#0B3C4966}
+dialog.mo-native-reader[data-pvo="standard"] .oro-leitura .oro-note{margin:0 0 1.2em;padding:10px 14px;font-size:.84em;line-height:1.6;color:var(--mo-muted,#BED0D5);border-left:2px dashed var(--mo-edge-hi,#43818B);border-radius:0 8px 8px 0;background:#0B3C4966}
 @keyframes mo007-pulse{50%{opacity:.42}}
 @keyframes mo007-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes mo007-prog{to{transform:scaleX(1)}}
 @supports (animation-timeline:view()){dialog.mo-native-reader[data-pvo="standard"] .oro-leitura>h2,dialog.mo-native-reader[data-pvo="standard"] .oro-leitura>.oro-reading-card,dialog.mo-native-reader[data-pvo="standard"] .oro-leitura>.oro-reading-summary{animation:mo007-rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
-@supports (timeline-scope:--a){dialog.mo-native-reader[data-pvo="standard"] .mo-reader-scroll{scroll-timeline:--mo007 block}dialog.mo-native-reader[data-pvo="standard"] .mo-reader-toolbar{position:relative}dialog.mo-native-reader[data-pvo="standard"] .mo-reader-toolbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#0F8B8D,#6CB9B9);box-shadow:0 0 10px #0F8B8D;transform:scaleX(0);transform-origin:left;animation:mo007-prog linear both;animation-timeline:--mo007}}
+@supports (timeline-scope:--a){dialog.mo-native-reader[data-pvo="standard"] .mo-reader-scroll{scroll-timeline:--mo007 block}dialog.mo-native-reader[data-pvo="standard"] .mo-reader-toolbar{position:relative}dialog.mo-native-reader[data-pvo="standard"] .mo-reader-toolbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--mo-tech,#0F8B8D),var(--mo-tech-text,#6CB9B9));box-shadow:0 0 10px var(--mo-tech,#0F8B8D);transform:scaleX(0);transform-origin:left;animation:mo007-prog linear both;animation-timeline:--mo007}}
 @media(prefers-reduced-motion:reduce){dialog.mo-native-reader[data-pvo="standard"] .oro-reading-card::before,dialog.mo-native-reader[data-pvo="standard"] .oro-leitura>*,dialog.mo-native-reader[data-pvo="standard"] .mo-reader-toolbar::after{animation:none!important}dialog.mo-native-reader[data-pvo="standard"] .oro-leitura>*{opacity:1!important;transform:none!important}}
 
 /* Aulas #007 e #001: cabeçalho, resumo, legibilidade e toque. Só CSS. */
-dialog.mo-native-reader[data-pvo="standard"] .mo-reader-scroll>header{display:block!important;padding:18px 16px;border-left:4px solid #0F8B8D}
-dialog.mo-native-reader[data-pvo="standard"] .mo-reader-scroll>header .eyebrow{display:block;margin:0 0 10px;font-size:11px;letter-spacing:.14em;line-height:1.5;color:#6CB9B9;white-space:normal}
+dialog.mo-native-reader[data-pvo="standard"] .mo-reader-scroll>header{display:block!important;padding:18px 16px;border-left:4px solid var(--mo-tech,#0F8B8D)}
+dialog.mo-native-reader[data-pvo="standard"] .mo-reader-scroll>header .eyebrow{display:block;margin:0 0 10px;font-size:11px;letter-spacing:.14em;line-height:1.5;color:var(--mo-tech-text,#6CB9B9);white-space:normal}
 dialog.mo-native-reader[data-pvo="standard"] .mo-reader-scroll>header .oro-title{display:block;width:auto!important;max-width:100%;text-wrap:balance}
 dialog.mo-native-reader[data-pvo="standard"] .oro-leitura h2{text-wrap:balance}
 dialog.mo-native-reader[data-pvo="standard"] .oro-leitura p{text-wrap:pretty}
 dialog.mo-native-reader[data-pvo="standard"] .oro-leitura a{text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
-dialog.mo-native-reader[data-pvo="standard"] .oro-reading-summary{margin:2em 0 1.4em;padding:clamp(14px,3.5vw,20px);border:1px solid #2f7c86;border-top:3px solid #6CB9B9;border-radius:4px 14px 4px 14px;background:linear-gradient(170deg,#104957,#062731)}
+dialog.mo-native-reader[data-pvo="standard"] .oro-reading-summary{margin:2em 0 1.4em;padding:clamp(14px,3.5vw,20px);border:1px solid #2f7c86;border-top:3px solid var(--mo-tech-text,#6CB9B9);border-radius:4px 14px 4px 14px;background:linear-gradient(170deg,var(--mo-raised,#104957),var(--mo-recess,#062731))}
 dialog.mo-native-reader[data-pvo="standard"] .oro-reading-summary>:first-child{margin-top:0}
 dialog.mo-native-reader[data-pvo="standard"] .oro-reading-summary>:last-child{margin-bottom:0}
 dialog.mo-native-reader[data-pvo="standard"] .oro-reading-summary h3{margin-bottom:.7em;font-size:.95em}
 dialog.mo-native-reader[data-pvo="standard"] .mo-reader-scroll{padding-bottom:max(28px,env(safe-area-inset-bottom));-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14px);mask-image:linear-gradient(to bottom,transparent 0,#000 14px)}
-dialog.mo-native-reader[data-pvo="standard"] .oro-btn:focus-visible{outline:2px solid #6CB9B9;outline-offset:2px}
+dialog.mo-native-reader[data-pvo="standard"] .oro-btn:focus-visible{outline:2px solid var(--mo-tech-text,#6CB9B9);outline-offset:2px}
 dialog.mo-native-reader[data-pvo="standard"] .oro-btn:active{transform:translateY(1px)}
 @supports (timeline-scope:--a){dialog.mo-native-reader[data-pvo="standard"] .mo-reader-toolbar::after{height:3px}}
