@@ -1,0 +1,17 @@
+name: Nexus Integral - painel candidato
+on:
+  push:
+    branches: [nexus-integral-r82]
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          node --check nexus-integral.js
+          node nexus-sentinel/integral-panel-test.cjs
