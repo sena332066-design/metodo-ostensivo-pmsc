@@ -110,9 +110,28 @@ def tests():
         else:raise AssertionError("Host invalido")
     assert len(SPECS)==5 and len({x["cod"] for x in SPECS})==5;count+=1
     print("JURIS_TEST_PASS",count,flush=True)
+
+def diagnose_csv():
+    spec=next(s for s in SPECS if s["kind"]=="csv_resource")
+    try:
+        raw,enc,mime=fetch(spec["url"]);meta=json.loads(raw);r=meta["result"]
+        if meta.get("success") is not True or r.get("id")!=spec["resource_id"] or r.get("package_id")!=spec["package_id"]:raise ValueError("RECURSO_DIVERGENTE")
+        raw,enc,mime=fetch(r["url"]);text=decode(raw,enc)
+        dialect=csv.Sniffer().sniff(text[:12000],delimiters=";,")
+        reader=csv.DictReader(io.StringIO(text,newline=""),dialect=dialect)
+        from collections import Counter
+        rows=list(reader);keys=[str(x.get(spec["key"]) or "").strip() for x in rows]
+        counts=Counter(keys)
+        invalid=[k for k in keys if not re.fullmatch(r"\d+",k)]
+        dup=[k for k,n in counts.items() if n>1]
+        d={"fields":reader.fieldnames,"rows":len(rows),"distinct":len(counts),"invalid":len(invalid),"invalid_shapes":dict(Counter(re.sub(r"[0-9]","D",re.sub(r"[A-Za-z]","A",k))[:40] for k in invalid).most_common(8)),"duplicate_groups":len(dup),"duplicates_identical":sum(len({digest(x) for x in rows if str(x.get(spec["key"]) or "").strip()==k})==1 for k in dup[:100]),"malformed":sum(None in x or any(v is None for v in x.values()) for x in rows),"last_modified":r.get("last_modified")}
+        print("JURIS_CSV_DIAGNOSTIC",json.dumps(d,ensure_ascii=False),flush=True)
+    except Exception as e:print("JURIS_DIAGNOSTIC_PENDING",type(e).__name__,str(e)[:100],flush=True)
+
 if __name__=="__main__":
     tests()
     if "--test" not in sys.argv:
+        diagnose_csv()
         with ThreadPoolExecutor(max_workers=3) as pool: results=list(pool.map(qualify,SPECS))
         for x in results:print("JURIS_SOURCE",json.dumps(x,ensure_ascii=False),flush=True)
         print("JURIS_SUMMARY",json.dumps({"candidates":len(results),"validated":sum(x["state"]=="CAPTURA_VALIDADA" for x in results),"pending":sum(x["state"]=="PENDENTE" for x in results)}),flush=True)
