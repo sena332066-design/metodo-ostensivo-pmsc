@@ -16,8 +16,8 @@ jobs:
           persist-credentials: false
       - name: Regras locais de seguranca
         run: |
-          python3 -m venv "$RUNNER_TEMP/sg"
-          "$RUNNER_TEMP/sg/bin/pip" install --disable-pip-version-check semgrep==1.144.0
+          python3.12 -m venv "$RUNNER_TEMP/sg"
+          "$RUNNER_TEMP/sg/bin/pip" install --disable-pip-version-check semgrep==1.144.0 pydantic==2.11.10 pydantic-settings==2.10.1
           "$RUNNER_TEMP/sg/bin/semgrep" scan --config auditoria/semgrep-local.yml --metrics=off --disable-version-check --json --output "$RUNNER_TEMP/mo-semgrep.json" ./*.js
           node auditoria/complementar.cjs semgrep
   knip:
@@ -70,7 +70,8 @@ jobs:
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do curl -fsS 'http://127.0.0.1:4173/ostensivas.html?mode=normal' -o /dev/null && break; sleep 1; done
+          curl -fsS 'http://127.0.0.1:4173/ostensivas.html?mode=normal' -o /dev/null
           for i in 1 2 3; do
-            "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" 'http://127.0.0.1:4173/ostensivas.html?mode=normal' --only-categories=performance --output=json --output-path="$RUNNER_TEMP/mo-lh-$i.json" --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage --disable-background-networking --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE localhost"' --quiet
+            "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" 'http://127.0.0.1:4173/ostensivas.html?mode=normal' --only-categories=performance --output=json --output-path="$RUNNER_TEMP/mo-lh-$i.json" --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage --disable-background-networking --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=localhost;127.0.0.1' 
           done
           node auditoria/complementar.cjs lighthouse
