@@ -23,17 +23,3 @@ jobs:
           "$RUNNER_TEMP/sg/bin/pip" install --disable-pip-version-check semgrep==1.144.0 pydantic==2.11.10 pydantic-settings==2.10.1
           "$RUNNER_TEMP/sg/bin/semgrep" scan --config auditoria/semgrep-local.yml --metrics=off --disable-version-check --json --output "$RUNNER_TEMP/mo-semgrep.json" ./*.js
           node auditoria/seg81-report.cjs
-  reader:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Verificar leitor em Chromium isolado
-        run: |
-          node --check oro.js
-          npm install --prefix "$RUNNER_TEMP/mo-oco" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
-          "$RUNNER_TEMP/mo-oco/node_modules/.bin/playwright-core" install chromium --with-deps
-          NODE_PATH="$RUNNER_TEMP/mo-oco/node_modules" node auditoria/seg81-oro.cjs

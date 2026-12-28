@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright-core');
+const index=fs.readFileSync('index.html','utf8');
+const links=[...index.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(x=>x[1].split('?')[0]);
+const html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+links.map(x=>'<link rel="stylesheet" href="'+x+'">').join('')+'</head><body class="holo-preview"><div id="app"><aside><div class="mo-brand-row"><b>MO</b></div><div class="app-toolbar"><button class="app-icon">A</button><button class="app-icon">B</button></div><nav id="nav"><button aria-current="page"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg></span><span>Início/Ciclo</span></button>'+['Base','Revisões','Desempenho','Resolver Questões','Graduações','Núcleo Cognitivo','Nexus Normas'].map(s=>'<button><span class="glyph"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg></span><span>'+s+'</span></button>').join('')+'</nav></aside><main><div id="screen"><div class="holo-dashboard"><div class="holo-metrics"><div class="grid"><div class="card">Revisões</div><div class="card">Questões</div><div class="card">Acertos</div><div class="card">Erros</div></div></div><div class="holo-analysis"><div class="card">Análise</div></div><button class="primary">Concluir assunto</button></div></div></main></div></body></html>';
+const server=http.createServer((req,res)=>{const f=new URL(req.url,'http://localhost').pathname.slice(1);if(!f){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(html)}if(!links.includes(f)){res.writeHead(404);return res.end()}res.setHeader('Content-Type','text/css; charset=utf-8');res.end(fs.readFileSync(f))});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser,count=0;const origin='http://127.0.0.1:'+server.address().port;
+try{browser=await chromium.launch({headless:true});for(const width of [320,390,768,1280]){const p=await browser.newPage({viewport:{width,height:900}});await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());await p.goto(origin);const ck=(s,v)=>{assert.ok(v,width+' '+s);count++};
+ck('navegação preservada',await p.locator('#nav button').count()===8);
+ck('sem excesso lateral',await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+ck('alvos de toque',await p.locator('#nav button').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().height>=44)));
+ck('fundo secundário calmo',await p.locator('#nav button:not([aria-current])').evaluateAll(es=>es.every(e=>getComputedStyle(e).backgroundImage==='none')));
+ck('realce ativo preservado',await p.locator('#nav [aria-current]').evaluate(e=>getComputedStyle(e).borderColor==='rgb(245, 124, 0)'&&getComputedStyle(e).boxShadow.includes('inset')));
+ck('indicador duplicado removido',await p.locator('#nav [aria-current]').evaluate(e=>getComputedStyle(e,'::after').content==='none'));
+ck('primário laranja',await p.locator('.primary').evaluate(e=>getComputedStyle(e).backgroundColor==='rgb(245, 124, 0)'));
+ck('cartões discretos',await p.locator('.holo-metrics .card').evaluateAll(es=>es.every(e=>getComputedStyle(e).boxShadow.includes('2px 8px'))));
+console.log('MINIMAL_CASE',width,'OK');await p.close()}console.log('MINIMAL_PASS',count,'checks / 4 widths');
+}finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
