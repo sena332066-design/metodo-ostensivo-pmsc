@@ -1,7 +1,11 @@
 'use strict';
 const fs=require('node:fs'),cp=require('node:child_process'),vm=require('node:vm'),assert=require('node:assert/strict'),z=require('node:zlib'),crypto=require('node:crypto');
-const base='099170751b133730ea743320345ad8bbf531c6ba',file='mo-nc-catalog.js';
-const a=cp.execFileSync('git',['show',base+':'+file]),b=fs.readFileSync(file);
-const evalCat=buf=>{const c=vm.createContext({window:{}});vm.runInContext(buf.toString('utf8'),c);return JSON.stringify(c.window.MO_NC_CATALOG)};
-assert.equal(evalCat(a),evalCat(b));assert.equal(Object.keys(JSON.parse(evalCat(b))).length,180);
-const size=x=>({raw:x.length,gzip:z.gzipSync(x,{level:9}).length,brotli:z.brotliCompressSync(x,{params:{[z.constants.BROTLI_PARAM_QUALITY]:11}}).length});const before=size(a),after=size(b);assert.ok(after.raw<before.raw);const tac=fs.readFileSync('mo-tac.js');assert.deepEqual(tac,cp.execFileSync('git',['show',base+':mo-tac.js']));console.log('OCO_CATALOG_PASS '+JSON.stringify({entries:180,dataSha256:crypto.createHash('sha256').update(evalCat(b)).digest('hex'),before,after,tacUnchanged:true}));
+const legacy='099170751b133730ea743320345ad8bbf531c6ba',prev='73ff078108e09d807c248fab74271e855289892c',file='mo-nc-catalog.js';
+const read=(sha,path)=>cp.execFileSync('git',['show',sha+':'+path]),evalCat=buf=>{const c=vm.createContext({window:{}});vm.runInContext(buf.toString('utf8'),c);return c.window.MO_NC_CATALOG};
+const a=read(legacy,file),b=read(prev,file),c=fs.readFileSync(file),old=evalCat(b),next=evalCat(c);
+assert.equal(JSON.stringify(evalCat(a)),JSON.stringify(old));assert.equal(Object.keys(old).length,180);assert.equal(Object.keys(next).length,270);
+assert.equal(JSON.stringify(Object.fromEntries(Object.keys(old).map(k=>[k,next[k]]))),JSON.stringify(old));
+const size=x=>({raw:x.length,gzip:z.gzipSync(x,{level:9}).length,brotli:z.brotliCompressSync(x,{params:{[z.constants.BROTLI_PARAM_QUALITY]:11}}).length});
+assert.ok(b.length<a.length);const extract=buf=>{const s=buf.toString();return JSON.parse(s.slice(s.indexOf('const bank=')+11,s.indexOf(';\nconst bySource')))};
+const t=extract(fs.readFileSync('mo-tac.js')),prior=extract(read(prev,'mo-tac.js'));assert.equal(t.length,270);assert.deepEqual(t.slice(0,180),prior);
+console.log('OCO_CATALOG_PASS '+JSON.stringify({oldEntries:180,entries:270,priorUnchanged:true,before:size(a),prior:size(b),after:size(c),tacBefore:180,tacAfter:270}));
