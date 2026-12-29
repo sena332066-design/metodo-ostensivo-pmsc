@@ -164,3 +164,45 @@ html[data-svo-hidden] #nx *,html[data-svo-hidden] #nx *::before,html[data-svo-hi
 html[data-svo-page] #nx #nxAndroid.svo-outside{animation-play-state:paused!important}
 @media(hover:hover){html[data-svo-page] body.holo-preview #nav button:not(:disabled):hover{border-color:var(--mo-tech-text)!important}}
 @media(prefers-reduced-motion:reduce){html[data-svo-page] #nx #nxAndroid :is(.nx-portrait,.nx-android-fx,.nx-rings){translate:none!important;rotate:none!important}}
+
+/* SVO: métricas com semântica, respiro e profundidade. */
+html[data-svo-page]{
+ --svo-metric-tone:var(--mo-tech-text);
+ --svo-metric-depth:inset 0 1px color-mix(in srgb,var(--mo-ink) 9%,transparent),0 3px 12px color-mix(in srgb,var(--mo-recess) 55%,transparent);
+}
+html[data-svo-page] [data-svo-tone=green]{--svo-metric-tone:var(--green)}
+html[data-svo-page] [data-svo-tone=red]{--svo-metric-tone:var(--red)}
+html[data-svo-page] [data-svo-tone=yellow]{--svo-metric-tone:var(--mo-warm)}
+html[data-svo-page] [data-svo-tone=muted]{--svo-metric-tone:var(--mo-muted)}
+html[data-svo-page] body.holo-preview :is(#screen .metric:not(.mco-orbit-stat),#mp .nc-stat,#mp .mp-stats>div,#gp .gp-stat,#oro .oro-stat,#oq .oqg-kpis>div){
+ box-sizing:border-box;min-width:0;padding:var(--svo-space-3)!important;gap:var(--svo-space-2)!important;
+ border:1px solid var(--mo-edge-hi)!important;border-radius:var(--sdo-radius-panel)!important;
+ background:radial-gradient(ellipse at 8% 0,color-mix(in srgb,var(--svo-metric-tone) 13%,transparent),transparent 70%),linear-gradient(145deg,var(--mo-surface),var(--mo-recess) 85%)!important;
+ box-shadow:var(--svo-metric-depth)!important;
+}
+html[data-svo-page] body.holo-preview :is(#screen .metric:not(.mco-orbit-stat),#mp .mp-stats>div,#oq .oqg-kpis>div):is([data-svo-tone=green],[data-svo-tone=red]){
+ border-left:3px solid var(--svo-metric-tone)!important;
+ background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--svo-metric-tone) 14%,transparent),transparent 70%),linear-gradient(145deg,var(--mo-bg-deep),var(--mo-recess))!important;
+}
+html[data-svo-page] body.holo-preview #screen .metric:not(.mco-orbit-stat){display:grid;align-content:center;min-height:76px}
+html[data-svo-page] body.holo-preview #screen .metric label{display:block;line-height:1.35;margin:0;color:var(--mo-muted)!important}
+html[data-svo-page] body.holo-preview #screen .metric strong{display:block;line-height:1.2;margin:0;overflow-wrap:anywhere;font-size:clamp(18px,5vw,30px)}
+html[data-svo-page] body.holo-preview #screen .metric strong.green,
+html[data-svo-page] body.holo-preview #screen .metric[data-svo-tone=green] strong{color:var(--green)!important;text-shadow:0 0 12px color-mix(in srgb,var(--green) 25%,transparent)!important}
+html[data-svo-page] body.holo-preview #screen .metric strong.red,
+html[data-svo-page] body.holo-preview #screen .metric[data-svo-tone=red] strong{color:var(--red)!important;text-shadow:0 0 12px color-mix(in srgb,var(--red) 20%,transparent)!important}
+html[data-svo-page] body.holo-preview #screen .metric[data-svo-tone=yellow] strong{color:var(--mo-warm)!important}
+html[data-svo-page] body.holo-preview #screen .metric[data-svo-tone=muted] strong{color:var(--mo-muted)!important}
+html[data-svo-page] body.holo-preview :is(#mp .mp-stats>div,#oq .oqg-kpis>div):is([data-svo-tone=green],[data-svo-tone=red]) b{color:var(--svo-metric-tone)!important}
+html[data-svo-page] body.holo-preview #screen .svo-performance-value{margin-top:var(--svo-space-3);min-height:0}
+html[data-svo-page] body.holo-preview #screen .svo-performance-value strong{font-size:clamp(28px,7vw,42px)}
+html[data-svo-page] body.holo-preview #screen .bar[data-svo-tone]{height:10px;margin:var(--svo-space-4) 0 var(--svo-space-3);border:1px solid var(--mo-edge-hi);border-radius:8px;background:var(--mo-recess)!important;box-shadow:inset 0 2px 5px color-mix(in srgb,var(--mo-recess) 80%,transparent);overflow:visible}
+html[data-svo-page] body.holo-preview #screen .bar[data-svo-tone] .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--svo-metric-tone) 70%,var(--mo-recess)),var(--svo-metric-tone))!important;box-shadow:0 0 9px color-mix(in srgb,var(--svo-metric-tone) 30%,transparent)!important}
+html[data-svo-page] body.holo-preview #screen .bar[data-svo-tone] .fill[style*="width:0%"]{box-shadow:none!important;min-width:0}
+html[data-svo-page] body.holo-preview #screen .bar[data-svo-tone] .marker{background:var(--mo-warm);top:-3px;height:16px}
+html[data-svo-page] body.holo-preview :is(#mp .nc-track,#gp .gm-bar,#oro .oro-bar){border:1px solid var(--mo-edge);border-radius:8px;background:var(--mo-recess);box-shadow:inset 0 2px 4px color-mix(in srgb,var(--mo-recess) 70%,transparent)}
+html[data-svo-page] body.holo-preview :is(#mp .nc-track,#gp .gm-bar,#oro .oro-bar)>i{min-width:0;border-radius:inherit}
+html[data-svo-page] body.holo-preview :is(#mp .nc-track,#gp .gm-bar,#oro .oro-bar)>i[style*="width:0%"]{box-shadow:none!important}
+html[data-svo-page] body.holo-preview :is(#gp .gp-stat,#oro .oro-stat,#mp .nc-stat,#mp .mp-stats>div)>:is(b,strong){line-height:1.2;overflow-wrap:anywhere}
+html[data-svo-page] body.holo-preview :is(#gp .gp-stat,#oro .oro-stat,#mp .nc-stat,#mp .mp-stats>div)>span{margin-top:var(--svo-space-2);line-height:1.35}
+@media(max-width:360px){html[data-svo-page] body.holo-preview :is(#gp .gp-stat,#oro .oro-stat,#oq .oqg-kpis>div){padding:var(--svo-space-2)!important;gap:var(--svo-space-1)!important}}
