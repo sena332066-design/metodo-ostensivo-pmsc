@@ -1,0 +1,61 @@
+{
+  "status": "Inventário, não homologação",
+  "areas": [
+    {
+      "page": "index.html",
+      "scope": "Início, Órbita, base/aulas, desempenho, registros, configurações",
+      "motion": "SMO",
+      "priority": 2
+    },
+    {
+      "page": "ostensivas.html",
+      "scope": "QO, MIC, TAC, CA, desempenho",
+      "motion": "SMO e efeitos locais",
+      "priority": 1
+    },
+    {
+      "page": "mapa.html",
+      "scope": "Seis módulos do NC",
+      "motion": "SMO e PVO",
+      "priority": 3
+    },
+    {
+      "page": "oro.html",
+      "scope": "Redação e leitor",
+      "motion": "SMO",
+      "priority": 4
+    },
+    {
+      "page": "gamificacao.html",
+      "scope": "Graduações, medalhas, histórico",
+      "motion": "SMO",
+      "priority": 4
+    },
+    {
+      "page": "nexus.html",
+      "scope": "Radar, jurisprudência e alertas",
+      "motion": "Legado sem SMO",
+      "priority": 5
+    }
+  ],
+  "legacy": [
+    "mo-holografico.html",
+    "mo-turquesa.html",
+    "painel-mo-v16-1-validado.html",
+    "painel-turquesa.html",
+    "visual-turquesa.html"
+  ],
+  "viewports": [
+    320,
+    360,
+    390,
+    412,
+    768,
+    1440
+  ],
+  "pendingCandidate": {
+    "sha": "c8fb3bac03c198e076cf6ef0d5b630ca3ae7931f",
+    "run": 52555350824,
+    "status": "Regressão aprovada; não publicada; adaptar ao SVO"
+  }
+}

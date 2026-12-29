@@ -114,14 +114,14 @@
       "value": "#123C30",
       "css": "--sdo-success-bg",
       "figmaId": "VariableID:1:18",
-      "source": "oq-feedback.css"
+      "source": "mo-cognitive-flow.css"
     },
     {
       "name": "color/error-bg",
       "value": "#43272C",
       "css": "--sdo-error-bg",
       "figmaId": "VariableID:1:19",
-      "source": "oq-feedback.css"
+      "source": "mo-cognitive-flow.css"
     },
     {
       "name": "gap/compact",
