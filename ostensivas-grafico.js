@@ -94,6 +94,77 @@ const style=document.createElement('style');style.textContent=`
 #oq .oqg-stage{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--oqg-muted)}
 @media(min-width:760px){#oq .oqg-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#oq .oqg-v2 *{animation:none!important;transition:none!important}}
+
+/* Direção visual: instrumentação PVO, sem camadas de movimento sobre o texto. */
+#oq .oqg-v2{--oqg-glass:#0a3440;--oqg-depth:#06242e;--oqg-glow:#6CB9B9;--oqg-ease:cubic-bezier(.19,1,.22,1)}
+#oq .oqg-controls{gap:12px}
+#oq .oqg-tabs{gap:8px}
+#oq .oqg-v2 .oqg-tab{position:relative;overflow:hidden;isolation:isolate;min-height:76px;padding:10px 12px;border-color:#38636c;background:linear-gradient(135deg,#103d47,#082c36 80%);box-shadow:0 3px 8px #031e2844,inset 0 1px #ffffff09;transition:border-color .2s,background .2s,box-shadow .2s}
+#oq .oqg-tab:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#6CB9B9,transparent);opacity:.22;pointer-events:none}
+#oq .oqg-tab b{font-size:20px;letter-spacing:-.035em}
+#oq .oqg-v2 .oqg-tab[aria-pressed=true]{border-color:#F57C00;background:radial-gradient(ellipse at 100% 0,#70461355,transparent 70%),linear-gradient(135deg,#174b51,#092d37);box-shadow:inset 0 -2px #F57C00,0 0 16px #F57C0017}
+#oq .oqg-tab[aria-pressed=true]:before{background:linear-gradient(90deg,transparent,#FFB74D,transparent);opacity:.85}
+#oq .oqg-tabs .oqg-tab:last-child:nth-child(odd){grid-column:1/-1}
+#oq .oqg-filters{gap:8px}
+#oq .oqg-v2 .oqg-filters select{display:block;appearance:none;-webkit-appearance:none;min-width:0;min-height:46px;line-height:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 26px 8px 10px;background:#082e38 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23bed0d5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") no-repeat right 9px center/14px;border-radius:9px}
+#oq .oqg-hero{position:relative;overflow:hidden;isolation:isolate;padding:16px;background:radial-gradient(ellipse at 86% 14%,#0F8B8D24,transparent 58%),linear-gradient(150deg,#113f4c,#082b36 65%,#062731);border-color:#3b727b;box-shadow:inset 0 1px #ffffff10,0 9px 24px #031d273b}
+#oq .oqg-hero:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent 95%,#6cb9b916 95%),linear-gradient(0deg,transparent 95%,#6cb9b916 95%);background-size:24px 24px;mask-image:linear-gradient(135deg,transparent 35%,#000)}
+#oq .oqg-hero:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#6cb9b91c 49%,transparent 64%);transform:translateX(-110%)}
+#oq .oqg-hero-title{padding-bottom:8px;border-bottom:1px solid #43818b55}
+#oq .oqg-readout{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,112px);gap:6px;align-items:center;margin:10px 0}
+#oq .oqg-readout .oqg-number{font-size:clamp(34px,8vw,48px);text-shadow:0 0 18px color-mix(in srgb,currentColor 25%,transparent);overflow-wrap:normal}
+#oq .oqg-readout .oqg-note{margin-top:4px}
+#oq .oqg-gauge{display:block;width:100%;max-width:112px;justify-self:end;overflow:visible}
+#oq .oqg-gauge .oqg-arc{stroke-dasharray:var(--value) 100;transform:rotate(-90deg);transform-origin:50% 50%;filter:drop-shadow(0 0 3px currentColor)}
+#oq .oqg-gauge .oqg-orbit{transform-origin:50% 50%;opacity:.8}
+#oq .oqg-gauge .oqg-ring-bg{stroke:#285865}
+#oq .oqg-kpis{gap:6px}
+#oq .oqg-kpis div{padding:8px 6px;background:#062731a6;border:1px solid #285865;border-radius:7px}
+#oq .oqg-kpis b{font-size:20px}
+#oq .oqg-track{height:7px;background:#062731;border:1px solid #285865;box-sizing:content-box}
+#oq .oqg-track i{box-shadow:0 0 8px color-mix(in srgb,currentColor 35%,transparent);transform-origin:left}
+#oq .oqg-section-head{padding-top:4px}
+#oq .oqg-chart-scroll{background:linear-gradient(180deg,#062731bf,#0b3540 85%);border:1px solid #285865;border-radius:11px;padding:8px 4px 6px;margin-top:10px}
+#oq .oqg-chart{grid-template-columns:repeat(var(--count),minmax(52px,1fr));min-width:calc(var(--count)*56px);gap:4px}
+#oq .oqg-chart button{position:relative;grid-template-rows:20px 120px 17px 16px;gap:3px;min-height:44px;transition:background .2s,border-color .2s}
+#oq .oqg-chart button[aria-pressed=true]{border-color:#F57C00;background:linear-gradient(180deg,#F57C0010,#103f48 80%);box-shadow:inset 0 -2px #F57C00}
+#oq .oqg-chart .oqg-bararea{background:linear-gradient(to top,transparent calc(50% - .5px),#43818b66 50%,transparent calc(50% + .5px));border-top:1px solid #43818b44}
+#oq .oqg-chart .oqg-bararea i{min-height:0;height:var(--bar);width:min(70%,68px);position:relative;overflow:hidden;opacity:1;transform-origin:bottom;box-shadow:inset 0 0 0 1px #ffffff18,0 0 10px color-mix(in srgb,var(--bar-color) 24%,transparent);background:linear-gradient(90deg,#00000026,transparent 30%,#ffffff20 65%,transparent),linear-gradient(0deg,color-mix(in srgb,var(--bar-color) 50%,#062731),var(--bar-color))!important}
+#oq .oqg-chart .oqg-bararea i:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 7px,#ffffff14 7px 8px);pointer-events:none}
+#oq .oqg-chart button[aria-pressed=true] .oqg-bararea i{box-shadow:inset 0 1px #ffffff75,0 0 15px color-mix(in srgb,var(--bar-color) 42%,transparent)}
+#oq .oqg-chart .oqg-bararea i[style*="--bar:0%;"]{box-shadow:none}
+#oq .oqg-chart b{font-size:12px}
+#oq .oqg-detail{position:relative;background:linear-gradient(115deg,#103e48,#082e38 70%);border-left:2px solid #F57C00;box-shadow:0 4px 14px #031e2833}
+#oq .oqg-v2 summary{color:#FFB74D}
+#oq .oqg-cause i span{transform-origin:left;background:linear-gradient(90deg,#0F8B8D,#6CB9B9)}
+#oq .oqg-cause div span{min-width:0}
+#oq .oqg-cause div b{flex:none}
+#oq .oqg-loading{position:relative;display:grid;gap:8px;padding:12px;border:1px solid #285865;border-radius:10px;background:#082e38}
+#oq .oqg-loading i{height:14px;border-radius:5px;background:linear-gradient(90deg,#143f49 20%,#285865 50%,#143f49 80%);background-size:200% 100%}
+#oq .oqg-loading i:last-child{width:65%}
+@media(min-width:760px){#oq .oqg-tabs .oqg-tab:last-child:nth-child(odd){grid-column:auto}}
+@media(max-width:360px){#oq .oqg-filters{grid-template-columns:minmax(0,1fr)}#oq .oqg-readout{grid-template-columns:minmax(0,1fr) 78px}#oq .oqg-hero{padding:12px}}
+@media(hover:hover){#oq .oqg-v2 .oqg-tab:hover,#oq .oqg-chart button:hover{border-color:#6CB9B9}}
+@keyframes oqg-rise{from{opacity:.62;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes oqg-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes oqg-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes oqg-arc{from{stroke-dasharray:0 100}to{stroke-dasharray:var(--value) 100}}
+@keyframes oqg-orbit{from{transform:rotate(-60deg)}to{transform:rotate(300deg)}}
+@keyframes oqg-sweep{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes oqg-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+#oq .oqg-v2[data-cine="immersive"] .oqg-enter .oqg-tab{animation:oqg-rise 420ms var(--oqg-ease) both;animation-delay:calc(var(--seq)*48ms)}
+#oq .oqg-v2[data-cine="immersive"] .oqg-enter.oqg-hero{animation:oqg-rise 450ms var(--oqg-ease) both}
+#oq .oqg-v2[data-cine="immersive"] .oqg-enter.oqg-hero:after{animation:oqg-sweep 1000ms ease-out 1}
+#oq .oqg-v2[data-cine="immersive"] .oqg-enter .oqg-orbit{animation:oqg-orbit 1400ms var(--oqg-ease) 1}
+#oq .oqg-v2[data-cine="immersive"] .oqg-enter .oqg-arc{animation:oqg-arc 950ms var(--oqg-ease) both}
+#oq .oqg-v2[data-cine="immersive"] .oqg-enter .oqg-track i,#oq .oqg-v2[data-cine="immersive"] .oqg-enter .oqg-cause i span{animation:oqg-fill 650ms var(--oqg-ease) both}
+#oq .oqg-v2[data-cine="immersive"] .oqg-enter .oqg-bararea i{animation:oqg-grow 700ms var(--oqg-ease) both;animation-delay:calc(var(--seq)*45ms)}
+#oq .oqg-v2[data-cine="immersive"] .oqg-enter.oqg-detail{animation:oqg-rise 320ms var(--oqg-ease) both}
+#oq .oqg-v2[data-cine="balanced"] .oqg-enter .oqg-arc{animation:oqg-arc 420ms var(--oqg-ease) both}
+#oq .oqg-v2[data-cine="balanced"] .oqg-enter .oqg-bararea i{animation:oqg-grow 360ms var(--oqg-ease) both}
+#oq .oqg-v2[data-cine="immersive"] .oqg-loading i{animation:oqg-shimmer 850ms linear 2}
+#oq .oqg-v2:is([data-cine="off"],[data-cine="minimal"]) *,#oq .oqg-v2:is([data-cine="off"],[data-cine="minimal"]) *:before,#oq .oqg-v2:is([data-cine="off"],[data-cine="minimal"]) *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#oq .oqg-v2 *,#oq .oqg-v2 *:before,#oq .oqg-v2 *:after{animation:none!important;transition:none!important}}
 `;document.head.appendChild(style);
 async function allPages(makeQuery,key){
  const out=[],seen=new Set();let expected=null;
@@ -116,6 +187,29 @@ async function load(){
  return build(at,qq,ret);
 }
 const LIMIT=12;
+
+// Animate only visible sections. Existing SMO profiles own the policy.
+const motionQuery=g.matchMedia('(prefers-reduced-motion: reduce)');
+function cineMode(){return document.hidden||motionQuery.matches?'off':g.MO_MOTION?.effective?.()||document.documentElement.dataset.smo||'immersive'}
+let cineObserver=null;
+function settleCine(){document.querySelectorAll('#oq .oqg-v2').forEach(b=>{b.dataset.cine=cineMode()});if(cineMode()==='off'||cineMode()==='minimal'){cineObserver?.disconnect();document.querySelectorAll('#oq .oqg-enter').forEach(e=>e.classList.remove('oqg-enter'))}}
+g.addEventListener('mo:motion',settleCine);document.addEventListener('visibilitychange',settleCine);motionQuery.addEventListener?.('change',settleCine);
+function stageCine(body,focus){
+ body.dataset.cine=cineMode();cineObserver?.disconnect();if(['off','minimal'].includes(body.dataset.cine))return;
+ // Selecting a single bar should not replay the whole dashboard.
+ const selector=focus?.startsWith('[data-i=')?'.oqg-detail':'.oqg-tabs,.oqg-hero,.oqg-chart,.oqg-detail';
+ const nodes=[...body.querySelectorAll(selector)];
+ body.querySelectorAll('.oqg-tab,.oqg-chart button').forEach((e,i)=>e.style.setProperty('--seq',String(Math.min(i,11))));
+ const enter=e=>{if(e.isConnected&&cineMode()!=='off'&&cineMode()!=='minimal')e.classList.add('oqg-enter')};
+ if('IntersectionObserver'in g){cineObserver=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){cineObserver.unobserve(x.target);enter(x.target)}},{threshold:.08});nodes.forEach(e=>cineObserver.observe(e))}
+ else nodes.forEach(enter);
+ const details=body.querySelector('details');if(details)details.addEventListener('toggle',()=>{if(details.open)enter(details)});
+}
+function gauge(p,tone){
+ const n=p===null?0:Math.max(0,Math.min(100,p));
+ return '<svg class="oqg-gauge" viewBox="0 0 112 112" aria-hidden="true" style="color:'+tone+';--value:'+n+'"><circle cx="56" cy="56" r="49" fill="none" stroke="#43818b" stroke-width="1" stroke-dasharray="1 5"/><circle class="oqg-ring-bg" cx="56" cy="56" r="39" fill="none" stroke-width="7"/>'+(p===null?'':'<circle class="oqg-arc" cx="56" cy="56" r="39" pathLength="100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="butt"/>')+'<g class="oqg-orbit" fill="none" stroke="#FFB74D" stroke-width="1.4"><path d="M56 7a49 49 0 0 1 35 15M56 105a49 49 0 0 1-35-15"/><circle cx="56" cy="7" r="2" fill="#FFB74D"/></g><circle cx="56" cy="56" r="24" fill="#082e38" stroke="#43818b66"/><path d="M42 56h7l4-10 6 20 4-10h7" fill="none" stroke="#6CB9B9" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+}
+
 function render(body,data,focus){
  const m=MODES[st.mode],rows=series(data,st.mode,st.sub,st.n),sum=total(rows),d=diagnose(rows);
  const label=st.mode==='ret'?'grupos de origem':'baterias';
@@ -123,7 +217,7 @@ function render(body,data,focus){
  const opts='<option value="all">Todos os assuntos</option>'+BASE.map(x=>'<option value="'+esc(x.id)+'"'+(st.sub===x.id?' selected':'')+'>'+esc(x.id+' — '+x.assunto)+'</option>').join('');
  let h='<div class="oqg-controls"><div class="oqg-tabs" role="group" aria-label="Modalidade de desempenho">'+tab+'</div><div class="oqg-filters"><label>Período<select data-period><option value="10"'+(st.n===10?' selected':'')+'>Últimos 10 blocos</option><option value="0"'+(st.n===0?' selected':'')+'>Todos os blocos</option></select></label><label>Assunto<select data-sub>'+opts+'</select></label></div><p class="oqg-note">Cada modalidade tem sua própria amostra no período e assunto escolhidos.</p>'+(st.sub!=='all'?'<a class="oqg-link" href="index.html?aula='+encodeURIComponent(st.sub)+'">Ler aula '+esc(st.sub)+'</a>':'')+'</div>';
  const unavailable=st.mode==='ret'&&!data.retAvailable;
- h+='<div class="oqg-hero"><div class="oqg-hero-title"><h3>'+esc(m.label)+'</h3><span class="oqg-note">'+(unavailable?'Amostra indisponível':rows.length+' '+label)+'</span></div><div class="oqg-number" style="color:'+color(sum.p??0,m.target&&sum.n>0)+'">'+pct(sum.p)+'</div><p class="oqg-note">'+esc(m.desc)+'</p><div class="oqg-kpis"><div><small>Acertos</small><b>'+(unavailable?'—':sum.a)+'</b></div><div><small>Erros</small><b>'+(unavailable?'—':sum.e)+'</b></div><div><small>Respostas</small><b>'+(unavailable?'—':sum.n)+'</b></div></div>';
+ h+='<div class="oqg-hero"><div class="oqg-hero-title"><h3>'+esc(m.label)+'</h3><span class="oqg-note">'+(unavailable?'Amostra indisponível':rows.length+' '+label)+'</span></div><div class="oqg-readout"><div><div class="oqg-number" style="color:'+color(sum.p??0,m.target&&sum.n>0)+'">'+pct(sum.p)+'</div><p class="oqg-note">'+esc(m.desc)+'</p></div>'+gauge(sum.p,color(sum.p??0,m.target&&sum.n>0))+'</div><div class="oqg-kpis"><div><small>Acertos</small><b>'+(unavailable?'—':sum.a)+'</b></div><div><small>Erros</small><b>'+(unavailable?'—':sum.e)+'</b></div><div><small>Respostas</small><b>'+(unavailable?'—':sum.n)+'</b></div></div>';
  if(m.target&&sum.n){h+='<div class="oqg-track" aria-hidden="true"><i style="width:'+sum.p+'%;background:'+color(sum.p,true)+'"></i><u style="left:95%"></u></div><p class="oqg-note">Meta 95% · '+(sum.p>=95?'atingida neste recorte':num(95-sum.p)+' p.p. abaixo da meta')+'</p>'}
  if(st.mode==='ret'&&sum.n){h+='<div class="oqg-stage">'+[1,3,7].map(s=>{const r=rows.flatMap(b=>b.rows).filter(x=>x.stage===s);return '<span>D+'+s+': '+r.filter(x=>x.ok).length+'/'+r.length+'</span>'}).join('')+'</div>'}
  h+='</div>';
@@ -137,7 +231,7 @@ function render(body,data,focus){
  const lastPage=Math.floor((rows.length-1)/LIMIT);st.page=Math.max(0,Math.min(lastPage,st.page));
  const start=st.page*LIMIT,visible=rows.slice(start,start+LIMIT);
  if(lastPage)h+='<div class="oqg-nav"><button type="button" data-step="-1" '+(st.page===0?'disabled':'')+'>Anteriores</button><span class="oqg-note">'+(start+1)+'–'+(start+visible.length)+'/'+rows.length+'</span><button type="button" data-step="1" '+(st.page===lastPage?'disabled':'')+'>Próximos</button></div>';
- h+='<div class="oqg-chart-scroll" tabindex="0" aria-label="Gráfico de desempenho com rolagem horizontal"><div class="oqg-chart" style="--count:'+visible.length+'" role="group" aria-label="Selecionar bateria">'+visible.map((r,j)=>'<button type="button" data-i="'+(start+j)+'" aria-pressed="'+(st.sel===start+j)+'" aria-label="'+esc(fmt(r.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+', '+r.a+' de '+r.n+' acertos')+'"><b>'+pct(r.p)+'</b><span class="oqg-bararea">'+(m.target?'<u></u>':'')+'<i style="--bar:'+r.p+'%;background:'+color(r.p,m.target)+'"></i></span><small>'+fmt(r.t,{day:'2-digit',month:'2-digit'})+'</small><small>'+r.a+'/'+r.n+'</small></button>').join('')+'</div></div>';
+ h+='<div class="oqg-chart-scroll" tabindex="0" aria-label="Gráfico de desempenho com rolagem horizontal"><div class="oqg-chart" style="--count:'+visible.length+'" role="group" aria-label="Selecionar bateria">'+visible.map((r,j)=>'<button type="button" data-i="'+(start+j)+'" aria-pressed="'+(st.sel===start+j)+'" aria-label="'+esc(fmt(r.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+', '+r.a+' de '+r.n+' acertos')+'"><b>'+pct(r.p)+'</b><span class="oqg-bararea">'+(m.target?'<u></u>':'')+'<i style="--bar:'+r.p+'%;--bar-color:'+color(r.p,m.target)+';background:'+color(r.p,m.target)+'"></i></span><small>'+fmt(r.t,{day:'2-digit',month:'2-digit'})+'</small><small>'+r.a+'/'+r.n+'</small></button>').join('')+'</div></div>';
  const r=rows[st.sel],rd=diagnose([r]),subs=new Map();r.rows.forEach(x=>{const z=subs.get(x.sub)||{a:0,n:0};z.n++;z.a+=Number(x.ok);subs.set(x.sub,z)});
  h+='<div class="oqg-detail"><span class="oqg-note">'+(st.mode==='ret'?'Última resposta do grupo':'Bateria')+' · '+fmt(r.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</span><strong>'+r.a+'/'+r.n+' acertos · '+pct(r.p)+'</strong><span class="oqg-note">'+(r.n-r.a)+' erros · '+[...subs].map(([k,v])=>esc(k)+': '+v.a+'/'+v.n).join(' · ')+'</span>';
  if(rd.errors&&st.mode!=='ret')h+='<span class="oqg-note">'+(st.mode==='ca'?'Classificação registrada: ':'Diagnóstico registrado: ')+rd.known+'/'+rd.errors+' erros'+(rd.items.length?' · '+rd.items.map(([k,v])=>esc(k)+' ×'+v).join(' · '):'')+(rd.unknown?' · sem diagnóstico ×'+rd.unknown:'')+'.</span>';
@@ -146,6 +240,7 @@ function render(body,data,focus){
  body.innerHTML=h;wire(body,data,focus);
 }
 function wire(body,data,focus){
+ stageCine(body,focus);
  const rerender=(sel)=>render(body,data,sel);
  body.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;st.sel=st.page=null;rerender('[data-mode="'+st.mode+'"]')});
  body.querySelector('[data-period]').onchange=e=>{st.n=+e.target.value;st.sel=st.page=null;rerender('[data-period]')};
@@ -158,7 +253,7 @@ function wire(body,data,focus){
  if(focus){const el=body.querySelector(focus);if(el)el.focus({preventScroll:true})}
 }
 async function refresh(body){
- body.innerHTML='<p class="oqg-note" role="status">Carregando indicadores…</p>';
+ body.dataset.cine=cineMode();body.innerHTML='<div class="oqg-loading" role="status"><p class="oqg-note">Carregando indicadores…</p><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>';
  try{const data=await load();if(body.isConnected)render(body,data)}catch{if(body.isConnected){body.innerHTML='<p class="oqg-empty">Não foi possível carregar os indicadores. <button type="button" data-retry>Recarregar</button></p>';body.querySelector('[data-retry]').onclick=()=>refresh(body)}}
 }
 function scan(){
@@ -167,5 +262,6 @@ function scan(){
  hs.forEach(x=>{if(['Meta de 95% por assunto','Erros por diagnóstico'].includes(x.textContent)){const c=x.closest('section');if(c)c.hidden=true}});
  sec.innerHTML='<h2>Desempenho e evolução</h2><div class="oqg-v2"></div>';refresh(sec.querySelector('.oqg-v2'));
 }
+g.addEventListener('pagehide',()=>cineObserver?.disconnect());
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
 })(typeof window==='undefined'?globalThis:window);
