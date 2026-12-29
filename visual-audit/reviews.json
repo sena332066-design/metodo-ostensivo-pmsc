@@ -1,4 +1,148 @@
 {
   "schema": 1,
-  "reviews": []
+  "reviews": [
+    {
+      "path": "gamificacao.html",
+      "from": "12dd69fc9502231d0913b450f06e359568cd1037",
+      "to": "8e5e81757a8189cbee86f57e4e9b2749bdd25a80",
+      "reason": "Integração visual dos painéis de graduação.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "index.html",
+      "from": "6235f2c2005027bdf42ef24632b6ff0105a3f253",
+      "to": "da6558a6f140fa352557e59e7860178f8db17b9f",
+      "reason": "Integração do SVO à página principal e atualização de cache.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "mapa.html",
+      "from": "0772894ce32deb79402b0dc03f560996d8f636d6",
+      "to": "f0bc8ddee6077efde4b546f3250d09f5b6a0189c",
+      "reason": "Integração visual sem alterações no núcleo cognitivo.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "mo-smo.js",
+      "from": "f5d4cb43a47492958b36cc72398b7226744a806f",
+      "to": "83756941e97a123bf45b7b93c58a8db0943708a7",
+      "reason": "Reutilização do observador de movimento para ORO e Nexus, com pausa de ornamentos.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "mo-svo-performance.css",
+      "from": null,
+      "to": "318a8cba84f21d078117d7e7629f26ab14c9e262",
+      "reason": "Bundle canônico da instrumentação cinematográfica do desempenho.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "mo-svo.css",
+      "from": null,
+      "to": "cc2b05e43137f64299eb9ea54f0591d81ad1c112",
+      "reason": "Bundle determinístico da biblioteca, tokens, movimento e adaptador de interfaces.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "nav-embed.js",
+      "from": "892823002704336ba167a792cec752e0ce9efe47",
+      "to": "300bf42773ce5925663b00a586f9ba595acbd285",
+      "reason": "Atualização de versão dos endereços existentes, preservando destinos.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "nexus.html",
+      "from": "2133edbe0824bc22d0bf2f584352380a64255a88",
+      "to": "92bf0696a8ecbc9ec45d3c42a19efb4782da1586",
+      "reason": "Integração visual e política SMO, sem alterações normativas.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "oro.html",
+      "from": "6d70c1d9fb322ddbb4f8538b087a5b2bbdfb03ea",
+      "to": "c508450f2784305dcd4cc989bfadfca287f2baf4",
+      "reason": "Integração visual do catálogo, preservando leitor e conteúdo.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "ostensivas-grafico.js",
+      "from": "7776672aa02a7763a86e4a1a7407436ef9dc0b77",
+      "to": "b7fe4f2ca08a5ebb91574955e87267bb33a2d04c",
+      "reason": "Separação de estilo e motor, instrumentação visual e tokens oficiais.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    },
+    {
+      "path": "ostensivas.html",
+      "from": "480ecf202783fa3433b6d8cf53f10976d4ee7e27",
+      "to": "52ed2c740a3c2fd70a62c444eed2d91988b1c506",
+      "reason": "Integração da camada compartilhada e CSS canônico de desempenho.",
+      "evidence": {
+        "unit": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SVO_BUNDLES_PASS 23, OQ_PERFORMANCE_CORE_PASS 30, SDO_TOKEN_PASS 50, regressão geral.",
+        "browser": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; OQ_PERFORMANCE_BROWSER_PASS 192/6 larguras; SMO_PASS 51; ORO, NC, settings, Nexus, leitores e QO aprovados; Graduações sem teste end-to-end dedicado.",
+        "visual": "Revisão estrutural do CSS e tokens, contraste do manifesto, testes de layout existentes. Não houve inspeção estética das capturas nem validação física. Comparação transversal por fixture no portão SVO.",
+        "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
+        "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
+      }
+    }
+  ]
 }

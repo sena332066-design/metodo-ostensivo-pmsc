@@ -1,0 +1,19 @@
+'use strict';
+// Fixtures representativas dos seletores reais, sem autenticação, banco ou dados pessoais.
+const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright-core');
+const fixtures={
+ index:'<nav id="nav"><button aria-current="page">Início</button><button>Questões</button></nav><main id="screen"><section class="card"><h2>Desempenho</h2><p>Exemplo de painel.</p><div class="metric">7/10</div></section></main>',
+ ostensivas:'<div id="oq" class="oq-shell"><div class="oqg-v2" data-svo><div class="oqg-hero"><div class="oqg-number">70%</div><p class="oqg-note">7/10 respostas fictícias</p></div><div class="oqg-tabs"><button class="oqg-tab" aria-pressed="true">Precisão</button><button class="oqg-tab">Retenção</button></div></div></div>',
+ mapa:'<div id="mp" class="oq-shell"><section class="card nc-panel"><h2>Perfil cognitivo</h2><p>Exemplo.</p></section></div>',
+ oro:'<div id="oro" class="oq-shell oro"><section class="oro-card"><h2>Redação Ostensiva</h2><div class="oro-stats"><div class="oro-stat"><b>0</b><span>Exemplo</span></div><div class="oro-stat"><b>1</b><span>Exemplo</span></div><div class="oro-stat"><b>2</b><span>Exemplo</span></div></div><div class="oro-bar"><i style="width:0%"></i></div></section></div>',
+ gamificacao:'<div id="gp" class="oq-shell"><section class="card gm-card"><h2>Graduações</h2><div class="gp-stats"><div class="gp-stat"><b>1</b><span>Exemplo</span></div><div class="gp-stat"><b>2</b><span>Exemplo</span></div><div class="gp-stat"><b>3</b><span>Exemplo</span></div></div></section></div>',
+ nexus:'<main id="nx" class="nx"><section class="nx-panel"><div class="nx-head"><h2>Radar</h2><button class="nx-btn">Reconectar</button></div><p>Exemplo de interface.</p></section></main>'
+};
+const selectors={index:'#screen>.card',ostensivas:'.oqg-hero',mapa:'.nc-panel',oro:'.oro-card',gamificacao:'.gm-card',nexus:'.nx-panel'};
+const cssFiles=name=>[...fs.readFileSync(name+'.html','utf8').matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)/g)].map(x=>x[1].split('?')[0]).filter(x=>/^[\w.-]+\.css$/.test(x));
+(async()=>{let b,n=0;const ck=(v,m)=>{assert.ok(v,m);n++};try{b=await chromium.launch({headless:true});fs.mkdirSync('svo-evidence',{recursive:true});
+for(const width of [320,360,390,412,768,1440]){const p=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce',serviceWorkers:'block'});await p.route('**/*',r=>r.abort());
+for(const [name,html] of Object.entries(fixtures)){await p.setContent('<!doctype html><html data-svo-page="'+name+'" data-smo="off"><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body class="'+(name==='nexus'?'':'holo-preview')+'">'+html+'</body></html>');for(const f of cssFiles(name))await p.evaluate(css=>{const s=document.createElement('style');s.textContent=css.replace(/@import\s+[^;]+;/g,'');document.head.appendChild(s)},fs.readFileSync(f,'utf8'));
+const panel=p.locator(selectors[name]);ck(await panel.count()===1,name+' fixture');ck(await panel.evaluate(e=>getComputedStyle(e).backgroundImage.includes('gradient')),name+' gradient');ck(await panel.evaluate(e=>getComputedStyle(e).borderColor!=='rgba(0, 0, 0, 0)'),name+' edge');ck(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow '+width);ck(await panel.evaluate(e=>getComputedStyle(e).animationName==='none'),name+' no animation');if(name==='oro')ck(await p.locator('.oro-bar i').evaluate(e=>e.getBoundingClientRect().width===0),'ORO zero');
+if(width===390||width===1440)await p.screenshot({path:'svo-evidence/'+name+'-'+width+'.png',fullPage:true,animations:'disabled'});
+}await p.close()}console.log('SVO_INTERFACES_PASS '+n+' checks / 36 fixtures; representative CSS, no full application or aesthetic certification');}finally{if(b)await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
