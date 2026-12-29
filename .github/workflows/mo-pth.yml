@@ -27,6 +27,7 @@ jobs:
           node --check tests/settings-browser.cjs
           node tests/nc-coverage.cjs
           node tests/perf-catalog.cjs
+          node tests/nc005.cjs
           node --check pth/lab-mock.js
           node pth/build-preview.cjs
           node --check ostensivas.js
