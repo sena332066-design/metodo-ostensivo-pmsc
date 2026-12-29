@@ -31,6 +31,7 @@ if(typeof module==='object'&&module.exports){module.exports=core;return}
 if(!g.supabase||!g.MO_CONFIG)return;
 const cfg=g.MO_CONFIG,cl=g.MO_SESSION_CLIENT||(g.MO_SESSION_CLIENT=g.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{detectSessionInUrl:false}}));
 const BASE=g.MO_BASE||[],st={mode:'first',sub:'all',n:10,sel:null,page:null};
+const ACAO={'Falso conhecimento':'Compare a regra com a alternativa escolhida.','Confusão entre dispositivos':'Isole a diferença entre os dispositivos.','Troca de termo (pegadinha)':'Localize o termo que altera a regra.','Lacuna':'Recupere a regra sem consultar o texto.','Desatenção':'Confira o comando antes das alternativas.','Pressa':'Priorize a precisão antes da velocidade.'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
 const fmt=(t,o)=>new Date(t).toLocaleString('pt-BR',Object.assign({timeZone:TZ},o));
 const pct=v=>v===null?'—':v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
@@ -54,6 +55,10 @@ const style=document.createElement('style');style.textContent=`
 #oq .oqg-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 #oq .oqg-filters label{font-size:11px;color:var(--oqg-muted);display:grid;gap:4px;min-width:0}
 #oq .oqg-filters select{width:100%;text-overflow:ellipsis}
+#oq .oqg-link{display:inline-flex;min-height:44px;align-items:center;color:#FFB74D;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+#oq .oqg-v2 button:disabled{opacity:.45;cursor:not-allowed}
+#oq .oqg-chart-scroll:focus-visible{outline:2px solid var(--oqg-accent);outline-offset:2px}
+#oq .oqg-section-head h3{max-width:100%;overflow-wrap:anywhere}
 #oq .oqg-hero{padding:14px;background:linear-gradient(145deg,#103F48,#082E38);border:1px solid var(--oqg-line);border-radius:12px}
 #oq .oqg-hero-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 #oq .oqg-number{font-size:clamp(32px,7vw,44px);font-weight:750;letter-spacing:-.045em;line-height:1.15}
@@ -116,9 +121,9 @@ function render(body,data,focus){
  const label=st.mode==='ret'?'grupos de origem':'baterias';
  const tab=Object.entries(MODES).map(([k,v])=>{const s=total(series(data,k,st.sub,st.n));return '<button type="button" class="oqg-tab" data-mode="'+k+'" aria-pressed="'+(k===st.mode)+'"><small>'+esc(v.label)+'</small><b>'+((k==='ret'&&!data.retAvailable)?'Indisponível':pct(s.p))+'</b><small>'+((k==='ret'&&!data.retAvailable)?'Falha de leitura':s.a+'/'+s.n+' respostas')+'</small></button>'}).join('');
  const opts='<option value="all">Todos os assuntos</option>'+BASE.map(x=>'<option value="'+esc(x.id)+'"'+(st.sub===x.id?' selected':'')+'>'+esc(x.id+' — '+x.assunto)+'</option>').join('');
- let h='<div class="oqg-controls"><div class="oqg-tabs" role="group" aria-label="Modalidade de desempenho">'+tab+'</div><div class="oqg-filters"><label>Período<select data-period><option value="10"'+(st.n===10?' selected':'')+'>Últimos 10 blocos</option><option value="0"'+(st.n===0?' selected':'')+'>Todos os blocos</option></select></label><label>Assunto<select data-sub>'+opts+'</select></label></div></div>';
+ let h='<div class="oqg-controls"><div class="oqg-tabs" role="group" aria-label="Modalidade de desempenho">'+tab+'</div><div class="oqg-filters"><label>Período<select data-period><option value="10"'+(st.n===10?' selected':'')+'>Últimos 10 blocos</option><option value="0"'+(st.n===0?' selected':'')+'>Todos os blocos</option></select></label><label>Assunto<select data-sub>'+opts+'</select></label></div><p class="oqg-note">Cada modalidade tem sua própria amostra no período e assunto escolhidos.</p>'+(st.sub!=='all'?'<a class="oqg-link" href="index.html?aula='+encodeURIComponent(st.sub)+'">Ler aula '+esc(st.sub)+'</a>':'')+'</div>';
  const unavailable=st.mode==='ret'&&!data.retAvailable;
- h+='<div class="oqg-hero"><div class="oqg-hero-title"><h3>'+esc(m.label)+'</h3><span class="oqg-note">'+rows.length+' '+label+'</span></div><div class="oqg-number" style="color:'+color(sum.p??0,m.target&&sum.n>0)+'">'+pct(sum.p)+'</div><p class="oqg-note">'+esc(m.desc)+'</p><div class="oqg-kpis"><div><small>Acertos</small><b>'+sum.a+'</b></div><div><small>Erros</small><b>'+sum.e+'</b></div><div><small>Respostas</small><b>'+sum.n+'</b></div></div>';
+ h+='<div class="oqg-hero"><div class="oqg-hero-title"><h3>'+esc(m.label)+'</h3><span class="oqg-note">'+(unavailable?'Amostra indisponível':rows.length+' '+label)+'</span></div><div class="oqg-number" style="color:'+color(sum.p??0,m.target&&sum.n>0)+'">'+pct(sum.p)+'</div><p class="oqg-note">'+esc(m.desc)+'</p><div class="oqg-kpis"><div><small>Acertos</small><b>'+(unavailable?'—':sum.a)+'</b></div><div><small>Erros</small><b>'+(unavailable?'—':sum.e)+'</b></div><div><small>Respostas</small><b>'+(unavailable?'—':sum.n)+'</b></div></div>';
  if(m.target&&sum.n){h+='<div class="oqg-track" aria-hidden="true"><i style="width:'+sum.p+'%;background:'+color(sum.p,true)+'"></i><u style="left:95%"></u></div><p class="oqg-note">Meta 95% · '+(sum.p>=95?'atingida neste recorte':num(95-sum.p)+' p.p. abaixo da meta')+'</p>'}
  if(st.mode==='ret'&&sum.n){h+='<div class="oqg-stage">'+[1,3,7].map(s=>{const r=rows.flatMap(b=>b.rows).filter(x=>x.stage===s);return '<span>D+'+s+': '+r.filter(x=>x.ok).length+'/'+r.length+'</span>'}).join('')+'</div>'}
  h+='</div>';
@@ -132,12 +137,12 @@ function render(body,data,focus){
  const lastPage=Math.floor((rows.length-1)/LIMIT);st.page=Math.max(0,Math.min(lastPage,st.page));
  const start=st.page*LIMIT,visible=rows.slice(start,start+LIMIT);
  if(lastPage)h+='<div class="oqg-nav"><button type="button" data-step="-1" '+(st.page===0?'disabled':'')+'>Anteriores</button><span class="oqg-note">'+(start+1)+'–'+(start+visible.length)+'/'+rows.length+'</span><button type="button" data-step="1" '+(st.page===lastPage?'disabled':'')+'>Próximos</button></div>';
- h+='<div class="oqg-chart-scroll"><div class="oqg-chart" style="--count:'+visible.length+'" role="group" aria-label="Selecionar bateria">'+visible.map((r,j)=>'<button type="button" data-i="'+(start+j)+'" aria-pressed="'+(st.sel===start+j)+'" aria-label="'+esc(fmt(r.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+', '+r.a+' de '+r.n+' acertos')+'"><b>'+pct(r.p)+'</b><span class="oqg-bararea">'+(m.target?'<u></u>':'')+'<i style="--bar:'+r.p+'%;background:'+color(r.p,m.target)+'"></i></span><small>'+fmt(r.t,{day:'2-digit',month:'2-digit'})+'</small><small>'+r.a+'/'+r.n+'</small></button>').join('')+'</div></div>';
+ h+='<div class="oqg-chart-scroll" tabindex="0" aria-label="Gráfico de desempenho com rolagem horizontal"><div class="oqg-chart" style="--count:'+visible.length+'" role="group" aria-label="Selecionar bateria">'+visible.map((r,j)=>'<button type="button" data-i="'+(start+j)+'" aria-pressed="'+(st.sel===start+j)+'" aria-label="'+esc(fmt(r.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+', '+r.a+' de '+r.n+' acertos')+'"><b>'+pct(r.p)+'</b><span class="oqg-bararea">'+(m.target?'<u></u>':'')+'<i style="--bar:'+r.p+'%;background:'+color(r.p,m.target)+'"></i></span><small>'+fmt(r.t,{day:'2-digit',month:'2-digit'})+'</small><small>'+r.a+'/'+r.n+'</small></button>').join('')+'</div></div>';
  const r=rows[st.sel],rd=diagnose([r]),subs=new Map();r.rows.forEach(x=>{const z=subs.get(x.sub)||{a:0,n:0};z.n++;z.a+=Number(x.ok);subs.set(x.sub,z)});
  h+='<div class="oqg-detail"><span class="oqg-note">'+(st.mode==='ret'?'Última resposta do grupo':'Bateria')+' · '+fmt(r.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</span><strong>'+r.a+'/'+r.n+' acertos · '+pct(r.p)+'</strong><span class="oqg-note">'+(r.n-r.a)+' erros · '+[...subs].map(([k,v])=>esc(k)+': '+v.a+'/'+v.n).join(' · ')+'</span>';
- if(rd.errors&&st.mode!=='ret')h+='<span class="oqg-note">Diagnóstico registrado: '+rd.known+'/'+rd.errors+' erros.</span>';
+ if(rd.errors&&st.mode!=='ret')h+='<span class="oqg-note">Diagnóstico registrado: '+rd.known+'/'+rd.errors+' erros'+(rd.items.length?' · '+rd.items.map(([k,v])=>esc(k)+' ×'+v).join(' · '):'')+(rd.unknown?' · sem diagnóstico ×'+rd.unknown:'')+'.</span>';
  h+='</div>';
- if(st.mode!=='ret'){h+='<details><summary>Diagnósticos registrados · '+d.known+'/'+d.errors+' erros</summary><div class="oqg-diagnosis"><p class="oqg-note">Percentuais sobre todos os erros do recorte. Diagnósticos não comprovam causalidade.</p>'+[...d.items,...(d.unknown?[['Sem diagnóstico',d.unknown]]:[])].map(([k,v])=>'<div class="oqg-cause"><div><span>'+esc(k)+'</span><b>'+v+' · '+pct(100*v/d.errors)+'</b></div><i><span style="width:'+100*v/d.errors+'%"></span></i></div>').join('')+(d.errors?'':'<p class="oqg-note">Nenhum erro registrado neste recorte.</p>')+'</div></details>'}
+ if(st.mode!=='ret'){h+='<details><summary>Diagnósticos registrados · '+d.known+'/'+d.errors+' erros</summary><div class="oqg-diagnosis"><p class="oqg-note">Percentuais sobre todos os erros do recorte. Diagnósticos não comprovam causalidade.</p>'+[...d.items,...(d.unknown?[['Sem diagnóstico',d.unknown]]:[])].map(([k,v])=>'<div class="oqg-cause"><div><span>'+esc(k)+'</span><b>'+v+' · '+pct(100*v/d.errors)+'</b></div><i><span style="width:'+100*v/d.errors+'%"></span></i>'+(ACAO[k]?'<p class="oqg-note">'+esc(ACAO[k])+'</p>':'')+'</div>').join('')+(d.errors?'':'<p class="oqg-note">Nenhum erro registrado neste recorte.</p>')+'</div></details>'}
  body.innerHTML=h;wire(body,data,focus);
 }
 function wire(body,data,focus){
@@ -148,6 +153,8 @@ function wire(body,data,focus){
  body.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{st.sel=+b.dataset.i;rerender('[data-i="'+st.sel+'"]')});
  body.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{st.page+=+b.dataset.step;const rows=series(data,st.mode,st.sub,st.n);st.sel=Math.min(rows.length-1,st.page*LIMIT);rerender('[data-i="'+st.sel+'"]')});
  const retry=body.querySelector('[data-retry]');if(retry)retry.onclick=()=>refresh(body);
+ const scroll=body.querySelector('.oqg-chart-scroll'),selected=scroll?.querySelector('[aria-pressed="true"]');
+ if(scroll&&selected){const a=scroll.getBoundingClientRect(),b=selected.getBoundingClientRect();scroll.scrollLeft+=b.left-a.left-(a.width-b.width)/2}
  if(focus){const el=body.querySelector(focus);if(el)el.focus({preventScroll:true})}
 }
 async function refresh(body){

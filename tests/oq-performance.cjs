@@ -13,6 +13,8 @@ eq(trend(series(d,'first','all',10)),null);
 at.push({...at.find(a=>a.question_id==='b19-0'&&!a.retest),block_id:'new',created_at:'2026-12-29T12:00:00Z',ok:true});
 ret.push({source_id:'b19-0',origin_block:'b19',stage:1,ok:true,answered_at:'2026-12-20T12:00:00Z'},{source_id:'b19-0',origin_block:'b19',stage:3,ok:false,answered_at:'2026-12-22T12:00:00Z'});
 d=build(at,qs,ret);eq(t('first').n,50);eq(t('repeat').n,1);eq(t('ret'),{a:1,n:2,e:1,p:50});eq(series(d,'ret','#001',10).length,1);eq(series(d,'first','all',2).map(x=>x.id),['b24','b27']);eq(build(at,qs,null).retAvailable,false);
+const mixed=build([{...at.find(a=>a.question_id==='b19-0'&&!a.retest),block_id:'mixed'},{...at.find(a=>a.question_id==='b20-0'&&!a.retest),block_id:'mixed',subject:'#001'}],qs,[]);eq(total(series(mixed,'first','#001',10)).n,2);
+const reverseCA=build([{...at.find(a=>a.question_id==='b24-0'&&a.retest),created_at:'2026-12-24T10:00:00Z'},at.find(a=>a.question_id==='b24-0'&&!a.retest)],qs,[]);eq(total(series(reverseCA,'ca','all',10)).n,1);eq(total(series(reverseCA,'first','all',10)).n,1);
 const qx=[],ax=[];for(let i=0;i<14;i++){qx.push({id:'q'+i,subject:'#001',banco:'principal'});ax.push({question_id:'q'+i,block_id:'m'+i,subject:'#001',created_at:new Date(Date.UTC(2026,11,i+1)).toISOString(),retest:false,ok:i>=10,diag:''})}
 d=build(ax,qx,[]);eq(t('first').n,10);eq(t('first','all',0).n,14);eq(t('first').a,4);eq(trend(series(d,'first','all',10)).delta,100-100/3);eq(diagnose(series(d,'first','all',10)).unknown,6);
 eq(build([{...ax[0],question_id:'missing'}],qx,[]).excluded,1);eq(build([{...ax[0],ok:null}],qx,[]).excluded,1);
