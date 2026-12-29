@@ -52,6 +52,7 @@ jobs:
           "$RUNNER_TEMP/mo-pth/node_modules/.bin/playwright-core" install --with-deps chromium
       - name: Executar testes de navegador
         run: |
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node visual-audit/metrics-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/smo-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node auditoria/seg81-oro.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oro-aula02.cjs
