@@ -18,6 +18,7 @@ jobs:
           persist-credentials: false
       - run: node visual-audit/check.cjs
       - run: node visual-audit/bundles.cjs
+      - run: node visual-audit/orv-check.cjs
       - run: node --check visual-lab/lab.js && node --check visual-audit/browser.cjs
   visual-lab:
     runs-on: ubuntu-latest
@@ -32,6 +33,7 @@ jobs:
           "$RUNNER_TEMP/mo-pth/node_modules/.bin/playwright-core" install --with-deps chromium
       - run: NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node visual-audit/browser.cjs
       - run: NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node visual-audit/interfaces-browser.cjs
+      - run: NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node visual-audit/orv-browser.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: svo-fixtures

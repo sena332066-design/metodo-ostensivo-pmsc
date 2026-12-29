@@ -1,0 +1,37 @@
+/* Referência opt-in ORV. Todos os tons derivam dos tokens SVO. */
+html{background:var(--mo-bg-deep)}body{margin:0;padding:var(--svo-space-3)}.orv-lab{width:min(100%,780px);margin:auto;padding-bottom:var(--svo-space-6)}
+.orv-head{padding:var(--svo-space-2)}
+.orv-scene{position:relative;isolation:isolate;overflow:hidden;min-height:380px;border-radius:var(--sdo-radius-panel);background:var(--mo-recess);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,5vw,48px);gap:var(--svo-space-5);box-shadow:var(--svo-shadow)}
+.orv-atmosphere{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 91% 12%,color-mix(in srgb,var(--mo-tech) 48%,transparent),transparent 60%),radial-gradient(ellipse at 4% 58%,color-mix(in srgb,var(--mo-raised) 65%,transparent),transparent 72%),linear-gradient(155deg,var(--mo-surface),var(--mo-bg-deep) 47%,var(--mo-recess));}
+.orv-atmosphere:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--mo-tech-text) 10%,transparent) 1px,transparent 1px),linear-gradient(color-mix(in srgb,var(--mo-tech-text) 10%,transparent) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse at 90% 10%,currentColor,transparent 74%);opacity:.55}
+.orv-scene:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 64% 27%,transparent 38%,color-mix(in srgb,var(--mo-recess) 54%,transparent) 100%)}
+.orv-instrument{position:absolute;z-index:-1;width:min(84%,420px);top:-15%;right:-19%;opacity:.5;pointer-events:none;mask-image:radial-gradient(ellipse,currentColor 44%,transparent 75%);}
+.orv-lines{stroke:var(--mo-tech-text);stroke-width:.8}.orv-energy{stroke:var(--mo-warm);stroke-width:2}.orv-node{fill:var(--mo-warm)}
+.orv-copy{margin:auto 0;min-width:0;max-width:100%}
+.orv-kicker{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--mo-tech-text);margin-bottom:var(--svo-space-4)!important}
+.orv-copy h2{font-size:clamp(30px,8.6vw,68px);line-height:1.06;letter-spacing:-.04em;font-weight:850;max-width:100%;overflow-wrap:normal}
+.orv-copy h2 span{display:block}
+.orv-second{color:var(--mo-warm)}
+.orv-sub{margin-top:var(--svo-space-4)!important;font-size:clamp(13px,3.5vw,17px);color:var(--mo-muted);line-height:1.55}
+.orv-foot{display:flex;gap:var(--svo-space-2);align-items:center;min-width:0}
+.orv-foot p{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mo-ink)}
+.orv-rule{width:24px;height:2px;background:var(--mo-command);flex:none}
+.orv-sign{font-size:16px;font-weight:800;letter-spacing:.08em;margin-left:auto;color:var(--mo-tech-text)}
+.orv-scene.is-plain{background:var(--mo-surface);box-shadow:none;border:1px solid var(--mo-edge-hi)}
+.orv-scene.is-plain :is(.orv-atmosphere,.orv-instrument),.orv-scene.is-plain:after{display:none}
+@keyframes orv-atmosphere{from{opacity:.25;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+@keyframes orv-title{from{opacity:.65;filter:blur(7px);transform:translateY(11px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@keyframes orv-instrument{from{opacity:.15;transform:translate(12px,-8px) rotate(-8deg)}to{opacity:.5;transform:translate(0,0) rotate(0)}}
+html[data-smo=immersive] .orv-playing:not(.is-plain) .orv-atmosphere{animation:orv-atmosphere 1000ms var(--svo-ease) both}
+html[data-smo=immersive] .orv-playing:not(.is-plain) .orv-instrument{animation:orv-instrument 1400ms var(--svo-ease) both}
+html[data-smo=immersive] .orv-playing .orv-word{animation:orv-title 720ms var(--svo-ease) both}
+html[data-smo=immersive] .orv-playing .orv-first{animation-delay:140ms}
+html[data-smo=immersive] .orv-playing .orv-second{animation-delay:340ms}
+html[data-smo=immersive] .orv-playing .orv-sub{animation-delay:540ms}
+html[data-smo=immersive] .orv-playing .orv-foot .orv-word{animation-delay:680ms}
+html[data-smo=balanced] .orv-playing .orv-word{animation:svo-reveal 360ms var(--svo-ease) both}
+html[data-smo=balanced] .orv-playing .orv-second{animation-delay:80ms}
+html[data-smo=balanced] .orv-playing .orv-sub{animation-delay:140ms}
+@media(min-width:760px){.orv-scene{min-height:430px}}
+@media(max-width:360px){.orv-scene{min-height:330px;padding:16px}.orv-copy h2{font-size:clamp(27px,8.8vw,34px)}.orv-kicker{letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.orv-scene *,.orv-scene *:before,.orv-scene *:after{animation:none!important;transition:none!important}}

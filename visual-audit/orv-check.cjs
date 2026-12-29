@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
+const plan=JSON.parse(fs.readFileSync('visual-audit/orv-plan.json','utf8')),read=p=>fs.readFileSync(p,'utf8');
+let n=0;const ck=(v,m)=>{assert.ok(v,m);n++};
+ck(plan.findings.length===16&&new Set(plan.findings.map(x=>x.id)).size===16,'achados');
+ck(plan.viewports.join(',')==='320,360,390,412,768,1440','viewports');
+ck(plan.profiles.join(',')==='immersive,balanced,minimal,off','perfis');
+ck(plan.findings.every(x=>x.status==='pendente de aplicação'),'sem homologação fictícia');
+ck(read('AGENTS.md').includes('design-system/ORV.md'),'regra permanente');
+const html=read('visual-lab/orv/index.html'),css=read('visual-lab/orv/preview.css'),js=read('visual-lab/orv/preview.js');
+ck(html.includes("connect-src 'none'")&&html.includes('tokens.css'),'isolamento e tokens');
+ck(!/#[a-f0-9]{3,8}\b/i.test(css),'paleta');
+ck(!/@import|url\(/i.test(css),'sem dependência externa');
+ck(!/\b(fetch|localStorage|sessionStorage|setInterval|setTimeout|XMLHttpRequest)\s*[.(]/.test(js),'sem rede/persistência/timers');
+ck(css.includes('prefers-reduced-motion')&&js.includes('visibilitychange'),'movimento acessível');
+ck(read('visual-lab/index.html').includes('href="orv/"'),'entrada no laboratório');
+cp.execFileSync(process.execPath,['--check','visual-lab/orv/preview.js']);
+console.log('ORV_CONTRACT_PASS '+n+' checks');

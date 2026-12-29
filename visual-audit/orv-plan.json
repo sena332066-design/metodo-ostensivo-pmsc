@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "base": "2ed0da02b1aefa369f1179c43d98e569c23d8b02",
+  "source": "Auditorias dos quatro vídeos 3864–3867; registros qualitativos prévios, não nova medição",
+  "status": "etapa 1: contrato e prévia experimental; produção inalterada; testes a conferir",
+  "findings": [
+    {
+      "id": "ORV-01",
+      "evidence": "3865 00:52",
+      "observation": "Menu de 11 botões ocupa área inicial",
+      "goal": "Navegação compacta; preservar acesso a todas as funções",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-02",
+      "evidence": "3865 00:56",
+      "observation": "Órbita com profundidade limitada",
+      "goal": "Luz difusa, hierarquia espacial e rastros reais; preservar nove planetas",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-03",
+      "evidence": "3864 01:05",
+      "observation": "Barras disciplinares turquesa com percentual negativo",
+      "goal": "Aplicar semântica do limiar existente à barra",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-04",
+      "evidence": "3864 01:06",
+      "observation": "Ranking pouco diferenciado",
+      "goal": "Hierarquia por posição e informação, sem inventar ranking",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-05",
+      "evidence": "3864 01:20",
+      "observation": "Indicadores cognitivos competem entre si",
+      "goal": "Resumo executivo seguido de detalhes",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-06",
+      "evidence": "3867 00:07",
+      "observation": "Linhas, pontos e legendas pequenos",
+      "goal": "Instrumentação responsiva com escala clara",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-07",
+      "evidence": "3867 00:27",
+      "observation": "Calibração com pouca diferenciação",
+      "goal": "Distinguir estado e seleção sem alterar critérios",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-08",
+      "evidence": "3867 00:47",
+      "observation": "Tentativas repetitivas",
+      "goal": "Densidade e agrupamento visual",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-09",
+      "evidence": "3867 00:54",
+      "observation": "Agenda com muitos comandos laranja",
+      "goal": "Hierarquia do comando principal",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-10",
+      "evidence": "3866 00:27",
+      "observation": "Comparação normativa sem realce localizado",
+      "goal": "Diferença textual visual, sem mudar motor normativo",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-11",
+      "evidence": "3866 01:20–01:21",
+      "observation": "Área vazia durante transição",
+      "goal": "Estado de carregamento verdadeiro; causa não comprovada",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-12",
+      "evidence": "3865 01:25",
+      "observation": "Seletores truncados",
+      "goal": "Layout responsivo e texto completo acessível",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-13",
+      "evidence": "3867 01:30",
+      "observation": "Graduação pouco expressiva",
+      "goal": "Progressão visual com XP real",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-14",
+      "evidence": "3864 00:32",
+      "observation": "Leitor com composição pouco diferenciada",
+      "goal": "Acabamento editorial estável",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-15",
+      "evidence": "3866 01:10",
+      "observation": "Fases de Redação semelhantes",
+      "goal": "Diferenciação dos estados reais",
+      "status": "pendente de aplicação"
+    },
+    {
+      "id": "ORV-16",
+      "evidence": "3865 00:00–00:03 (Caveira)",
+      "observation": "Referência de entrada suave, gradiente e revelação",
+      "goal": "Original MO com luz difusa e entrada coordenada; sem copiar identidade",
+      "status": "pendente de aplicação"
+    }
+  ],
+  "viewports": [
+    320,
+    360,
+    390,
+    412,
+    768,
+    1440
+  ],
+  "profiles": [
+    "immersive",
+    "balanced",
+    "minimal",
+    "off"
+  ],
+  "acceptance": [
+    "paleta e semântica preservadas",
+    "comparação visual com estado equivalente",
+    "controles e texto imediatamente disponíveis",
+    "contraste e toque 44px",
+    "sem overflow",
+    "respeito a perfil e redução de movimento",
+    "sem alterações de cálculos ou dados",
+    "validação física registrada separadamente"
+  ],
+  "phases": [
+    {
+      "n": 1,
+      "scope": "contrato e prévia de entrada"
+    },
+    {
+      "n": 2,
+      "scope": "Centro de Comando, navegação, Órbita e gráficos"
+    },
+    {
+      "n": 3,
+      "scope": "NC, Graduações, registros, aulas, QO, ORO, Nexus visual"
+    },
+    {
+      "n": 4,
+      "scope": "auditoria transversal e homologação"
+    }
+  ]
+}
