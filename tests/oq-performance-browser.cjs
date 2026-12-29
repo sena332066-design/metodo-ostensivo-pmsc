@@ -1,0 +1,21 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright-core');
+(async()=>{const b=await chromium.launch({headless:true});let checks=0;const ck=(x,m)=>{assert.ok(x,m);checks++};try{
+for(const width of [320,390,768,1280]){
+ const p=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce',serviceWorkers:'block'});const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>r.abort());
+ await p.setContent('<html><body style="margin:0;background:#072B35;font-family:Arial;color:white"><div id="oq" style="padding:12px"><section class="card" data-mo-fold="oq-chart"><h2>Acerto por bloco</h2></section><section><h2>Erros por diagnóstico</h2></section><section><h2>Meta de 95% por assunto</h2></section></div></body></html>');
+ await p.evaluate(()=>{const qs=[],at=[],ret=[];const rows={mo_questions:qs,mo_attempts:at,mo_nc_retention_answers:ret};for(let j=0;j<14;j++)for(let i=0;i<10;i++){const id=j+'-'+i,subject=j%2?'#007':'#001';qs.push({id,subject,banco:'principal'});at.push({question_id:id,block_id:'b'+j,subject,created_at:new Date(Date.UTC(2026,11,j+1)).toISOString(),ok:i<6,retest:false,diag:i>=6&&i!==9?'Lacuna':''});if(i<2)at.push({...at.at(-1),retest:true,ok:i===0,diag:''})}qs.push({id:'ref',subject:'#007',banco:'reforco'});at.push({...at[0],question_id:'ref',subject:'#007',block_id:'r',ok:true});ret.push({source_id:'0-0',origin_block:'b0',stage:1,ok:true,answered_at:'2026-12-02T00:00:00Z'});window.MO_BASE=[{id:'#001',assunto:'Direito Constitucional'},{id:'#007',assunto:'Teoria do crime'}];window.MO_CONFIG={url:'https://invalid.example',publishableKey:'test'};window.__writes=0;window.supabase={createClient:()=>({from(name){const data=rows[name];const c={select(){return c},order(){return c},async range(a,b){return {data:data.slice(a,b+1),count:data.length,error:null}},insert(){window.__writes++;throw Error('write')}};return c}})}});
+ await p.addScriptTag({content:fs.readFileSync('ostensivas-grafico.js','utf8')});await p.addScriptTag({content:fs.readFileSync('mo-fold.js','utf8')});await p.locator('.oqg-number').waitFor();
+ ck((await p.locator('.oqg-number').textContent())==='60%','initial precision');ck(await p.locator('.oqg-hero').textContent().then(s=>s.includes('100')),'denominator');
+ ck(await p.locator('[data-mode=ca]').textContent().then(s=>s.includes('50%')),'CA independent');ck(await p.locator('[data-mode=ref]').textContent().then(s=>s.includes('100%')),'ref independent');ck(await p.locator('[data-mode=ret]').textContent().then(s=>s.includes('100%')),'ret independent');
+ ck(!((await p.locator('.oqg-v2').textContent()).includes('questões seguidas')),'removed forecast');
+ await p.locator('summary').click();ck(await p.locator('.oqg-diagnosis').textContent().then(s=>s.includes('Sem diagnóstico')&&s.includes('25%')),'unknown denominator');
+ await p.locator('[data-period]').selectOption('0');ck(await p.locator('[data-step="-1"]').count()===1,'pagination');await p.locator('[data-step="-1"]').click();ck(await p.locator('[data-i="0"]').getAttribute('aria-pressed')==='true','chart navigation');
+ await p.locator('[data-sub]').selectOption('#007');ck(await p.locator('.oqg-hero').textContent().then(s=>s.includes('70')),'subject filter');
+ await p.locator('[data-mode=ret]').click();ck(await p.locator('.oqg-empty').textContent().then(s=>s.includes('Sem respostas')),'no fabricated retention');
+ await p.locator('[data-sub]').selectOption('all');ck(await p.locator('.oqg-stage').textContent().then(s=>s.includes('D+1: 1/1')),'retention stage');
+ ck(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page overflow '+width);
+ ck(await p.locator('[data-mode]').first().evaluate(e=>e.getBoundingClientRect().height>=44),'touch target');
+ const fold=p.locator('.mo-fold-toggle');await fold.click();ck(await p.locator('.oqg-v2').evaluate(e=>e.parentElement.classList.contains('mo-fold-closed')),'fold');await fold.click();
+ ck(await p.evaluate(()=>window.__writes===0),'read only');ck(errors.length===0,errors.join(';'));await p.close();
+}console.log('OQ_PERFORMANCE_BROWSER_PASS '+checks+' checks');}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
