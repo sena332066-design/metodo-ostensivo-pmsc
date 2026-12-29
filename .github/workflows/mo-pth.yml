@@ -51,6 +51,7 @@ jobs:
         run: |
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/smo-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node auditoria/seg81-oro.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oro-aula02.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/perf-nc.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/settings-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/plo-reader.cjs
