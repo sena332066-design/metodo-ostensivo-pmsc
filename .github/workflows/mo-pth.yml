@@ -16,6 +16,7 @@ jobs:
           persist-credentials: false
       - name: Verificar sintaxe
         run: |
+          node visual-audit/bundles.cjs
           node --check mo-smo.js
           node --check tests/smo-browser.cjs
           node --check tests/oq-browser.cjs

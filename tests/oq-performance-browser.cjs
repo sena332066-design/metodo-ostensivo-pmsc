@@ -1,10 +1,10 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright-core');
 (async()=>{const b=await chromium.launch({headless:true});let checks=0;const ck=(x,m)=>{assert.ok(x,m);checks++};try{
-for(const width of [320,390,768,1280]){
+for(const width of [320,360,390,412,768,1440]){
  const p=await b.newPage({viewport:{width,height:850},reducedMotion:'reduce',serviceWorkers:'block'});const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>r.abort());
  await p.setContent('<html><body class="holo-preview" style="margin:0"><div id="oq" class="oq-shell"><section class="card" data-mo-fold="oq-chart"><h2>Acerto por bloco</h2></section><section><h2>Erros por diagnóstico</h2></section><section><h2>Meta de 95% por assunto</h2></section></div></body></html>');
- for(const name of ['style.css','ostensivas.css','mo-azul-v16.css','mo-ostensivas-holo.css','mo-identidade.css','mo-r50-visual.css','mo-estudo-visual.css','mo-fold.css','mo-cognitive-flow.css','mo-smo.css'])await p.evaluate(css=>{const s=document.createElement('style');s.textContent=css.replace(/@import\s+[^;]+;/g,'');document.head.appendChild(s)},fs.readFileSync(name,'utf8'));
+ for(const name of ['style.css','ostensivas.css','mo-azul-v16.css','mo-ostensivas-holo.css','mo-identidade.css','mo-r50-visual.css','mo-estudo-visual.css','mo-fold.css','mo-cognitive-flow.css','mo-smo.css','mo-svo.css','mo-svo-performance.css'])await p.evaluate(css=>{const s=document.createElement('style');s.textContent=css.replace(/@import\s+[^;]+;/g,'');document.head.appendChild(s)},fs.readFileSync(name,'utf8'));
  await p.evaluate(()=>{const qs=[],at=[],ret=[];const rows={mo_questions:qs,mo_attempts:at,mo_nc_retention_answers:ret};for(let j=0;j<14;j++)for(let i=0;i<10;i++){const id=j+'-'+i,subject=j%2?'#007':'#001';qs.push({id,subject,banco:'principal'});at.push({question_id:id,block_id:'b'+j,subject,created_at:new Date(Date.UTC(2026,11,j+1)).toISOString(),ok:i<6,retest:false,diag:i>=6&&i!==9?'Lacuna':''});if(i<2)at.push({...at.at(-1),retest:true,ok:i===0,diag:''})}qs.push({id:'ref',subject:'#007',banco:'reforco'});at.push({...at[0],question_id:'ref',subject:'#007',block_id:'r',ok:true});ret.push({source_id:'0-0',origin_block:'b0',stage:1,ok:true,answered_at:'2026-12-02T00:00:00Z'});window.MO_BASE=[{id:'#001',assunto:'Direito Constitucional'},{id:'#007',assunto:'Teoria do crime'}];window.MO_CONFIG={url:'https://invalid.example',publishableKey:'test'};window.__writes=0;window.supabase={createClient:()=>({from(name){const data=rows[name];const c={select(){return c},order(){return c},async range(a,b){if(name==='mo_nc_retention_answers'&&window.__failRetention)return {data:null,error:{message:'fixture'}};return {data:data.slice(a,b+1),count:data.length,error:null}},insert(){window.__writes++;throw Error('write')}};return c}})}});
  await p.addScriptTag({content:fs.readFileSync('ostensivas-grafico.js','utf8')});await p.addScriptTag({content:fs.readFileSync('mo-fold.js','utf8')});await p.locator('.oqg-number').waitFor();
  ck((await p.locator('.oqg-number').textContent())==='60%','initial precision');ck(await p.locator('.oqg-hero').textContent().then(s=>s.includes('100')),'denominator');
@@ -28,11 +28,11 @@ for(const width of [320,390,768,1280]){
  ck(await p.locator('.oqg-v2').getAttribute('data-cine')==='immersive','immersive profile');
  await p.locator('.oqg-hero').scrollIntoViewIfNeeded();
  await p.waitForFunction(()=>document.querySelector('.oqg-hero')?.classList.contains('oqg-enter'));
- ck(await p.locator('.oqg-arc').evaluate(e=>getComputedStyle(e).animationName==='oqg-arc'),'arc animation');
+ ck(await p.locator('.oqg-arc').evaluate(e=>getComputedStyle(e).animationName==='svo-arc'),'arc animation');
  ck(await p.locator('.oqg-number').textContent()==='60%','real number stable');
  await p.locator('.oqg-chart-scroll').scrollIntoViewIfNeeded();
  await p.waitForFunction(()=>document.querySelector('.oqg-chart')?.classList.contains('oqg-enter'));
- ck(await p.locator('.oqg-bararea i').first().evaluate(e=>getComputedStyle(e).animationName==='oqg-grow'),'bar animation');
+ ck(await p.locator('.oqg-bararea i').first().evaluate(e=>getComputedStyle(e).animationName==='svo-grow'),'bar animation');
  await p.evaluate(()=>{document.documentElement.dataset.smo='off';window.dispatchEvent(new CustomEvent('mo:motion'))});
  ck(await p.locator('.oqg-v2').getAttribute('data-cine')==='off','settings off');
  ck(await p.locator('.oqg-arc').evaluate(e=>getComputedStyle(e).animationName==='none'),'settings stop');
