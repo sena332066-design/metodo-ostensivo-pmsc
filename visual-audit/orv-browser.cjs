@@ -11,7 +11,7 @@ await p.locator('#plain').click();ck(await p.locator('#scene').evaluate(e=>e.cla
 await p.locator('#scene').screenshot({path:'svo-evidence/orv/plain-'+width+'.png',animations:'disabled'});
 await p.locator('#cinema').click();ck(await p.locator('#scene').evaluate(e=>!e.classList.contains('is-plain')),'cinema');
 await p.locator('#scene').screenshot({path:'svo-evidence/orv/cinema-'+width+'.png',animations:'disabled'});
-await p.emulateMedia({reducedMotion:'no-preference'});await p.locator('#profile').selectOption('balanced');
+await p.evaluate(()=>{window.__orvMediaChanged=false;matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{window.__orvMediaChanged=true},{once:true})});await p.emulateMedia({reducedMotion:'no-preference'});await p.waitForFunction(()=>window.__orvMediaChanged&&!matchMedia('(prefers-reduced-motion: reduce)').matches);await p.locator('#profile').selectOption('balanced');
 ck(await p.locator('.orv-first').evaluate(e=>getComputedStyle(e).animationName==='svo-reveal'),'balanced');
 await p.locator('#profile').selectOption('immersive');ck(await p.locator('.orv-first').evaluate(e=>getComputedStyle(e).animationName==='orv-title'),'immersive');
 await p.locator('#settle').click();ck(await p.locator('.orv-first').evaluate(e=>getComputedStyle(e).animationName==='none'),'stop');
