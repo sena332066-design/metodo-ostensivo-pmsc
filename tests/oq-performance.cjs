@@ -18,4 +18,9 @@ const reverseCA=build([{...at.find(a=>a.question_id==='b24-0'&&a.retest),created
 const qx=[],ax=[];for(let i=0;i<14;i++){qx.push({id:'q'+i,subject:'#001',banco:'principal'});ax.push({question_id:'q'+i,block_id:'m'+i,subject:'#001',created_at:new Date(Date.UTC(2026,11,i+1)).toISOString(),retest:false,ok:i>=10,diag:''})}
 d=build(ax,qx,[]);eq(t('first').n,10);eq(t('first','all',0).n,14);eq(t('first').a,4);eq(trend(series(d,'first','all',10)).delta,100-100/3);eq(diagnose(series(d,'first','all',10)).unknown,6);
 eq(build([{...ax[0],question_id:'missing'}],qx,[]).excluded,1);eq(build([{...ax[0],ok:null}],qx,[]).excluded,1);
+// Exposição duplicada não aumenta o número de questões inéditas.
+const distinct=Array.from({length:46},(_,i)=>({id:'distinct'+i,subject:'#001',banco:'principal'}));
+const first=distinct.map((q,i)=>({question_id:q.id,subject:q.subject,block_id:'orig'+Math.floor(i/10),created_at:'2026-12-01T12:00:00Z',retest:false,ok:i<26,diag:''}));
+const later=first.slice(0,4).map((x,i)=>({...x,block_id:'repetition',created_at:'2026-12-02T12:00:00Z',ok:i<3}));
+d=build([...first,...later],distinct,[]);eq(t('first'),{a:26,n:46,e:20,p:100*26/46});eq(t('repeat'),{a:3,n:4,e:1,p:75});
 console.log('OQ_PERFORMANCE_CORE_PASS '+n+' checks');
