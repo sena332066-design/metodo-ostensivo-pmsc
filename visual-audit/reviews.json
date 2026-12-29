@@ -143,6 +143,162 @@
         "motion": "PTH 52574890270, job 162676345994, candidata 9827c7cd4b0711069bdce4dd49324dca671d1d47; SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; perfis reduzido/off e crescimento real. Nexus: scripts decorativos legados não refatorados.",
         "integrity": "Comparação de blobs 129/138 raízes prévias intactas; 2 novos CSS. Motores app/base/QO/MIC/TAC/NC/ORO/GP/Nexus idênticos; núcleo estatístico e consultas do gráfico idênticos; operação sem escrita no Supabase. Segurança 52574890247 aprovada."
       }
+    },
+    {
+      "path": "app.js",
+      "from": "7b3e81f7c3aa9b8829751dd61f8cef1e21ffeb4f",
+      "to": "f036cd5a08b38cec15ff51ff4ba9197d2b05837c",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "gamificacao.html",
+      "from": "12dd69fc9502231d0913b450f06e359568cd1037",
+      "to": "05f1a4d7a31fdf1329cc11fd3e164039962a53e4",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "index.html",
+      "from": "6235f2c2005027bdf42ef24632b6ff0105a3f253",
+      "to": "95e9ea246abe4edb14e7d4b8d469840a3bf5ef5f",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "mapa.html",
+      "from": "0772894ce32deb79402b0dc03f560996d8f636d6",
+      "to": "c63f930ea475dcf35a102931785ccec79102f2bd",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "mapa.js",
+      "from": "67fd4ce687312c451f67f798474bc0f2b0daeb8a",
+      "to": "b056a1c8f7819701e4e134798961fd949cf073c5",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "nav-embed.js",
+      "from": "892823002704336ba167a792cec752e0ce9efe47",
+      "to": "f91ae2d966f4edfa0e0dee10c83c2f19905a945f",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "nexus.html",
+      "from": "2133edbe0824bc22d0bf2f584352380a64255a88",
+      "to": "b126a44935a59cd92435354114b1aa5b44a09eaa",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "oro.html",
+      "from": "6d70c1d9fb322ddbb4f8538b087a5b2bbdfb03ea",
+      "to": "4b299c4bbb41f4b6d379a58947be6886d7127299",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "ostensivas-grafico.js",
+      "from": "7776672aa02a7763a86e4a1a7407436ef9dc0b77",
+      "to": "4c615e642e86999e3138b43cb9f3be98bbdc9f14",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "ostensivas.html",
+      "from": "480ecf202783fa3433b6d8cf53f10976d4ee7e27",
+      "to": "4f68a41ec01d03a0899a947cbb96d346181d7dc4",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "mo-svo-performance.css",
+      "from": null,
+      "to": "6e7944e1615c20fae98e5dc13a433299565ccf1e",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
+    },
+    {
+      "path": "mo-svo.css",
+      "from": null,
+      "to": "9c405d4425a2d775e9def5cc7fcd4f71f4761ed1",
+      "reason": "Correção semântica e de espaçamento das métricas SVO; apresentação ou invalidação de cache.",
+      "evidence": {
+        "unit": "PTH 52616793398 job 162820781146 SHA e144f6405cd45824cd77f2836fa77f9a49d7ee02: SVO_BUNDLES_PASS 23, SDO_TOKEN_PASS 50, OQ_PERFORMANCE_CORE_PASS 30; regressão integral aprovada.",
+        "browser": "PTH 52616793398: SVO_METRICS_PASS 126 / 5 interfaces / 6 larguras, OQ_PERFORMANCE_BROWSER_PASS 192, SMO_PASS 51; leitores, QO, NC e Nexus aprovados.",
+        "visual": "Capturas do proprietário motivaram a correção. SVO 52616793400: LAB 78, INTERFACES 186; métricas verificadas por estilo computado, padding, zero e overflow. Validação física pós-publicação pendente; sem certificação estética.",
+        "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
+        "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
+      }
     }
   ]
 }
