@@ -5,10 +5,10 @@ const c={fmt:n=>String(n),pct:n=>n===null?'Não aferido':n+'%',color:p=>p===null
 vm.createContext(c);vm.runInContext(slice('function metrics(s)','function quick('),c);
 const fixtures={
  index:'<main id="screen">'+c.metrics({r:8,q:76,a:41,e:35})+c.progress({a:41,q:76,p:53.95})+'<section class="card"><div class="grid four"><div class="metric" data-svo-tone="green"><label>Acertos</label><strong>6042</strong></div><div class="metric" data-svo-tone="muted"><label>Desempenho</label><strong>Não aferido</strong></div></div></section>'+c.progress({a:0,q:10,p:0})+'</main>',
- ostensivas:'<main id="oq"><div class="oqg-v2" data-svo><div class="oqg-kpis"><div data-svo-tone="green"><small>Acertos</small><b>2</b></div><div data-svo-tone="red"><small>Erros</small><b>8</b></div><div><small>Respostas</small><b>10</b></div></div></div></main>',
- mapa:'<main id="mp"><div class="mp-stats"><div data-svo-tone="red"><b>8</b><span>Erros</span></div><div data-svo-tone="green"><b>2</b><span>Demorou e acertou</span></div></div><div class="nc-stat"><b>0</b><span>Exemplo</span></div></main>',
- oro:'<main id="oro"><div class="oro-stats"><div class="oro-stat"><b>2</b><span>Aulas</span></div><div class="oro-stat"><b>0</b><span>Revisões</span></div></div><div class="oro-bar"><i style="width:0%"></i></div></main>',
- gamificacao:'<main id="gp"><div class="gp-stats"><div class="gp-stat"><b>555</b><span>XP</span></div><div class="gp-stat"><b>0</b><span>Sequência</span></div></div><div class="gm-bar"><i style="width:0%"></i></div></main>'
+ ostensivas:'<div id="oq" class="oq-shell"><div class="oqg-v2" data-svo><div class="oqg-kpis"><div data-svo-tone="green"><small>Acertos</small><b>2</b></div><div data-svo-tone="red"><small>Erros</small><b>8</b></div><div><small>Respostas</small><b>10</b></div></div></div></div>',
+ mapa:'<div id="mp" class="oq-shell"><div class="mp-stats"><div data-svo-tone="red"><b>8</b><span>Erros</span></div><div data-svo-tone="green"><b>2</b><span>Demorou e acertou</span></div></div><div class="nc-stat"><b>0</b><span>Exemplo</span></div></div>',
+ oro:'<div id="oro" class="oq-shell"><div class="oro-stats"><div class="oro-stat"><b>2</b><span>Aulas</span></div><div class="oro-stat"><b>0</b><span>Revisões</span></div></div><div class="oro-bar"><i style="width:0%"></i></div></div>',
+ gamificacao:'<div id="gp" class="oq-shell"><div class="gp-stats"><div class="gp-stat"><b>555</b><span>XP</span></div><div class="gp-stat"><b>0</b><span>Sequência</span></div></div><div class="gm-bar"><i style="width:0%"></i></div></div>'
 };
 const sel={index:'.metric',ostensivas:'.oqg-kpis>div',mapa:'.mp-stats>div,.nc-stat',oro:'.oro-stat',gamificacao:'.gp-stat'};
 const cssFiles=name=>[...fs.readFileSync(name+'.html','utf8').matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)/g)].map(x=>x[1].split('?')[0]).filter(x=>/^[\w.-]+\.css$/.test(x));
