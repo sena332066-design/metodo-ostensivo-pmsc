@@ -17,6 +17,7 @@ jobs:
       - name: Verificar sintaxe
         run: |
           node visual-audit/bundles.cjs
+          node --check visual-audit/orv-command-browser.cjs
           node --check mo-smo.js
           node --check tests/smo-browser.cjs
           node --check tests/oq-browser.cjs
@@ -58,6 +59,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oro-aula02.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/perf-nc.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/settings-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node visual-audit/orv-command-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/plo-reader.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-performance-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oq-browser.cjs
@@ -66,3 +68,10 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node nexus-command-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/nexus-juris-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/acabamento-browser.cjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orv-command-comparison
+          path: svo-evidence/orv-command/
+          retention-days: 14
