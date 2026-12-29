@@ -1,0 +1,15 @@
+/* SMO: extensão reutilizável. Ativação por visibilidade; nenhuma espera funcional. */
+@keyframes svo-reveal{from{opacity:.72;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes svo-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes svo-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes svo-arc{from{stroke-dasharray:0 100}to{stroke-dasharray:var(--value) 100}}
+@keyframes svo-sweep{from{translate:-100% 0}to{translate:100% 0}}
+html[data-smo=immersive] [data-svo] .svo-visible .svo-reveal{animation:svo-reveal var(--svo-enter) var(--svo-ease) both;animation-delay:calc(var(--seq,0)*var(--svo-stagger))}
+html:is([data-smo=immersive],[data-smo=balanced]) [data-svo] .svo-visible .svo-progress i{animation:svo-fill var(--svo-chart) var(--svo-ease) both}
+html:is([data-smo=immersive],[data-smo=balanced]) [data-svo] .svo-visible .svo-bar-track i{animation:svo-grow var(--svo-chart) var(--svo-ease) both;animation-delay:calc(var(--seq,0)*var(--svo-stagger))}
+html:is([data-smo=immersive],[data-smo=balanced]) [data-svo] .svo-visible .svo-arc{animation:svo-arc var(--svo-ring) var(--svo-ease) both}
+html[data-smo=balanced] [data-svo] .svo-visible :is(.svo-progress i,.svo-bar-track i,.svo-arc){animation-duration:360ms;animation-delay:0ms}
+html[data-smo=immersive] [data-svo] .svo-visible .svo-loading i:after{animation:svo-sweep 950ms linear 2}
+html[data-smo=immersive] [data-svo] .svo-button:not(:disabled):active{transform:translateY(2px)}
+html:is([data-smo=minimal],[data-smo=off]) [data-svo] *,html:is([data-smo=minimal],[data-smo=off]) [data-svo] *::before,html:is([data-smo=minimal],[data-smo=off]) [data-svo] *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){[data-svo] *,[data-svo] *::before,[data-svo] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

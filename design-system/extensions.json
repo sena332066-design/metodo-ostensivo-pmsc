@@ -1,0 +1,16 @@
+{
+  "--svo-space-1": "4px",
+  "--svo-space-2": "8px",
+  "--svo-space-3": "12px",
+  "--svo-space-4": "16px",
+  "--svo-space-5": "24px",
+  "--svo-space-6": "32px",
+  "--svo-ease": "cubic-bezier(.22,.8,.24,1)",
+  "--svo-fast": "140ms",
+  "--svo-enter": "440ms",
+  "--svo-chart": "700ms",
+  "--svo-stagger": "55ms",
+  "--svo-ring": "950ms",
+  "--svo-shadow": "0 8px 20px color-mix(in srgb,var(--mo-recess) 65%,transparent)",
+  "--svo-glow": "0 0 14px color-mix(in srgb,var(--mo-tech) 20%,transparent)"
+}
