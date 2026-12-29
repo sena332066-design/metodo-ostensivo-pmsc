@@ -11,3 +11,8 @@ Ler AGENTS.md e PVO/SDO/SMO. Antes/depois, seis larguras 320/360/390/412/768/144
 
 ## Contrato semântico de métricas — feedback físico
 Acertos verdes, erros vermelhos, com texto explícito; estados de desempenho preservam os limiares de cada motor. Não substituir por cor de seleção. Cards estatísticos internos e externos com padding 12px (8px em células estreitas), gap, fundo próprio, borda e profundidade. Tons semânticos sobre superfície profunda; rótulos claros. Trilhos separados dos valores, preenchimento semântico quando existe meta e zero sem brilho falso. Não aplicar cores de aprovação a indicadores sem meta, nem alterar a contabilidade. Testar classes reais em seis larguras e confirmar no aparelho.
+
+## ORV — evolução da direção artística
+A [direção artística ORV](ORV.md) integra este SVO, não constitui outro design system. O manifesto ../visual-audit/orv-plan.json estabelece os achados, prioridades e critérios de aceitação. A primeira referência de entrada está no laboratório ../visual-lab/orv/index.html. Seu uso é experimental, sem migração automática das telas oficiais. Preservar todos os tokens e o contrato semântico de métricas.
+
+ORV etapa 2: adaptadores no próprio interfaces.css e entrada no SMO; ativação data-orv=phase2 na entrada principal. Menu móvel com três atalhos e expansão integral; aba ativa permanece visível. Preservar todas as rotas e os dados. A entrada institucional usa somente estado de apresentação por sessão, sem alterar preferências ou estudo. Comparação audiovisual e publicação dependem de homologação.

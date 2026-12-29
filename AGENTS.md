@@ -1,2 +1,5 @@
 # MO — regra permanente visual
 Antes de alterar interface ler design-system/README.md, motion-system/README.md, saneamento/PVO-001_PADRAO_VISUAL_OSTENSIVO.md, saneamento/SDO_TOKENS.json e visual-audit/areas.json. Usar PVO/SDO/SMO; nenhuma paleta ou efeito paralelo sem revisão. Preservar 179 IDs, motores, patrimônio e preferências; não inventar indicadores. Registrar revisão por hash em visual-audit/reviews.json, rodar gate, testes de navegador e regressão. Não alterar baseline para ocultar dívida; não promover candidato sem evidência. Não abrir microversões por acabamento. Nexus normativo suspenso.
+
+## ORV — direção artística obrigatória
+Antes de qualquer alteração de apresentação, ler design-system/ORV.md e visual-audit/orv-plan.json. Aplicar a direção de ambiente, instrumentação e interação segundo o SVO/SMO; preservar cores semânticas e legibilidade. Registrar comparações antes/depois, separar aprovação técnica de artística e física. Não considerar diferença cosmética mínima como refinamento integral. Não alterar motores, dados ou Nexus normativo por motivo visual.
