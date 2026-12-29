@@ -1,0 +1,21 @@
+name: ORO Aula 02 - homologacao
+on:
+  push:
+    branches: [oro-aula02-homologacao]
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          node --check oro-catalogo.js
+          node --check nav-embed.js
+          node --check tests/oro-aula02.cjs
+          npm install --prefix "$RUNNER_TEMP/mo-pth" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-pth/node_modules/.bin/playwright-core" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/oro-aula02.cjs
