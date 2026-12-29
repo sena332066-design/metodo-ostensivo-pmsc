@@ -1,15 +1,100 @@
+/* PVO / desempenho: precisão inicial, repetição, reforço, contra-ataque e retenção independentes. */
+(function(g){
 'use strict';
-(()=>{
-const cfg=window.MO_CONFIG;if(!window.supabase||!cfg)return;
-const cl=window.MO_SESSION_CLIENT||(window.MO_SESSION_CLIENT=window.supabase.createClient(window.MO_CONFIG.url,window.MO_CONFIG.publishableKey,{auth:{detectSessionInUrl:false}}));
-const META=95,TZ='America/Sao_Paulo',BASE=window.MO_BASE||[];
-const ACAO={'Falso conhecimento':'Prioridade máxima: abra o artigo e escreva em 1 frase a diferença entre o trecho e a alternativa que você marcou.','Confusão entre dispositivos':'Monte uma tabela de 2 colunas com os dois artigos, só com o que muda.','Troca de termo (pegadinha)':'Grife no artigo o número, o prazo, a autoridade ou a palavra trocada.','Lacuna':'Releia o dispositivo e escreva a regra em 1 frase sem olhar.','Desatenção':'Sublinhe o comando (EXCETO, INCORRETA, NÃO) antes de ler as alternativas.'};
-const esc=s=>{const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML.replace(/'/g,'&#39;').replace(/"/g,'&quot;')};
-const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const st={sub:'all',n:10,sel:null,q:''};
-let blocks=[],lastQ=new Map(),qs=[],has=new Set();
-const css=`.oqg-search{margin:10px 0}.oqg-search input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #43818B;background:#062731;color:#fff;font:inherit;font-size:15px}.oqg-res{display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid #43818B;background:#0B3C49;color:#F3F5F7;font:inherit;font-size:13px}.oqg-res b{color:#FFB74D;margin-right:6px}.oqg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.oqg-chip{min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid #43818B;background:#0B3C49;color:#F3F5F7;font:inherit;font-size:13px}.oqg-chip.on{background:#F57C00;color:#062731;border-color:#FFB74D;font-weight:700}.oqg-big{margin:10px 0 4px;display:flex;align-items:baseline;gap:10px}.oqg-big b{font-size:44px;line-height:1}.oqg-big span{font-size:13px;color:#BED0D5}.oqg-prog{position:relative;height:12px;border-radius:6px;background:#285865;margin:8px 0;overflow:visible}.oqg-prog i{display:block;height:100%;border-radius:6px}.oqg-prog u{position:absolute;top:-4px;width:2px;height:20px;background:#FFB74D}.oqg-sub{margin:14px 0 4px;padding:12px;border:1px solid #43818B;border-radius:10px;background:#062731}.oqg-sub .t{font-size:14px}.oqg-sub .t b{color:#FFB74D}.oqg-sub .v{display:flex;align-items:baseline;gap:10px;margin:6px 0}.oqg-sub .v b{font-size:30px;line-height:1}.oqg-svg{width:100%;height:auto;display:block;touch-action:manipulation}.oqg-svg rect[data-i]{cursor:pointer}.oqg-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#BED0D5;margin:6px 0}.oqg-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}.oqg-leg i.dash{height:0;border-top:2px dashed #FFB74D;border-radius:0;width:14px}.oqg-det{margin-top:8px;padding:10px 12px;border-left:5px solid;border-radius:8px;background:#0B3C49;font-size:13px;line-height:1.5}.oqg-h3{margin:18px 0 6px;font-size:16px}.oqg-cz{padding:10px 12px;margin:6px 0;border-radius:8px;background:#0B3C49;font-size:13px;line-height:1.5}.oqg-cz b{font-size:14px}`;
-const sty=document.createElement('style');sty.textContent=css;document.head.appendChild(sty);
+const META=95,TZ='America/Sao_Paulo';
+const MODES={first:{label:'Precisão inicial',desc:'Primeira resposta de cada questão principal, sem contra-ataques.',target:true},repeat:{label:'Repetições',desc:'Novas respostas a questões principais já vistas, sem contra-ataques.'},ref:{label:'Reforço',desc:'Respostas do banco de reforço, sem contra-ataques.',target:true},ca:{label:'Contra-ataques',desc:'Contra-ataques do bloco (reteste), separados da primeira resposta, do TAC e da retenção espaçada.'},ret:{label:'Retenção',desc:'Respostas espaçadas D+1, D+3 e D+7, agrupadas pelo bloco de origem.'}};
+const order=(a,b)=>Date.parse(a.t)-Date.parse(b.t)||String(a.id).localeCompare(String(b.id));
+function build(at,qq,ret){
+ const qmap=new Map(qq.map(q=>[q.id,q])),seen=new Set(),groups=Object.fromEntries(Object.keys(MODES).map(k=>[k,new Map()]));let excluded=0;
+ function add(mode,id,t,sub,ok,diag,stage){
+  if(typeof ok!=='boolean'||!Number.isFinite(Date.parse(t))||!id||!sub){excluded++;return}
+  const m=groups[mode];let b=m.get(id);if(!b){b={id,t,rows:[]};m.set(id,b)}if(Date.parse(t)>Date.parse(b.t))b.t=t;
+  b.rows.push({sub,ok,diag:typeof diag==='string'?diag.trim():'',stage});
+ }
+ for(const a of [...at].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)||String(a.block_id).localeCompare(String(b.block_id))||String(a.question_id).localeCompare(String(b.question_id))||Number(a.retest)-Number(b.retest))){
+  const q=qmap.get(a.question_id);if(!q||q.subject!==a.subject||!['principal','reforco'].includes(q.banco)||typeof a.retest!=='boolean'||typeof a.ok!=='boolean'||!Number.isFinite(Date.parse(a.created_at))||!a.block_id){excluded++;continue}
+  const mode=a.retest?'ca':q.banco==='reforco'?'ref':seen.has(a.question_id)?'repeat':'first';
+  if(!a.retest&&q.banco==='principal')seen.add(a.question_id);
+  add(mode,a.block_id,a.created_at,a.subject,a.ok,a.diag,null);
+ }
+ if(Array.isArray(ret))for(const a of ret){const q=qmap.get(a.source_id);if(!q||![1,3,7].includes(a.stage)){excluded++;continue}add('ret',a.origin_block,a.answered_at,q.subject,a.ok,'',a.stage)}
+ return {groups:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,[...v.values()].sort(order)])),excluded,retAvailable:Array.isArray(ret)};
+}
+function series(data,mode,sub,n){
+ return data.groups[mode].map(b=>({...b,rows:b.rows.filter(r=>sub==='all'||r.sub===sub)})).filter(b=>b.rows.length).map(b=>{const a=b.rows.filter(r=>r.ok).length;return {...b,a,n:b.rows.length,p:100*a/b.rows.length}}).slice(n?-n:0);
+}
+function total(rows){const a=rows.reduce((s,r)=>s+r.a,0),n=rows.reduce((s,r)=>s+r.n,0);return {a,n,e:n-a,p:n?100*a/n:null}}
+function diagnose(rows){const m=new Map();let errors=0,known=0;for(const b of rows)for(const x of b.rows){if(x.ok)continue;errors++;if(x.diag){known++;m.set(x.diag,(m.get(x.diag)||0)+1)}}return {errors,known,unknown:errors-known,items:[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}}
+function trend(rows){if(rows.length<6)return null;const a=total(rows.slice(-3)),b=total(rows.slice(-6,-3));return {delta:a.p-b.p,current:a,prior:b}}
+const core={META,MODES,build,series,total,diagnose,trend};
+if(typeof module==='object'&&module.exports){module.exports=core;return}
+if(!g.supabase||!g.MO_CONFIG)return;
+const cfg=g.MO_CONFIG,cl=g.MO_SESSION_CLIENT||(g.MO_SESSION_CLIENT=g.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{detectSessionInUrl:false}}));
+const BASE=g.MO_BASE||[],st={mode:'first',sub:'all',n:10,sel:null,page:null};
+const ACAO={'Falso conhecimento':'Compare a regra com a alternativa escolhida.','Confusão entre dispositivos':'Isole a diferença entre os dispositivos.','Troca de termo (pegadinha)':'Localize o termo que altera a regra.','Lacuna':'Recupere a regra sem consultar o texto.','Desatenção':'Confira o comando antes das alternativas.','Pressa':'Priorize a precisão antes da velocidade.'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
+const fmt=(t,o)=>new Date(t).toLocaleString('pt-BR',Object.assign({timeZone:TZ},o));
+const pct=v=>v===null?'—':v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const num=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const color=(p,target)=>!target?'#6CB9B9':p>=95?'#36d17a':p>=80?'#FFB74D':'#ff6b70';
+const style=document.createElement('style');style.textContent=`
+#oq .oqg-v2{--oqg-ink:#F3F5F7;--oqg-muted:#BED0D5;--oqg-line:#285865;--oqg-accent:#F57C00;min-width:0;color:var(--oqg-ink);font-variant-numeric:tabular-nums}
+#oq .oqg-v2 *{box-sizing:border-box}
+#oq .oqg-v2 h3{font-size:15px;letter-spacing:.01em;margin:0;color:var(--oqg-ink)}
+#oq .oqg-v2 p{margin:0;line-height:1.55}
+#oq .oqg-note{font-size:12px;color:var(--oqg-muted);overflow-wrap:anywhere}
+#oq .oqg-controls{display:grid;gap:10px;margin:12px 0}
+#oq .oqg-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#oq .oqg-v2 button,#oq .oqg-v2 select{min-height:44px;max-width:100%;font:inherit;font-size:13px;line-height:1.35;color:var(--oqg-ink);background:#082E38;border:1px solid #43818B;border-radius:8px;padding:8px 10px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;box-shadow:none;transform:none}
+#oq .oqg-v2 button:focus-visible,#oq .oqg-v2 select:focus-visible,#oq .oqg-v2 summary:focus-visible{outline:2px solid var(--oqg-accent);outline-offset:2px}
+#oq .oqg-v2 button[aria-pressed=true]{border-color:var(--oqg-accent);background:#103F48;box-shadow:inset 0 -2px var(--oqg-accent)}
+#oq .oqg-tab{text-align:left;display:flex;flex-direction:column;gap:3px}
+#oq .oqg-tab small{font-size:11px;color:var(--oqg-muted)}
+#oq .oqg-tab b{font-size:15px;color:var(--oqg-ink)}
+#oq .oqg-tab[aria-pressed=true] b{color:#FFB74D}
+#oq .oqg-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#oq .oqg-filters label{font-size:11px;color:var(--oqg-muted);display:grid;gap:4px;min-width:0}
+#oq .oqg-filters select{width:100%;text-overflow:ellipsis}
+#oq .oqg-link{display:inline-flex;min-height:44px;align-items:center;color:#FFB74D;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+#oq .oqg-v2 button:disabled{opacity:.45;cursor:not-allowed}
+#oq .oqg-chart-scroll:focus-visible{outline:2px solid var(--oqg-accent);outline-offset:2px}
+#oq .oqg-section-head h3{max-width:100%;overflow-wrap:anywhere}
+#oq .oqg-hero{padding:14px;background:linear-gradient(145deg,#103F48,#082E38);border:1px solid var(--oqg-line);border-radius:12px}
+#oq .oqg-hero-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#oq .oqg-number{font-size:clamp(32px,7vw,44px);font-weight:750;letter-spacing:-.045em;line-height:1.15}
+#oq .oqg-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px;padding-top:12px;border-top:1px solid var(--oqg-line)}
+#oq .oqg-kpis div{min-width:0;display:grid;gap:2px}
+#oq .oqg-kpis b{font-size:18px;font-weight:700}
+#oq .oqg-kpis small{font-size:11px;color:var(--oqg-muted)}
+#oq .oqg-track{height:6px;background:#285865;border-radius:6px;position:relative;margin:10px 0 8px}
+#oq .oqg-track i{display:block;height:100%;border-radius:6px;background:#6CB9B9}
+#oq .oqg-track u{position:absolute;top:-3px;height:12px;width:2px;background:#FFB74D}
+#oq .oqg-part{margin-top:16px}
+#oq .oqg-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#oq .oqg-chart-scroll{overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 5px;max-width:100%}
+#oq .oqg-chart{display:grid;grid-template-columns:repeat(var(--count),minmax(48px,1fr));gap:4px;position:relative;min-width:calc(var(--count)*52px)}
+#oq .oqg-chart button{min-width:0;display:grid;grid-template-rows:20px 100px 17px 16px;justify-items:center;gap:3px;border:1px solid transparent;background:transparent;padding:5px 2px;border-radius:8px}
+#oq .oqg-chart button[aria-pressed=true]{border-color:#43818B;box-shadow:none;background:#103F48}
+#oq .oqg-chart .oqg-bararea{display:flex;align-items:flex-end;width:100%;height:100%;justify-content:center;position:relative;border-bottom:1px solid #43818B;background:repeating-linear-gradient(to top,transparent 0,transparent calc(50% - 1px),#285865 calc(50% - 1px),#285865 50%)}
+#oq .oqg-chart .oqg-bararea u{position:absolute;top:5%;left:0;right:0;border-top:1px dashed #FFB74D;z-index:1}
+#oq .oqg-chart .oqg-bararea i{width:62%;height:var(--bar);min-height:2px;border-radius:4px 4px 1px 1px;opacity:.9}
+#oq .oqg-chart b{font-size:11px;white-space:nowrap}
+#oq .oqg-chart small{font-size:10px;color:var(--oqg-muted);white-space:nowrap}
+#oq .oqg-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+#oq .oqg-detail{padding:12px;border:1px solid var(--oqg-line);border-radius:9px;background:#082E38;margin-top:8px;display:grid;gap:5px}
+#oq .oqg-detail strong{font-size:15px}
+#oq .oqg-v2 details{margin-top:14px;border-top:1px solid var(--oqg-line);padding-top:6px}
+#oq .oqg-v2 summary{min-height:44px;padding:10px 0;font-size:14px;font-weight:650;cursor:pointer}
+#oq .oqg-diagnosis{display:grid;gap:8px;padding-bottom:8px}
+#oq .oqg-cause{display:grid;gap:4px}
+#oq .oqg-cause div{display:flex;justify-content:space-between;gap:8px;font-size:12px;overflow-wrap:anywhere}
+#oq .oqg-cause i{height:4px;display:block;background:#285865;border-radius:4px}
+#oq .oqg-cause i span{display:block;background:#6CB9B9;height:100%;border-radius:4px}
+#oq .oqg-empty{border:1px dashed #43818B;border-radius:9px;padding:14px;color:var(--oqg-muted);font-size:13px}
+#oq .oqg-stage{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--oqg-muted)}
+@media(min-width:760px){#oq .oqg-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#oq .oqg-v2 *{animation:none!important;transition:none!important}}
+`;document.head.appendChild(style);
 async function allPages(makeQuery,key){
  const out=[],seen=new Set();let expected=null;
  for(;;){
@@ -24,103 +109,63 @@ async function allPages(makeQuery,key){
   if(out.length>expected||rows.length===0)throw Error('Total divergente durante a leitura. Recarregue.');
  }
 }
-async function page(table,cols,order){return allPages(o=>{let q=cl.from(table).select(cols,o).order(order,{ascending:true});if(table==='mo_attempts')q=q.order('block_id').order('question_id').order('retest');return q},r=>table==='mo_attempts'?r.block_id+'|'+r.question_id+'|'+r.retest:r.id)}
+
+async function page(table,cols,ord,key){return allPages(o=>{let q=cl.from(table).select(cols,o);for(const k of ord)q=q.order(k,{ascending:true});return q},key)}
 async function load(){
- const [at,qq]=await Promise.all([page('mo_attempts','subject,block_id,ok,created_at,question_id,p_k,diag,retest','created_at'),page('mo_questions','id,subject,banco','id')]);
- qs=qq.filter(q=>q.banco==='principal');
- const qb=new Map(qq.map(q=>[q.id,q.banco])),seen=new Set();
- const m=new Map();lastQ=new Map();has=new Set();
- at.forEach(a=>{
-  if(a.retest){const rb=m.get(a.block_id);if(rb){const rs=rb.subs[a.subject]||(rb.subs[a.subject]={a:0,n:0});rs.n++;if(a.ok)rs.a++}return}
-  has.add(a.subject);lastQ.set(a.question_id,a);
-  let b=m.get(a.block_id);if(!b)m.set(a.block_id,b={t:a.created_at,id:a.block_id,subs:{},dg:{},norm:false});if(a.created_at>b.t)b.t=a.created_at;
-  if(!seen.has(a.question_id)){seen.add(a.question_id);if(qb.get(a.question_id)==='principal')b.norm=true}
-  const s=b.subs[a.subject]||(b.subs[a.subject]={a:0,n:0});s.n++;if(a.ok)s.a++;
-  if(!a.ok&&a.diag){const d=b.dg[a.subject]||(b.dg[a.subject]={});d[a.diag]=(d[a.diag]||0)+1}});
- blocks=[...m.values()].sort((x,y)=>x.t.localeCompare(y.t)||x.id.localeCompare(y.id))}
-function series(sub,n){
- const rows=[];
- blocks.filter(b=>b.norm).forEach(b=>{let a=0,c=0;const dg={};
-  const ks=sub==='all'?Object.keys(b.subs):(b.subs[sub]?[sub]:[]);
-  ks.forEach(k=>{a+=b.subs[k].a;c+=b.subs[k].n;const d=b.dg[k]||{};for(const x in d)dg[x]=(dg[x]||0)+d[x]});
-  if(c)rows.push({t:b.t,a,n:c,p:100*a/c,subs:b.subs,dg})});
- return n?rows.slice(-n):rows}
-const sum=rows=>[rows.reduce((s,r)=>s+r.a,0),rows.reduce((s,r)=>s+r.n,0)];
-const col=p=>p>=META?'#2ecc71':p>=80?'#ffc400':'#ff4d4f';
-const fmt=(t,o)=>new Date(t).toLocaleString('pt-BR',Object.assign({timeZone:TZ},o));
-const nameOf=id=>{const t=BASE.find(x=>x.id===id);return t?t.assunto:''};
-function res(q){
- if(!q)return '';
- const nq=norm(q),l=BASE.filter(x=>norm(x.id+' '+x.assunto).includes(nq)).slice(0,6);
- if(!l.length)return `<p class='compact muted'>Nenhum assunto encontrado.</p>`;
- return l.map(x=>`<button type='button' class='oqg-res' data-s='${esc(x.id)}'><b>${esc(x.id)}</b>${esc(x.assunto)}${has.has(x.id)?'':' · sem respostas ainda'}</button>`).join('')}
-function dom(){
- const sc=qs.filter(q=>q.subject===st.sub);
- let d=0;sc.forEach(q=>{const a=lastQ.get(q.id);if(a&&a.ok&&a.p_k>=META/100)d++});
- return [d,sc.length]}
-const dtxt=dg=>Object.entries(dg).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(k)} ×${v}`).join(', ');
-function html(){
- const gen=series('all',st.n),full=series('all',0);
- let h=`<h2>Meta de 95%</h2><p class='compact muted'>Acerto = acertos ÷ questões respondidas. O gráfico considera blocos com questões principais inéditas, incluindo contra-ataques. Métrica distinta da primeira resposta do Mapa.</p>`;
- const chip=(v,l)=>`<button type='button' class='oqg-chip${st.n===v?' on':''}' data-n='${v}'>${l}</button>`;
- h+=`<div class='oqg-chips'>${chip(10,'Últimas 10 baterias')}${chip(0,'Todas as baterias')}</div>`;
- if(!gen.length)return h+`<p class='compact muted'>Ainda não há baterias respondidas.</p>`;
- const [A,N]=sum(gen),avg=100*A/N,last=gen[gen.length-1];
- h+=`<div class='oqg-big'><b style='color:${col(avg)}'>${Math.round(avg)}%</b><span>${A} acertos em ${N} questões, todos os assuntos (${st.n?'últimas '+gen.length+' de 10':'todas as '+gen.length} baterias)</span></div>`;
- h+=`<div class='oqg-prog'><i style='width:${Math.min(100,avg)}%;background:${col(avg)}'></i><u style='left:${META}%'></u></div>`;
- if(avg>=META)h+=`<div class='compact'>Dentro da meta de 95%.</div>`;
- else{const x=Math.ceil(19*N-20*A);h+=`<div class='compact'>Faltam ${Math.round(META-avg)} pontos. Sem errar nenhuma, são ${x} questões seguidas (${Math.ceil(x/10)} baterias de 10) para chegar a 95%.</div>`}
- h+=`<p class='compact muted'>Numa bateria de ${last.n} questões, a meta de 95% permite ${Math.floor(last.n*0.05)} erro${Math.floor(last.n*0.05)===1?'':'s'}.</p>`;
- let tr=`Tendência: aparece com 6 baterias (você tem ${full.length}).`;
- if(full.length>=6){const f=x=>{const [a,n]=sum(x);return 100*a/n},df=f(full.slice(-3))-f(full.slice(-6,-3));tr=`Tendência: ${df>=3?'▲ subindo':df<=-3?'▼ caindo':'▬ estável'} (${df>0?'+':''}${Math.round(df)} pontos, 3 últimas baterias contra as 3 anteriores).`}
- h+=`<p class='compact muted'>${tr}</p>`;
- h+=`<div class='oqg-search'><input id='oqg-q' type='search' placeholder='Buscar um assunto (ex.: #001 ou uma palavra)' value='${esc(st.q)}' autocomplete='off'><div id='oqg-res'>${res(st.q)}</div></div>`;
- let cr=gen;
- if(st.sub!=='all'){
-  const sr=series(st.sub,st.n);cr=sr;
-  if(sr.length){const [a2,n2]=sum(sr),p2=100*a2/n2,[d,tot]=dom();
-   h+=`<div class='oqg-sub'><div class='t'><b>${esc(st.sub)}</b> ${esc(nameOf(st.sub))}</div><div class='v'><b style='color:${col(p2)}'>${Math.round(p2)}%</b><span class='compact muted'>${a2} acertos em ${n2} questões deste assunto (${sr.length} bateria${sr.length>1?'s':''})</span></div><div class='compact'>Estimativa heurística: <b>${d} de ${tot}</b> questões com última resposta certa e estimativa p ≥ 95%; não comprova domínio.</div><a class='button' href='index.html?aula=${encodeURIComponent(st.sub)}'>Ler aula</a><button type='button' class='oqg-chip' data-clear='1' style='margin-top:8px'>Ver só o geral</button></div>`}
-  else{const [d,tot]=dom();h+=`<div class='oqg-sub'><div class='t'><b>${esc(st.sub)}</b> ${esc(nameOf(st.sub))}</div><p class='compact muted'>Este assunto ainda não tem baterias respondidas. Domínio: ${d} de ${tot}.</p><a class='button' href='index.html?aula=${encodeURIComponent(st.sub)}'>Ler aula</a><button type='button' class='oqg-chip' data-clear='1'>Ver só o geral</button></div>`;cr=[]}
- }
- if(!cr.length)return h;
- if(st.sel===null||st.sel>=cr.length)st.sel=cr.length-1;
- const W=320,H=190,L=30,R=6,T=16,Bm=34,pw=W-L-R,ph=H-T-Bm,Y=p=>T+(1-p/100)*ph,band=pw/cr.length,bw=Math.min(36,band*0.62),step=Math.ceil(cr.length/7);
- let g=`<h3 class='oqg-h3'>Cada bateria${st.sub==='all'?'':' de '+esc(st.sub)}</h3><svg class='oqg-svg' viewBox='0 0 ${W} ${H}' role='img' aria-label='Acerto por bateria'>`;
- [0,50,100].forEach(v=>{g+=`<line x1='${L}' x2='${W-R}' y1='${Y(v)}' y2='${Y(v)}' stroke='#285865'/><text x='${L-4}' y='${Y(v)+3}' text-anchor='end' fill='#BED0D5' font-size='9'>${v}%</text>`});
- g+=`<line x1='${L}' x2='${W-R}' y1='${Y(META)}' y2='${Y(META)}' stroke='#FFB74D' stroke-dasharray='4 3'/>`;
- cr.forEach((r,i)=>{
-  const x=L+band*i+band/2,y=Y(r.p),hh=Y(0)-y,sel=i===st.sel;
-  g+=`<rect x='${x-band/2}' y='${T-6}' width='${band}' height='${ph+Bm}' fill='${sel?'rgba(255,255,255,.07)':'transparent'}' data-i='${i}'/>`;
-  g+=`<rect x='${x-bw/2}' y='${y}' width='${bw}' height='${Math.max(hh,1.5)}' rx='2' fill='${col(r.p)}'${sel?` stroke='#fff' stroke-width='1.5'`:''} pointer-events='none'/>`;
-  if(cr.length<=12||sel)g+=`<text x='${x}' y='${Math.max(y-3,10)}' text-anchor='middle' fill='#fff' font-size='9' pointer-events='none'>${Math.round(r.p)}%</text>`;
-  if(i%step===0||sel)g+=`<text x='${x}' y='${Y(0)+12}' text-anchor='middle' fill='#BED0D5' font-size='8' pointer-events='none'>${fmt(r.t,{day:'2-digit',month:'2-digit'})}</text><text x='${x}' y='${Y(0)+22}' text-anchor='middle' fill='#A5BDC3' font-size='7' pointer-events='none'>${r.n}q</text>`});
- g+='</svg>';
- const leg=`<div class='oqg-leg'><span><i style='background:#2ecc71'></i>95% ou mais</span><span><i style='background:#ffc400'></i>80% a 94%</span><span><i style='background:#ff4d4f'></i>abaixo de 80%</span><span><i class='dash'></i>meta 95%</span></div>`;
- const r=cr[st.sel],need=Math.ceil(r.n*META/100),err=r.n-r.a;
- const subTxt=Object.entries(r.subs).map(([k,v])=>`${esc(k)}: ${v.a}/${v.n}`).join(' · ');
- const verdict=r.a>=need?'Dentro da meta de 95%.':`Faltaram ${need-r.a} acerto${need-r.a>1?'s':''} para a meta de 95% (seriam ${need} de ${r.n}).`;
- const det=`<div class='oqg-det' style='border-left-color:${col(r.p)}'><b>Bateria de ${fmt(r.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</b><div>${r.a} de ${r.n} acertos (${Math.round(r.p)}%) · ${err} erro${err===1?'':'s'}</div><div>${verdict}</div>${err?`<div>Erros: ${dtxt(r.dg)||'sem diagnóstico'}</div>`:''}<div class='muted'>Assuntos da bateria: ${subTxt}</div></div>`;
- const tot={};cr.forEach(x=>{for(const k in x.dg)tot[k]=(tot[k]||0)+x.dg[k]});
- const top=Object.entries(tot).sort((a,b)=>b[1]-a[1]).slice(0,3),te=Object.values(tot).reduce((s,v)=>s+v,0);
- let cz=`<h3 class='oqg-h3'>Principais causas de erro${st.sub==='all'?'':' em '+esc(st.sub)}</h3>`;
- cz+=top.length?top.map(([k,v])=>`<div class='oqg-cz'><b>${esc(k)}</b> ×${v} (${Math.round(100*v/te)}% dos erros)${ACAO[k]?`<div class='muted'>${esc(ACAO[k])}</div>`:''}</div>`).join(''):`<p class='compact muted'>Nenhum erro com diagnóstico neste filtro.</p>`;
- return h+g+leg+det+cz}
-function draw(sec){
- sec.innerHTML=html();
- const inp=sec.querySelector('#oqg-q'),box=sec.querySelector('#oqg-res');
- if(inp)inp.oninput=()=>{st.q=inp.value;box.innerHTML=res(st.q)};
- if(box)box.onclick=e=>{const b=e.target.closest('[data-s]');if(b){st.sub=b.dataset.s;st.q='';st.sel=null;draw(sec)}};
- sec.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{st.n=+b.dataset.n;st.sel=null;draw(sec)});
- sec.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{st.sub='all';st.sel=null;draw(sec)});
- sec.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{st.sel=+e.dataset.i;draw(sec)})}
-function mount(sec){
- sec.dataset.oqg='1';st.sel=null;
- sec.innerHTML=`<h2>Meta de 95%</h2><p class='compact muted'>Carregando…</p>`;
- load().then(()=>draw(sec)).catch(()=>{sec.innerHTML=`<h2>Meta de 95%</h2><p class='compact muted'>Não foi possível carregar o painel.</p>`})}
+ const [at,qq,ret]=await Promise.all([page('mo_attempts','subject,block_id,ok,created_at,question_id,diag,retest',['created_at','block_id','question_id','retest'],r=>r.block_id+'|'+r.question_id+'|'+r.retest),page('mo_questions','id,subject,banco',['id'],r=>r.id),page('mo_nc_retention_answers','source_id,origin_block,stage,ok,answered_at',['answered_at','source_id','origin_block','stage'],r=>r.source_id+'|'+r.origin_block+'|'+r.stage).catch(()=>null)]);
+ return build(at,qq,ret);
+}
+const LIMIT=12;
+function render(body,data,focus){
+ const m=MODES[st.mode],rows=series(data,st.mode,st.sub,st.n),sum=total(rows),d=diagnose(rows);
+ const label=st.mode==='ret'?'grupos de origem':'baterias';
+ const tab=Object.entries(MODES).map(([k,v])=>{const s=total(series(data,k,st.sub,st.n));return '<button type="button" class="oqg-tab" data-mode="'+k+'" aria-pressed="'+(k===st.mode)+'"><small>'+esc(v.label)+'</small><b>'+((k==='ret'&&!data.retAvailable)?'Indisponível':pct(s.p))+'</b><small>'+((k==='ret'&&!data.retAvailable)?'Falha de leitura':s.a+'/'+s.n+' respostas')+'</small></button>'}).join('');
+ const opts='<option value="all">Todos os assuntos</option>'+BASE.map(x=>'<option value="'+esc(x.id)+'"'+(st.sub===x.id?' selected':'')+'>'+esc(x.id+' — '+x.assunto)+'</option>').join('');
+ let h='<div class="oqg-controls"><div class="oqg-tabs" role="group" aria-label="Modalidade de desempenho">'+tab+'</div><div class="oqg-filters"><label>Período<select data-period><option value="10"'+(st.n===10?' selected':'')+'>Últimos 10 blocos</option><option value="0"'+(st.n===0?' selected':'')+'>Todos os blocos</option></select></label><label>Assunto<select data-sub>'+opts+'</select></label></div><p class="oqg-note">Cada modalidade tem sua própria amostra no período e assunto escolhidos.</p>'+(st.sub!=='all'?'<a class="oqg-link" href="index.html?aula='+encodeURIComponent(st.sub)+'">Ler aula '+esc(st.sub)+'</a>':'')+'</div>';
+ const unavailable=st.mode==='ret'&&!data.retAvailable;
+ h+='<div class="oqg-hero"><div class="oqg-hero-title"><h3>'+esc(m.label)+'</h3><span class="oqg-note">'+(unavailable?'Amostra indisponível':rows.length+' '+label)+'</span></div><div class="oqg-number" style="color:'+color(sum.p??0,m.target&&sum.n>0)+'">'+pct(sum.p)+'</div><p class="oqg-note">'+esc(m.desc)+'</p><div class="oqg-kpis"><div><small>Acertos</small><b>'+(unavailable?'—':sum.a)+'</b></div><div><small>Erros</small><b>'+(unavailable?'—':sum.e)+'</b></div><div><small>Respostas</small><b>'+(unavailable?'—':sum.n)+'</b></div></div>';
+ if(m.target&&sum.n){h+='<div class="oqg-track" aria-hidden="true"><i style="width:'+sum.p+'%;background:'+color(sum.p,true)+'"></i><u style="left:95%"></u></div><p class="oqg-note">Meta 95% · '+(sum.p>=95?'atingida neste recorte':num(95-sum.p)+' p.p. abaixo da meta')+'</p>'}
+ if(st.mode==='ret'&&sum.n){h+='<div class="oqg-stage">'+[1,3,7].map(s=>{const r=rows.flatMap(b=>b.rows).filter(x=>x.stage===s);return '<span>D+'+s+': '+r.filter(x=>x.ok).length+'/'+r.length+'</span>'}).join('')+'</div>'}
+ h+='</div>';
+ if(data.excluded)h+='<p class="oqg-note">Registros incompatíveis excluídos deste painel: '+data.excluded+'. Confira a integridade dos dados.</p>';
+ if(unavailable||!rows.length){h+='<div class="oqg-part oqg-empty">'+(unavailable?'Não foi possível consultar a retenção. Nenhum resultado foi presumido. <button type="button" data-retry>Recarregar</button>':'Sem respostas nesta modalidade e neste filtro. O desempenho ainda não foi aferido.')+'</div>';body.innerHTML=h;wire(body,data,focus);return}
+ const tr=trend(rows);
+ h+='<div class="oqg-part oqg-section-head"><h3>Evolução por '+(st.mode==='ret'?'grupo':'bateria')+'</h3><span class="oqg-note">'+(m.target?'Linha: meta 95%':'Sem meta numérica neste indicador')+'</span></div>';
+ h+='<p class="oqg-note">'+(tr?'Variação descritiva: '+(tr.delta>0?'+':'')+num(tr.delta)+' p.p. · 3 últimos vs. 3 anteriores ('+tr.current.a+'/'+tr.current.n+' vs. '+tr.prior.a+'/'+tr.prior.n+'). Não comprova tendência de aprendizagem.':'Amostra em formação · '+rows.length+'/6 blocos para comparar dois grupos de três.')+'</p>';
+ if(st.sel===null||st.sel>=rows.length)st.sel=rows.length-1;
+ if(st.page===null)st.page=Math.floor(st.sel/LIMIT);
+ const lastPage=Math.floor((rows.length-1)/LIMIT);st.page=Math.max(0,Math.min(lastPage,st.page));
+ const start=st.page*LIMIT,visible=rows.slice(start,start+LIMIT);
+ if(lastPage)h+='<div class="oqg-nav"><button type="button" data-step="-1" '+(st.page===0?'disabled':'')+'>Anteriores</button><span class="oqg-note">'+(start+1)+'–'+(start+visible.length)+'/'+rows.length+'</span><button type="button" data-step="1" '+(st.page===lastPage?'disabled':'')+'>Próximos</button></div>';
+ h+='<div class="oqg-chart-scroll" tabindex="0" aria-label="Gráfico de desempenho com rolagem horizontal"><div class="oqg-chart" style="--count:'+visible.length+'" role="group" aria-label="Selecionar bateria">'+visible.map((r,j)=>'<button type="button" data-i="'+(start+j)+'" aria-pressed="'+(st.sel===start+j)+'" aria-label="'+esc(fmt(r.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+', '+r.a+' de '+r.n+' acertos')+'"><b>'+pct(r.p)+'</b><span class="oqg-bararea">'+(m.target?'<u></u>':'')+'<i style="--bar:'+r.p+'%;background:'+color(r.p,m.target)+'"></i></span><small>'+fmt(r.t,{day:'2-digit',month:'2-digit'})+'</small><small>'+r.a+'/'+r.n+'</small></button>').join('')+'</div></div>';
+ const r=rows[st.sel],rd=diagnose([r]),subs=new Map();r.rows.forEach(x=>{const z=subs.get(x.sub)||{a:0,n:0};z.n++;z.a+=Number(x.ok);subs.set(x.sub,z)});
+ h+='<div class="oqg-detail"><span class="oqg-note">'+(st.mode==='ret'?'Última resposta do grupo':'Bateria')+' · '+fmt(r.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</span><strong>'+r.a+'/'+r.n+' acertos · '+pct(r.p)+'</strong><span class="oqg-note">'+(r.n-r.a)+' erros · '+[...subs].map(([k,v])=>esc(k)+': '+v.a+'/'+v.n).join(' · ')+'</span>';
+ if(rd.errors&&st.mode!=='ret')h+='<span class="oqg-note">'+(st.mode==='ca'?'Classificação registrada: ':'Diagnóstico registrado: ')+rd.known+'/'+rd.errors+' erros'+(rd.items.length?' · '+rd.items.map(([k,v])=>esc(k)+' ×'+v).join(' · '):'')+(rd.unknown?' · sem diagnóstico ×'+rd.unknown:'')+'.</span>';
+ h+='</div>';
+ if(st.mode!=='ret'){h+='<details><summary>'+(st.mode==='ca'?'Classificações do contra-ataque':'Diagnósticos registrados')+' · '+d.known+'/'+d.errors+' erros</summary><div class="oqg-diagnosis"><p class="oqg-note">Percentuais sobre todos os erros do recorte. '+(st.mode==='ca'?'As categorias armazenadas no contra-ataque não constituem diagnóstico independente.':'Diagnósticos registrados não comprovam causalidade.')+'</p>'+[...d.items,...(d.unknown?[['Sem diagnóstico',d.unknown]]:[])].map(([k,v])=>'<div class="oqg-cause"><div><span>'+esc(k)+'</span><b>'+v+' · '+pct(100*v/d.errors)+'</b></div><i><span style="width:'+100*v/d.errors+'%"></span></i>'+(st.mode!=='ca'&&ACAO[k]?'<p class="oqg-note">'+esc(ACAO[k])+'</p>':'')+'</div>').join('')+(d.errors?'':'<p class="oqg-note">Nenhum erro registrado neste recorte.</p>')+'</div></details>'}
+ body.innerHTML=h;wire(body,data,focus);
+}
+function wire(body,data,focus){
+ const rerender=(sel)=>render(body,data,sel);
+ body.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;st.sel=st.page=null;rerender('[data-mode="'+st.mode+'"]')});
+ body.querySelector('[data-period]').onchange=e=>{st.n=+e.target.value;st.sel=st.page=null;rerender('[data-period]')};
+ body.querySelector('[data-sub]').onchange=e=>{st.sub=e.target.value;st.sel=st.page=null;rerender('[data-sub]')};
+ body.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{st.sel=+b.dataset.i;rerender('[data-i="'+st.sel+'"]')});
+ body.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{st.page+=+b.dataset.step;const rows=series(data,st.mode,st.sub,st.n);st.sel=Math.min(rows.length-1,st.page*LIMIT);rerender('[data-i="'+st.sel+'"]')});
+ const retry=body.querySelector('[data-retry]');if(retry)retry.onclick=()=>refresh(body);
+ const scroll=body.querySelector('.oqg-chart-scroll'),selected=scroll?.querySelector('[aria-pressed="true"]');
+ if(scroll&&selected){const a=scroll.getBoundingClientRect(),b=selected.getBoundingClientRect();scroll.scrollLeft+=b.left-a.left-(a.width-b.width)/2}
+ if(focus){const el=body.querySelector(focus);if(el)el.focus({preventScroll:true})}
+}
+async function refresh(body){
+ body.innerHTML='<p class="oqg-note" role="status">Carregando indicadores…</p>';
+ try{const data=await load();if(body.isConnected)render(body,data)}catch{if(body.isConnected){body.innerHTML='<p class="oqg-empty">Não foi possível carregar os indicadores. <button type="button" data-retry>Recarregar</button></p>';body.querySelector('[data-retry]').onclick=()=>refresh(body)}}
+}
 function scan(){
- const hs=[...document.querySelectorAll('#oq h2')];
- hs.forEach(x=>{if(x.textContent==='Meta de 95% por assunto'||x.textContent==='Erros por diagnóstico'){const c=x.closest('section');if(c)c.style.display='none'}});
- const h=hs.find(x=>x.textContent==='Acerto por bloco'),sec=h&&h.closest('section');
- if(sec&&!sec.dataset.oqg)mount(sec)}
+ const hs=[...document.querySelectorAll('#oq h2')],h=hs.find(x=>x.textContent==='Acerto por bloco'),sec=h&&h.closest('section');
+ if(!sec)return;
+ hs.forEach(x=>{if(['Meta de 95% por assunto','Erros por diagnóstico'].includes(x.textContent)){const c=x.closest('section');if(c)c.hidden=true}});
+ sec.innerHTML='<h2>Desempenho e evolução</h2><div class="oqg-v2"></div>';refresh(sec.querySelector('.oqg-v2'));
+}
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
-})();
+})(typeof window==='undefined'?globalThis:window);
