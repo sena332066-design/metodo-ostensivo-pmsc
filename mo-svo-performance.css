@@ -123,3 +123,11 @@
 #oq .oqg-v2[data-cine="immersive"] .oqg-loading i{animation:oqg-shimmer 850ms linear 2}
 #oq .oqg-v2:is([data-cine="off"],[data-cine="minimal"]) *,#oq .oqg-v2:is([data-cine="off"],[data-cine="minimal"]) *:before,#oq .oqg-v2:is([data-cine="off"],[data-cine="minimal"]) *:after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){#oq .oqg-v2 *,#oq .oqg-v2 *:before,#oq .oqg-v2 *:after{animation:none!important;transition:none!important}}
+
+#oq .oqg-kpis{gap:var(--svo-space-2)}
+#oq .oqg-kpis>div{padding:var(--svo-space-3);border-radius:var(--sdo-radius-option);min-width:0}
+#oq .oqg-kpis>div[data-svo-tone=green] b{color:var(--green)!important}
+#oq .oqg-kpis>div[data-svo-tone=red] b{color:var(--red)!important}
+#oq .oqg-kpis small{line-height:1.35;overflow-wrap:anywhere}
+#oq .oqg-track{height:9px;margin:var(--svo-space-3) 0 var(--svo-space-2)}
+#oq .oqg-track i[style*="width:0%"]{box-shadow:none}
