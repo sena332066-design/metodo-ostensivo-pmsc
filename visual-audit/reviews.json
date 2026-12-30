@@ -507,6 +507,58 @@
         "motion": "Nenhuma alteração de animações, SMO ou código executável dos motores; somente metadados e cache.",
         "integrity": "Candidata privada 81587a5a14aeecebd1c7ea334dd0415b, original cdc0c1220a0c9b67a32a70a49e59dbef; zero tentativas, fila e respostas #005 no corte; 90 questões, 16 edições; sem publicação dos textos neste estágio."
       }
+    },
+    {
+      "path": "mo-nc-catalog.js",
+      "from": "8a3c6ee01c29cb05f0a70f782661fd92e9c898c9",
+      "to": "6568c669665a53f29aecdfa90f5569f9a68939b2",
+      "reason": "PQO #023: sincronização dos vínculos de conteúdo, explicações de distratores e cache; sem mudança visual.",
+      "evidence": {
+        "unit": "90 fontes verificadas, 87 assinaturas divergentes, 261 vínculos, 12 tentativas com fp atual e gabarito coerente, 228 anotações editoriais revistas, 90 itens TAC preservados; teste dedicado incluído.",
+        "browser": "Regressão PTH/SVO remota exigida antes de promover; sem teste físico neste estágio.",
+        "visual": "Sem mudança de estrutura, CSS ou layout; cache HTML e dados de catálogos.",
+        "motion": "Sem alteração de SMO ou animações.",
+        "integrity": "Banco original hash 4ccde4b3e1aa60420c6597349d35a171; 12 tentativas preservadas, nenhuma resposta de retenção #023; sem escrita em produção neste estágio."
+      }
+    },
+    {
+      "path": "mo-tac.js",
+      "from": "77adae1e6adde2417bdbe6af99901aaa8c89d9ad",
+      "to": "2559b3c04d2b127272ef99d1b2aa24f08c1555b7",
+      "reason": "PQO #023: sincronização dos vínculos de conteúdo, explicações de distratores e cache; sem mudança visual.",
+      "evidence": {
+        "unit": "90 fontes verificadas, 87 assinaturas divergentes, 261 vínculos, 12 tentativas com fp atual e gabarito coerente, 228 anotações editoriais revistas, 90 itens TAC preservados; teste dedicado incluído.",
+        "browser": "Regressão PTH/SVO remota exigida antes de promover; sem teste físico neste estágio.",
+        "visual": "Sem mudança de estrutura, CSS ou layout; cache HTML e dados de catálogos.",
+        "motion": "Sem alteração de SMO ou animações.",
+        "integrity": "Banco original hash 4ccde4b3e1aa60420c6597349d35a171; 12 tentativas preservadas, nenhuma resposta de retenção #023; sem escrita em produção neste estágio."
+      }
+    },
+    {
+      "path": "ostensivas.html",
+      "from": "480ecf202783fa3433b6d8cf53f10976d4ee7e27",
+      "to": "f9ef0dc74acebdc7cd7b1c592ca1569b18efe9a6",
+      "reason": "PQO #023: sincronização dos vínculos de conteúdo, explicações de distratores e cache; sem mudança visual.",
+      "evidence": {
+        "unit": "90 fontes verificadas, 87 assinaturas divergentes, 261 vínculos, 12 tentativas com fp atual e gabarito coerente, 228 anotações editoriais revistas, 90 itens TAC preservados; teste dedicado incluído.",
+        "browser": "Regressão PTH/SVO remota exigida antes de promover; sem teste físico neste estágio.",
+        "visual": "Sem mudança de estrutura, CSS ou layout; cache HTML e dados de catálogos.",
+        "motion": "Sem alteração de SMO ou animações.",
+        "integrity": "Banco original hash 4ccde4b3e1aa60420c6597349d35a171; 12 tentativas preservadas, nenhuma resposta de retenção #023; sem escrita em produção neste estágio."
+      }
+    },
+    {
+      "path": "mapa.html",
+      "from": "0772894ce32deb79402b0dc03f560996d8f636d6",
+      "to": "695ff93882fc25fb06f771ad5060f2e90ceac448",
+      "reason": "PQO #023: sincronização dos vínculos de conteúdo, explicações de distratores e cache; sem mudança visual.",
+      "evidence": {
+        "unit": "90 fontes verificadas, 87 assinaturas divergentes, 261 vínculos, 12 tentativas com fp atual e gabarito coerente, 228 anotações editoriais revistas, 90 itens TAC preservados; teste dedicado incluído.",
+        "browser": "Regressão PTH/SVO remota exigida antes de promover; sem teste físico neste estágio.",
+        "visual": "Sem mudança de estrutura, CSS ou layout; cache HTML e dados de catálogos.",
+        "motion": "Sem alteração de SMO ou animações.",
+        "integrity": "Banco original hash 4ccde4b3e1aa60420c6597349d35a171; 12 tentativas preservadas, nenhuma resposta de retenção #023; sem escrita em produção neste estágio."
+      }
     }
   ]
 }
