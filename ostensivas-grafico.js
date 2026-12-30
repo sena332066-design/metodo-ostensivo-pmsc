@@ -5,20 +5,20 @@ const META=95,TZ='America/Sao_Paulo';
 const MODES={first:{label:'Precisão inicial',desc:'Primeira resposta de cada questão principal, sem contra-ataques.',target:true},repeat:{label:'Repetições',desc:'Novas respostas a questões principais já vistas, sem contra-ataques.'},ref:{label:'Reforço',desc:'Respostas do banco de reforço, sem contra-ataques.',target:true},ca:{label:'Contra-ataques',desc:'Contra-ataques do bloco (reteste), separados da primeira resposta, do TAC e da retenção espaçada.'},ret:{label:'Retenção',desc:'Respostas espaçadas D+1, D+3 e D+7, agrupadas pelo bloco de origem.'}};
 const order=(a,b)=>Date.parse(a.t)-Date.parse(b.t)||String(a.id).localeCompare(String(b.id));
 function build(at,qq,ret){
- const qmap=new Map(qq.map(q=>[q.id,q])),seen=new Set(),groups=Object.fromEntries(Object.keys(MODES).map(k=>[k,new Map()]));let excluded=0;
+ const qmap=new Map(qq.map(q=>[q.id,q])),seen=new Set(),groups=Object.fromEntries(Object.keys(MODES).map(k=>[k,new Map()]));let excluded=0,legacyExcluded=0;
  function add(mode,id,t,sub,ok,diag,stage){
   if(typeof ok!=='boolean'||!Number.isFinite(Date.parse(t))||!id||!sub){excluded++;return}
   const m=groups[mode];let b=m.get(id);if(!b){b={id,t,rows:[]};m.set(id,b)}if(Date.parse(t)>Date.parse(b.t))b.t=t;
   b.rows.push({sub,ok,diag:typeof diag==='string'?diag.trim():'',stage});
  }
  for(const a of [...at].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)||String(a.block_id).localeCompare(String(b.block_id))||String(a.question_id).localeCompare(String(b.question_id))||Number(a.retest)-Number(b.retest))){
-  const q=qmap.get(a.question_id);if(!q||q.subject!==a.subject||!['principal','reforco'].includes(q.banco)||typeof a.retest!=='boolean'||typeof a.ok!=='boolean'||!Number.isFinite(Date.parse(a.created_at))||!a.block_id){excluded++;continue}
+  const q=qmap.get(a.question_id);if(a.subject==='#008'&&(!q||q.curriculum!=='verbos-v1')){legacyExcluded++;continue}if(!q||q.subject!==a.subject||!['principal','reforco'].includes(q.banco)||typeof a.retest!=='boolean'||typeof a.ok!=='boolean'||!Number.isFinite(Date.parse(a.created_at))||!a.block_id){excluded++;continue}
   const mode=a.retest?'ca':q.banco==='reforco'?'ref':seen.has(a.question_id)?'repeat':'first';
   if(!a.retest&&q.banco==='principal')seen.add(a.question_id);
   add(mode,a.block_id,a.created_at,a.subject,a.ok,a.diag,null);
  }
  if(Array.isArray(ret))for(const a of ret){const q=qmap.get(a.source_id);if(!q||![1,3,7].includes(a.stage)){excluded++;continue}add('ret',a.origin_block,a.answered_at,q.subject,a.ok,'',a.stage)}
- return {groups:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,[...v.values()].sort(order)])),excluded,retAvailable:Array.isArray(ret)};
+ return {groups:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,[...v.values()].sort(order)])),excluded,legacyExcluded,retAvailable:Array.isArray(ret)};
 }
 function series(data,mode,sub,n){
  return data.groups[mode].map(b=>({...b,rows:b.rows.filter(r=>sub==='all'||r.sub===sub)})).filter(b=>b.rows.length).map(b=>{const a=b.rows.filter(r=>r.ok).length;return {...b,a,n:b.rows.length,p:100*a/b.rows.length}}).slice(n?-n:0);
@@ -55,7 +55,7 @@ async function allPages(makeQuery,key){
 
 async function page(table,cols,ord,key){return allPages(o=>{let q=cl.from(table).select(cols,o);for(const k of ord)q=q.order(k,{ascending:true});return q},key)}
 async function load(){
- const [at,qq,ret]=await Promise.all([page('mo_attempts','subject,block_id,ok,created_at,question_id,diag,retest',['created_at','block_id','question_id','retest'],r=>r.block_id+'|'+r.question_id+'|'+r.retest),page('mo_questions','id,subject,banco',['id'],r=>r.id),page('mo_nc_retention_answers','source_id,origin_block,stage,ok,answered_at',['answered_at','source_id','origin_block','stage'],r=>r.source_id+'|'+r.origin_block+'|'+r.stage).catch(()=>null)]);
+ const [at,qq,ret]=await Promise.all([page('mo_attempts','subject,block_id,ok,created_at,question_id,diag,retest',['created_at','block_id','question_id','retest'],r=>r.block_id+'|'+r.question_id+'|'+r.retest),page('mo_questions','id,subject,banco,curriculum',['id'],r=>r.id),page('mo_nc_retention_answers','source_id,origin_block,stage,ok,answered_at',['answered_at','source_id','origin_block','stage'],r=>r.source_id+'|'+r.origin_block+'|'+r.stage).catch(()=>null)]);
  return build(at,qq,ret);
 }
 const LIMIT=12;
@@ -93,7 +93,7 @@ function render(body,data,focus){
  if(m.target&&sum.n){h+='<div class="oqg-track" aria-hidden="true"><i style="width:'+sum.p+'%;background:'+color(sum.p,true)+'"></i><u style="left:95%"></u></div><p class="oqg-note">Meta 95% · '+(sum.p>=95?'atingida neste recorte':num(95-sum.p)+' p.p. abaixo da meta')+'</p>'}
  if(st.mode==='ret'&&sum.n){h+='<div class="oqg-stage">'+[1,3,7].map(s=>{const r=rows.flatMap(b=>b.rows).filter(x=>x.stage===s);return '<span>D+'+s+': '+r.filter(x=>x.ok).length+'/'+r.length+'</span>'}).join('')+'</div>'}
  h+='</div>';
- if(data.excluded)h+='<p class="oqg-note">Registros incompatíveis excluídos deste painel: '+data.excluded+'. Confira a integridade dos dados.</p>';
+ if(data.legacyExcluded)h+='<p class="oqg-note">Respostas do currículo anterior do #008, preservadas no patrimônio e fora das estatísticas vigentes: '+data.legacyExcluded+'.</p>';if(data.excluded)h+='<p class="oqg-note">Registros incompatíveis excluídos deste painel: '+data.excluded+'. Confira a integridade dos dados.</p>';
  if(unavailable||!rows.length){h+='<div class="oqg-part oqg-empty">'+(unavailable?'Não foi possível consultar a retenção. Nenhum resultado foi presumido. <button type="button" data-retry>Recarregar</button>':'Sem respostas nesta modalidade e neste filtro. O desempenho ainda não foi aferido.')+'</div>';body.innerHTML=h;wire(body,data,focus);return}
  const tr=trend(rows);
  h+='<div class="oqg-part oqg-section-head"><h3>Evolução por '+(st.mode==='ret'?'grupo':'bateria')+'</h3><span class="oqg-note">'+(m.target?'Linha: meta 95%':'Sem meta numérica neste indicador')+'</span></div>';

@@ -611,6 +611,162 @@
         "motion": "Sem alteração de movimento, animação ou SMO.",
         "integrity": "Candidata final 0bab140c93c535e8a9d9d2f1f397a903; fontes 33573de25b7c22440936a2e6f2c77aa8; integração ff9f43decd1add744d0b7c4187a5640b. Banco ativo ainda 636; sem alteração patrimonial."
       }
+    },
+    {
+      "path": "mo-nc-catalog.js",
+      "from": "8a3c6ee01c29cb05f0a70f782661fd92e9c898c9",
+      "to": "f1f83c023e2e2961cf3ad05efa9cf0918aec1b0f",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "mo-tac.js",
+      "from": "77adae1e6adde2417bdbe6af99901aaa8c89d9ad",
+      "to": "34745772464b0389c333e7f46cc8a5aa859c4b8e",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "base.js",
+      "from": "2e8c93e62c1293324a8ec5c25afab163ea685739",
+      "to": "639e00d1a558153beaf31d6bc4c3ecb25df33b06",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "app.js",
+      "from": "7b3e81f7c3aa9b8829751dd61f8cef1e21ffeb4f",
+      "to": "19990fd2ce22b5749afa82c5b3f786acaa793fae",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "mo-cycle-core.js",
+      "from": "779ff770b0511f62213eeab756aa372be305759c",
+      "to": "e1dfda3a027b29d64269c4c1871282fd5e84dd3b",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "painel-sync.js",
+      "from": "78d7a2677e14327e7050702cd3048a3e403ad18f",
+      "to": "2d66444153c73789c51f118bb061d151f3ade8b1",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "ostensivas.js",
+      "from": "1c0b732d53a0f88269a19d7c8919e22e3a698212",
+      "to": "3cacdb0d623b7f04c7fb7e5624e21ec5fc2b2ca6",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "mapa.js",
+      "from": "67fd4ce687312c451f67f798474bc0f2b0daeb8a",
+      "to": "1893294e1a87a6c7884445b0eb1e48fded2c153d",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "ostensivas-grafico.js",
+      "from": "7776672aa02a7763a86e4a1a7407436ef9dc0b77",
+      "to": "2fa0e23acc76dd6c5cad7238ceca94bfa59f0f49",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "index.html",
+      "from": "6235f2c2005027bdf42ef24632b6ff0105a3f253",
+      "to": "b112483db24851c61fddca2c498e92a598e1a167",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "ostensivas.html",
+      "from": "480ecf202783fa3433b6d8cf53f10976d4ee7e27",
+      "to": "5db2cc973dbabaff11569fcfc7dd0ffa2138f84f",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
+    },
+    {
+      "path": "mapa.html",
+      "from": "0772894ce32deb79402b0dc03f560996d8f636d6",
+      "to": "27cca26656fe2b38a046c735a557b07607c3ec69",
+      "reason": "OSC #008: substituição curricular, isolamento do histórico, integração cognitiva e cache versionado.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
     }
   ]
 }
