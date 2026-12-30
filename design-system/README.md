@@ -14,3 +14,5 @@ Acertos verdes, erros vermelhos, com texto explícito; estados de desempenho pre
 
 ## ORV — evolução da direção artística
 A [direção artística ORV](ORV.md) integra este SVO, não constitui outro design system. O manifesto ../visual-audit/orv-plan.json estabelece os achados, prioridades e critérios de aceitação. A primeira referência de entrada está no laboratório ../visual-lab/orv/index.html. Seu uso é experimental, sem migração automática das telas oficiais. Preservar todos os tokens e o contrato semântico de métricas.
+
+ORV etapa 2: adaptadores no próprio interfaces.css e entrada no SMO; ativação data-orv=phase2 na entrada principal. Menu móvel com três atalhos e expansão integral; aba ativa permanece visível. Preservar todas as rotas e os dados. A entrada institucional usa somente estado de apresentação por sessão, sem alterar preferências ou estudo. Comparação audiovisual e publicação dependem de homologação.

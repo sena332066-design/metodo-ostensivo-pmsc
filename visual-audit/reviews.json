@@ -299,6 +299,71 @@
         "motion": "PTH 52616793398: SMO_PASS 51 e OQ_PERFORMANCE_BROWSER_PASS 192; sem alteração do motor de movimento nesta correção.",
         "integrity": "Comparação com 6218b77eac8c47ed48bbb34782453ddf719089c4: 128/140 raízes intactas; 5 linhas de templates em app.js, mapa.js e ostensivas-grafico.js, sem novas RPCs. Segurança 52616793467 aprovada; sem escrita no banco."
       }
+    },
+    {
+      "path": "app.js",
+      "from": "7b3e81f7c3aa9b8829751dd61f8cef1e21ffeb4f",
+      "to": "882c8f2c050bb30e5ad2cc8ceb5662aee8c3746c",
+      "reason": "Instrumentação da barra disciplinar, semântica e hierarquia do ranking; atributos acessíveis sem alterar cálculos.",
+      "evidence": {
+        "unit": "PTH 52636018243 job 162885841337, SHA 804865fc80524ca49bf8187a9502d9a87dcbaccb; regressão confirmada: ORBIT_CORE 802, SVO_BUNDLES 23, SDO_TOKEN 50, OQ_PERFORMANCE_CORE 30.",
+        "browser": "PTH 52636018243 concluído success; ORV_COMMAND 127, SETTINGS 114, SVO_METRICS 126, OQ_PERFORMANCE_BROWSER 192. SVO 52636018290 visual-lab success (78/186/84 conforme registro de transferência); portão anterior falhou por cinco hashes.",
+        "visual": "Artefato 18193801340 recuperado e inspecionado em 29/12/2026: SHA-256 159d2efe12d6e83dce0b7c31b3f8946ca02aeffe2c3aae93570e9003ccc8ac50, CRC válido, 24 PNGs de templates reais com dados sintéticos. Comparação estática antes/depois: Desempenho 320/360/390/412/768/1440; barra de 40% passa de turquesa para vermelho, ranking com posição em suporte próprio; não aferidos continuam vazios. A página ficou mais longa. Aceite técnico da comparação estática; aprovação artística/física final pendente.",
+        "motion": "SMO 51 e ORV_COMMAND 127 na regressão aprovada 52636018243. Capturas não medem movimento; avaliação física Imersivo e fluidez pendentes, sem prometer FPS.",
+        "integrity": "Diff contra main: apenas duas linhas de template rank/perf; ordenação, fórmulas, recortes e denominadores preservados. BASE blob 2e8c93e62c1293324a8ec5c25afab163ea685739 idêntico em main/PTH, 179 IDs consecutivos. Consulta Supabase V31, 8 eventos, 8 revisões, 76=41+35, XP 555, hash de registros 0a7775f9016a6ebee09a99a924f8fd17. Segurança 52636018278 success; nenhuma escrita no banco."
+      }
+    },
+    {
+      "path": "home-sem-erros.js",
+      "from": "5134e28fff72d6fb05def21abf02f3c8e5ed80e1",
+      "to": "61c54ebad9367b9356278e692bd32442e879b467",
+      "reason": "Restauração do tom semântico dos indicadores do patrimônio histórico.",
+      "evidence": {
+        "unit": "PTH 52636018243 job 162885841337, SHA 804865fc80524ca49bf8187a9502d9a87dcbaccb; regressão confirmada: ORBIT_CORE 802, SVO_BUNDLES 23, SDO_TOKEN 50, OQ_PERFORMANCE_CORE 30.",
+        "browser": "PTH 52636018243 concluído success; ORV_COMMAND 127, SETTINGS 114, SVO_METRICS 126, OQ_PERFORMANCE_BROWSER 192. SVO 52636018290 visual-lab success (78/186/84 conforme registro de transferência); portão anterior falhou por cinco hashes.",
+        "visual": "Artefato 18193801340 recuperado e inspecionado em 29/12/2026: SHA-256 159d2efe12d6e83dce0b7c31b3f8946ca02aeffe2c3aae93570e9003ccc8ac50, CRC válido, 24 PNGs de templates reais com dados sintéticos. Comparação Início nas seis larguras: acertos históricos verdes e percentual histórico abaixo da meta vermelho, valores sintéticos 17/20 intactos. Aceite técnico da comparação estática; aprovação artística/física final pendente.",
+        "motion": "SMO 51 e ORV_COMMAND 127 na regressão aprovada 52636018243. Capturas não medem movimento; avaliação física Imersivo e fluidez pendentes, sem prometer FPS.",
+        "integrity": "Diff contra main: uma linha de template adiciona data-svo-tone; sem alteração de cálculo, fonte histórica ou escrita. BASE blob 2e8c93e62c1293324a8ec5c25afab163ea685739 idêntico em main/PTH, 179 IDs consecutivos. Consulta Supabase V31, 8 eventos, 8 revisões, 76=41+35, XP 555, hash de registros 0a7775f9016a6ebee09a99a924f8fd17. Segurança 52636018278 success; nenhuma escrita no banco."
+      }
+    },
+    {
+      "path": "index.html",
+      "from": "6235f2c2005027bdf42ef24632b6ff0105a3f253",
+      "to": "1708d3d102d45c7f2eca29c7123b58c9bf3695d2",
+      "reason": "Ativação ORV fase 2, controle acessível de menu compacto e cache coordenado.",
+      "evidence": {
+        "unit": "PTH 52636018243 job 162885841337, SHA 804865fc80524ca49bf8187a9502d9a87dcbaccb; regressão confirmada: ORBIT_CORE 802, SVO_BUNDLES 23, SDO_TOKEN 50, OQ_PERFORMANCE_CORE 30.",
+        "browser": "PTH 52636018243 concluído success; ORV_COMMAND 127, SETTINGS 114, SVO_METRICS 126, OQ_PERFORMANCE_BROWSER 192. SVO 52636018290 visual-lab success (78/186/84 conforme registro de transferência); portão anterior falhou por cinco hashes.",
+        "visual": "Artefato 18193801340 recuperado e inspecionado em 29/12/2026: SHA-256 159d2efe12d6e83dce0b7c31b3f8946ca02aeffe2c3aae93570e9003ccc8ac50, CRC válido, 24 PNGs de templates reais com dados sintéticos. Início móvel 320–412: três atalhos principais e expansão das 11 abas; em Desempenho as 11 funções estão expandidas e aba ativa visível. 768/1440: menu completo. Cabeçalho e missão permanecem reconhecíveis. Aceite técnico da comparação estática; aprovação artística/física final pendente.",
+        "motion": "SMO 51 e ORV_COMMAND 127 na regressão aprovada 52636018243. Capturas não medem movimento; avaliação física Imersivo e fluidez pendentes, sem prometer FPS.",
+        "integrity": "Diff contra main: atributo data-orv, botão com aria-controls/expanded e versões de cache; scripts e formulário de autenticação preservados. BASE blob 2e8c93e62c1293324a8ec5c25afab163ea685739 idêntico em main/PTH, 179 IDs consecutivos. Consulta Supabase V31, 8 eventos, 8 revisões, 76=41+35, XP 555, hash de registros 0a7775f9016a6ebee09a99a924f8fd17. Segurança 52636018278 success; nenhuma escrita no banco."
+      }
+    },
+    {
+      "path": "mo-smo.js",
+      "from": "f5d4cb43a47492958b36cc72398b7226744a806f",
+      "to": "3febab7f2788cf3a61d20bb9be6556ca7ebda26f",
+      "reason": "Entrada finita por sessão e navegação responsiva com preferências SMO preservadas.",
+      "evidence": {
+        "unit": "PTH 52636018243 job 162885841337, SHA 804865fc80524ca49bf8187a9502d9a87dcbaccb; regressão confirmada: ORBIT_CORE 802, SVO_BUNDLES 23, SDO_TOKEN 50, OQ_PERFORMANCE_CORE 30.",
+        "browser": "PTH 52636018243 concluído success; ORV_COMMAND 127, SETTINGS 114, SVO_METRICS 126, OQ_PERFORMANCE_BROWSER 192. SVO 52636018290 visual-lab success (78/186/84 conforme registro de transferência); portão anterior falhou por cinco hashes.",
+        "visual": "Artefato 18193801340 recuperado e inspecionado em 29/12/2026: SHA-256 159d2efe12d6e83dce0b7c31b3f8946ca02aeffe2c3aae93570e9003ccc8ac50, CRC válido, 24 PNGs de templates reais com dados sintéticos. Capturas estáticas sustentam a composição e navegação, não a fluidez. Revisão do código: orvIntro usa sessionStorage, perfil efetivo e duração 760/360 ms para título; não se afirma homologação física. Aceite técnico da comparação estática; aprovação artística/física final pendente.",
+        "motion": "SMO 51 e ORV_COMMAND 127 na regressão aprovada 52636018243. Capturas não medem movimento; avaliação física Imersivo e fluidez pendentes, sem prometer FPS.",
+        "integrity": "Diff contra main: orvIntro e orvNav, scan chama intro e inicialização chama nav; sem nova chamada RPC ou escrita de patrimônio. BASE blob 2e8c93e62c1293324a8ec5c25afab163ea685739 idêntico em main/PTH, 179 IDs consecutivos. Consulta Supabase V31, 8 eventos, 8 revisões, 76=41+35, XP 555, hash de registros 0a7775f9016a6ebee09a99a924f8fd17. Segurança 52636018278 success; nenhuma escrita no banco."
+      }
+    },
+    {
+      "path": "mo-svo.css",
+      "from": null,
+      "to": "c8a00e148c63be433ff2ef381051f9f53c93ea2e",
+      "reason": "Bundle canônico da atmosfera, órbita, missão e cartões disciplinares; paleta e tokens preservados.",
+      "evidence": {
+        "unit": "PTH 52636018243 job 162885841337, SHA 804865fc80524ca49bf8187a9502d9a87dcbaccb; regressão confirmada: ORBIT_CORE 802, SVO_BUNDLES 23, SDO_TOKEN 50, OQ_PERFORMANCE_CORE 30.",
+        "browser": "PTH 52636018243 concluído success; ORV_COMMAND 127, SETTINGS 114, SVO_METRICS 126, OQ_PERFORMANCE_BROWSER 192. SVO 52636018290 visual-lab success (78/186/84 conforme registro de transferência); portão anterior falhou por cinco hashes.",
+        "visual": "Artefato 18193801340 recuperado e inspecionado em 29/12/2026: SHA-256 159d2efe12d6e83dce0b7c31b3f8946ca02aeffe2c3aae93570e9003ccc8ac50, CRC válido, 24 PNGs de templates reais com dados sintéticos. 24 PNGs antes/depois inspecionados em seis larguras: título iluminado, fundo petróleo difuso, nove planetas, missão com borda laranja, cartões com trilho, verde/vermelho e ranking. Maior altura em Desempenho é ressalva de ergonomia. Aceite técnico da comparação estática; aprovação artística/física final pendente.",
+        "motion": "SMO 51 e ORV_COMMAND 127 na regressão aprovada 52636018243. Capturas não medem movimento; avaliação física Imersivo e fluidez pendentes, sem prometer FPS.",
+        "integrity": "Diff contra main: camada ORV escopada a data-orv=phase2, tokens do sistema; zero real min-width 0; sem alteração de banco ou motores. BASE blob 2e8c93e62c1293324a8ec5c25afab163ea685739 idêntico em main/PTH, 179 IDs consecutivos. Consulta Supabase V31, 8 eventos, 8 revisões, 76=41+35, XP 555, hash de registros 0a7775f9016a6ebee09a99a924f8fd17. Segurança 52636018278 success; nenhuma escrita no banco."
+      }
     }
   ]
 }

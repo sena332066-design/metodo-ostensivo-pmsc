@@ -158,5 +158,17 @@
       "n": 4,
       "scope": "auditoria transversal e homologação"
     }
-  ]
+  ],
+  "stage2": {
+    "status": "candidata em homologação",
+    "scope": [
+      "Centro de Comando",
+      "menu compacto expansível",
+      "atmosfera",
+      "Órbita sem alteração geométrica",
+      "barras disciplinares e ranking"
+    ],
+    "physical": "pendente",
+    "referenceRun": 52633617296
+  }
 }

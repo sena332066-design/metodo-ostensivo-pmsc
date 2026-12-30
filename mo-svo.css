@@ -206,3 +206,60 @@ html[data-svo-page] body.holo-preview :is(#mp .nc-track,#gp .gm-bar,#oro .oro-ba
 html[data-svo-page] body.holo-preview :is(#gp .gp-stat,#oro .oro-stat,#mp .nc-stat,#mp .mp-stats>div)>:is(b,strong){line-height:1.2;overflow-wrap:anywhere}
 html[data-svo-page] body.holo-preview :is(#gp .gp-stat,#oro .oro-stat,#mp .nc-stat,#mp .mp-stats>div)>span{margin-top:var(--svo-space-2);line-height:1.35}
 @media(max-width:360px){html[data-svo-page] body.holo-preview :is(#gp .gp-stat,#oro .oro-stat,#oq .oqg-kpis>div){padding:var(--svo-space-2)!important;gap:var(--svo-space-1)!important}}
+
+/* ORV — fase 2. Direção artística do Centro de Comando, sem novo tema. */
+html[data-orv=phase2]{
+ --orv-atmosphere:radial-gradient(ellipse at 90% 0,color-mix(in srgb,var(--mo-tech) 32%,transparent),transparent 52%),radial-gradient(ellipse at 0 44%,color-mix(in srgb,var(--mo-raised) 52%,transparent),transparent 68%),linear-gradient(155deg,var(--mo-surface),var(--mo-bg-deep) 45%,var(--mo-recess));
+ --orv-lens:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--mo-tech) 22%,transparent),transparent 68%);
+}
+html[data-orv=phase2] body.holo-preview{background:var(--orv-atmosphere)!important;background-attachment:fixed!important}
+html[data-orv=phase2]::before{opacity:.24!important;mask-image:linear-gradient(currentColor,transparent 75%);pointer-events:none}
+html[data-orv=phase2] body.holo-preview #app>aside{background:linear-gradient(165deg,var(--mo-surface),color-mix(in srgb,var(--mo-recess) 94%,transparent))!important;box-shadow:0 12px 28px color-mix(in srgb,var(--mo-recess) 64%,transparent)!important;border-bottom:1px solid var(--mo-edge-hi)!important}
+html[data-orv=phase2] body.holo-preview #login .login-card{background:var(--orv-atmosphere)!important;border-color:var(--mo-edge-hi)!important;box-shadow:0 24px 64px color-mix(in srgb,var(--mo-recess) 70%,transparent)!important}
+html[data-orv=phase2] body.holo-preview #screen .holo-intro{position:relative;isolation:isolate;overflow:hidden;padding:24px 18px!important;margin:0 0 14px!important;background:var(--orv-atmosphere);border-radius:var(--sdo-radius-panel);border:0;box-shadow:0 12px 24px color-mix(in srgb,var(--mo-recess) 50%,transparent)}
+html[data-orv=phase2] body.holo-preview #screen .holo-intro::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse at 96% 15%,transparent 0 17px,color-mix(in srgb,var(--mo-tech-text) 18%,transparent) 18px,transparent 19px 27px);mask-image:radial-gradient(ellipse at 96% 12%,currentColor,transparent 62%)}
+html[data-orv=phase2] body.holo-preview #screen .holo-intro .holo-title{font-size:clamp(24px,6.8vw,40px)!important;line-height:1.12!important;letter-spacing:.015em!important;overflow-wrap:normal!important}
+html[data-orv=phase2] body.holo-preview #screen .holo-intro .mo-command-slogan{font-size:clamp(12px,3.3vw,15px)!important;letter-spacing:.025em;line-height:1.45!important;margin-top:10px!important}
+html[data-orv=phase2] body.holo-preview #screen .holo-intro::after{content:"";position:absolute;left:18px;bottom:0;width:35%;height:2px;background:linear-gradient(90deg,var(--mo-warm),transparent);pointer-events:none}
+html[data-orv=phase2] body.holo-preview #screen .holo-hero:has(.mco-solar){background:var(--orv-lens),linear-gradient(155deg,var(--mo-bg-deep),var(--mo-recess))!important;border-color:var(--mo-edge)!important;box-shadow:0 18px 38px color-mix(in srgb,var(--mo-recess) 65%,transparent),inset 0 1px color-mix(in srgb,var(--mo-tech-text) 13%,transparent)!important}
+html[data-orv=phase2] body.holo-preview #screen .holo-orbital:has(.mco-solar){background:transparent!important}
+html[data-orv=phase2] body.holo-preview #screen .holo-orbital:has(.mco-solar)::before{inset:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--mo-tech-text) 34%,transparent) .7px,transparent 1px),radial-gradient(circle,color-mix(in srgb,var(--mo-warm) 28%,transparent) .6px,transparent 1px);background-size:29px 37px,71px 59px;mask-image:radial-gradient(ellipse,transparent 12%,currentColor 48%,transparent 76%)}
+html[data-orv=phase2] .mco-solar .sol-orbit-current.sol-plane-front{stroke:var(--mo-warm);stroke-width:1.6;opacity:.92}
+html[data-orv=phase2] .mco-solar .sol-plane-rear:not(.sol-orbit-current){opacity:.25}
+html[data-orv=phase2] .mco-solar .sol-trail-current.sol-trail-front{stroke-width:3}
+html[data-orv=phase2] .mco-solar .sol-trail-done{stroke-width:2}
+html[data-orv=phase2] .mco-solar .sol-label-current text{fill:var(--mo-warm);font-weight:750}
+html[data-orv=phase2] body.holo-preview #screen .holo-mission{background:linear-gradient(145deg,var(--mo-surface),var(--mo-recess))!important;border-color:var(--mo-edge-hi)!important;border-left:3px solid var(--mo-command)!important;padding:16px!important;box-shadow:var(--svo-shadow)!important}
+html[data-orv=phase2] body.holo-preview #screen .discipline{margin:12px 0;padding:12px;border:1px solid var(--mo-edge);border-radius:var(--sdo-radius-option);background:linear-gradient(135deg,var(--mo-surface),var(--mo-recess));animation:none!important}
+html[data-orv=phase2] body.holo-preview #screen .discipline .bar[data-svo-tone]{margin:12px 0 9px}
+html[data-orv=phase2] body.holo-preview #screen .bar[data-svo-tone] .fill{background:linear-gradient(90deg,color-mix(in srgb,var(--svo-metric-tone) 64%,var(--mo-recess)),var(--svo-metric-tone))!important;animation:none!important;transform:none!important;min-width:0}
+html[data-orv=phase2] body.holo-preview #screen .bar[data-svo-tone=muted] .marker{opacity:.4}
+html[data-orv=phase2] body.holo-preview #screen .rankrow{padding:12px 8px;border-bottom:1px solid var(--mo-edge);gap:10px}
+html[data-orv=phase2] body.holo-preview #screen .rankrow .orv-rank-position{color:var(--mo-ink);background:var(--mo-recess);border:1px solid var(--mo-edge-hi);border-radius:6px;padding:5px 7px}
+html[data-orv=phase2] body.holo-preview #screen .rankrow:first-of-type .orv-rank-position{border-color:var(--mo-command)}
+html[data-orv=phase2] body.holo-preview #screen.pf-live .pf-hero{--pc:var(--mo-tech-text);border:1px solid var(--mo-edge-hi);border-radius:var(--sdo-radius-panel);background:var(--orv-atmosphere);padding:16px;gap:16px;box-shadow:var(--svo-shadow)}
+html[data-orv=phase2] body.holo-preview #screen.pf-live .pf-hero.pf-green{--pc:var(--green)}
+html[data-orv=phase2] body.holo-preview #screen.pf-live .pf-hero.pf-red{--pc:var(--red)}
+html[data-orv=phase2] body.holo-preview #screen.pf-live .pf-hero.pf-yellow{--pc:var(--mo-warm)}
+html[data-orv=phase2] body.holo-preview #screen.pf-live .pf-hero.pf-muted{--pc:var(--mo-muted)}
+html[data-orv=phase2] .pf-track{stroke:var(--mo-edge-hi)}
+html[data-orv=phase2] .pf-arc{stroke-linecap:butt;animation:none!important}
+html[data-orv=phase2] .pf-tick{stroke:var(--mo-warm)}
+html[data-orv=phase2] .pf-pct{text-shadow:none!important}
+html[data-orv=phase2] .pf-line label{color:var(--mo-muted);font-size:12px;letter-spacing:.02em}
+html[data-orv=phase2] #screen.pf-live .card::before,html[data-orv=phase2] #screen.pf-live .fill::after,html[data-orv=phase2] #screen.pf-live h2::before{animation:none!important;display:none!important}
+html[data-orv=phase2] #screen.pf-live .card::after{display:none!important}
+html[data-orv=phase2] #orvNavToggle{display:none}
+@media(max-width:700px){
+ html[data-orv=phase2] body.holo-preview #app>aside #nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:0!important}
+ html[data-orv=phase2] body.holo-preview #app>aside #nav>button{width:100%!important;max-width:none!important;min-height:44px!important;padding:6px 4px!important;font-size:11px!important}
+ html[data-orv=phase2] body.holo-preview #app>aside #nav.orv-compact>button:not([data-go=home]):not([data-oq]):not([data-go=study]):not([aria-current=page]){display:none!important}
+ html[data-orv=phase2] body.holo-preview #app>aside #nav.orv-compact:has(>button[aria-current=page]:not([data-go=home]):not([data-oq]):not([data-go=study]))>button[data-go=study]:not([aria-current=page]){display:none!important}
+ html[data-orv=phase2] body.holo-preview #app>aside #orvNavToggle:not([hidden]){display:flex!important;grid-column:1/-1;grid-row:3;min-height:44px;align-items:center;justify-content:center;gap:8px;color:var(--mo-muted);font-size:12px;background:transparent;border:1px solid var(--mo-edge);border-radius:8px}
+ html[data-orv=phase2] #orvNavToggle::after{content:"+";color:var(--mo-warm);font-size:18px}
+ html[data-orv=phase2] #orvNavToggle[aria-expanded=true]::after{content:"−"}
+ html[data-orv=phase2] #orvNavToggle:focus-visible{outline:2px solid var(--mo-warm);outline-offset:2px}
+ html[data-orv=phase2] body.holo-preview #screen .holo-intro{padding:20px 14px!important}
+ html[data-orv=phase2] body.holo-preview #screen.pf-live .pf-hero{padding:12px;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html[data-orv=phase2] #screen .pf-arc,html[data-orv=phase2] #screen .discipline{animation:none!important}}
