@@ -767,6 +767,19 @@
         "motion": "Sem alteração de animação, trilhas ou SMO.",
         "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
       }
+    },
+    {
+      "path": "mapa.js",
+      "from": "67fd4ce687312c451f67f798474bc0f2b0daeb8a",
+      "to": "2694f3cd1f1d3df1cdffb2aaa9b712e366847724",
+      "reason": "OSC #008: cobertura cognitiva calculada pelo catálogo carregado; preservação da comparação histórica com 180 entradas.",
+      "evidence": {
+        "unit": "Candidata 90 fontes, 90 TAC, 270 retenções; teste NC008 e caso dedicado de Órbita.",
+        "browser": "Regressão PTH obrigatória antes da publicação. Dados aposentados excluídos apenas das vistas vigentes.",
+        "visual": "Sem mudanças CSS, animações ou posições; texto histórico separado e identificação curricular.",
+        "motion": "Sem alteração de animação, trilhas ou SMO.",
+        "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
+      }
     }
   ]
 }
