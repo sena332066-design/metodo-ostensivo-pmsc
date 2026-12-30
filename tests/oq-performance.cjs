@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),{build,series,total,diagnose,trend}=require('../ostensivas-grafico.js');
 let n=0;const eq=(x,y,m)=>{assert.deepEqual(x,y,m);n++};
-const qs=[],at=[],ret=[];function batch(id,sub,num,ok,ca=0,caOk=0,banco='principal'){for(let i=0;i<num;i++){const q=id+'-'+i;qs.push({id:q,subject:sub,banco});at.push({question_id:q,subject:sub,block_id:id,created_at:'2026-12-'+id.slice(1,3)+'T12:00:00Z',ok:i<ok,retest:false,diag:i>=ok?'Lacuna':''});if(i<ca)at.push({...at.at(-1),ok:i<caOk,retest:true,diag:''})}}
+const qs=[],at=[],ret=[];function batch(id,sub,num,ok,ca=0,caOk=0,banco='principal'){for(let i=0;i<num;i++){const q=id+'-'+i;qs.push({id:q,subject:sub,banco,...(sub==='#008'?{curriculum:'verbos-v1'}:{})});at.push({question_id:q,subject:sub,block_id:id,created_at:'2026-12-'+id.slice(1,3)+'T12:00:00Z',ok:i<ok,retest:false,diag:i>=ok?'Lacuna':''});if(i<ca)at.push({...at.at(-1),ok:i<caOk,retest:true,diag:''})}}
 batch('b19','#001',10,4);batch('b20','#001',10,9);batch('b22','#004',10,6);batch('b24','#008',10,4,6,0);batch('b27','#007',10,6,4,2);batch('b28','#001',6,5,0,0,'reforco');
 let d=build(at.reverse(),qs,ret);
 const t=(k,sub='all',n=10)=>total(series(d,k,sub,n));
@@ -23,4 +23,5 @@ const distinct=Array.from({length:46},(_,i)=>({id:'distinct'+i,subject:'#001',ba
 const first=distinct.map((q,i)=>({question_id:q.id,subject:q.subject,block_id:'orig'+Math.floor(i/10),created_at:'2026-12-01T12:00:00Z',retest:false,ok:i<26,diag:''}));
 const later=first.slice(0,4).map((x,i)=>({...x,block_id:'repetition',created_at:'2026-12-02T12:00:00Z',ok:i<3}));
 d=build([...first,...later],distinct,[]);eq(t('first'),{a:26,n:46,e:20,p:100*26/46});eq(t('repeat'),{a:3,n:4,e:1,p:75});
+const archived=qs.filter(q=>q.subject==='#008').map(q=>({...q,curriculum:null}));const prior=at.filter(a=>a.subject==='#008');const legacy=build(prior,archived,[]);eq(total(series(legacy,'first','#008',10)).n,0,'old curriculum not current');eq(total(series(legacy,'ca','#008',10)).n,0,'old retests not current');
 console.log('OQ_PERFORMANCE_CORE_PASS '+n+' checks');
