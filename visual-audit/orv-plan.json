@@ -160,7 +160,7 @@
     }
   ],
   "stage2": {
-    "status": "candidata em homologação",
+    "status": "publicada",
     "scope": [
       "Centro de Comando",
       "menu compacto expansível",
@@ -168,7 +168,50 @@
       "Órbita sem alteração geométrica",
       "barras disciplinares e ranking"
     ],
-    "physical": "pendente",
+    "physical": "aprovada pelo proprietário em 29/12/2026",
     "referenceRun": 52633617296
+  },
+  "stage3": {
+    "status": "Homologação técnica aprovada; promoção seletiva e validação física separadas",
+    "scope": [
+      "NC",
+      "Graduações",
+      "Registros",
+      "Aulas",
+      "QO",
+      "ORO",
+      "Nexus visual"
+    ],
+    "physical": "pendente",
+    "local": {
+      "widths": [
+        320,
+        360,
+        390,
+        412,
+        768,
+        1440
+      ],
+      "areas": 7,
+      "pairedScreenshots": 84,
+      "afterScenarios": 42,
+      "failures": 0,
+      "kind": "fixtures representativas com CSS real, dados sintéticos, SMO off e reduced motion",
+      "resultSha256": "a69b2402ee3eee1242643309ecc5b60f1ca450ca78aea65d0988a122bd07ab8a",
+      "comparisonSha256": "49fa7a1561c0624a2edc3c14cc39d3b90fef12674724113acf56554886c185b8",
+      "limitations": "não equivale a aplicação autenticada, aprovação física, estética integral ou FPS"
+    },
+    "technical": {
+      "candidate": "0038fe0f416644afd9f7e144ff9ccff40d3e3934",
+      "pth": "668025afefe065793c4e180143c0e18bb37ac4c4",
+      "svoCandidate": 52662281762,
+      "svoPth": 52662334535,
+      "regression": 52662334562,
+      "security": 52662334684,
+      "conclusion": "success",
+      "monitoredRuntimeIdentical": 142,
+      "physical": "pendente",
+      "artistic": "comparação estática moderada; avaliação física pendente"
+    }
   }
 }
