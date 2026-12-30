@@ -268,7 +268,7 @@ html[data-orv=phase2] #orvNavToggle{display:none}
 html[data-svo-page] :is(#mp .nc-synthesis,#gp .gm-card,#oro .oro-reading-card,#oq .oq-result,#nx .nx-brief){
  box-sizing:border-box;min-width:0;padding:clamp(12px,3vw,24px);border-radius:var(--sdo-radius-panel);
 }
-html[data-svo-page] #mp .nc-synthesis{background:radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--mo-tech) 25%,transparent),transparent 65%),var(--svo-panel-face);border:1px solid var(--mo-edge-hi);box-shadow:var(--svo-panel-depth);margin-block:16px}
+html[data-svo-page] body.holo-preview #mp .nc-synthesis{padding:0;background:radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--mo-tech) 25%,transparent),transparent 65%),var(--svo-panel-face)!important;border:1px solid var(--mo-edge-hi);box-shadow:var(--svo-panel-depth);margin-block:16px}
 html[data-svo-page] #mp :is(.nc-syn-grid,.nc-core-data,.nc-stage-grid){gap:12px;min-width:0}
 html[data-svo-page] #mp :is(.nc-syn-text,.nc-guide,.nc-note){line-height:1.6;overflow-wrap:anywhere}
 html[data-svo-page] #mp .nc-module-head{padding-block:12px;border-bottom:1px solid var(--mo-edge);margin-bottom:16px}
@@ -277,11 +277,14 @@ html[data-svo-page] #mp .nc-tabs button{min-width:0;min-height:44px;text-align:l
 html[data-svo-page] #gp .gm-top{padding-bottom:16px;border-bottom:1px solid var(--mo-edge)}
 html[data-svo-page] #gp .gm-row{gap:16px;align-items:center}
 html[data-svo-page] #gp .gm-emb{filter:drop-shadow(0 4px 12px color-mix(in srgb,var(--mo-tech) 30%,transparent))}
-html[data-svo-page] #gp .gm-lvl{font-size:clamp(24px,6vw,40px);line-height:1.15}
+html[data-svo-page] #gp .gm-lvl{font-size:12px;line-height:1.35;color:var(--mo-muted);letter-spacing:.08em}
+html[data-svo-page] #gp .gm-info{min-width:0;flex:1}
+html[data-svo-page] #gp .gm-rk{font-size:clamp(20px,5vw,34px);line-height:1.2;overflow-wrap:break-word;color:var(--mo-ink)}
+html[data-svo-page] #gp .gm-tema{min-height:44px}
 html[data-svo-page] #gp .gm-bar{height:12px;margin-block:16px 8px}
 html[data-svo-page] #gp .gp-rk{padding:12px;gap:12px;border-bottom:1px solid var(--mo-edge)}
 html[data-svo-page] #gp .gp-rk.gp-cur{background:var(--svo-instrument-face);border-inline-start:3px solid var(--mo-command)}
-html[data-svo-page] :is(#oro .oro-leitura,.mo-native-reader .oro-leitura){font-size:17px;line-height:1.78;max-width:65ch;margin-inline:auto;overflow-wrap:anywhere}
+html[data-svo-page] :is(#oro .oro-leitura,.mo-native-reader .oro-leitura){font-size:var(--oro-fs,17px);line-height:1.78;max-width:65ch;margin-inline:auto;overflow-wrap:anywhere}
 html[data-svo-page] :is(#oro .oro-leitura,.mo-native-reader .oro-leitura) p{margin-block:0 1em}
 html[data-svo-page] :is(#oro .oro-leitura,.mo-native-reader .oro-leitura) :is(h2,h3){line-height:1.3;margin-block:1.4em .6em}
 html[data-svo-page] #oro .oro-fase[aria-pressed=true]{background:var(--svo-instrument-face);border-inline-start:3px solid var(--mo-command)}
@@ -299,7 +302,8 @@ html[data-svo-page] #nx :is(.nx-command-controls,.nx-alert-tabs,.nx-pagination){
 html[data-svo-page] #nx .nx-mu{line-height:1.6;overflow-wrap:anywhere}
 html[data-svo-page] :is(#mp,#gp,#oro,#oq,#nx) :is(button,select):focus-visible{outline:2px solid var(--mo-warm);outline-offset:2px}
 @media(max-width:412px){
- html[data-svo-page] #mp .nc-syn-grid{grid-template-columns:minmax(0,1fr)}
+ html[data-svo-page] #mp .nc-syn-grid{gap:8px}
  html[data-svo-page] #gp .gm-row{gap:10px}
  html[data-svo-page] #nx .nx-brief{padding:12px}
 }
+@media(max-width:360px){html[data-svo-page] #mp .nc-syn-grid{grid-template-columns:minmax(0,1fr)}}

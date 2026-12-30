@@ -172,7 +172,7 @@
     "referenceRun": 52633617296
   },
   "stage3": {
-    "status": "candidata; regressão e comparação pendentes",
+    "status": "Candidata corrigida após auditoria local; gate remoto e regressão PTH pendentes",
     "scope": [
       "NC",
       "Graduações",
@@ -182,6 +182,24 @@
       "ORO",
       "Nexus visual"
     ],
-    "physical": "pendente"
+    "physical": "pendente",
+    "local": {
+      "widths": [
+        320,
+        360,
+        390,
+        412,
+        768,
+        1440
+      ],
+      "areas": 7,
+      "pairedScreenshots": 84,
+      "afterScenarios": 42,
+      "failures": 0,
+      "kind": "fixtures representativas com CSS real, dados sintéticos, SMO off e reduced motion",
+      "resultSha256": "a69b2402ee3eee1242643309ecc5b60f1ca450ca78aea65d0988a122bd07ab8a",
+      "comparisonSha256": "49fa7a1561c0624a2edc3c14cc39d3b90fef12674724113acf56554886c185b8",
+      "limitations": "não equivale a aplicação autenticada, aprovação física, estética integral ou FPS"
+    }
   }
 }

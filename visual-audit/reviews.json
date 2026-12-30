@@ -364,6 +364,97 @@
         "motion": "SMO 51 e ORV_COMMAND 127 na regressão aprovada 52636018243. Capturas não medem movimento; avaliação física Imersivo e fluidez pendentes, sem prometer FPS.",
         "integrity": "Diff contra main: camada ORV escopada a data-orv=phase2, tokens do sistema; zero real min-width 0; sem alteração de banco ou motores. BASE blob 2e8c93e62c1293324a8ec5c25afab163ea685739 idêntico em main/PTH, 179 IDs consecutivos. Consulta Supabase V31, 8 eventos, 8 revisões, 76=41+35, XP 555, hash de registros 0a7775f9016a6ebee09a99a924f8fd17. Segurança 52636018278 success; nenhuma escrita no banco."
       }
+    },
+    {
+      "path": "mo-svo.css",
+      "from": null,
+      "to": "0d019e3b2d3d4c59e6453f9d2fdfb9671e5e5beb",
+      "reason": "ORV 3: síntese cognitiva, hierarquia de graduação, leitura com fonte ajustável, feedback, registros e Nexus visual; correções verificadas em Chromium local.",
+      "evidence": {
+        "unit": "Reprodução local do bundle original candidato 6241bd69cb413ec3da637e1714506f38c23d5097 e revisão exata do CSS; bundle corrigido 0d019e3b2d3d4c59e6453f9d2fdfb9671e5e5beb, fontes f183a0f6f224a2388e674e38fa7ebe7b121a3c89. Gate remoto ainda pendente.",
+        "browser": "Chromium local isolado, 42 cenários depois em sete áreas e seis viewports, sem overflow, 22px de preferência preservada, acertos/erros em RGB semântico, controles representados >=44px e hierarquia de graduação; zero falhas nos critérios aferidos. JSON SHA256 a69b2402ee3eee1242643309ecc5b60f1ca450ca78aea65d0988a122bd07ab8a. Fixtures não são sessões reais. SVO 52660900740 visual-lab success da candidata original; gate falhou por hash.",
+        "visual": "84 capturas antes/depois em 7 áreas e 6 larguras, inspeção comparativa de 390px, SHA256 da prancha 49fa7a1561c0624a2edc3c14cc39d3b90fef12674724113acf56554886c185b8. Mudanças moderadas; aceite físico, estético integral e regressão de aplicativo pendentes.",
+        "motion": "SMO motor inalterado; cenários locais reduced motion/off. Sem novos loops ou animações. Não se afirma FPS ou teste físico.",
+        "integrity": "Git main c18985776157fdf81eba0824c8f8ea55765f1dd9 e candidata inicial diferem em 3 arquivos, nenhum motor; BASE 2e8c93e62c1293324a8ec5c25afab163ea685739. Supabase somente leitura V31, 8 eventos, 8 revisões, 76=41+35, XP555, banco636, 66 tentativas, 10 retestes, 810 itens retenção, 6 aulas, #005 zero. Sem escrita no banco. HTML: somente chave de cache do CSS; não altera scripts."
+      }
+    },
+    {
+      "path": "index.html",
+      "from": "6235f2c2005027bdf42ef24632b6ff0105a3f253",
+      "to": "594cbe550aec2347467d5135de6d01829e66b609",
+      "reason": "Cache coordenado do bundle ORV 3; somente troca da query string do CSS oficial, mantendo a estrutura, scripts e semântica.",
+      "evidence": {
+        "unit": "Reprodução local do bundle original candidato 6241bd69cb413ec3da637e1714506f38c23d5097 e revisão exata do CSS; bundle corrigido 0d019e3b2d3d4c59e6453f9d2fdfb9671e5e5beb, fontes f183a0f6f224a2388e674e38fa7ebe7b121a3c89. Gate remoto ainda pendente.",
+        "browser": "Chromium local isolado, 42 cenários depois em sete áreas e seis viewports, sem overflow, 22px de preferência preservada, acertos/erros em RGB semântico, controles representados >=44px e hierarquia de graduação; zero falhas nos critérios aferidos. JSON SHA256 a69b2402ee3eee1242643309ecc5b60f1ca450ca78aea65d0988a122bd07ab8a. Fixtures não são sessões reais. SVO 52660900740 visual-lab success da candidata original; gate falhou por hash.",
+        "visual": "84 capturas antes/depois em 7 áreas e 6 larguras, inspeção comparativa de 390px, SHA256 da prancha 49fa7a1561c0624a2edc3c14cc39d3b90fef12674724113acf56554886c185b8. Mudanças moderadas; aceite físico, estético integral e regressão de aplicativo pendentes.",
+        "motion": "SMO motor inalterado; cenários locais reduced motion/off. Sem novos loops ou animações. Não se afirma FPS ou teste físico.",
+        "integrity": "Git main c18985776157fdf81eba0824c8f8ea55765f1dd9 e candidata inicial diferem em 3 arquivos, nenhum motor; BASE 2e8c93e62c1293324a8ec5c25afab163ea685739. Supabase somente leitura V31, 8 eventos, 8 revisões, 76=41+35, XP555, banco636, 66 tentativas, 10 retestes, 810 itens retenção, 6 aulas, #005 zero. Sem escrita no banco. HTML: somente chave de cache do CSS; não altera scripts."
+      }
+    },
+    {
+      "path": "ostensivas.html",
+      "from": "480ecf202783fa3433b6d8cf53f10976d4ee7e27",
+      "to": "0701bbad2263c84f56e74a39d61206fe9f37401a",
+      "reason": "Cache coordenado do bundle ORV 3; somente troca da query string do CSS oficial, mantendo a estrutura, scripts e semântica.",
+      "evidence": {
+        "unit": "Reprodução local do bundle original candidato 6241bd69cb413ec3da637e1714506f38c23d5097 e revisão exata do CSS; bundle corrigido 0d019e3b2d3d4c59e6453f9d2fdfb9671e5e5beb, fontes f183a0f6f224a2388e674e38fa7ebe7b121a3c89. Gate remoto ainda pendente.",
+        "browser": "Chromium local isolado, 42 cenários depois em sete áreas e seis viewports, sem overflow, 22px de preferência preservada, acertos/erros em RGB semântico, controles representados >=44px e hierarquia de graduação; zero falhas nos critérios aferidos. JSON SHA256 a69b2402ee3eee1242643309ecc5b60f1ca450ca78aea65d0988a122bd07ab8a. Fixtures não são sessões reais. SVO 52660900740 visual-lab success da candidata original; gate falhou por hash.",
+        "visual": "84 capturas antes/depois em 7 áreas e 6 larguras, inspeção comparativa de 390px, SHA256 da prancha 49fa7a1561c0624a2edc3c14cc39d3b90fef12674724113acf56554886c185b8. Mudanças moderadas; aceite físico, estético integral e regressão de aplicativo pendentes.",
+        "motion": "SMO motor inalterado; cenários locais reduced motion/off. Sem novos loops ou animações. Não se afirma FPS ou teste físico.",
+        "integrity": "Git main c18985776157fdf81eba0824c8f8ea55765f1dd9 e candidata inicial diferem em 3 arquivos, nenhum motor; BASE 2e8c93e62c1293324a8ec5c25afab163ea685739. Supabase somente leitura V31, 8 eventos, 8 revisões, 76=41+35, XP555, banco636, 66 tentativas, 10 retestes, 810 itens retenção, 6 aulas, #005 zero. Sem escrita no banco. HTML: somente chave de cache do CSS; não altera scripts."
+      }
+    },
+    {
+      "path": "mapa.html",
+      "from": "0772894ce32deb79402b0dc03f560996d8f636d6",
+      "to": "200f1ccdf052f54feb73e84ffb6469b1bf21dcb3",
+      "reason": "Cache coordenado do bundle ORV 3; somente troca da query string do CSS oficial, mantendo a estrutura, scripts e semântica.",
+      "evidence": {
+        "unit": "Reprodução local do bundle original candidato 6241bd69cb413ec3da637e1714506f38c23d5097 e revisão exata do CSS; bundle corrigido 0d019e3b2d3d4c59e6453f9d2fdfb9671e5e5beb, fontes f183a0f6f224a2388e674e38fa7ebe7b121a3c89. Gate remoto ainda pendente.",
+        "browser": "Chromium local isolado, 42 cenários depois em sete áreas e seis viewports, sem overflow, 22px de preferência preservada, acertos/erros em RGB semântico, controles representados >=44px e hierarquia de graduação; zero falhas nos critérios aferidos. JSON SHA256 a69b2402ee3eee1242643309ecc5b60f1ca450ca78aea65d0988a122bd07ab8a. Fixtures não são sessões reais. SVO 52660900740 visual-lab success da candidata original; gate falhou por hash.",
+        "visual": "84 capturas antes/depois em 7 áreas e 6 larguras, inspeção comparativa de 390px, SHA256 da prancha 49fa7a1561c0624a2edc3c14cc39d3b90fef12674724113acf56554886c185b8. Mudanças moderadas; aceite físico, estético integral e regressão de aplicativo pendentes.",
+        "motion": "SMO motor inalterado; cenários locais reduced motion/off. Sem novos loops ou animações. Não se afirma FPS ou teste físico.",
+        "integrity": "Git main c18985776157fdf81eba0824c8f8ea55765f1dd9 e candidata inicial diferem em 3 arquivos, nenhum motor; BASE 2e8c93e62c1293324a8ec5c25afab163ea685739. Supabase somente leitura V31, 8 eventos, 8 revisões, 76=41+35, XP555, banco636, 66 tentativas, 10 retestes, 810 itens retenção, 6 aulas, #005 zero. Sem escrita no banco. HTML: somente chave de cache do CSS; não altera scripts."
+      }
+    },
+    {
+      "path": "oro.html",
+      "from": "6d70c1d9fb322ddbb4f8538b087a5b2bbdfb03ea",
+      "to": "4b57432240860af9fe855e8e3195225a498dcf5c",
+      "reason": "Cache coordenado do bundle ORV 3; somente troca da query string do CSS oficial, mantendo a estrutura, scripts e semântica.",
+      "evidence": {
+        "unit": "Reprodução local do bundle original candidato 6241bd69cb413ec3da637e1714506f38c23d5097 e revisão exata do CSS; bundle corrigido 0d019e3b2d3d4c59e6453f9d2fdfb9671e5e5beb, fontes f183a0f6f224a2388e674e38fa7ebe7b121a3c89. Gate remoto ainda pendente.",
+        "browser": "Chromium local isolado, 42 cenários depois em sete áreas e seis viewports, sem overflow, 22px de preferência preservada, acertos/erros em RGB semântico, controles representados >=44px e hierarquia de graduação; zero falhas nos critérios aferidos. JSON SHA256 a69b2402ee3eee1242643309ecc5b60f1ca450ca78aea65d0988a122bd07ab8a. Fixtures não são sessões reais. SVO 52660900740 visual-lab success da candidata original; gate falhou por hash.",
+        "visual": "84 capturas antes/depois em 7 áreas e 6 larguras, inspeção comparativa de 390px, SHA256 da prancha 49fa7a1561c0624a2edc3c14cc39d3b90fef12674724113acf56554886c185b8. Mudanças moderadas; aceite físico, estético integral e regressão de aplicativo pendentes.",
+        "motion": "SMO motor inalterado; cenários locais reduced motion/off. Sem novos loops ou animações. Não se afirma FPS ou teste físico.",
+        "integrity": "Git main c18985776157fdf81eba0824c8f8ea55765f1dd9 e candidata inicial diferem em 3 arquivos, nenhum motor; BASE 2e8c93e62c1293324a8ec5c25afab163ea685739. Supabase somente leitura V31, 8 eventos, 8 revisões, 76=41+35, XP555, banco636, 66 tentativas, 10 retestes, 810 itens retenção, 6 aulas, #005 zero. Sem escrita no banco. HTML: somente chave de cache do CSS; não altera scripts."
+      }
+    },
+    {
+      "path": "gamificacao.html",
+      "from": "12dd69fc9502231d0913b450f06e359568cd1037",
+      "to": "ebe2c36a034bf15e766048ffcd874bd49d409fca",
+      "reason": "Cache coordenado do bundle ORV 3; somente troca da query string do CSS oficial, mantendo a estrutura, scripts e semântica.",
+      "evidence": {
+        "unit": "Reprodução local do bundle original candidato 6241bd69cb413ec3da637e1714506f38c23d5097 e revisão exata do CSS; bundle corrigido 0d019e3b2d3d4c59e6453f9d2fdfb9671e5e5beb, fontes f183a0f6f224a2388e674e38fa7ebe7b121a3c89. Gate remoto ainda pendente.",
+        "browser": "Chromium local isolado, 42 cenários depois em sete áreas e seis viewports, sem overflow, 22px de preferência preservada, acertos/erros em RGB semântico, controles representados >=44px e hierarquia de graduação; zero falhas nos critérios aferidos. JSON SHA256 a69b2402ee3eee1242643309ecc5b60f1ca450ca78aea65d0988a122bd07ab8a. Fixtures não são sessões reais. SVO 52660900740 visual-lab success da candidata original; gate falhou por hash.",
+        "visual": "84 capturas antes/depois em 7 áreas e 6 larguras, inspeção comparativa de 390px, SHA256 da prancha 49fa7a1561c0624a2edc3c14cc39d3b90fef12674724113acf56554886c185b8. Mudanças moderadas; aceite físico, estético integral e regressão de aplicativo pendentes.",
+        "motion": "SMO motor inalterado; cenários locais reduced motion/off. Sem novos loops ou animações. Não se afirma FPS ou teste físico.",
+        "integrity": "Git main c18985776157fdf81eba0824c8f8ea55765f1dd9 e candidata inicial diferem em 3 arquivos, nenhum motor; BASE 2e8c93e62c1293324a8ec5c25afab163ea685739. Supabase somente leitura V31, 8 eventos, 8 revisões, 76=41+35, XP555, banco636, 66 tentativas, 10 retestes, 810 itens retenção, 6 aulas, #005 zero. Sem escrita no banco. HTML: somente chave de cache do CSS; não altera scripts."
+      }
+    },
+    {
+      "path": "nexus.html",
+      "from": "2133edbe0824bc22d0bf2f584352380a64255a88",
+      "to": "d81668bd1a82b0bbe8fa061840de9e4e2f18510c",
+      "reason": "Cache coordenado do bundle ORV 3; somente troca da query string do CSS oficial, mantendo a estrutura, scripts e semântica.",
+      "evidence": {
+        "unit": "Reprodução local do bundle original candidato 6241bd69cb413ec3da637e1714506f38c23d5097 e revisão exata do CSS; bundle corrigido 0d019e3b2d3d4c59e6453f9d2fdfb9671e5e5beb, fontes f183a0f6f224a2388e674e38fa7ebe7b121a3c89. Gate remoto ainda pendente.",
+        "browser": "Chromium local isolado, 42 cenários depois em sete áreas e seis viewports, sem overflow, 22px de preferência preservada, acertos/erros em RGB semântico, controles representados >=44px e hierarquia de graduação; zero falhas nos critérios aferidos. JSON SHA256 a69b2402ee3eee1242643309ecc5b60f1ca450ca78aea65d0988a122bd07ab8a. Fixtures não são sessões reais. SVO 52660900740 visual-lab success da candidata original; gate falhou por hash.",
+        "visual": "84 capturas antes/depois em 7 áreas e 6 larguras, inspeção comparativa de 390px, SHA256 da prancha 49fa7a1561c0624a2edc3c14cc39d3b90fef12674724113acf56554886c185b8. Mudanças moderadas; aceite físico, estético integral e regressão de aplicativo pendentes.",
+        "motion": "SMO motor inalterado; cenários locais reduced motion/off. Sem novos loops ou animações. Não se afirma FPS ou teste físico.",
+        "integrity": "Git main c18985776157fdf81eba0824c8f8ea55765f1dd9 e candidata inicial diferem em 3 arquivos, nenhum motor; BASE 2e8c93e62c1293324a8ec5c25afab163ea685739. Supabase somente leitura V31, 8 eventos, 8 revisões, 76=41+35, XP555, banco636, 66 tentativas, 10 retestes, 810 itens retenção, 6 aulas, #005 zero. Sem escrita no banco. HTML: somente chave de cache do CSS; não altera scripts."
+      }
     }
   ]
 }
