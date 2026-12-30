@@ -11,3 +11,4 @@ for(const stage of [1,3,7])ck(manifest.filter(x=>x.stages.find(y=>y.stage===stag
 for(const j of [0,1,2])ck(!manifest.some((x,i)=>i>=4&&manifest.slice(i-4,i+1).every(y=>y.stages[j].gab===x.stages[j].gab)),'sem 5 repeticoes de polaridade');
 ck(manifest.filter(x=>x.stages[0].gab===x.stages[2].gab).length>=20&&manifest.filter(x=>x.stages[0].gab===x.stages[2].gab).length<=40,'sem polaridade deterministica D1/D7');
 console.log('NC005_PASS '+n+' checks');
+require('./nc023-sync.cjs');
