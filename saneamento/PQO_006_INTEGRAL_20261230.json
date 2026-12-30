@@ -1,0 +1,2892 @@
+{
+  "revision": "PQO-006-INTEGRAL-NC",
+  "sourceHash": "33573de25b7c22440936a2e6f2c77aa8",
+  "reviewedHash": "0bab140c93c535e8a9d9d2f1f397a903",
+  "integrationHash": "ff9f43decd1add744d0b7c4187a5640b",
+  "primary": 90,
+  "nc": 90,
+  "tac": 90,
+  "retention": 270,
+  "source": [
+    {
+      "id": "73c41a09-d2bf-4016-a9a6-9b0e31903da9",
+      "slot": "A1",
+      "fp": "9f5a95e25dae2045",
+      "qhash": "190bd3db9ce6f9aff258bf9d37e3da5c",
+      "gab": 0,
+      "tac": "T006-A01",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "190bd3db9ce6f9aff258bf9d37e3da5c",
+          "tac_id": "T006-A01",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "190bd3db9ce6f9aff258bf9d37e3da5c",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "190bd3db9ce6f9aff258bf9d37e3da5c",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "3e06c979-f575-4b06-b244-5377b4d188d0",
+      "slot": "A2",
+      "fp": "7e1a0d1bdb157c6f",
+      "qhash": "6c533dc6a24b2bb78ad394d359ad7712",
+      "gab": 1,
+      "tac": "T006-A02",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "6c533dc6a24b2bb78ad394d359ad7712",
+          "tac_id": "T006-A02",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "6c533dc6a24b2bb78ad394d359ad7712",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "6c533dc6a24b2bb78ad394d359ad7712",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "ed720861-9e0d-4ea8-9269-9f1400904776",
+      "slot": "A3",
+      "fp": "9257e56322f20010",
+      "qhash": "c571f43d784843845e3e3582bfd76a20",
+      "gab": 4,
+      "tac": "T006-A03",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "c571f43d784843845e3e3582bfd76a20",
+          "tac_id": "T006-A03",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "c571f43d784843845e3e3582bfd76a20",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "c571f43d784843845e3e3582bfd76a20",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "1826d03f-6438-4da1-9e40-811d87492cc5",
+      "slot": "A4",
+      "fp": "0acd2f9c7bee19ad",
+      "qhash": "c1ee2afe54705ac08b2ef3a8a9686bd8",
+      "gab": 0,
+      "tac": "T006-A04",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "c1ee2afe54705ac08b2ef3a8a9686bd8",
+          "tac_id": "T006-A04",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "c1ee2afe54705ac08b2ef3a8a9686bd8",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "c1ee2afe54705ac08b2ef3a8a9686bd8",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "7829a297-1c5e-4e72-ad24-43229d26c635",
+      "slot": "A5",
+      "fp": "5706dd68e225996d",
+      "qhash": "42aee41bf5a596552f0680dd3bb1651b",
+      "gab": 4,
+      "tac": "T006-A05",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "42aee41bf5a596552f0680dd3bb1651b",
+          "tac_id": "T006-A05",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "42aee41bf5a596552f0680dd3bb1651b",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "42aee41bf5a596552f0680dd3bb1651b",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "345856ed-7199-4ef9-9a7e-cc14fa6f861f",
+      "slot": "A6",
+      "fp": "1c1db65b19ab5410",
+      "qhash": "7eafd18f22b3bc0b14d30315c2f69956",
+      "gab": 0,
+      "tac": "T006-A06",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "7eafd18f22b3bc0b14d30315c2f69956",
+          "tac_id": "T006-A06",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "7eafd18f22b3bc0b14d30315c2f69956",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "7eafd18f22b3bc0b14d30315c2f69956",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "879e37dc-bf5d-413e-b0a6-1a8c30d0b667",
+      "slot": "A7",
+      "fp": "4f675f30b200ad57",
+      "qhash": "18a664683f3d9f8fe82be9a056199455",
+      "gab": 2,
+      "tac": "T006-A07",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "18a664683f3d9f8fe82be9a056199455",
+          "tac_id": "T006-A07",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "18a664683f3d9f8fe82be9a056199455",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "18a664683f3d9f8fe82be9a056199455",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "5d18985e-01f0-4590-b1cd-db61d191edf9",
+      "slot": "A8",
+      "fp": "b979317b1246ad01",
+      "qhash": "d1fa456f427c01a5c7b04a67feb4271a",
+      "gab": 4,
+      "tac": "T006-A08",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "d1fa456f427c01a5c7b04a67feb4271a",
+          "tac_id": "T006-A08",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "d1fa456f427c01a5c7b04a67feb4271a",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "d1fa456f427c01a5c7b04a67feb4271a",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "d092c15c-9818-4866-9a72-eeb239c83602",
+      "slot": "A9",
+      "fp": "735401b46bcde9f6",
+      "qhash": "de08f1233d96a825cec4c37612c1e25b",
+      "gab": 4,
+      "tac": "T006-A09",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "de08f1233d96a825cec4c37612c1e25b",
+          "tac_id": "T006-A09",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "de08f1233d96a825cec4c37612c1e25b",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "de08f1233d96a825cec4c37612c1e25b",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "d4760fad-5e60-4851-8c20-1c7a126cf73d",
+      "slot": "A10",
+      "fp": "2c494f39e4f80644",
+      "qhash": "13c2abafa6e0267cb4ec97b04d11c7ea",
+      "gab": 1,
+      "tac": "T006-A10",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "13c2abafa6e0267cb4ec97b04d11c7ea",
+          "tac_id": "T006-A10",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "13c2abafa6e0267cb4ec97b04d11c7ea",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "13c2abafa6e0267cb4ec97b04d11c7ea",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "d807fdea-933b-4cdd-a3c5-0987d268c860",
+      "slot": "A11",
+      "fp": "0de12d5899416e06",
+      "qhash": "156b6453074420e72d9a964a3f45a088",
+      "gab": 3,
+      "tac": "T006-A11",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "156b6453074420e72d9a964a3f45a088",
+          "tac_id": "T006-A11",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "156b6453074420e72d9a964a3f45a088",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "156b6453074420e72d9a964a3f45a088",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "bcdda23d-e35c-4fae-a4cc-7862daaa0beb",
+      "slot": "A12",
+      "fp": "a949e68edd30ddc3",
+      "qhash": "fb0586ecd38bd4e1e77c83fad47f50aa",
+      "gab": 2,
+      "tac": "T006-A12",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "fb0586ecd38bd4e1e77c83fad47f50aa",
+          "tac_id": "T006-A12",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "fb0586ecd38bd4e1e77c83fad47f50aa",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "fb0586ecd38bd4e1e77c83fad47f50aa",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "4bb2de6c-5114-45f7-902b-2ad808691f48",
+      "slot": "A13",
+      "fp": "5c9b27d8aaf20d26",
+      "qhash": "75509b34a5b129cd51ed392bbb9bf2b7",
+      "gab": 3,
+      "tac": "T006-A13",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "75509b34a5b129cd51ed392bbb9bf2b7",
+          "tac_id": "T006-A13",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "75509b34a5b129cd51ed392bbb9bf2b7",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "75509b34a5b129cd51ed392bbb9bf2b7",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "2d1848e3-49f5-4414-844a-3b398daf8f59",
+      "slot": "A14",
+      "fp": "d052e022975594fe",
+      "qhash": "9dd96011a67527528f30c7ad062cbae4",
+      "gab": 2,
+      "tac": "T006-A14",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "9dd96011a67527528f30c7ad062cbae4",
+          "tac_id": "T006-A14",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "9dd96011a67527528f30c7ad062cbae4",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "9dd96011a67527528f30c7ad062cbae4",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "9fde6ad3-34fa-420e-ac36-b3770fb19b76",
+      "slot": "A15",
+      "fp": "55cf9e5f675c86a2",
+      "qhash": "9b809afd992cd5733ae35db478be2348",
+      "gab": 0,
+      "tac": "T006-A15",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "9b809afd992cd5733ae35db478be2348",
+          "tac_id": "T006-A15",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "9b809afd992cd5733ae35db478be2348",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "9b809afd992cd5733ae35db478be2348",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "59eed047-1e64-423d-bdf1-35423d95d192",
+      "slot": "A16",
+      "fp": "2da0b96842a29435",
+      "qhash": "15089d425a70c8315972ffa0606cf41e",
+      "gab": 0,
+      "tac": "T006-A16",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "15089d425a70c8315972ffa0606cf41e",
+          "tac_id": "T006-A16",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "15089d425a70c8315972ffa0606cf41e",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "15089d425a70c8315972ffa0606cf41e",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "075e6001-190a-4358-812a-96b7335d2712",
+      "slot": "A17",
+      "fp": "882d961b4154d1ac",
+      "qhash": "ce145bda73fa6fe75cf1c14e5e8d9079",
+      "gab": 3,
+      "tac": "T006-A17",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "ce145bda73fa6fe75cf1c14e5e8d9079",
+          "tac_id": "T006-A17",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "ce145bda73fa6fe75cf1c14e5e8d9079",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "ce145bda73fa6fe75cf1c14e5e8d9079",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "3f72c497-59f0-45cc-985b-29f39b115829",
+      "slot": "A18",
+      "fp": "dcd10541928732ee",
+      "qhash": "67308f62d0ca48a3070bc978b5c2c16a",
+      "gab": 3,
+      "tac": "T006-A18",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "67308f62d0ca48a3070bc978b5c2c16a",
+          "tac_id": "T006-A18",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "67308f62d0ca48a3070bc978b5c2c16a",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "67308f62d0ca48a3070bc978b5c2c16a",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "7075828d-ee6d-4079-b2fa-0cc39cecf089",
+      "slot": "A19",
+      "fp": "529c2deb6d405e23",
+      "qhash": "df03fb8119233376098579aeb0215242",
+      "gab": 2,
+      "tac": "T006-A19",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "df03fb8119233376098579aeb0215242",
+          "tac_id": "T006-A19",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "df03fb8119233376098579aeb0215242",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "df03fb8119233376098579aeb0215242",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "527b3741-dfc7-484b-b408-796a924bc203",
+      "slot": "A20",
+      "fp": "9815ff5b7b0168e5",
+      "qhash": "fff38ecbc42a1164a8361b63b0ababdd",
+      "gab": 3,
+      "tac": "T006-A20",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "fff38ecbc42a1164a8361b63b0ababdd",
+          "tac_id": "T006-A20",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "fff38ecbc42a1164a8361b63b0ababdd",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "fff38ecbc42a1164a8361b63b0ababdd",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "92f155cc-a2a2-417d-a292-d6fff2202d78",
+      "slot": "A21",
+      "fp": "36871c92956c2a95",
+      "qhash": "4c82221417d0d86076abad04cc064963",
+      "gab": 1,
+      "tac": "T006-A21",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "4c82221417d0d86076abad04cc064963",
+          "tac_id": "T006-A21",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "4c82221417d0d86076abad04cc064963",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "4c82221417d0d86076abad04cc064963",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "2ed9a517-a74a-40cc-9cd9-a1d84507c527",
+      "slot": "A22",
+      "fp": "1e6b953b9f7b8c61",
+      "qhash": "f2864887bc727d0a9390fd21686973e1",
+      "gab": 3,
+      "tac": "T006-A22",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "f2864887bc727d0a9390fd21686973e1",
+          "tac_id": "T006-A22",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "f2864887bc727d0a9390fd21686973e1",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "f2864887bc727d0a9390fd21686973e1",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "609f06d3-df17-40fe-97ac-30c02c3c320b",
+      "slot": "A23",
+      "fp": "339e6efb48fca4ca",
+      "qhash": "3ebcc67ac48e791981c39aeb2b00e32a",
+      "gab": 4,
+      "tac": "T006-A23",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "3ebcc67ac48e791981c39aeb2b00e32a",
+          "tac_id": "T006-A23",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "3ebcc67ac48e791981c39aeb2b00e32a",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "3ebcc67ac48e791981c39aeb2b00e32a",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "ebbd6ece-f136-4aaf-a0ca-7f6189d2063c",
+      "slot": "A24",
+      "fp": "985f931f64d17438",
+      "qhash": "a8301f7e420f167d17ebe663e3164357",
+      "gab": 1,
+      "tac": "T006-A24",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "a8301f7e420f167d17ebe663e3164357",
+          "tac_id": "T006-A24",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "a8301f7e420f167d17ebe663e3164357",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "a8301f7e420f167d17ebe663e3164357",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "cf1dbc48-b28d-4e41-a73a-bd855d232f22",
+      "slot": "A25",
+      "fp": "b3c2c18aece79e99",
+      "qhash": "ad5604b33070bdd507a4e1c4070cecc7",
+      "gab": 1,
+      "tac": "T006-A25",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "ad5604b33070bdd507a4e1c4070cecc7",
+          "tac_id": "T006-A25",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "ad5604b33070bdd507a4e1c4070cecc7",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "ad5604b33070bdd507a4e1c4070cecc7",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "3bbad203-5666-4187-b698-92d45133a3bb",
+      "slot": "A26",
+      "fp": "882ec6b8f8796bf4",
+      "qhash": "5c39f1722b52be079818e900575a21e1",
+      "gab": 2,
+      "tac": "T006-A26",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "5c39f1722b52be079818e900575a21e1",
+          "tac_id": "T006-A26",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "5c39f1722b52be079818e900575a21e1",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "5c39f1722b52be079818e900575a21e1",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "77a92242-4523-4f14-a786-6ff570ecc111",
+      "slot": "A27",
+      "fp": "558ec8afaad7e9aa",
+      "qhash": "1692aef6045e48e21ba180ebc46d6104",
+      "gab": 2,
+      "tac": "T006-A27",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "1692aef6045e48e21ba180ebc46d6104",
+          "tac_id": "T006-A27",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "1692aef6045e48e21ba180ebc46d6104",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "1692aef6045e48e21ba180ebc46d6104",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "10a9d6a9-9923-43d3-8a4d-27c1a43f579b",
+      "slot": "A28",
+      "fp": "40d89a770aeca54e",
+      "qhash": "685b70f211c6889fd090eb11baebfb7a",
+      "gab": 1,
+      "tac": "T006-A28",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "685b70f211c6889fd090eb11baebfb7a",
+          "tac_id": "T006-A28",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "685b70f211c6889fd090eb11baebfb7a",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "685b70f211c6889fd090eb11baebfb7a",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "da342d3b-ea48-4dec-aae4-120518cb4b19",
+      "slot": "A29",
+      "fp": "2c01d5dbd62c507f",
+      "qhash": "33dd50d9df5d7aba067137845ce1c5e7",
+      "gab": 4,
+      "tac": "T006-A29",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "33dd50d9df5d7aba067137845ce1c5e7",
+          "tac_id": "T006-A29",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "33dd50d9df5d7aba067137845ce1c5e7",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "33dd50d9df5d7aba067137845ce1c5e7",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "018bfebd-5588-497b-a62c-660e99ede091",
+      "slot": "A30",
+      "fp": "315640e3fd694287",
+      "qhash": "ec01f423e2538432c5b808c5582156fb",
+      "gab": 0,
+      "tac": "T006-A30",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "ec01f423e2538432c5b808c5582156fb",
+          "tac_id": "T006-A30",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "ec01f423e2538432c5b808c5582156fb",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "ec01f423e2538432c5b808c5582156fb",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "4b0399ee-94f5-4a84-8046-331ccfec8b59",
+      "slot": "B1",
+      "fp": "ff62384766070c78",
+      "qhash": "16b8293fae29bae29aef802614f4e46e",
+      "gab": 4,
+      "tac": "T006-B01",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "16b8293fae29bae29aef802614f4e46e",
+          "tac_id": "T006-B01",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "16b8293fae29bae29aef802614f4e46e",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "16b8293fae29bae29aef802614f4e46e",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "c62dcd3b-51aa-4da8-bd08-6bbd8778f1ca",
+      "slot": "B2",
+      "fp": "3602d15007927d64",
+      "qhash": "3492e22531dd7c150b5cbdcea81e0d74",
+      "gab": 1,
+      "tac": "T006-B02",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "3492e22531dd7c150b5cbdcea81e0d74",
+          "tac_id": "T006-B02",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "3492e22531dd7c150b5cbdcea81e0d74",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "3492e22531dd7c150b5cbdcea81e0d74",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "9d43804f-df2c-46ef-82ea-9eb9ba6e8846",
+      "slot": "B3",
+      "fp": "c395ae90e6d43d7c",
+      "qhash": "77b4926ff95dacd43d6304fba1fe736c",
+      "gab": 0,
+      "tac": "T006-B03",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "77b4926ff95dacd43d6304fba1fe736c",
+          "tac_id": "T006-B03",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "77b4926ff95dacd43d6304fba1fe736c",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "77b4926ff95dacd43d6304fba1fe736c",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "36dfc3e0-43a1-4d43-90e7-ff7d0e2ce8ab",
+      "slot": "B4",
+      "fp": "df1a09b579dc34ad",
+      "qhash": "aa1153f9198ba6cfec8f2c7e46924935",
+      "gab": 2,
+      "tac": "T006-B04",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "aa1153f9198ba6cfec8f2c7e46924935",
+          "tac_id": "T006-B04",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "aa1153f9198ba6cfec8f2c7e46924935",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "aa1153f9198ba6cfec8f2c7e46924935",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "bf0a9f69-3c5c-4f1d-9c4c-2372d046acf4",
+      "slot": "B5",
+      "fp": "ff7c1d13b885b224",
+      "qhash": "1093ecad30236dc8eb3595e96797fdb8",
+      "gab": 3,
+      "tac": "T006-B05",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "1093ecad30236dc8eb3595e96797fdb8",
+          "tac_id": "T006-B05",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "1093ecad30236dc8eb3595e96797fdb8",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "1093ecad30236dc8eb3595e96797fdb8",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "d0e9ab57-4829-4a63-b3fe-fe9edc0067d6",
+      "slot": "B6",
+      "fp": "4f101fec075ca8ed",
+      "qhash": "75cd334dbc56eced1dd2a953b51cf1cb",
+      "gab": 2,
+      "tac": "T006-B06",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "75cd334dbc56eced1dd2a953b51cf1cb",
+          "tac_id": "T006-B06",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "75cd334dbc56eced1dd2a953b51cf1cb",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "75cd334dbc56eced1dd2a953b51cf1cb",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "98e8038b-7290-4fd0-ac17-31f8ec86e2a6",
+      "slot": "B7",
+      "fp": "3ce4ddbb344a0d4d",
+      "qhash": "00e71bb54e2998ba917fd61190d5e61b",
+      "gab": 0,
+      "tac": "T006-B07",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "00e71bb54e2998ba917fd61190d5e61b",
+          "tac_id": "T006-B07",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "00e71bb54e2998ba917fd61190d5e61b",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "00e71bb54e2998ba917fd61190d5e61b",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "8632f1b7-cc22-4a1a-b32b-74caa145d403",
+      "slot": "B8",
+      "fp": "059038fb50c9c996",
+      "qhash": "9f6bee43e741e115a5206d1b5e68905e",
+      "gab": 3,
+      "tac": "T006-B08",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "9f6bee43e741e115a5206d1b5e68905e",
+          "tac_id": "T006-B08",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "9f6bee43e741e115a5206d1b5e68905e",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "9f6bee43e741e115a5206d1b5e68905e",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "6a779af5-d92f-4a78-9044-eff428e0ee0c",
+      "slot": "B9",
+      "fp": "ab76aa7dc9962abf",
+      "qhash": "09e3a1a971929def824267e54b859164",
+      "gab": 3,
+      "tac": "T006-B09",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "09e3a1a971929def824267e54b859164",
+          "tac_id": "T006-B09",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "09e3a1a971929def824267e54b859164",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "09e3a1a971929def824267e54b859164",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "5603e7b2-1733-4d98-9e16-070529afa9f2",
+      "slot": "B10",
+      "fp": "7fb0dcb91ea8546e",
+      "qhash": "bc5e16d750ee8a613993d77f00eb1bf5",
+      "gab": 4,
+      "tac": "T006-B10",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "bc5e16d750ee8a613993d77f00eb1bf5",
+          "tac_id": "T006-B10",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "bc5e16d750ee8a613993d77f00eb1bf5",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "bc5e16d750ee8a613993d77f00eb1bf5",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "61fbaa27-7c16-4b87-a29a-974e93769204",
+      "slot": "B11",
+      "fp": "0530a9b2e0cad143",
+      "qhash": "4aaf82fa5afaf22f04f025814019c5f4",
+      "gab": 3,
+      "tac": "T006-B11",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "4aaf82fa5afaf22f04f025814019c5f4",
+          "tac_id": "T006-B11",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "4aaf82fa5afaf22f04f025814019c5f4",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "4aaf82fa5afaf22f04f025814019c5f4",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "1bce35c7-3152-4b9e-8b90-255700a0c4e1",
+      "slot": "B12",
+      "fp": "3944939d294af45f",
+      "qhash": "f02eea8f815929ce685f04e1816236f7",
+      "gab": 1,
+      "tac": "T006-B12",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "f02eea8f815929ce685f04e1816236f7",
+          "tac_id": "T006-B12",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "f02eea8f815929ce685f04e1816236f7",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "f02eea8f815929ce685f04e1816236f7",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "c9558944-09bd-456e-9f3c-47f23dce6a9e",
+      "slot": "B13",
+      "fp": "d6171dd05ecc2ac3",
+      "qhash": "d82d62f7bc8b50eaad1235de15514e01",
+      "gab": 3,
+      "tac": "T006-B13",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "d82d62f7bc8b50eaad1235de15514e01",
+          "tac_id": "T006-B13",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "d82d62f7bc8b50eaad1235de15514e01",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "d82d62f7bc8b50eaad1235de15514e01",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "90f00d18-2c41-4859-8daa-3f19c1ceca5d",
+      "slot": "B14",
+      "fp": "465bf66237ad8249",
+      "qhash": "fbf1f9a3056bad85eb4dda3293ef7aa6",
+      "gab": 1,
+      "tac": "T006-B14",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "fbf1f9a3056bad85eb4dda3293ef7aa6",
+          "tac_id": "T006-B14",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "fbf1f9a3056bad85eb4dda3293ef7aa6",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "fbf1f9a3056bad85eb4dda3293ef7aa6",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "031b9ac2-5a84-4fa2-9236-2e715d9eff4b",
+      "slot": "B15",
+      "fp": "52391643b653292f",
+      "qhash": "b872c80aff0fc1a224470abed18742af",
+      "gab": 4,
+      "tac": "T006-B15",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "b872c80aff0fc1a224470abed18742af",
+          "tac_id": "T006-B15",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "b872c80aff0fc1a224470abed18742af",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "b872c80aff0fc1a224470abed18742af",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "fd6e1ab4-d21f-4408-bf6f-f3b6d03c6d4b",
+      "slot": "B16",
+      "fp": "7ef8a1a5bd961da1",
+      "qhash": "cef2e7c14b800828b9a76127390f56a9",
+      "gab": 2,
+      "tac": "T006-B16",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "cef2e7c14b800828b9a76127390f56a9",
+          "tac_id": "T006-B16",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "cef2e7c14b800828b9a76127390f56a9",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "cef2e7c14b800828b9a76127390f56a9",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "31e5d4c1-25b1-4cc3-838f-e56b0bbd67a2",
+      "slot": "B17",
+      "fp": "0e1e6b12145b67a5",
+      "qhash": "a302bd114d1f7dddf12adef077c3643e",
+      "gab": 0,
+      "tac": "T006-B17",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "a302bd114d1f7dddf12adef077c3643e",
+          "tac_id": "T006-B17",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "a302bd114d1f7dddf12adef077c3643e",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "a302bd114d1f7dddf12adef077c3643e",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "ac61a50c-8033-43b9-a5a7-25d302d9dd85",
+      "slot": "B18",
+      "fp": "036b65affd89f797",
+      "qhash": "626a290ee7f365773d7fc5746f16afac",
+      "gab": 3,
+      "tac": "T006-B18",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "626a290ee7f365773d7fc5746f16afac",
+          "tac_id": "T006-B18",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "626a290ee7f365773d7fc5746f16afac",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "626a290ee7f365773d7fc5746f16afac",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "a949556d-2cde-49a0-83c4-ef007e0ab390",
+      "slot": "B19",
+      "fp": "66d885129f8ce301",
+      "qhash": "9a801882eadcd72f9658a1c6d166fe3f",
+      "gab": 0,
+      "tac": "T006-B19",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "9a801882eadcd72f9658a1c6d166fe3f",
+          "tac_id": "T006-B19",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "9a801882eadcd72f9658a1c6d166fe3f",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "9a801882eadcd72f9658a1c6d166fe3f",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "40fc8f52-cad8-42a5-bf91-94e2094c101f",
+      "slot": "B20",
+      "fp": "dd1805d888f861ab",
+      "qhash": "0ec0d7b85d45c1abb3433838fd75b340",
+      "gab": 2,
+      "tac": "T006-B20",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "0ec0d7b85d45c1abb3433838fd75b340",
+          "tac_id": "T006-B20",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "0ec0d7b85d45c1abb3433838fd75b340",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "0ec0d7b85d45c1abb3433838fd75b340",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "987ed75e-f567-4f3a-9c36-a92a8799d3f7",
+      "slot": "B21",
+      "fp": "664f3a6f7c3bdf79",
+      "qhash": "f61b9393250392250e26d94b2b7999a4",
+      "gab": 4,
+      "tac": "T006-B21",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "f61b9393250392250e26d94b2b7999a4",
+          "tac_id": "T006-B21",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "f61b9393250392250e26d94b2b7999a4",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "f61b9393250392250e26d94b2b7999a4",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "b93bb4dc-6892-47ec-9854-f93266130509",
+      "slot": "B22",
+      "fp": "8c4d2d11ab4a296c",
+      "qhash": "82cabcd152024f1fe02c5dfa2e6605c6",
+      "gab": 2,
+      "tac": "T006-B22",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "82cabcd152024f1fe02c5dfa2e6605c6",
+          "tac_id": "T006-B22",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "82cabcd152024f1fe02c5dfa2e6605c6",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "82cabcd152024f1fe02c5dfa2e6605c6",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "9b19b407-b86e-434d-bd4c-f1172228951d",
+      "slot": "B23",
+      "fp": "67459bdfff95f588",
+      "qhash": "d928ad95c1af520e3e35031485b168e8",
+      "gab": 1,
+      "tac": "T006-B23",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "d928ad95c1af520e3e35031485b168e8",
+          "tac_id": "T006-B23",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "d928ad95c1af520e3e35031485b168e8",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "d928ad95c1af520e3e35031485b168e8",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "691562fa-5f25-4f5f-84a0-1d51b6e7bbd7",
+      "slot": "B24",
+      "fp": "47ab3ef89b3aaef7",
+      "qhash": "0a70b84ce46c54f4847dc67cbdf9f1cd",
+      "gab": 4,
+      "tac": "T006-B24",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "0a70b84ce46c54f4847dc67cbdf9f1cd",
+          "tac_id": "T006-B24",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "0a70b84ce46c54f4847dc67cbdf9f1cd",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "0a70b84ce46c54f4847dc67cbdf9f1cd",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "b610ec44-a316-449e-8f28-c0824e58ffd7",
+      "slot": "B25",
+      "fp": "d7a74a0305b92139",
+      "qhash": "1f7477e877482d63fbab441cab20e868",
+      "gab": 0,
+      "tac": "T006-B25",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "1f7477e877482d63fbab441cab20e868",
+          "tac_id": "T006-B25",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "1f7477e877482d63fbab441cab20e868",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "1f7477e877482d63fbab441cab20e868",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "fcd45457-b275-48ef-834a-117a711789a2",
+      "slot": "B26",
+      "fp": "6a2e26e7810b98b0",
+      "qhash": "b480f84f6c705ec93f692fb664604c65",
+      "gab": 1,
+      "tac": "T006-B26",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "b480f84f6c705ec93f692fb664604c65",
+          "tac_id": "T006-B26",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "b480f84f6c705ec93f692fb664604c65",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "b480f84f6c705ec93f692fb664604c65",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "8c84f4d2-1cbb-46e2-89a5-4edf9ef8c7a0",
+      "slot": "B27",
+      "fp": "2f651f0fb2555235",
+      "qhash": "91dec7bda5f9f1dc528707bbd0b6cc76",
+      "gab": 1,
+      "tac": "T006-B27",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "91dec7bda5f9f1dc528707bbd0b6cc76",
+          "tac_id": "T006-B27",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "91dec7bda5f9f1dc528707bbd0b6cc76",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "91dec7bda5f9f1dc528707bbd0b6cc76",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "d75b357b-87b1-4c48-be1d-a7cd22a3b55b",
+      "slot": "B28",
+      "fp": "91f13a4bf99f97e4",
+      "qhash": "7beb110db370aa1bbcfada1aac3da755",
+      "gab": 2,
+      "tac": "T006-B28",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "7beb110db370aa1bbcfada1aac3da755",
+          "tac_id": "T006-B28",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "7beb110db370aa1bbcfada1aac3da755",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "7beb110db370aa1bbcfada1aac3da755",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "a61dcb3f-73db-4f9c-876a-d8ad2f6ed29a",
+      "slot": "B29",
+      "fp": "37d0049ff4ad1377",
+      "qhash": "80b7d667a8a1bc51146088687c394448",
+      "gab": 0,
+      "tac": "T006-B29",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "80b7d667a8a1bc51146088687c394448",
+          "tac_id": "T006-B29",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "80b7d667a8a1bc51146088687c394448",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "80b7d667a8a1bc51146088687c394448",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "bf002840-5a0e-496f-b25f-b88528b22fd4",
+      "slot": "B30",
+      "fp": "fa8f1eb462f05360",
+      "qhash": "f6d23f195effb65a832a5a4a42c5b3f0",
+      "gab": 4,
+      "tac": "T006-B30",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "f6d23f195effb65a832a5a4a42c5b3f0",
+          "tac_id": "T006-B30",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "f6d23f195effb65a832a5a4a42c5b3f0",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "f6d23f195effb65a832a5a4a42c5b3f0",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "438bd141-31ad-4fef-918b-f26c861f6a24",
+      "slot": "C1",
+      "fp": "3cc92632e05cacfe",
+      "qhash": "51a07d1ed9f12f0f7ea66263f93ca681",
+      "gab": 2,
+      "tac": "T006-C01",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "51a07d1ed9f12f0f7ea66263f93ca681",
+          "tac_id": "T006-C01",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "51a07d1ed9f12f0f7ea66263f93ca681",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "51a07d1ed9f12f0f7ea66263f93ca681",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "d51dd3f2-7938-46a1-b409-cc11ab3f78aa",
+      "slot": "C2",
+      "fp": "74fa58bf1b0b7661",
+      "qhash": "a3cdaf4fed15b9b16554a1cfe7b60b5a",
+      "gab": 2,
+      "tac": "T006-C02",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "a3cdaf4fed15b9b16554a1cfe7b60b5a",
+          "tac_id": "T006-C02",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "a3cdaf4fed15b9b16554a1cfe7b60b5a",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "a3cdaf4fed15b9b16554a1cfe7b60b5a",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "76f18c93-9261-47d4-843f-9eee2b7ac694",
+      "slot": "C3",
+      "fp": "f0ca82e578ab115a",
+      "qhash": "ff05822fcd5cb6fd18f116c74f8aa28b",
+      "gab": 3,
+      "tac": "T006-C03",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "ff05822fcd5cb6fd18f116c74f8aa28b",
+          "tac_id": "T006-C03",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "ff05822fcd5cb6fd18f116c74f8aa28b",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "ff05822fcd5cb6fd18f116c74f8aa28b",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "4b113bf0-e060-4469-8965-46f28413f209",
+      "slot": "C4",
+      "fp": "bbee81629bbcd19e",
+      "qhash": "1073398e631c5a9b574335959df8ba78",
+      "gab": 0,
+      "tac": "T006-C04",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "1073398e631c5a9b574335959df8ba78",
+          "tac_id": "T006-C04",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "1073398e631c5a9b574335959df8ba78",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "1073398e631c5a9b574335959df8ba78",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "a61e376b-41b9-49fe-bb82-49a95382b4fb",
+      "slot": "C5",
+      "fp": "817fbeb374f3d091",
+      "qhash": "03b0bbc0f0d06eed3d6dc1321393cb02",
+      "gab": 3,
+      "tac": "T006-C05",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "03b0bbc0f0d06eed3d6dc1321393cb02",
+          "tac_id": "T006-C05",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "03b0bbc0f0d06eed3d6dc1321393cb02",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "03b0bbc0f0d06eed3d6dc1321393cb02",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "a4322d6f-7b7e-4ba0-9a6d-b6acc6c4c428",
+      "slot": "C6",
+      "fp": "45bac9fdab90e08d",
+      "qhash": "a84395fe8c982eb68f96fc5091a3b620",
+      "gab": 3,
+      "tac": "T006-C06",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "a84395fe8c982eb68f96fc5091a3b620",
+          "tac_id": "T006-C06",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "a84395fe8c982eb68f96fc5091a3b620",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "a84395fe8c982eb68f96fc5091a3b620",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "77a68641-8a1c-4e8e-b29d-1abc2a9d296d",
+      "slot": "C7",
+      "fp": "69fa2a45a4752b15",
+      "qhash": "fa5dc182001636d0e5347b067081cb79",
+      "gab": 4,
+      "tac": "T006-C07",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "fa5dc182001636d0e5347b067081cb79",
+          "tac_id": "T006-C07",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "fa5dc182001636d0e5347b067081cb79",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "fa5dc182001636d0e5347b067081cb79",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "7aa2e5c9-e726-4e0e-b4bb-63bb6a311d8d",
+      "slot": "C8",
+      "fp": "9046944553f579c6",
+      "qhash": "131cd81796a44059ecbfe9d52b7524a0",
+      "gab": 0,
+      "tac": "T006-C08",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "131cd81796a44059ecbfe9d52b7524a0",
+          "tac_id": "T006-C08",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "131cd81796a44059ecbfe9d52b7524a0",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "131cd81796a44059ecbfe9d52b7524a0",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "5c6ad842-4355-4911-9ef3-1038cadf45ad",
+      "slot": "C9",
+      "fp": "77c756a003da234d",
+      "qhash": "29055467a560744dcb7ff865efcffca3",
+      "gab": 0,
+      "tac": "T006-C09",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "29055467a560744dcb7ff865efcffca3",
+          "tac_id": "T006-C09",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "29055467a560744dcb7ff865efcffca3",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "29055467a560744dcb7ff865efcffca3",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "9660a4f5-45cb-4b5f-b1a9-8fa0ac287c1a",
+      "slot": "C10",
+      "fp": "e31e8b703fe9dc18",
+      "qhash": "1e11200d29838bf63a884a05ee6e1231",
+      "gab": 2,
+      "tac": "T006-C10",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "1e11200d29838bf63a884a05ee6e1231",
+          "tac_id": "T006-C10",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "1e11200d29838bf63a884a05ee6e1231",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "1e11200d29838bf63a884a05ee6e1231",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "be27e123-5d3f-46d2-b4dd-1247ea6f9d9c",
+      "slot": "C11",
+      "fp": "75ae26f5f327d481",
+      "qhash": "5c8355be219df8afe0ddf20120e5a810",
+      "gab": 2,
+      "tac": "T006-C11",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "5c8355be219df8afe0ddf20120e5a810",
+          "tac_id": "T006-C11",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "5c8355be219df8afe0ddf20120e5a810",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "5c8355be219df8afe0ddf20120e5a810",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "54e093f4-712f-4f23-94f6-419ccfb0238b",
+      "slot": "C12",
+      "fp": "4439b3088a6ec4c7",
+      "qhash": "373564fef3468dd6f67fd5dc9715358b",
+      "gab": 1,
+      "tac": "T006-C12",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "373564fef3468dd6f67fd5dc9715358b",
+          "tac_id": "T006-C12",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "373564fef3468dd6f67fd5dc9715358b",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "373564fef3468dd6f67fd5dc9715358b",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "9609305b-6d95-4730-aedf-5651551e27d4",
+      "slot": "C13",
+      "fp": "230caab3831ca2c8",
+      "qhash": "9576cc3239f24aa847097ae7b4d4fc30",
+      "gab": 2,
+      "tac": "T006-C13",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "9576cc3239f24aa847097ae7b4d4fc30",
+          "tac_id": "T006-C13",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "9576cc3239f24aa847097ae7b4d4fc30",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "9576cc3239f24aa847097ae7b4d4fc30",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "e1ff1431-0cd4-4398-b101-f0ac8a51c484",
+      "slot": "C14",
+      "fp": "327e7950f50b11cc",
+      "qhash": "6741ff2cd1416f300bbf5586369e76d8",
+      "gab": 3,
+      "tac": "T006-C14",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "6741ff2cd1416f300bbf5586369e76d8",
+          "tac_id": "T006-C14",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "6741ff2cd1416f300bbf5586369e76d8",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "6741ff2cd1416f300bbf5586369e76d8",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "54f38bb5-4723-4caa-b502-beb5ae3d8096",
+      "slot": "C15",
+      "fp": "ecc50477d14ca194",
+      "qhash": "8e9f9dd253ff27890426621e638ee4dd",
+      "gab": 0,
+      "tac": "T006-C15",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "8e9f9dd253ff27890426621e638ee4dd",
+          "tac_id": "T006-C15",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "8e9f9dd253ff27890426621e638ee4dd",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "8e9f9dd253ff27890426621e638ee4dd",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "015dc9de-0940-4834-adbf-85458ca49cc7",
+      "slot": "C16",
+      "fp": "8d8114c66eac4c85",
+      "qhash": "10c6354808d36f5279f3ae98f4a82b93",
+      "gab": 4,
+      "tac": "T006-C16",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "10c6354808d36f5279f3ae98f4a82b93",
+          "tac_id": "T006-C16",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "10c6354808d36f5279f3ae98f4a82b93",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "10c6354808d36f5279f3ae98f4a82b93",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "bbd24de2-004f-4c62-a333-63f637800604",
+      "slot": "C17",
+      "fp": "228abea770e24f8f",
+      "qhash": "b65e9d7678de48d86fa966be98bce76f",
+      "gab": 1,
+      "tac": "T006-C17",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "b65e9d7678de48d86fa966be98bce76f",
+          "tac_id": "T006-C17",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "b65e9d7678de48d86fa966be98bce76f",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "b65e9d7678de48d86fa966be98bce76f",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "28c07273-64df-439e-b7c2-d493ea925c7e",
+      "slot": "C18",
+      "fp": "ff28f707a29cd182",
+      "qhash": "9dd732166bf29ce11478077cd804cd0a",
+      "gab": 4,
+      "tac": "T006-C18",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "9dd732166bf29ce11478077cd804cd0a",
+          "tac_id": "T006-C18",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "9dd732166bf29ce11478077cd804cd0a",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "9dd732166bf29ce11478077cd804cd0a",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "aa889678-9f8b-4e77-87f8-7a638503b1b1",
+      "slot": "C19",
+      "fp": "69e2927548dc0a16",
+      "qhash": "aa6ee7e41b695e8b5f338e75b27476b1",
+      "gab": 4,
+      "tac": "T006-C19",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "aa6ee7e41b695e8b5f338e75b27476b1",
+          "tac_id": "T006-C19",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "aa6ee7e41b695e8b5f338e75b27476b1",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "aa6ee7e41b695e8b5f338e75b27476b1",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "9be77b5b-5f93-4282-a6bc-c27eae29082c",
+      "slot": "C20",
+      "fp": "4d3bad2d48d21704",
+      "qhash": "076d2ee0166013a4519ab898ba7dd9e4",
+      "gab": 1,
+      "tac": "T006-C20",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "076d2ee0166013a4519ab898ba7dd9e4",
+          "tac_id": "T006-C20",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "076d2ee0166013a4519ab898ba7dd9e4",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "076d2ee0166013a4519ab898ba7dd9e4",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "5929e68c-0695-4031-bde2-171e90a2b1f4",
+      "slot": "C21",
+      "fp": "29cc10b2f7f57ea3",
+      "qhash": "2d02a0cb88709f308eee55e4f6317c96",
+      "gab": 0,
+      "tac": "T006-C21",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "2d02a0cb88709f308eee55e4f6317c96",
+          "tac_id": "T006-C21",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "2d02a0cb88709f308eee55e4f6317c96",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "2d02a0cb88709f308eee55e4f6317c96",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "00864d0a-ea18-407a-9982-fd3d7a875f1d",
+      "slot": "C22",
+      "fp": "cdfb8605e7782588",
+      "qhash": "7ea791286def4f46e832ff8aa37c6588",
+      "gab": 1,
+      "tac": "T006-C22",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "7ea791286def4f46e832ff8aa37c6588",
+          "tac_id": "T006-C22",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "7ea791286def4f46e832ff8aa37c6588",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "7ea791286def4f46e832ff8aa37c6588",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "e2c94e23-d333-4d2d-b610-bfbc1c14d886",
+      "slot": "C23",
+      "fp": "f5bc702afa89fe11",
+      "qhash": "a3fb82f3e9a9d92bc48605ce3849f33a",
+      "gab": 1,
+      "tac": "T006-C23",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "a3fb82f3e9a9d92bc48605ce3849f33a",
+          "tac_id": "T006-C23",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "a3fb82f3e9a9d92bc48605ce3849f33a",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "a3fb82f3e9a9d92bc48605ce3849f33a",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "861ad425-aa19-4e40-aa0c-f4d4116382bd",
+      "slot": "C24",
+      "fp": "786558aa3783a306",
+      "qhash": "daefd119f9bce116ab4a691caa65e517",
+      "gab": 3,
+      "tac": "T006-C24",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "daefd119f9bce116ab4a691caa65e517",
+          "tac_id": "T006-C24",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "daefd119f9bce116ab4a691caa65e517",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "daefd119f9bce116ab4a691caa65e517",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "024a6b2f-2e92-481b-b9e4-528adfc9d6d7",
+      "slot": "C25",
+      "fp": "4d79835701f04012",
+      "qhash": "257aafdf5162449d92da72fb70d6dd78",
+      "gab": 0,
+      "tac": "T006-C25",
+      "tacGab": 3,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "257aafdf5162449d92da72fb70d6dd78",
+          "tac_id": "T006-C25",
+          "tac_gab": 3
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "257aafdf5162449d92da72fb70d6dd78",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "257aafdf5162449d92da72fb70d6dd78",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "63186457-2d0d-41f5-8ab6-e5df0f44e359",
+      "slot": "C26",
+      "fp": "87f5690405935e76",
+      "qhash": "1835d74bc66245b30ded4bae425da04d",
+      "gab": 3,
+      "tac": "T006-C26",
+      "tacGab": 2,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "1835d74bc66245b30ded4bae425da04d",
+          "tac_id": "T006-C26",
+          "tac_gab": 2
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "1835d74bc66245b30ded4bae425da04d",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "1835d74bc66245b30ded4bae425da04d",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "257b9bda-d99e-493d-a8d5-e3a22c1b2fdc",
+      "slot": "C27",
+      "fp": "011ff5ce97ff87aa",
+      "qhash": "60d43037ad2cd748b8962797cfe79914",
+      "gab": 1,
+      "tac": "T006-C27",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "60d43037ad2cd748b8962797cfe79914",
+          "tac_id": "T006-C27",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "60d43037ad2cd748b8962797cfe79914",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "60d43037ad2cd748b8962797cfe79914",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "db032fe0-80b2-4f02-9691-067159001a11",
+      "slot": "C28",
+      "fp": "576e2dd583a53b3d",
+      "qhash": "672bf81ad2d5df74d86ba4be10dda942",
+      "gab": 4,
+      "tac": "T006-C28",
+      "tacGab": 0,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 1,
+          "qhash": "672bf81ad2d5df74d86ba4be10dda942",
+          "tac_id": "T006-C28",
+          "tac_gab": 0
+        },
+        {
+          "stage": 3,
+          "gab": 0,
+          "qhash": "672bf81ad2d5df74d86ba4be10dda942",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "672bf81ad2d5df74d86ba4be10dda942",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "8fa36297-c15a-4a10-9553-2d3bd9e36dc5",
+      "slot": "C29",
+      "fp": "8a69446171417620",
+      "qhash": "de1a01119b2026df0101172dfb85c9a1",
+      "gab": 2,
+      "tac": "T006-C29",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "de1a01119b2026df0101172dfb85c9a1",
+          "tac_id": "T006-C29",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "de1a01119b2026df0101172dfb85c9a1",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 1,
+          "qhash": "de1a01119b2026df0101172dfb85c9a1",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    },
+    {
+      "id": "4b35d4b0-2b2d-45b2-85e5-10a4434405e9",
+      "slot": "C30",
+      "fp": "62819c5c757c05ba",
+      "qhash": "a37b3e1abd665ed5da5f50118379022d",
+      "gab": 4,
+      "tac": "T006-C30",
+      "tacGab": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "gab": 0,
+          "qhash": "a37b3e1abd665ed5da5f50118379022d",
+          "tac_id": "T006-C30",
+          "tac_gab": 1
+        },
+        {
+          "stage": 3,
+          "gab": 1,
+          "qhash": "a37b3e1abd665ed5da5f50118379022d",
+          "tac_id": null,
+          "tac_gab": null
+        },
+        {
+          "stage": 7,
+          "gab": 0,
+          "qhash": "a37b3e1abd665ed5da5f50118379022d",
+          "tac_id": null,
+          "tac_gab": null
+        }
+      ]
+    }
+  ]
+}
