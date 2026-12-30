@@ -455,6 +455,58 @@
         "motion": "SMO motor inalterado; cenários locais reduced motion/off. Sem novos loops ou animações. Não se afirma FPS ou teste físico.",
         "integrity": "Git main c18985776157fdf81eba0824c8f8ea55765f1dd9 e candidata inicial diferem em 3 arquivos, nenhum motor; BASE 2e8c93e62c1293324a8ec5c25afab163ea685739. Supabase somente leitura V31, 8 eventos, 8 revisões, 76=41+35, XP555, banco636, 66 tentativas, 10 retestes, 810 itens retenção, 6 aulas, #005 zero. Sem escrita no banco. HTML: somente chave de cache do CSS; não altera scripts."
       }
+    },
+    {
+      "path": "mo-nc-catalog.js",
+      "from": "8a3c6ee01c29cb05f0a70f782661fd92e9c898c9",
+      "to": "8d81f0e7ce9d805c5936e5e598442984ffc18cd1",
+      "reason": "PQO #005: sincronização de fingerprints e cache, sem mudanças de layout ou lógica.",
+      "evidence": {
+        "unit": "Verificação local por comparação estrutural: 16 fingerprints originais conferidos contra ambas as fontes; novo fingerprint calculado pelo algoritmo MO_NC, somente fp alterado nas 270 entradas de cada catálogo; manifesto NC005 atualizado. 16 questões mantêm todos os campos exceto stem/alts e gabaritos idênticos.",
+        "browser": "Regressão PTH e SVO remotos exigidos antes da promoção; nesta fase sem teste independente em navegador.",
+        "visual": "Sem alteração de HTML estrutural, CSS, layout ou estilos. Troca de query string de cache nos dois HTML; nos dois JS somente dados fp. Comparação estrutural realizada, sem alegar nova captura.",
+        "motion": "Nenhuma alteração de animações, SMO ou código executável dos motores; somente metadados e cache.",
+        "integrity": "Candidata privada 81587a5a14aeecebd1c7ea334dd0415b, original cdc0c1220a0c9b67a32a70a49e59dbef; zero tentativas, fila e respostas #005 no corte; 90 questões, 16 edições; sem publicação dos textos neste estágio."
+      }
+    },
+    {
+      "path": "mo-tac.js",
+      "from": "77adae1e6adde2417bdbe6af99901aaa8c89d9ad",
+      "to": "b5d8807571d24dfcd60733b60bed5b39cfbcfbcb",
+      "reason": "PQO #005: sincronização de fingerprints e cache, sem mudanças de layout ou lógica.",
+      "evidence": {
+        "unit": "Verificação local por comparação estrutural: 16 fingerprints originais conferidos contra ambas as fontes; novo fingerprint calculado pelo algoritmo MO_NC, somente fp alterado nas 270 entradas de cada catálogo; manifesto NC005 atualizado. 16 questões mantêm todos os campos exceto stem/alts e gabaritos idênticos.",
+        "browser": "Regressão PTH e SVO remotos exigidos antes da promoção; nesta fase sem teste independente em navegador.",
+        "visual": "Sem alteração de HTML estrutural, CSS, layout ou estilos. Troca de query string de cache nos dois HTML; nos dois JS somente dados fp. Comparação estrutural realizada, sem alegar nova captura.",
+        "motion": "Nenhuma alteração de animações, SMO ou código executável dos motores; somente metadados e cache.",
+        "integrity": "Candidata privada 81587a5a14aeecebd1c7ea334dd0415b, original cdc0c1220a0c9b67a32a70a49e59dbef; zero tentativas, fila e respostas #005 no corte; 90 questões, 16 edições; sem publicação dos textos neste estágio."
+      }
+    },
+    {
+      "path": "ostensivas.html",
+      "from": "480ecf202783fa3433b6d8cf53f10976d4ee7e27",
+      "to": "ef23f5d66220191763e07e4ef3889fc6742128f2",
+      "reason": "PQO #005: sincronização de fingerprints e cache, sem mudanças de layout ou lógica.",
+      "evidence": {
+        "unit": "Verificação local por comparação estrutural: 16 fingerprints originais conferidos contra ambas as fontes; novo fingerprint calculado pelo algoritmo MO_NC, somente fp alterado nas 270 entradas de cada catálogo; manifesto NC005 atualizado. 16 questões mantêm todos os campos exceto stem/alts e gabaritos idênticos.",
+        "browser": "Regressão PTH e SVO remotos exigidos antes da promoção; nesta fase sem teste independente em navegador.",
+        "visual": "Sem alteração de HTML estrutural, CSS, layout ou estilos. Troca de query string de cache nos dois HTML; nos dois JS somente dados fp. Comparação estrutural realizada, sem alegar nova captura.",
+        "motion": "Nenhuma alteração de animações, SMO ou código executável dos motores; somente metadados e cache.",
+        "integrity": "Candidata privada 81587a5a14aeecebd1c7ea334dd0415b, original cdc0c1220a0c9b67a32a70a49e59dbef; zero tentativas, fila e respostas #005 no corte; 90 questões, 16 edições; sem publicação dos textos neste estágio."
+      }
+    },
+    {
+      "path": "mapa.html",
+      "from": "0772894ce32deb79402b0dc03f560996d8f636d6",
+      "to": "a776239a82289e7cddd5de16c79cae683c45fe3e",
+      "reason": "PQO #005: sincronização de fingerprints e cache, sem mudanças de layout ou lógica.",
+      "evidence": {
+        "unit": "Verificação local por comparação estrutural: 16 fingerprints originais conferidos contra ambas as fontes; novo fingerprint calculado pelo algoritmo MO_NC, somente fp alterado nas 270 entradas de cada catálogo; manifesto NC005 atualizado. 16 questões mantêm todos os campos exceto stem/alts e gabaritos idênticos.",
+        "browser": "Regressão PTH e SVO remotos exigidos antes da promoção; nesta fase sem teste independente em navegador.",
+        "visual": "Sem alteração de HTML estrutural, CSS, layout ou estilos. Troca de query string de cache nos dois HTML; nos dois JS somente dados fp. Comparação estrutural realizada, sem alegar nova captura.",
+        "motion": "Nenhuma alteração de animações, SMO ou código executável dos motores; somente metadados e cache.",
+        "integrity": "Candidata privada 81587a5a14aeecebd1c7ea334dd0415b, original cdc0c1220a0c9b67a32a70a49e59dbef; zero tentativas, fila e respostas #005 no corte; 90 questões, 16 edições; sem publicação dos textos neste estágio."
+      }
     }
   ]
 }

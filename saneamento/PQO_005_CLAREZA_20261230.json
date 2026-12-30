@@ -1,0 +1,142 @@
+{
+  "revision": "PQO-005-CLAREZA-TEXTO-FINAL",
+  "status": "candidata; publicar dados somente após validação de regressão",
+  "source": "CPM arts. 29 a 47",
+  "original": "cdc0c1220a0c9b67a32a70a49e59dbef",
+  "candidate": "81587a5a14aeecebd1c7ea334dd0415b",
+  "commentRevision": "PQO-005-CLAREZA-20261230",
+  "rows": 90,
+  "stems": 5,
+  "alternatives": 11,
+  "mapping": [
+    {
+      "id": "3edd1ecf-55e8-4cf0-8a2d-37d84b83183c",
+      "slot": "A1",
+      "oldfp": "5c7f8282eaa0c99b",
+      "newfp": "e7e245f43b43cb7d",
+      "oldhash": "a8f5f7ae5c533f0c4462f06a20b05a31",
+      "newhash": "de549d4753073f191cd7f1cc510210a2"
+    },
+    {
+      "id": "500be1bb-d757-4c2f-9610-8aac69afe464",
+      "slot": "A2",
+      "oldfp": "738f195547aacc53",
+      "newfp": "a3268f2e9d3c5043",
+      "oldhash": "01f66ca573e57e884d94544d96012a04",
+      "newhash": "f4de4a9cbece98497cb0a3d2fd7af931"
+    },
+    {
+      "id": "357c9947-df44-4a57-9654-459da10c5a58",
+      "slot": "A8",
+      "oldfp": "89c0e28bf1b4388f",
+      "newfp": "875d08ff24f66641",
+      "oldhash": "96a0be07beb06622040df6c41af44e1d",
+      "newhash": "4f19f2ae1a030931265a16efa814e86c"
+    },
+    {
+      "id": "5a24f23a-2caa-4965-bbf5-4b2e95296229",
+      "slot": "A9",
+      "oldfp": "49572d6c0ea4b2b7",
+      "newfp": "5b7263bb7631349e",
+      "oldhash": "a3dabcb63142bfcfecc2530a37803e7f",
+      "newhash": "9ff8a53699a36aa80bbe00170e3e6ad8"
+    },
+    {
+      "id": "fad99453-f9a6-43fe-8dd8-afc1e1127e00",
+      "slot": "A17",
+      "oldfp": "5abb1b342815804d",
+      "newfp": "115082505555ca92",
+      "oldhash": "41e62af7c4b763dd2bac56ee5a4b418d",
+      "newhash": "2040ed49a6356ef50a37913513637759"
+    },
+    {
+      "id": "c3c8a7d6-d2b0-4a67-890d-6aeaf6ab1b7d",
+      "slot": "B5",
+      "oldfp": "d6f16b7c6884ac57",
+      "newfp": "373c34256edbe711",
+      "oldhash": "9d07cf453c1a371b16466dc502e4b0cb",
+      "newhash": "a6569c344104bca71df596ac32d968ca"
+    },
+    {
+      "id": "8bf525af-d935-4b0d-96f2-4973d8dd4a57",
+      "slot": "B14",
+      "oldfp": "bca3d82c43d733ad",
+      "newfp": "0219856a162728c4",
+      "oldhash": "488d075516f02405f4c575e50616b95e",
+      "newhash": "90c3a4637fe0b33df46ac278462e36ac"
+    },
+    {
+      "id": "5313ac50-49ad-41c2-885a-6326634096fa",
+      "slot": "B17",
+      "oldfp": "b86827d4495daa3e",
+      "newfp": "7af0ac32132f6338",
+      "oldhash": "4ddd57e9940755ab9a0c08c201fde73c",
+      "newhash": "4f5610e3fc0a9e8aaad848a815de4527"
+    },
+    {
+      "id": "96371e4f-f570-4b08-b463-ba88b5386ce6",
+      "slot": "B25",
+      "oldfp": "2a05d4633902a48f",
+      "newfp": "1314305fac89842d",
+      "oldhash": "a699cdde547f254977b36e1e66ea15f3",
+      "newhash": "9bb3e53118568c1495f49365606a3486"
+    },
+    {
+      "id": "384252e2-3653-4d75-ae1d-63a70a840297",
+      "slot": "B27",
+      "oldfp": "04be32627b216e23",
+      "newfp": "50d976f6c6bb6abe",
+      "oldhash": "24bde5f4f7396bbceb37e1cc574de725",
+      "newhash": "d34052234560da0a3ccaab9f0dbc68e0"
+    },
+    {
+      "id": "2c235667-e8b9-4863-a831-264febc97364",
+      "slot": "B28",
+      "oldfp": "02351a9844835b80",
+      "newfp": "5705b448ba6a919d",
+      "oldhash": "3c047c8d32d357d7eb08b4c5f1380895",
+      "newhash": "1182ade235b5abaccc6ab7bb8ee08e51"
+    },
+    {
+      "id": "7cfcdef5-4475-41ea-a3ba-816982bf0fff",
+      "slot": "C2",
+      "oldfp": "5aad6acc0f301e2d",
+      "newfp": "11e264c5c24245aa",
+      "oldhash": "2e4f32c2c4a9595c2b57d3666c147611",
+      "newhash": "8f9030dd933718dfacbb1c7aab3c7df9"
+    },
+    {
+      "id": "c9f62c15-8bd2-4d58-bbd1-4c0e134231de",
+      "slot": "C9",
+      "oldfp": "a5eed4e9e147b565",
+      "newfp": "f443ac49848ae479",
+      "oldhash": "8a16c57ecfcfb37a83a5cc5167fb3c56",
+      "newhash": "4826f47b7550081b9494efbba8720055"
+    },
+    {
+      "id": "6f857cd8-2e2d-4ff2-be79-8d3c66bfd9aa",
+      "slot": "C16",
+      "oldfp": "a01d4aec676d5d95",
+      "newfp": "6f069e10aa93cfa1",
+      "oldhash": "6a58ecc94edc47c31e8f943f0bf3f32d",
+      "newhash": "88a74a31bc1e18db9339398719252670"
+    },
+    {
+      "id": "ffac5161-73af-42d7-b309-f8d6e613a962",
+      "slot": "C18",
+      "oldfp": "56d9230d9c1bcefb",
+      "newfp": "5571da161c50332c",
+      "oldhash": "a9916cd50659a836646ad6efd25e67e7",
+      "newhash": "6f0c4d14bc9f699eace79d003cb6bd38"
+    },
+    {
+      "id": "8101e131-7295-45ef-8d0b-eeefc812b8d3",
+      "slot": "C30",
+      "oldfp": "7525cf0da8931d45",
+      "newfp": "69c64b952791618d",
+      "oldhash": "01d09e97a7094ff977394da34b790ae3",
+      "newhash": "c3f36507b283673c8870953deca2455c"
+    }
+  ],
+  "checks": "16 pares de fingerprints recalculados, 270 entradas de cada catálogo preservadas, somente fingerprints modificados, gabaritos e distratores preservados; manifesto atualizado. Sem alteração visual ou lógica."
+}
