@@ -1,0 +1,34 @@
+{
+  "version": "verbos-v1",
+  "matrix": 179,
+  "discipline": "Português",
+  "id": "#008",
+  "title": "Verbos: tempos, modos e flexões",
+  "scope": [
+    "conjugação",
+    "flexão verbal",
+    "tempos e modos",
+    "formas nominais",
+    "locuções verbais",
+    "correlação verbal",
+    "irregularidade, abundância e defectividade"
+  ],
+  "exclusiveOwnership": {
+    "#022": "demais classes gramaticais, sem morfologia verbal",
+    "#025": "reescrita e transformações, sem duplicar paradigmas",
+    "#031": "classificação de subordinadas",
+    "#037": "significação lexical contextual",
+    "#038": "coesão, referenciação e conectivos",
+    "#050": "concordância nominal e verbal",
+    "#058": "formação de palavras, não flexão verbal",
+    "#097": "regência nominal e verbal",
+    "#098": "figuras e relações semânticas",
+    "#114": "classificação de coordenadas",
+    "#141": "termos integrantes",
+    "#152": "sujeito e predicado",
+    "#154": "termos acessórios"
+  },
+  "legacy": "apenas patrimônio histórico; não concede domínio nem gera recuperação no novo conteúdo",
+  "orbit": "preservar registros homologados e etapa histórica; totais de seleção futura ignoram currículo aposentado",
+  "relevance": "IR/CID/IC/IP indeterminados até evidências específicas; não herdar índices antigos"
+}

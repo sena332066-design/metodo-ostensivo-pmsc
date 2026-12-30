@@ -1,6 +1,6 @@
 /* MCO: regras puras do ciclo; dependências explícitas, sem DOM, rede ou persistência. */
 (function(g){'use strict';
-function create(BASE,topic,uid){
+function create(BASE,topic,uid,isLegacy=()=>false){
 const MCO_DISC=['Legislação Institucional','Direito Constitucional','Português','Direito Penal','Direito Processual Penal','Direito Penal Militar','Leis Especiais','Legislação de Trânsito','Informática'];
 const MCO_LABELS=[['Legislação','Institucional'],['Direito','Constitucional'],['Português'],['Direito','Penal'],['Direito','Processual','Penal'],['Direito Penal','Militar'],['Leis','Especiais'],['Código de','Trânsito'],['Informática']];
 const MCO_QUEUES=MCO_DISC.map(d=>BASE.filter(x=>x.disciplina===d));
@@ -17,7 +17,7 @@ function mcoState(rs){
   if(!x||!topic(x.subject)||typeof x.key!=='string'||!/^[A-Za-z0-9-]{1,100}$/.test(x.key)||keys.has(x.key))throw Error('Registro inválido ou duplicado.');keys.add(x.key);
   const marker=mcoMarker(x), n=marker?Number(marker[1]):undefined;
   if(!['rev','quiz','void'].includes(x.kind)||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Number.isFinite(Date.parse(x.date))||new Date(x.date).toISOString().slice(0,10)!==x.date||!Number.isSafeInteger(x.r)||!Number.isSafeInteger(x.a)||!Number.isSafeInteger(x.e)||Math.min(x.r,x.a,x.e)<0||Math.max(x.r,x.a,x.e)>100000|| (x.kind==='void'?(x.r!==0||x.a!==0||x.e!==0||!marker):x.r<1||(x.kind==='rev'?(x.a!==0||x.e!==0):(x.r!==1||x.a+x.e===0))))throw Error('Quantidades ou modalidade inválidas.');
-  totals.set(x.subject,(totals.get(x.subject)||0)+x.r);
+  if(!isLegacy(x))totals.set(x.subject,(totals.get(x.subject)||0)+x.r);
   if(!marker){if(Object.hasOwn(x,'cycleStep')||x.key.startsWith('mco-'))throw Error('Chave do ciclo inválida.');continue;}
   if(marker[2]!==x.subject.slice(1)||marker[3]!==x.kind||(Object.hasOwn(x,'cycleStep')&&x.cycleStep!==n)||!Number.isSafeInteger(n)||n>=50000||topic(x.subject).disciplina!==MCO_DISC[n%9])throw Error('Vínculo do ciclo inválido.');
   if(assigned.has(n)&&assigned.get(n)!==x.subject)throw Error('Etapa vinculada a assuntos diferentes.');

@@ -37,7 +37,7 @@ window.MO_BASE = [
   {
     "id": "#008",
     "disciplina": "Português",
-    "assunto": "Relações sintático-semânticas e função textual dos vocábulos"
+    "assunto": "Verbos: tempos, modos e flexões"
   },
   {
     "id": "#009",
@@ -107,7 +107,7 @@ window.MO_BASE = [
   {
     "id": "#022",
     "disciplina": "Português",
-    "assunto": "Morfologia: Classes das Palavras"
+    "assunto": "Morfologia: Classes das Palavras (exceto verbos)"
   },
   {
     "id": "#023",
