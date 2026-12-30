@@ -2,7 +2,7 @@
   "schema": 1,
   "base": "2ed0da02b1aefa369f1179c43d98e569c23d8b02",
   "source": "Auditorias dos quatro vídeos 3864–3867; registros qualitativos prévios, não nova medição",
-  "status": "etapa 1: contrato e prévia experimental; produção inalterada; testes a conferir",
+  "status": "ORV etapa 4: auditoria transversal do runtime publicado; encerramento operacional com ressalvas documentadas",
   "findings": [
     {
       "id": "ORV-01",
@@ -172,7 +172,7 @@
     "referenceRun": 52633617296
   },
   "stage3": {
-    "status": "Homologação técnica aprovada; promoção seletiva e validação física separadas",
+    "status": "Publicada, tecnicamente homologada e aceita pelo proprietário em 29/12/2026",
     "scope": [
       "NC",
       "Graduações",
@@ -182,7 +182,7 @@
       "ORO",
       "Nexus visual"
     ],
-    "physical": "pendente",
+    "physical": "Aceite operacional explícito do proprietário: 'certo. vamos direto para etapa 4. etapa 3 ok'; sem medição independente de dispositivo.",
     "local": {
       "widths": [
         320,
@@ -210,8 +210,152 @@
       "security": 52662334684,
       "conclusion": "success",
       "monitoredRuntimeIdentical": 142,
-      "physical": "pendente",
-      "artistic": "comparação estática moderada; avaliação física pendente"
+      "physical": "Aceite operacional explícito do proprietário: 'certo. vamos direto para etapa 4. etapa 3 ok'; sem medição independente de dispositivo.",
+      "artistic": "Impacto inicialmente relatado como pouco perceptível; proprietário posteriormente aceitou a etapa e autorizou continuidade. Não equivale a certificação estética objetiva."
     }
+  },
+  "stage4": {
+    "date": "2026-12-29",
+    "status": "auditoria técnica concluída; aceite operacional da Etapa 3 registrado; débitos específicos preservados",
+    "runtime": "f806c1dd6cf00b0d65e0c31599ee4aad4999e1cb",
+    "pth": "668025afefe065793c4e180143c0e18bb37ac4c4",
+    "runs": {
+      "pages": 52662851622,
+      "svoMain": 52662853108,
+      "pth": 52662334562,
+      "svoPth": 52662334535,
+      "security": 52662334684
+    },
+    "runtimeFiles": 142,
+    "runtimeMismatches": 0,
+    "totalFiles": 317,
+    "base": {
+      "sha": "2e8c93e62c1293324a8ec5c25afab163ea685739",
+      "ids": 179,
+      "consecutive": true,
+      "disciplines": 9
+    },
+    "patrimony": {
+      "version": 31,
+      "events": 8,
+      "revisions": 8,
+      "questions": 76,
+      "correct": 41,
+      "wrong": 35,
+      "xp": 555,
+      "bank": 636,
+      "attempts": 66,
+      "retests": 10,
+      "retention": 810,
+      "ready": 10,
+      "retentionAnswers": 0,
+      "lessons": 6,
+      "id005Attempts": 0,
+      "history": {
+        "revisions": 1236,
+        "questions": 7558,
+        "correct": 6042,
+        "wrong": 1516
+      },
+      "rls": "43/43",
+      "recordsHash": "0a7775f9016a6ebee09a99a924f8fd17",
+      "snapshotHashes": [
+        "bc47104c34945c02f1bd5bec00ac7c43",
+        "ec5a5902a1c28049dd1751633f385996",
+        "bf250d05b255f4b67e69cf4f5acf6fc0",
+        "f8f1dfb116330001beda39c03b2b3bb5",
+        "33871d539b6698ad8cde9c9e85b3f446"
+      ],
+      "sameAsStage3": true
+    },
+    "assessment": [
+      {
+        "id": "ORV-01",
+        "status": "verificado",
+        "evidence": "Menu compacto e 11 rotas, ORV_COMMAND 127 na regressão 52662334562."
+      },
+      {
+        "id": "ORV-02",
+        "status": "verificado com ressalva",
+        "evidence": "Nove planetas e lógica orbital (ORBIT_CORE 802; ORV_COMMAND 127); percepção de profundidade e fluidez física não quantificadas."
+      },
+      {
+        "id": "ORV-03",
+        "status": "verificado",
+        "evidence": "Barras semânticas e zero sem preenchimento fictício, SVO_METRICS 126 e ORV_COMMAND 127."
+      },
+      {
+        "id": "ORV-04",
+        "status": "verificado com ressalva",
+        "evidence": "Ranking e posição com apresentação revisada, sem mudança de cálculo; ganho artístico não quantificado."
+      },
+      {
+        "id": "ORV-05",
+        "status": "verificado com ressalva",
+        "evidence": "Síntese técnica nc-synthesis presente e recolhível, CSS integrado, fixtures; utilidade cognitiva não medida."
+      },
+      {
+        "id": "ORV-06",
+        "status": "parcial",
+        "evidence": "Legendas e espaçamento ajustados; auditoria específica de legibilidade de todos os gráficos no aparelho não realizada."
+      },
+      {
+        "id": "ORV-07",
+        "status": "parcial",
+        "evidence": "Calibração existente diferencia níveis por --conf; sem novo teste específico de todos os estados reais."
+      },
+      {
+        "id": "ORV-08",
+        "status": "pendente específico",
+        "evidence": "Agrupamento de tentativas não demonstrado por evidência comparativa dedicada."
+      },
+      {
+        "id": "ORV-09",
+        "status": "pendente específico",
+        "evidence": "Hierarquia de comandos da agenda não demonstrada por evidência dedicada."
+      },
+      {
+        "id": "ORV-10",
+        "status": "stand by",
+        "evidence": "Realce localizado de diferenças normativas não comprovado; R82 normativo permanece suspenso."
+      },
+      {
+        "id": "ORV-11",
+        "status": "parcial",
+        "evidence": "Estados reais de carregamento presentes em mapa.js e oro.js; causa do vazio original e todos os trajetos não aferidos."
+      },
+      {
+        "id": "ORV-12",
+        "status": "parcial",
+        "evidence": "Seletores e tabelas responsivos; fixtures sem overflow, texto integral em todos os casos reais não aferido."
+      },
+      {
+        "id": "ORV-13",
+        "status": "verificado com ressalva",
+        "evidence": "Hierarquia de graduação corrigida, XP real 555 preservado; estética aceita pelo proprietário, não medida."
+      },
+      {
+        "id": "ORV-14",
+        "status": "verificado com ressalva",
+        "evidence": "Leitura, ajuste de fonte e regressão READER 156/PLO_READER 84; conforto subjetivo não quantificado."
+      },
+      {
+        "id": "ORV-15",
+        "status": "verificado com ressalva",
+        "evidence": "Fase selecionada usa aria-pressed e CSS distinto; ORO_A02 39; não representa aferição de todas as fases."
+      },
+      {
+        "id": "ORV-16",
+        "status": "verificado com ressalva",
+        "evidence": "Entrada finita e perfis SMO 51/ORV_COMMAND 127; comparação audiovisual física e FPS não aferidos."
+      }
+    ],
+    "limitations": [
+      "Reutilização de regressões aprovadas do mesmo runtime, não nova execução integral de navegador",
+      "Sem nova sessão autenticada, inspeção física independente, gravação audiovisual ou FPS",
+      "Achados originais mantidos como inventário histórico porque orv-check.cjs exige seu estado inicial; avaliação atual em stage4.assessment",
+      "Não reabrir etapa 3 contra decisão do proprietário; débitos específicos não significam falha patrimonial"
+    ],
+    "next": "Manutenção orientada por evidência, sem reabrir ORV automaticamente. R82 em stand by. Nenhuma questão nova sem autorização."
   }
 }
