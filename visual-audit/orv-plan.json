@@ -160,7 +160,7 @@
     }
   ],
   "stage2": {
-    "status": "candidata em homologação",
+    "status": "publicada",
     "scope": [
       "Centro de Comando",
       "menu compacto expansível",
@@ -168,7 +168,20 @@
       "Órbita sem alteração geométrica",
       "barras disciplinares e ranking"
     ],
-    "physical": "pendente",
+    "physical": "aprovada pelo proprietário em 29/12/2026",
     "referenceRun": 52633617296
+  },
+  "stage3": {
+    "status": "candidata; regressão e comparação pendentes",
+    "scope": [
+      "NC",
+      "Graduações",
+      "Registros",
+      "Aulas",
+      "QO",
+      "ORO",
+      "Nexus visual"
+    ],
+    "physical": "pendente"
   }
 }
