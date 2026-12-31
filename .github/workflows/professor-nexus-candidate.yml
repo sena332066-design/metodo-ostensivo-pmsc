@@ -47,6 +47,7 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role bypassrls;'
       - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.candidate.sql
       - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.test.sql
+      - run: node professor-nexus/schema.concurrent.cjs
   interface:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -61,5 +62,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pn-candidate-evidence
-          path: pn-evidence/
+          path: |
+            pn-evidence/
+            professor-nexus/
+            oro.html
+            oro.js
+            .github/workflows/professor-nexus-candidate.yml
           retention-days: 14

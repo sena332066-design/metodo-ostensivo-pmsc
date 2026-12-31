@@ -23,4 +23,6 @@ test('M04: limite de desconto',()=>{let v=clone(report);v.criteria[0].deductions
 test('M05: não mistura escalas e versões',()=>{let v=c.audit(r,s,t,report),g=c.evolution([v,{...v,total:96},{...v,rubricVersion:2}]);a.equal(g.length,2);a.equal(g[0].delta,1);a.equal(g[1].delta,null)});
 test('M06: impressão digital estável',()=>{let v={imageSha:'c'.repeat(64),rubricId:'fixture',rubricVersion:1,theme:'Tema'};a.equal(c.fingerprint(v),c.fingerprint({...v,theme:' Tema '}));a.notEqual(c.fingerprint(v),c.fingerprint({...v,rubricVersion:2}))});
 test('M06: fornecedor bloqueado',()=>a.throws(()=>c.candidateProvider(),/PROVIDER_DISABLED/));
-test('M01: quadro oficial exato',()=>a.equal(crypto.createHash('sha256').update(fs.readFileSync(__dirname+'/assets/poster.webp')).digest('hex'),'6b0c50af5c2aa643cfd76c1517218728c1c6229b21db44bcc10a0f869054231d'));
+test('M01: quadro oficial exato',()=>a.equal(crypto.createHash('sha256').update(fs.readFileSync(__dirname+'/assets/poster.jpg')).digest('hex'),'f7b1dc2ca865938eeb941d4263a092071a8f68635de05560ea9df48b08cd8045'));
+
+for(const [file,hash] of [['professor-nexus-30fps.mp4','9ce6e17870c3f04d76ee557cb5819c9079ae41393c89a8600b333dbae1951c6f'],['professor-nexus-60fps.mp4','217743f948b1306efdc7ed2d8dd404f4005b7eddd600aeb8ec3b6e07fef5526c']])test('M01: mídia íntegra '+file,()=>a.equal(crypto.createHash('sha256').update(fs.readFileSync(__dirname+'/assets/'+file)).digest('hex'),hash));

@@ -48,7 +48,7 @@ create function professor_nexus.reserve(p_actor uuid,p_key uuid,p_fingerprint te
 returns table(job_id uuid,state text,reused boolean) language plpgsql security invoker set search_path=pg_catalog as $$
 declare s professor_nexus.settings%rowtype; m professor_nexus.members%rowtype; j professor_nexus.jobs%rowtype; w date; held numeric;
 begin
- if p_actor is null or p_key is null or p_fingerprint is null or p_fingerprint!~'^[a-f0-9]{64}$' or p_cap is null or p_cap<=0 then raise exception 'INVALID_REQUEST';end if;
+ if p_actor is null or p_key is null or p_fingerprint is null or p_fingerprint!~'^[a-f0-9]{64}$' or p_cap is null or p_cap<=0 or p_rubric is null or p_version is null or p_version<=0 then raise exception 'INVALID_REQUEST';end if;
  -- Single settings row serializes quota and budget checks with completion.
  select * into strict s from professor_nexus.settings where singleton for update;
  select * into m from professor_nexus.members where actor=p_actor for update;
@@ -76,7 +76,7 @@ create function professor_nexus.claim(p_actor uuid,p_job uuid) returns boolean l
 declare enabled boolean;begin
  select accepting into strict enabled from professor_nexus.settings where singleton for update;
  if not enabled then raise exception 'PROVIDER_DISABLED';end if;
- update professor_nexus.jobs set status='running' where id=p_job and actor=p_actor and status='reserved';
+ update professor_nexus.jobs j set status='running' where j.id=p_job and j.actor=p_actor and j.status='reserved' and exists(select 1 from professor_nexus.members m where m.actor=j.actor and m.enabled) and exists(select 1 from professor_nexus.rubrics r where r.id=j.rubric_id and r.version=j.rubric_version and r.approved);
  return found;
 end$$;
 -- Only trusted backend can call after deterministic JS audit. No provider-generated score trusted directly.

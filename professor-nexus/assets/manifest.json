@@ -14,5 +14,9 @@
       "sha256": "9ce6e17870c3f04d76ee557cb5819c9079ae41393c89a8600b333dbae1951c6f"
     }
   ],
-  "repository": "poster.webp 128x96; MP4 not installed"
+  "repository": "poster.jpg 960x720 e MP4 de 60/30 FPS instalados; matriz 120 FPS no arquivo",
+  "poster": {
+    "name": "poster.jpg",
+    "sha256": "f7b1dc2ca865938eeb941d4263a092071a8f68635de05560ea9df48b08cd8045"
+  }
 }
