@@ -21,6 +21,8 @@ jobs:
           persist-credentials: false
       - run: node --test professor-nexus/core.test.cjs professor-nexus/aocp.test.cjs
       - run: node --check professor-nexus/interface.js && node --check oro.js
+      - run: node saneamento/test_bayes.cjs
+      - run: node saneamento/test_paginacao.cjs
   database:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -96,6 +98,8 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/mo-pn" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
           "$RUNNER_TEMP/mo-pn/node_modules/.bin/playwright-core" install --with-deps chromium
       - run: NODE_PATH="$RUNNER_TEMP/mo-pn/node_modules" node professor-nexus/browser.test.cjs
+      - run: NODE_PATH="$RUNNER_TEMP/mo-pn/node_modules" node visual-audit/metrics-browser.cjs
+      - run: NODE_PATH="$RUNNER_TEMP/mo-pn/node_modules" node tests/settings-browser.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: pn-candidate-evidence

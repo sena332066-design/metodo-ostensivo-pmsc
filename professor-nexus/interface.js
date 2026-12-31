@@ -7,7 +7,7 @@ const button=(text,cls)=>{const b=make('button',cls,text);b.type='button';return
 /* Integrated candidate: same origin; host supplies short-lived session in memory. No real image upload. */
 function nativePanel(form,history,evolution){
  const panel=make('section','pn-native');panel.append(make('h3',null,'Ensaio integrado'),make('p','pn-small','Somente amostra sintética. Não é OCR nem correção oficial. Nenhuma foto pessoal será enviada.'));
- const activate=button('Conectar sessão de ensaio'),state=make('p','pn-status','Sessão ainda não conectada.');state.setAttribute('role','status');
+ const activate=button('Conectar sessão de ensaio'),state=make('p','pn-native-status','Sessão ainda não conectada.');state.setAttribute('role','status');
  const privacy=make('details','pn-detail');privacy.append(make('summary',null,'Privacidade do ensaio'),make('p','pn-small','A amostra sintética é removida após processamento. O relatório pode ser consultado ou excluído; registros mínimos de franquia e antiduplicidade permanecem. Nenhuma autorização para uso comercial ou dados reais.'));
  const work=make('div');work.hidden=true;const themeLabel=make('label',null,'Amostra de teste');themeLabel.htmlFor='pn-sample';const theme=make('select');theme.id='pn-sample';for(let i=1;i<=5;i++){const o=make('option',null,'Amostra '+i);o.value='SIMULAÇÃO '+i;theme.append(o)}
  const prepare=button('Carregar transcrição sintética','pn-primary'),review=make('div','pn-review');review.hidden=true;
