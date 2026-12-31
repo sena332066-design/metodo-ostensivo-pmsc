@@ -10,11 +10,12 @@ permissions:
   id-token: write
 concurrency:
   group: nexus-legal-collection
-  queue: max
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Nexus R82: primeira coleta autorizada'))
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.event.head_commit.message == 'Nexus R82: primeira coleta autorizada'))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

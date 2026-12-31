@@ -9,5 +9,7 @@
     "N82-STJ-SUMULAS"
   ],
   "schedule": false,
-  "gate": "c06399d1c4163e95b072f82907591878221a8ecf"
+  "gate": "c06399d1c4163e95b072f82907591878221a8ecf",
+  "attempt": 2,
+  "reason": "Primeiro workflow rejeitado antes do job; nenhuma coleta."
 }
