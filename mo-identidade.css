@@ -13,12 +13,12 @@
  --sdo-raised:var(--mo-raised);--sdo-recessed:var(--mo-recess);--sdo-glow-soft:0 0 14px var(--mo-glow-tech);
 }
 html{background-color:var(--mo-bg-deep)}
-body.holo-preview .primary,body:has(#nx) .nx-scan-btn{background-color:var(--mo-command)!important;background-image:var(--mo-action-face)!important;border-color:var(--mo-warm)!important;color:var(--mo-recess)!important;box-shadow:inset 0 1px #FFFFFFAA,0 4px 0 var(--mo-action-depth),0 5px 16px var(--mo-glow-command)!important}
-body.holo-preview .primary:not(:disabled):hover,body:has(#nx) .nx-scan-btn:not(:disabled):hover{background-image:var(--mo-action-hover)!important}
-body.holo-preview .primary:not(:disabled):active,body:has(#nx) .nx-scan-btn:not(:disabled):active{background-image:linear-gradient(145deg,var(--mo-command),var(--mo-warm))!important}
-body.holo-preview .primary:disabled,body:has(#nx) .nx-scan-btn:disabled{box-shadow:none!important}
+body.holo-preview .primary{background-color:var(--mo-command)!important;background-image:var(--mo-action-face)!important;border-color:var(--mo-warm)!important;color:var(--mo-recess)!important;box-shadow:inset 0 1px #FFFFFFAA,0 4px 0 var(--mo-action-depth),0 5px 16px var(--mo-glow-command)!important}
+body.holo-preview .primary:not(:disabled):hover{background-image:var(--mo-action-hover)!important}
+body.holo-preview .primary:not(:disabled):active{background-image:linear-gradient(145deg,var(--mo-command),var(--mo-warm))!important}
+body.holo-preview .primary:disabled{box-shadow:none!important}
 body.holo-preview :is(input,select,textarea){accent-color:var(--mo-command);color:var(--mo-ink)}
-body.holo-preview :is(input,select,textarea):focus-visible,body.holo-preview :is(button,a):focus-visible,body:has(#nx) :is(button,a,summary):focus-visible{outline-color:var(--mo-warm)}
+body.holo-preview :is(input,select,textarea):focus-visible,body.holo-preview :is(button,a):focus-visible{outline-color:var(--mo-warm)}
 body.holo-preview .oq-head h1{color:var(--mo-ink)!important;-webkit-text-fill-color:var(--mo-ink)!important}
 body.holo-preview #oq .oq-head::after{background-image:linear-gradient(90deg,transparent,var(--mo-tech),var(--mo-warm),transparent)}
 body.holo-preview #oq .oq-alt.sel:not(.ok):not(.bad)::before{background-image:linear-gradient(var(--mo-warm),var(--mo-command))}
@@ -58,19 +58,6 @@ body.holo-preview .mo-pdf-tools button{background:var(--mo-raised);border-color:
 body.holo-preview .mo-pdf-tools button[aria-pressed=true]{border-color:var(--mo-warm);color:var(--mo-warm)}
 body.holo-preview .mo-pdf-tools button:focus-visible{outline-color:var(--mo-warm)}
 /* PDF original: papel/canvas e modo de leitura intocados. */
-body:has(#nx){--bg:var(--mo-bg-deep)!important;--pn:var(--mo-surface)!important;--ln:var(--mo-edge)!important;--hi:var(--mo-edge-hi)!important;--ac:var(--mo-tech-text)!important;--ac2:var(--mo-tech)!important;--tx:var(--mo-ink)!important;--mu:var(--mo-muted)!important;--am:var(--mo-warm)!important;color:var(--mo-ink)}
-body:has(#nx) .nx#nx .nx-hero{background:none!important;border-color:transparent!important;box-shadow:none!important}
-body:has(#nx) #nxAndroid.nx-figure{background:none;border-color:transparent}
-body:has(#nx) #nxAndroid[data-health="ok"]{--nx-signal:var(--mo-tech-text)}
-body:has(#nx) #nxAndroid[data-health="attention"]{--nx-signal:var(--mo-warm)}
-body:has(#nx) #nxAndroid .nx-android-scan{background-image:linear-gradient(transparent 0%,#0F8B8D07 55%,#0F8B8D3B 96%,#6CB9B9A0 100%)}
-body:has(#nx) #nxAndroid .nx-android-eye{background-image:radial-gradient(ellipse at center,#6CB9B970,transparent 70%)}
-body:has(#nx) #nxAndroid .nx-android-core{background-image:radial-gradient(ellipse at center,#0F8B8D30,transparent 68%)}
-body:has(#nx) .nx3-go{background:var(--mo-command);color:var(--mo-recess)}
-body:has(#nx) .nx-source-link{background:var(--mo-raised);color:var(--mo-ink);border-color:var(--mo-edge-hi)}
-body:has(#nx) .nx-radar-card,body:has(#nx) .nx-info-item{background:var(--mo-bg-deep)}
-body:has(#nx) .nx-st{background-image:linear-gradient(135deg,var(--mo-raised),var(--mo-bg-deep))}
-body:has(#nx) .nx#nx .nx-head h2::after{background-image:linear-gradient(90deg,var(--mo-tech),transparent)!important}
 /* Não introduzir nova grade, fundo duplicado ou animação nos iframes. */
 
 /* Acabamento minimalista: preservar a identidade e reduzir apenas a decoração concorrente. */

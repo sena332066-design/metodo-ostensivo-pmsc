@@ -8,8 +8,8 @@
 .holo-hero::before{background-image:linear-gradient(#F3F5F709 1px,transparent 1px),linear-gradient(90deg,#F3F5F709 1px,transparent 1px)}
 .holo-preview .holo-mission{background:radial-gradient(ellipse at 0 0,#0F8B8D18,transparent 78%),linear-gradient(135deg,#104957cc,#072B35f0);border-color:var(--mo-line-hi);box-shadow:inset 0 1px #F3F5F722,0 18px 30px #0007}
 .holo-mission .mco-subject h2,.holo-preview .eyebrow,.holo-hero>.row .mco-infinity{color:#F3F5F7}
-.holo-preview .primary,.nx#nx .nx-scan-btn{background-color:#F57C00!important;background-image:linear-gradient(145deg,#FFB74D,#F57C00 54%,#E97800)!important;color:#062731!important;border-color:#FFB74D!important;box-shadow:inset 0 1px #ffffffaa,0 4px 0 #8A4700,0 5px 16px #F57C0022}
-.holo-preview .primary:not(:disabled):hover,.nx#nx .nx-scan-btn:not(:disabled):hover{background-image:linear-gradient(145deg,#FFD294,#FFB74D 60%,#F57C00)!important}
+.holo-preview .primary{background-color:#F57C00!important;background-image:linear-gradient(145deg,#FFB74D,#F57C00 54%,#E97800)!important;color:#062731!important;border-color:#FFB74D!important;box-shadow:inset 0 1px #ffffffaa,0 4px 0 #8A4700,0 5px 16px #F57C0022}
+.holo-preview .primary:not(:disabled):hover{background-image:linear-gradient(145deg,#FFD294,#FFB74D 60%,#F57C00)!important}
 .holo-preview .button,.holo-preview .subtle{background:linear-gradient(145deg,#104957,#072B35);border-color:var(--mo-line-hi);color:#F3F5F7}.holo-preview .button:hover,.holo-preview .subtle:hover{background:#104957;border-color:#FFB74D}
 .holo-preview input,.holo-preview select{background:#062731;border-color:var(--mo-line-hi)}
 .holo-preview .holo-metrics .card{background:linear-gradient(130deg,#104957,#072B35);border-left:2px solid #0F8B8D}.holo-metrics .metric strong{color:#F3F5F7}
@@ -46,10 +46,6 @@
 #gp .gm-emb::before{background-image:conic-gradient(from 0deg,#F57C00,transparent 30%,#0F8B8D 55%,transparent 80%,#F57C00)!important}#gp .gm-emb::after{border-color:#FFB74D59!important}
 #gp .gm-rk{background-image:linear-gradient(90deg,#F3F5F7,#FFB74D)!important}#gp .gm-bar{background-color:#062731!important}#gp .gm-bar i{background-image:linear-gradient(90deg,#0B3C49,#0F8B8D)!important}
 #gp .gp-stat::before{background-image:linear-gradient(90deg,transparent,#0F8B8D,transparent)!important}#gp .gp-cur{background-image:linear-gradient(90deg,#F57C0038,#FFB74D0f 60%,transparent)!important}#gp .gp-cur::before{background-image:linear-gradient(#FFB74D,#F57C00)!important}#gp .gp-cur .gp-rx{color:#FFB74D!important}#gp .gp-done::before{background-color:#0F8B8D!important}
-/* Nexus: cores de interface; desenhos e estados criticos preservados. */
-.nx#nx .nx-hero{background-image:linear-gradient(145deg,#0B3C49f2,#072B35f5)!important}.nx#nx .nx-panel{background-image:linear-gradient(160deg,#0B3C49f0,#072B35f0)!important}.nx#nx .nx-card{background-image:linear-gradient(135deg,#104957,#072B35)!important}.nx#nx .nx-card p{color:#BED0D5!important}.nx#nx .nx-det{background-color:#062731!important;color:#F3F5F7!important}
-.nx#nx .nx-btn,.nx#nx .nx-min,.nx-toolbar button{background-color:#104957!important;color:#F3F5F7!important;border-color:#43818B!important}.nx#nx .nx-head h2::after{background-image:linear-gradient(90deg,#0F8B8D,transparent)!important}
-html:not(:has(link[href*='calmo-embed.css'])) body:has(#nx){background-color:#072B35!important;background-image:radial-gradient(ellipse at 70% 0,#0B3C49 0,#072B35 62%)!important;color:#F3F5F7!important}
 /* Mesmas geometrias e tempos dos keyframes originais; apenas tons novos. */
 @keyframes ic-glow{50%{box-shadow:inset 0 1px #F3F5F718,0 18px 30px #0003,0 0 26px #0F8B8D38}}
 @keyframes ic-btn{50%{box-shadow:inset 0 1px #fff8,0 4px 0 #8A4700,0 0 30px #F57C00aa}}

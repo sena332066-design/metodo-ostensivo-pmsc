@@ -18,7 +18,7 @@ function mount(el){
  const key=el.dataset.moFold;if(!key||el.matches('details,form,dialog')||el.closest('dialog,form'))return;
  const head=el.firstElementChild;if(!head||head.matches('.mo-fold-toggle'))return;
  // First child is an explicitly reviewed heading, or a row containing one.
- if(!head.matches('h2,h3,.eyebrow,.row,.nx-head'))return;
+ if(!head.matches('h2,h3,.eyebrow,.row'))return;
  let entry=mounted.get(el);
  if(!entry||entry.head!==head||entry.button.parentElement!==el){
    if(entry&&entry.button.parentElement===el)entry.button.remove();

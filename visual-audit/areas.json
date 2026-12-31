@@ -35,13 +35,6 @@
       "motion": "SMO",
       "priority": 4,
       "integration": "SVO compartilhado"
-    },
-    {
-      "page": "nexus.html",
-      "scope": "Radar, jurisprudência e alertas",
-      "motion": "SMO na apresentação; scripts legados do robô preservados",
-      "priority": 5,
-      "integration": "SVO compartilhado"
     }
   ],
   "legacy": [
