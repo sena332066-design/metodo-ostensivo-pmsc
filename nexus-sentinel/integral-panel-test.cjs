@@ -1,0 +1,16 @@
+'use strict';
+const {describe,labels}=require('../nexus-integral.js'),assert=require('node:assert/strict');const now=Date.parse('2026-12-28T17:00:00Z'),valid={count:676,captured_at:'2026-12-28T16:40:00Z'};
+const s=(status,v=valid)=>({latest:{status},valid:v});
+assert.equal(Object.keys(labels).length,4);
+assert.equal(describe({latest:null,valid:null},now).state,'Aguardando primeira coleta');
+assert.equal(describe(s('BASELINE'),now).warn,false);
+assert.equal(describe(s('SEM_ALTERACAO'),now).warn,false);
+assert.equal(describe(s('POSSIVEL_ALTERACAO'),now).warn,true);
+assert.equal(describe(s('FALHA'),now).state,'Falha na última coleta');
+assert.equal(describe(s('BASELINE',null),now).warn,true);
+assert.equal(describe(s('BASELINE',{count:0,captured_at:valid.captured_at}),now).warn,true);
+assert.equal(describe(s('BASELINE',{count:676,captured_at:'bad'}),now).warn,true);
+assert.equal(describe(s('BASELINE',{count:676,captured_at:'2026-12-20T16:40:00Z'}),now).warn,true);
+assert.equal(describe(s('BASELINE',{count:676,captured_at:'2026-12-29T16:40:00Z'}),now).warn,true);
+assert.equal(describe(s('INVALIDO'),now).warn,true);
+console.log('R82_PANEL_STATE_PASS 12');

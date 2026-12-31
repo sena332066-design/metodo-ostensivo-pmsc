@@ -1,0 +1,2365 @@
+{
+  "schema": 1,
+  "base_commit": "562b36399274e7dce1ddf2080df050bbc821fc0a",
+  "base_blob": "639e00d1a558153beaf31d6bc4c3ecb25df33b06",
+  "date": "2026-12-28",
+  "scope": "Inventário candidato; não é configuração operacional. Nenhum ID ou vínculo ativo alterado.",
+  "counts": {
+    "VINCULO_PROGRAMADO": 120,
+    "NAO_JURIDICO": 35,
+    "REFERENCIA_SEM_COLETA": 5,
+    "CANDIDATO_INDIRETO": 17,
+    "JURISPRUDENCIA_PROPRIA": 2
+  },
+  "records": [
+    {
+      "id": "#001",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei nº 6.218/1983 - Estatuto da PMSC - arts. 1º a 32",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-01"
+      ],
+      "scheduled": [
+        "LI-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#002",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei nº 14.751/2023 - Lei Orgânica Nacional das Polícias Militares",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-03"
+      ],
+      "scheduled": [
+        "LI-03"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#003",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei Estadual nº 5.209/1976 - Lei do Conselho de Disciplina da PMSC",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-08"
+      ],
+      "scheduled": [
+        "LI-08"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#004",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF, arts. 1º–6º — Princípios e direitos fundamentais",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#005",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 29 a 47 - Do Crime",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#006",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 11.343/2006 - Lei de Drogas",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-01"
+      ],
+      "scheduled": [
+        "LE-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#007",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 13 a 25 - Teoria do Crime (fato típico, iter criminis, excludentes de ilicitude)",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#008",
+      "disciplina": "Português",
+      "assunto": "Verbos: tempos, modos e flexões",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#009",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei Complementar nº 801/2022 - Lei de Promoções de Praças",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-05"
+      ],
+      "scheduled": [
+        "LI-05"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#010",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Decreto nº 1.601/2021 - LOB PMSC",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-07",
+        "LI-09"
+      ],
+      "scheduled": [
+        "LI-07",
+        "LI-09"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#011",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei Complementar nº 587/2013 - Lei de Ingresso",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-04"
+      ],
+      "scheduled": [
+        "LI-04"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#012",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei Complementar nº 765/2020 - Remuneração e Regime Remuneratório",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-06"
+      ],
+      "scheduled": [
+        "LI-06"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#013",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF, arts. 37–42 — Administração Pública e militares estaduais",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#014",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 291 a 312-B - Crimes de Trânsito",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#015",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CE/SC - arts. 22 a 40",
+      "category": "REFERENCIA_SEM_COLETA",
+      "direct": [
+        "DC-02"
+      ],
+      "scheduled": [],
+      "candidate": [
+        "DC-02"
+      ],
+      "reason": "Texto HTML oficial candidato; não promover com base em PDF divergente."
+    },
+    {
+      "id": "#016",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CE/SC - arts. 1º a 21",
+      "category": "REFERENCIA_SEM_COLETA",
+      "direct": [
+        "DC-02"
+      ],
+      "scheduled": [],
+      "candidate": [
+        "DC-02"
+      ],
+      "reason": "Texto HTML oficial candidato; não promover com base em PDF divergente."
+    },
+    {
+      "id": "#017",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 11.340/2006 - Lei Maria da Penha",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-02"
+      ],
+      "scheduled": [
+        "LE-02"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#018",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 10.826/2003 - Estatuto do Desarmamento",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-03"
+      ],
+      "scheduled": [
+        "LE-03"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#019",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 13.869/2019 - Abuso de Autoridade",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-04"
+      ],
+      "scheduled": [
+        "LE-04"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#020",
+      "disciplina": "Informática",
+      "assunto": "Tecnologias, ferramentas, aplicativos e procedimentos gerais de informática",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#021",
+      "disciplina": "Português",
+      "assunto": "Interpretação de Texto",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#022",
+      "disciplina": "Português",
+      "assunto": "Morfologia: Classes das Palavras (exceto verbos)",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#023",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 4º a 23 - Inquérito Policial",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#024",
+      "disciplina": "Informática",
+      "assunto": "Windows 11 em português — sistema operacional",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#025",
+      "disciplina": "Português",
+      "assunto": "Reescrita de orações, períodos, frases e parágrafos",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#026",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Recursos e ações autônomas de impugnação",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01"
+      ],
+      "reason": "CPP recursos e ações autônomas, arts. 574–667 como referência ampla; incluir legislação especial quando pertinente."
+    },
+    {
+      "id": "#027",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 183 a 204 - Crimes contra o Serviço e o Dever Militar",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#028",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 8.072/1990 - Delitos Hediondos",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-05"
+      ],
+      "scheduled": [
+        "LE-05"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#029",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 149 a 182 - Crimes contra a Autoridade ou Disciplina Militar",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#030",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 1º a 10 - Aplicação da Lei Penal Militar I",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#031",
+      "disciplina": "Português",
+      "assunto": "Orações Subordinadas",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#032",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 26 a 67 - Normas Gerais de Circulação e Conduta",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#033",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 256 a 268-A - Penalidades",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#034",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 1º a 4º - Disposições Preliminares",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#035",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB, art. 23 — Competência das Polícias Militares",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#036",
+      "disciplina": "Informática",
+      "assunto": "Malwares: vírus, worms e derivados",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#037",
+      "disciplina": "Português",
+      "assunto": "Significação das Palavras e Expressões",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#038",
+      "disciplina": "Português",
+      "assunto": "Coesão textual, referenciação e funções dos elementos coesivos",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#039",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 9.455/1997 - Crimes de Tortura",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-06"
+      ],
+      "scheduled": [
+        "LE-06"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#040",
+      "disciplina": "Informática",
+      "assunto": "Navegadores Edge, Chrome e Firefox — noções de uso",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#041",
+      "disciplina": "Direito Penal",
+      "assunto": "CP, arts. 155–183-A — Crimes contra o patrimônio",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#042",
+      "disciplina": "Português",
+      "assunto": "Pontuação",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#043",
+      "disciplina": "Português",
+      "assunto": "Acentuação",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#044",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 155 a 184 - Prova: disposições gerais, corpo de delito, custódia e perícias",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#045",
+      "disciplina": "Informática",
+      "assunto": "Recursos de Segurança da Informação - Geral",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#046",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 12.850/2013 - Crime Organizado",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-07"
+      ],
+      "scheduled": [
+        "LE-07"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#047",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 312 a 327 - Crimes contra a Administração Pública praticados por funcionário público",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#048",
+      "disciplina": "Informática",
+      "assunto": "Antivírus — noções básicas de segurança e proteção",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#049",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Lei nº 9.099/1995 - Juizados Especiais Criminais",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-02"
+      ],
+      "scheduled": [
+        "PP-02"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#050",
+      "disciplina": "Português",
+      "assunto": "Concordância Nominal e Verbal",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#051",
+      "disciplina": "Direito Penal",
+      "assunto": "CP, arts. 1º–12 — Aplicação da lei penal",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#052",
+      "disciplina": "Direito Constitucional",
+      "assunto": "Constituição — conceito, estrutura, elementos e classificação",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "DC-01"
+      ],
+      "reason": "Constituição: estrutura e conceitos; relação de apoio, não esgota doutrina."
+    },
+    {
+      "id": "#053",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "ANPP e demais investigações preliminares",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01",
+        "PP-04"
+      ],
+      "reason": "CPP art. 28-A; demais investigações e fontes complementares exigem revisão."
+    },
+    {
+      "id": "#054",
+      "disciplina": "Direito Penal",
+      "assunto": "Teoria do crime — conceito, objeto, sujeitos, classificações, contravenções e crimes aberrantes",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "DP-01",
+        "N82-LCP"
+      ],
+      "reason": "CP parte geral e Decreto-Lei 3.688/1941; classificação doutrinária não se esgota na lei."
+    },
+    {
+      "id": "#055",
+      "disciplina": "Direito Penal",
+      "assunto": "Lei nº 9.605/1998 — Crimes Ambientais",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-02"
+      ],
+      "scheduled": [
+        "DP-02"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#056",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 110 a 122 - Efeitos da Condenação, Medidas de Segurança e Ação Penal",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#057",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF, arts. 76–91 — Poder Executivo",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#058",
+      "disciplina": "Português",
+      "assunto": "Estrutura e formação de palavras",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#059",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 311 a 320 - Prisão Preventiva, Prisão Domiciliar e outras Medidas Cautelares",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#060",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei nº 6.218/1983 - Estatuto da PMSC - arts. 140 a 164",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-01"
+      ],
+      "scheduled": [
+        "LI-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#061",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei nº 6.218/1983 - Estatuto da PMSC - arts. 108 a 134",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-01"
+      ],
+      "scheduled": [
+        "LI-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#062",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei nº 6.218/1983 - Estatuto da PMSC - arts. 74 a 107",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-01"
+      ],
+      "scheduled": [
+        "LI-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#063",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei nº 6.218/1983 - Estatuto da PMSC - arts. 61 a 73",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-01"
+      ],
+      "scheduled": [
+        "LI-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#064",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Lei nº 6.218/1983 - Estatuto da PMSC - arts. 33 a 60",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LI-01"
+      ],
+      "scheduled": [
+        "LI-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#065",
+      "disciplina": "Legislação Institucional",
+      "assunto": "Portaria nº 408/PMSC/2024 — Regulamento de Processo Administrativo Disciplinar da PMSC (RPAD — 2ª edição)",
+      "category": "REFERENCIA_SEM_COLETA",
+      "direct": [
+        "LI-02"
+      ],
+      "scheduled": [],
+      "candidate": [
+        "N82-BOPM"
+      ],
+      "reason": "RPAD fixo não detecta novos atos; qualificar índice de boletins."
+    },
+    {
+      "id": "#066",
+      "disciplina": "Direito Penal",
+      "assunto": "Princípios aplicáveis ao Direito Penal",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "DC-01",
+        "DP-01"
+      ],
+      "reason": "Princípios constitucionais e penais; cobertura indireta."
+    },
+    {
+      "id": "#067",
+      "disciplina": "Direito Constitucional",
+      "assunto": "Poder Constituinte — originário, derivado e limites",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "DC-01"
+      ],
+      "reason": "Poder constituinte: CF art. 60 e ADCT; doutrina e jurisprudência exigem revisão."
+    },
+    {
+      "id": "#068",
+      "disciplina": "Direito Penal",
+      "assunto": "CP, arts. 26–31 — Imputabilidade e concurso de pessoas",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#069",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Lei nº 9.296/1996 — Interceptação de Comunicações Telefônicas",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-03"
+      ],
+      "scheduled": [
+        "PP-03"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#070",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 11 a 28 - Aplicação da Lei Penal Militar II",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#071",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 298 a 339 - Crimes contra a Administração Militar",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#072",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 55 a 68 - Penas Principais",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#073",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CE/SC - art. 90 e arts. 105 a 109-C",
+      "category": "REFERENCIA_SEM_COLETA",
+      "direct": [
+        "DC-02"
+      ],
+      "scheduled": [],
+      "candidate": [
+        "DC-02"
+      ],
+      "reason": "Texto HTML oficial candidato; não promover com base em PDF divergente."
+    },
+    {
+      "id": "#074",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CE/SC, arts. 50–76 — Poderes estaduais e organização constitucional",
+      "category": "REFERENCIA_SEM_COLETA",
+      "direct": [
+        "DC-02"
+      ],
+      "scheduled": [],
+      "candidate": [
+        "DC-02"
+      ],
+      "reason": "Texto HTML oficial candidato; não promover com base em PDF divergente."
+    },
+    {
+      "id": "#075",
+      "disciplina": "Português",
+      "assunto": "Crase",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#076",
+      "disciplina": "Informática",
+      "assunto": "Lei nº 13.709/2018 - Lei Geral de Proteção de Dados (LGPD)",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "IN-01"
+      ],
+      "scheduled": [
+        "IN-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#077",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 138 a 145 - Crimes contra a Honra",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#078",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - art. 144 - Segurança Pública",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#079",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - arts. 136 a 141 - Estado de Defesa e Estado de Sítio",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#080",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - arts. 18 e 19 - Organização Político-Administrativa do Estado",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#081",
+      "disciplina": "Informática",
+      "assunto": "Hardware - Geral",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#082",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF, arts. 59–69 — Processo legislativo",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#083",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 123 a 135 - Extinção da Punibilidade, Prescrição e Reabilitação",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#084",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 340 a 354 - Crimes contra a Administração da Justiça Militar",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#085",
+      "disciplina": "Informática",
+      "assunto": "LibreOffice Calc 7 em português — planilhas",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#086",
+      "disciplina": "Informática",
+      "assunto": "Computação em nuvem — colaboração e armazenamento",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#087",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Lei nº 7.960/1989 - Prisão Temporária",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-04"
+      ],
+      "scheduled": [
+        "PP-04"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#088",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 321 a 350 - Liberdade Provisória com ou sem Fiança",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#089",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 98 a 109 - Penas Acessórias",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#090",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - arts. 14 a 17 - Direitos Políticos e Partidos Políticos",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#091",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - arts. 142 e 143 - Forças Armadas",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#092",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF, arts. 7º–13 — Direitos sociais e nacionalidade",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#093",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF, arts. 44–58 — Organização do Poder Legislativo",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#094",
+      "disciplina": "Direito Penal",
+      "assunto": "CP, arts. 146–154-B — Crimes contra a liberdade individual",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#095",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 69 a 76 - Concurso de Crimes",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#096",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 328 a 337-D - Crimes contra a Administração Pública praticados por particular",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#097",
+      "disciplina": "Português",
+      "assunto": "Regência Nominal e Verbal",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#098",
+      "disciplina": "Português",
+      "assunto": "Semântica — denotação, conotação, sinônimos, antônimos e figuras de linguagem",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#099",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 10.741/2003 - Estatuto da Pessoa Idosa",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-08"
+      ],
+      "scheduled": [
+        "LE-08"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#100",
+      "disciplina": "Leis Especiais",
+      "assunto": "ECA, arts. 86–140 — Atendimento, proteção, ato infracional, medidas socioeducativas e Conselho Tutelar",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-09"
+      ],
+      "scheduled": [
+        "LE-09"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#101",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 140 a 160 - Habilitação",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#102",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 80 a 90 - Sinalização de Trânsito",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#103",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB, arts. 269–279 — Medidas administrativas",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#104",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 120 a 129-B - Registro de Veículos",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#105",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 96 a 102 - Veículos",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#106",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 130 a 135 - Licenciamento",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#107",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB - arts. 136 a 139-B - Condução de Escolares e Motofrete",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#108",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB, arts. 114–119 — Identificação dos veículos (114–117) e circulação internacional (118–119)",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#109",
+      "disciplina": "Legislação de Trânsito",
+      "assunto": "CTB, arts. 279-A e 280 — Procedimentos de trânsito",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "TR-01"
+      ],
+      "scheduled": [
+        "TR-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#110",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 202 a 239 - Prova: testemunhas, reconhecimento, acareação, documentos e indícios",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#111",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Procedimento comum — ordinário, sumário e sumaríssimo",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01",
+        "PP-02"
+      ],
+      "reason": "CPP arts. 394–405, 531–538 e Lei 9.099/95."
+    },
+    {
+      "id": "#112",
+      "disciplina": "Informática",
+      "assunto": "LibreOffice Impress 7 em português — apresentações",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#113",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - art. 129 - Lesões Corporais",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#114",
+      "disciplina": "Português",
+      "assunto": "Orações Coordenadas",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#115",
+      "disciplina": "Português",
+      "assunto": "Tipologia e Gênero Textual",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#116",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 48 a 54 - Imputabilidade Penal e Concurso de Agentes",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#117",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 205 a 239 - Crimes contra a Pessoa",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#118",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 84 a 97 - Suspensão Condicional da Pena e Livramento",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#119",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 301 a 310 - Prisão em Flagrante",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#120",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 282 a 300 - Prisão, Medidas Cautelares e Liberdade Provisória:",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#121",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 185 a 201 - Prova: interrogatório do acusado, confissão e ofendido",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#122",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Nulidades processuais",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01"
+      ],
+      "reason": "CPP arts. 563–573."
+    },
+    {
+      "id": "#123",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Súmulas e jurisprudência dos Tribunais Superiores — Processo Penal",
+      "category": "JURISPRUDENCIA_PROPRIA",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "JU-STJ-02",
+        "JU-STJ-01",
+        "JU-STF-01",
+        "JU-STF-02",
+        "JU-STF-03"
+      ],
+      "reason": "Jurisprudência própria; precedentes qualificados STJ não equivalem a todas as súmulas ou julgados."
+    },
+    {
+      "id": "#124",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - arts. 20 a 24 - Da União: bens e competências",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#125",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF, arts. 29–36 — Municípios, DF, Territórios e intervenção",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#126",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 32 a 42 - Penas Privativas de Liberdade",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#127",
+      "disciplina": "Português",
+      "assunto": "Ortografia - Geral",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#128",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 24 a 62 - Ação Penal",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#129",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 240 a 250 - Busca e Apreensão",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#130",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Princípios, sistemas, fontes e integração da lei processual penal",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01",
+        "DC-01"
+      ],
+      "reason": "CPP arts. 1–3; princípios constitucionais e doutrina."
+    },
+    {
+      "id": "#131",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Jurisdição e competência criminal",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01",
+        "DC-01"
+      ],
+      "reason": "CPP arts. 69–91 e competências constitucionais."
+    },
+    {
+      "id": "#132",
+      "disciplina": "Informática",
+      "assunto": "Correio Eletrônico (E-mail)",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#133",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF, arts. 92–100 — Poder Judiciário",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#134",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 12.037/2009 — Identificação Criminal",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-10"
+      ],
+      "scheduled": [
+        "LE-10"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#135",
+      "disciplina": "Leis Especiais",
+      "assunto": "ECA, arts. 141–224 — Acesso à Justiça e disposições conexas",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-09"
+      ],
+      "scheduled": [
+        "LE-09"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#136",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 107 a 120 - Extinção da Punibilidade, Prescrição e Perdão Judicial",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#137",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 43 a 48 - Penas Restritivas de Direitos",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#138",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 59 a 68 - Aplicação da Pena",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#139",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 77 a 90 - Suspensão Condicional da Pena e Livramento",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#140",
+      "disciplina": "Direito Penal",
+      "assunto": "Lei penal — classificação, características, interpretação, analogia, vigência,",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "DP-01",
+        "DC-01"
+      ],
+      "reason": "CP arts. 1–12, CF art. 5º; interpretação doutrinária pendente."
+    },
+    {
+      "id": "#141",
+      "disciplina": "Português",
+      "assunto": "Termos Integrantes da Oração - Objeto Direto e Indireto, Complemento Nominal e Agente da Passiva",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#142",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 240 a 267 - Crimes contra o Patrimônio",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#143",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 69 a 83 - Aplicação da Pena",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#144",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM - arts. 136 a 148 - Crimes contra a Segurança Externa do País",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#145",
+      "disciplina": "Direito Penal Militar",
+      "assunto": "CPM, arts. 268–297 — Crimes contra a Incolumidade Pública",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PM-01"
+      ],
+      "scheduled": [
+        "PM-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#146",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 338 a 359 - Crimes contra a Administração da Justiça",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#147",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Controle externo da atividade policial",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "DC-01",
+        "N82-CNMP"
+      ],
+      "reason": "CF art. 129 VII e Resolução CNMP 279/2023; revisão de vigência e normas correlatas."
+    },
+    {
+      "id": "#148",
+      "disciplina": "Leis Especiais",
+      "assunto": "ECA, arts. 225–258-C — Crimes e infrações administrativas",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-09"
+      ],
+      "scheduled": [
+        "LE-09"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#149",
+      "disciplina": "Informática",
+      "assunto": "Conceitos e Princípios de Segurança da Informação",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#150",
+      "disciplina": "Informática",
+      "assunto": "LibreOffice Writer 7 em português — edição de textos",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#151",
+      "disciplina": "Informática",
+      "assunto": "Conceitos de software e aplicativos — hardware versus software",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#152",
+      "disciplina": "Português",
+      "assunto": "Termos Essenciais da Oração - Sujeito e Predicado",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#153",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 213 a 234-B - Crimes contra a Dignidade Sexual",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#154",
+      "disciplina": "Português",
+      "assunto": "Termos Acessórios da Oração - Adjunto Adnominal, Adjunto Adverbial, Aposto e Vocativo",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#155",
+      "disciplina": "Leis Especiais",
+      "assunto": "Lei nº 7.716/1989 - Crimes resultantes de preconceito de raça ou cor",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-11"
+      ],
+      "scheduled": [
+        "LE-11"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#156",
+      "disciplina": "Leis Especiais",
+      "assunto": "ECA, arts. 1º–85 — Parte Geral",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-09"
+      ],
+      "scheduled": [
+        "LE-09"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#157",
+      "disciplina": "Leis Especiais",
+      "assunto": "ECA, arts. 259–267 — Disposições finais e transitórias",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "LE-09"
+      ],
+      "scheduled": [
+        "LE-09"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#158",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 121 a 128 - Crimes contra a Vida",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#159",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 289 a 311 - Crimes contra a Fé Pública",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#160",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 91 a 99 - Efeitos da Condenação, Reabilitação e Medidas de Segurança",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#161",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 130 a 137 - Periclitação da Vida e da Saúde",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#162",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 337-E a 337-P - Crimes em Licitações e Contratos Administrativos",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#163",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 359-A a 359-H - Crimes contra as Finanças Públicas",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#164",
+      "disciplina": "Direito Penal",
+      "assunto": "CP - arts. 49 a 58 - Pena de Multa",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DP-01"
+      ],
+      "scheduled": [
+        "DP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#165",
+      "disciplina": "Direito Penal",
+      "assunto": "Súmulas e jurisprudência dos Tribunais Superiores — Direito Penal",
+      "category": "JURISPRUDENCIA_PROPRIA",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "JU-STJ-02",
+        "JU-STJ-01",
+        "JU-STF-01",
+        "JU-STF-02",
+        "JU-STF-03"
+      ],
+      "reason": "Jurisprudência própria; análise por tema e pertinência humana."
+    },
+    {
+      "id": "#166",
+      "disciplina": "Português",
+      "assunto": "Elementos da comunicação e funções da linguagem",
+      "category": "NAO_JURIDICO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [],
+      "reason": "Fora da cobertura jurídica; atualização técnica/editorial separada."
+    },
+    {
+      "id": "#167",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 350-A e 350-B - Medidas Protetivas de Urgência",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#168",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 251 a 281 - Sujeitos do Processo",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#169",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 1º a 3º - Aplicação da Lei Processual Penal",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#170",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "CPP - arts. 3º-A a 3º-F - Juiz das Garantias",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "PP-01"
+      ],
+      "scheduled": [
+        "PP-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#171",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Ação civil ex delicto",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01"
+      ],
+      "reason": "CPP arts. 63–68."
+    },
+    {
+      "id": "#172",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Questões e processos incidentes",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01"
+      ],
+      "reason": "CPP arts. 92–154; recorte amplo de questões incidentes."
+    },
+    {
+      "id": "#173",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Medidas cautelares reais — medidas assecuratórias",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01"
+      ],
+      "reason": "CPP arts. 125–144-A."
+    },
+    {
+      "id": "#174",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Comunicação dos atos processuais",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01"
+      ],
+      "reason": "CPP arts. 351–372; conferir regras procedimentais correlatas."
+    },
+    {
+      "id": "#175",
+      "disciplina": "Direito Processual Penal",
+      "assunto": "Sentença penal",
+      "category": "CANDIDATO_INDIRETO",
+      "direct": [],
+      "scheduled": [],
+      "candidate": [
+        "PP-01"
+      ],
+      "reason": "CPP arts. 381–393; conferir revogações e procedimentos correlatos."
+    },
+    {
+      "id": "#176",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - arts. 127 a 135 - Funções Essenciais à Justiça",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#177",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - arts. 122 a 126 - Tribunais e Juízes Militares",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#178",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - arts. 25 a 28 - Estados Federados",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    },
+    {
+      "id": "#179",
+      "disciplina": "Direito Constitucional",
+      "assunto": "CF - arts. 70 a 75 - Fiscalização Contábil, Financeira e Orçamentária",
+      "category": "VINCULO_PROGRAMADO",
+      "direct": [
+        "DC-01"
+      ],
+      "scheduled": [
+        "DC-01"
+      ],
+      "candidate": [],
+      "reason": "Vínculo direto não garante artigo, vigência ou jurisprudência."
+    }
+  ],
+  "prior_base_commit": "245a7cdddf797dd1e5f5780c693c29c08d5662b8",
+  "prior_base_blob": "2e8c93e62c1293324a8ec5c25afab163ea685739",
+  "matrix_sync_date": "2026-12-31"
+}

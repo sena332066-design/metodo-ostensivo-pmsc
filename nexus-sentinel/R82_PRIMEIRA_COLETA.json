@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "operation": "R82_PRIMEIRA_COLETA",
+  "trigger": "promocao_explicita_unica",
+  "sources": [
+    "DC-02",
+    "N82-LCP",
+    "N82-BOPM",
+    "N82-STJ-SUMULAS"
+  ],
+  "schedule": false,
+  "gate": "c06399d1c4163e95b072f82907591878221a8ecf"
+}

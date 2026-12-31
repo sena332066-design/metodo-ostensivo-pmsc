@@ -1,0 +1,24 @@
+# Manual dispatch; one controlled initial promotion event, no schedule.
+name: Nexus Integral - memoria R82
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['nexus-sentinel/R82_PRIMEIRA_COLETA.json']
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: nexus-legal-collection
+  queue: max
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Nexus R82: primeira coleta autorizada'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 nexus-sentinel/integral-memory-worker.py --live
