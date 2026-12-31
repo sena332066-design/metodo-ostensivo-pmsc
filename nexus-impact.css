@@ -1,0 +1,9 @@
+.nx#nx #nxImpactDetails,.nx#nx #nxImpactBody,.nx#nx .nx-impact-id{min-width:0;overflow-wrap:anywhere}
+.nx#nx #nxImpactDetails>summary,.nx#nx .nx-impact-group>summary{min-height:44px;cursor:pointer;color:var(--mo-tech-text,#6CB9B9);font-weight:650;padding:8px 0}
+.nx#nx #nxImpactBody{display:grid;gap:10px;padding:4px 0}
+.nx#nx #nxImpactBody p{margin:0}
+.nx#nx .nx-impact-label{font-weight:650}
+.nx#nx .nx-impact-select{width:100%;max-width:100%;min-width:0;min-height:44px;background:var(--mo-recess,#072B35);color:var(--mo-ink,#E2F3F3);border:1px solid var(--mo-edge,#285865);border-radius:8px;padding:8px;font:inherit}
+.nx#nx .nx-impact-id{display:grid;gap:6px;border-top:1px solid var(--mo-edge,#285865);padding-top:8px}
+.nx#nx .nx-impact-group{min-width:0;border-bottom:1px solid var(--mo-edge,#285865)}
+.nx#nx #nxImpactDetails summary:focus-visible,.nx#nx .nx-impact-select:focus-visible{outline:2px solid var(--mo-warm,#F57C00);outline-offset:2px}
