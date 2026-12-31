@@ -3,7 +3,7 @@
 // No network, credentials, package installation, or connection on import.
 function repository(pool){
  if(typeof pool?.query!=='function')throw Error('DB_CONFIG');
- const rows=async(sql,params=[])=>{const x=await pool.query(sql,params);if(!Array.isArray(x.rows))throw Error('DB_RESPONSE');return x.rows};
+ const rows=async(sql,params=[])=>{let x;try{x=await pool.query(sql,params)}catch(e){const known=new Set(['ACCESS_DENIED','WEEKLY_LIMIT','BUDGET_LIMIT','ALREADY_INFLIGHT','IDEMPOTENCY_CONFLICT','PROVIDER_DISABLED','RUBRIC_UNAPPROVED']);if(e?.code==='P0001'&&known.has(e.message))throw Error(e.message);throw Error('DB_ERROR')}if(!Array.isArray(x.rows))throw Error('DB_RESPONSE');return x.rows};
  const single=async(sql,p)=>{const x=await rows(sql,p);if(x.length!==1)throw Error('DB_CARDINALITY');return x[0].value};
  return Object.freeze({
  enabled:a=>single('select exists(select 1 from professor_nexus.members where actor=$1::uuid and enabled) as value',[a]),
