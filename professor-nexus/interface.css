@@ -44,3 +44,5 @@
 #pn-root .pn-error{background:#63303b;color:#fff0f0;padding:1px 4px;border-radius:4px}
 #pn-root .pn-evolution-row{display:grid;grid-template-columns:32px minmax(0,1fr) 55px;gap:8px;align-items:center;margin:8px 0}
 #pn-root .pn-evolution-row progress{width:100%;accent-color:var(--pn-blue)}
+
+#pn-root .pn-personal textarea{display:block;width:100%;max-width:100%;min-width:0;resize:vertical;background:var(--pn-panel);color:var(--pn-text);font:inherit;border:1px solid var(--pn-border);border-radius:8px;padding:10px;margin:10px 0;line-height:1.5}

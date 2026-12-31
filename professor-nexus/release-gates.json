@@ -22,7 +22,7 @@
     {
       "id": "G04",
       "status": "blocked",
-      "requirement": "API autorizada, modelo, preço, limites e reconciliação"
+      "requirement": "GPT-6.2 Sol preferencial; conta MO, API, preço, limites e reconciliação ainda não autorizados"
     },
     {
       "id": "G05",
@@ -34,5 +34,8 @@
       "status": "blocked",
       "requirement": "PTH/OCO integral, dispositivos físicos e aprovação explícita"
     }
-  ]
+  ],
+  "preferredModel": "gpt-6.2-sol",
+  "individualMode": "manual_chatgpt_handoff",
+  "commercialAccount": "separate_mo_organization_pending"
 }
