@@ -68,7 +68,7 @@ def articles(t,kind):
   required=set(range(1,19))
  else:
   if not re.search(r'RESOLUÇÃO\s+CONTRAN\s+N[º°o.]?\s*918,\s*DE\s*28\s+DE\s+MARÇO\s+DE\s+2022',t[:4000],re.I):raise ValueError('IDENTITY_918')
-  required=set(range(1,15))
+  required=set(range(1,41))
  matches=list(re.finditer(r'(?im)^\s*Art\.\s*(\d{1,3})(?:\s*[-–]\s*([A-Z]))?(?=[º°. \t])',t))
  keys=[m[1]+('-'+m[2].upper() if m[2] else '') for m in matches]
  if not required.issubset({int(m[1]) for m in matches}) or len(keys)!=len(set(keys)):raise ValueError('ARTICLE_SEQUENCE')
@@ -79,21 +79,24 @@ def articles(t,kind):
   if len(value)<25:raise ValueError('SHORT_ARTICLE')
   rows['ART:'+keys[i]]={'text':value}
  if kind=='cnmp' and ('180' not in rows['ART:18']['text'] or 'revogadas' not in rows['ART:17']['text'].lower()):raise ValueError('CNMP_TAIL')
- if kind=='contran918' and len(rows)<20:raise ValueError('TRUNCATED_918')
+ if kind=='contran918' and set(keys)!=set(map(str,range(1,41))):raise ValueError('TRUNCATED_918')
  return rows
 def contran(p):
  rows={}
  for r in p.rows:
   if len(r)<4:continue
-  if not re.fullmatch(r'\d{1,4}',r[0]):continue
+  number=re.match(r'^(\d{1,4})(?:\s|$)',r[0])
+  if not number or re.search(r'compilad[ao]',r[0],re.I):continue
   if not re.fullmatch(r'\d{2}[./]\d{2}[./]\d{2,4}',r[1]):continue
   if not re.fullmatch(r'\d{2}[./]\d{2}[./]\d{2,4}',r[2]):continue
   if len(r[3])<20:raise ValueError('SHORT_EMENTA')
-  k='RES:'+r[0]
+  k='RES:'+number[1]
   v={'date':r[1],'publication':r[2],'ementa':r[3],'notes':r[4:]}
   if k in rows and rows[k]!=v:raise ValueError('CONFLICTING_RESOLUTION')
   rows[k]=v
- if len(rows)<80 or not {'RES:918','RES:991','RES:1024'}.issubset(rows):raise ValueError('INDEX_TRUNCATED')
+ if len(rows)<80 or not {'RES:918','RES:991','RES:1024'}.issubset(rows):
+  print('INDEX_DIAGNOSTIC '+canon({'rows':len(p.rows),'accepted':len(rows),'sample':[r[:3] for r in p.rows if r and re.search(r'\b(?:1024|991|918)\b',r[0])][:12]}),flush=True)
+  raise ValueError('INDEX_TRUNCATED')
  return rows
 def stf_archive(t):
  # The appendix contains a contiguous list of the 56 enunciados, not the precedents.
@@ -121,6 +124,62 @@ def capture(s):
  if mime!='text/html':raise ValueError('MIME_HTML')
  p=html(raw,enc)
  if re.search('access denied|request rejected|captcha|just a moment',''.join(p.text)[:1000],re.I):raise ValueError('BLOCKED')
+ if k=='contran918_dou':
+  t=''.join(p.text)
+  start=re.search(r'RESOLUÇÃO\s+CONTRAN\s+N[º°o.]?\s*918,\s*DE\s*28\s+DE\s+MARÇO\s+DE\s+2022',t,re.I)
+  if not start:raise ValueError('IDENTITY_918')
+  t=t[start.start():]
+  end=re.search(r'(?im)^\s*MARCELO SAMPAIO CUNHA FILHO\s*
+def impact(code,key):
+ # Only explicit curricular candidates; no lexical guesses, no conclusion of legal effect.
+ if code=='R82-CNMP-279' and key.startswith('ART:'):return ['#147']
+ if code=='R82-CONTRAN-918' and key.startswith('ART:'):
+  return ['#033','#109'] if key=='ART:3' else ['#033']
+ if code=='R82-CONTRAN-INDICE':
+  return {'RES:918':['#033','#109'],'RES:991':['#033','#109']}.get(key,[])
+ # Archive never activates a current legal alert.
+ return []
+def qualify(s):
+ try:
+  a,b=capture(s),capture(s)
+  if a!=b:raise ValueError('DIVERGENT_CAPTURE')
+  if len(a)!=len(set(a)):raise ValueError('DUPLICATE_KEY')
+  records=[{'key':k,'fingerprint':digest(v),'ids':impact(s['code'],k)} for k,v in sorted(a.items())]
+  snap={'source':s['code'],'hash':digest(a),'records':a,'scope':s['scope']}
+  d=Path(os.environ['RUNNER_TEMP'])/'r82-expansion';d.mkdir(exist_ok=True)
+  (d/(s['code']+'.json')).write_text(canon(snap),encoding='utf8')
+  return {'code':s['code'],'state':'QUALIFIED_HISTORICAL' if s['kind']=='stf_archive' else 'QUALIFIED_CONTENT_CANDIDATE','count':len(a),'hash':snap['hash'],'mapped':sum(bool(x['ids']) for x in records),'ids':sorted({i for x in records for i in x['ids']}),'metadata':records}
+ except Exception as e:return {'code':s['code'],'state':'PENDING','error':type(e).__name__+':'+str(e)[:160]}
+def tests():
+ fixture=''.join('<tr><td>'+str(i)+'</td><td>01.01.26</td><td>02.01.26</td><td>Exemplo exclusivamente técnico sem efeito normativo.</td><td>nota</td></tr>' for i in range(918,1025))
+ p=html(('<table>'+fixture+'</table>').encode(),'utf-8')
+ assert len(contran(p))==107
+ for bad in (fixture[:100],fixture+fixture.replace('nota','divergente')):
+  try:contran(html(('<table>'+bad+'</table>').encode(),'utf-8'))
+  except ValueError:pass
+  else:raise AssertionError('bad index')
+ assert impact('R82-CNMP-279','ART:11')==['#147']
+ assert impact('R82-CONTRAN-918','ART:3')==['#033','#109']
+ assert impact('R82-CONTRAN-INDICE','RES:1024')==[]
+ assert impact('R82-STF-SV-2017','SV:11')==[]
+ assert digest({'a':1,'b':2})==digest({'b':2,'a':1})
+ assert digest({'a':1})!=digest({'a':2})
+ for u in ('http://www.cnmp.mp.br/','https://example.invalid/','https://x@www.cnmp.mp.br/'):
+  try:safe(u)
+  except ValueError:pass
+  else:raise AssertionError('bad url')
+ print('R82_EXPANSION_CONTRACT_PASS 12',flush=True)
+if __name__=='__main__':
+ tests()
+ if sys.argv[1:]==['--test']:sys.exit(0)
+ if sys.argv[1:]!=['--qualify']:raise SystemExit('explicit mode')
+ with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(qualify,SPECS))
+ d=Path(os.environ['RUNNER_TEMP'])/'r82-expansion';d.mkdir(exist_ok=True)
+ (d/'report.json').write_text(canon(results),encoding='utf8')
+ for a in results:print('R82_EXPANSION_RESULT '+canon({k:v for k,v in a.items() if k!='metadata'}),flush=True)
+,t)
+  if not end:raise ValueError('SIGNATURE_918')
+  return articles(t[:end.start()],'contran918')
  return contran(p) if k=='contran' else stf_live(p)
 def impact(code,key):
  # Only explicit curricular candidates; no lexical guesses, no conclusion of legal effect.

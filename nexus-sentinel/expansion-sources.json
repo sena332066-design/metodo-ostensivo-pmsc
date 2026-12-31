@@ -7,26 +7,14 @@
   },
   {
     "code": "R82-CONTRAN-INDICE",
-    "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes-contran",
+    "url": "https://www.gov.br/transportes/pt-br/pt-br/assuntos/transito/conteudo-Senatran/resolucoes-contran",
     "kind": "contran",
     "scope": "índice de atos recentes; ementas e observações; não texto integral"
   },
   {
     "code": "R82-CONTRAN-918",
-    "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes2/Resoluo918.compilada.pdf",
-    "kind": "contran918",
-    "scope": "edição compilada disponibilizada; verificar alterações posteriores"
-  },
-  {
-    "code": "R82-STF-SV",
-    "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26",
-    "kind": "stf_live",
-    "scope": "enunciados atuais; somente qualificar se sequência e texto íntegros"
-  },
-  {
-    "code": "R82-STF-SV-2017",
-    "url": "https://www.stf.jus.br/arquivo/cms/jurisprudenciaSumulaNaJurisprudencia/anexo/Livro_Sumulas_Vinculantes_2_edicao.pdf",
-    "kind": "stf_archive",
-    "scope": "edição histórica 2017 até SV 56; não substitui fonte corrente"
+    "url": "https://www.in.gov.br/web/dou/-/resolucao-contran-n-918-de-28-de-marco-de-2022-390284741",
+    "kind": "contran918_dou",
+    "scope": "Texto original publicado no DOU em 01/04/2022, 40 artigos; não compilado. Alterações posteriores precisam de confronto."
   }
 ]
