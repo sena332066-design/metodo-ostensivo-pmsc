@@ -86,15 +86,16 @@ def contran(p):
  for r in p.rows:
   if len(r)<4:continue
   number=re.match(r'^(\d{1,4})(?:\s|$)',r[0])
-  if not number or re.search(r'compilad[ao]',r[0],re.I):continue
+  if not number:continue
+  compiled=bool(re.search(r'compilad[ao]',r[0],re.I))
   if not re.fullmatch(r'\d{2}[./]\d{2}[./]\d{2,4}',r[1]):continue
   if not re.fullmatch(r'\d{2}[./]\d{2}[./]\d{2,4}',r[2]):continue
   if len(r[3])<20:raise ValueError('SHORT_EMENTA')
-  k='RES:'+number[1]
+  k='RES:'+number[1]+(':COMPILADA' if compiled else '')
   v={'date':r[1],'publication':r[2],'ementa':r[3],'notes':r[4:]}
   if k in rows and rows[k]!=v:raise ValueError('CONFLICTING_RESOLUTION')
   rows[k]=v
- if len(rows)<80 or not {'RES:918','RES:991','RES:1024'}.issubset(rows):
+ if len(rows)<80 or not {'RES:991','RES:1024'}.issubset(rows) or not ('RES:918' in rows or 'RES:918:COMPILADA' in rows):
   print('INDEX_DIAGNOSTIC '+canon({'rows':len(p.rows),'accepted':len(rows),'sample':[r[:3] for r in p.rows if r and re.search(r'\b(?:1024|991|918)\b',r[0])][:12]}),flush=True)
   raise ValueError('INDEX_TRUNCATED')
  return rows
@@ -139,7 +140,7 @@ def impact(code,key):
  if code=='R82-CONTRAN-918' and key.startswith('ART:'):
   return ['#033','#109'] if key=='ART:3' else ['#033']
  if code=='R82-CONTRAN-INDICE':
-  return {'RES:918':['#033','#109'],'RES:991':['#033','#109']}.get(key,[])
+  return {'RES:918':['#033','#109'],'RES:918:COMPILADA':['#033','#109'],'RES:991':['#033','#109']}.get(key,[])
  # Archive never activates a current legal alert.
  return []
 def qualify(s):
@@ -157,6 +158,9 @@ def tests():
  fixture=''.join('<tr><td>'+str(i)+'</td><td>01.01.26</td><td>02.01.26</td><td>Exemplo exclusivamente técnico sem efeito normativo.</td><td>nota</td></tr>' for i in range(918,1025))
  p=html(('<table>'+fixture+'</table>').encode(),'utf-8')
  assert len(contran(p))==107
+ compiled=fixture.replace('<td>918</td>','<td>918 Compilada Integral</td>')
+ assert 'RES:918:COMPILADA' in contran(html(('<table>'+compiled+'</table>').encode(),'utf-8'))
+ assert 'RES:918' not in contran(html(('<table>'+compiled+'</table>').encode(),'utf-8'))
  for bad in (fixture[:100],fixture+fixture.replace('nota','divergente')):
   try:contran(html(('<table>'+bad+'</table>').encode(),'utf-8'))
   except ValueError:pass
@@ -171,7 +175,7 @@ def tests():
   try:safe(u)
   except ValueError:pass
   else:raise AssertionError('bad url')
- print('R82_EXPANSION_CONTRACT_PASS 12',flush=True)
+ print('R82_EXPANSION_CONTRACT_PASS 14',flush=True)
 if __name__=='__main__':
  tests()
  if sys.argv[1:]==['--test']:sys.exit(0)
