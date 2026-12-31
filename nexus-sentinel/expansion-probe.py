@@ -69,9 +69,11 @@ def articles(t,kind):
  else:
   if not re.search(r'RESOLUÇÃO\s+CONTRAN\s+N[º°o.]?\s*918,\s*DE\s*28\s+DE\s+MARÇO\s+DE\s+2022',t[:4000],re.I):raise ValueError('IDENTITY_918')
   required=set(range(1,41))
- matches=list(re.finditer(r'(?im)^\s*Art\.\s*(\d{1,3})(?:\s*[-–]\s*([A-Z]))?(?=[º°. \t])',t))
+ matches=list(re.finditer(r'(?m)^\s*Art\.\s*(\d{1,3})(?:\s*[-–]\s*([A-Z]))?(?=[º°. \t])',t))
  keys=[m[1]+('-'+m[2].upper() if m[2] else '') for m in matches]
- if not required.issubset({int(m[1]) for m in matches}) or len(keys)!=len(set(keys)):raise ValueError('ARTICLE_SEQUENCE')
+ if [int(m[1]) for m in matches]!=sorted(required) or len(keys)!=len(set(keys)):
+  print('ARTICLE_DIAGNOSTIC '+canon({'kind':kind,'observed':keys,'missing':sorted(required-{int(m[1]) for m in matches})}),flush=True)
+  raise ValueError('ARTICLE_SEQUENCE')
  if kind=='cnmp' and set(keys)!=set(map(str,range(1,19))):raise ValueError('CNMP_ARTICLES')
  rows={}
  for i,m in enumerate(matches):
@@ -79,24 +81,27 @@ def articles(t,kind):
   if len(value)<25:raise ValueError('SHORT_ARTICLE')
   rows['ART:'+keys[i]]={'text':value}
  if kind=='cnmp' and ('180' not in rows['ART:18']['text'] or 'revogadas' not in rows['ART:17']['text'].lower()):raise ValueError('CNMP_TAIL')
- if kind=='contran918' and set(keys)!=set(map(str,range(1,41))):raise ValueError('TRUNCATED_918')
+ if kind=='contran918':
+  if set(keys)!=set(map(str,range(1,41))) or '1º de abril de 2022' not in rows['ART:40']['text']:raise ValueError('TRUNCATED_918')
+  if 'PagTesouro' not in rows['ART:25']['text'] or 'cartões de débito ou crédito' not in rows['ART:27']['text']:raise ValueError('AMENDMENT_991_NOT_CONFIRMED')
  return rows
 def contran(p):
  rows={}
  for r in p.rows:
   if len(r)<4:continue
-  number=re.match(r'^(\d{1,4})(?:\s|$)',r[0])
-  if not number:continue
+  number=re.match(r'^(\d{1,4})(?!\d)(?:\s|$|[A-Z])',r[0])
+  if not number or int(number[1])<918:continue
   compiled=bool(re.search(r'compilad[ao]',r[0],re.I))
   if not re.fullmatch(r'\d{2}[./]\d{2}[./]\d{2,4}',r[1]):continue
-  if not re.fullmatch(r'\d{2}[./]\d{2}[./]\d{2,4}',r[2]):continue
+  if not re.match(r'^\d{2}[./]\d{2}[./]\d{2,4}(?:\s|$)',r[2]):continue
   if len(r[3])<20:raise ValueError('SHORT_EMENTA')
   k='RES:'+number[1]+(':COMPILADA' if compiled else '')
   v={'date':r[1],'publication':r[2],'ementa':r[3],'notes':r[4:]}
   if k in rows and rows[k]!=v:raise ValueError('CONFLICTING_RESOLUTION')
   rows[k]=v
- if len(rows)<80 or not {'RES:991','RES:1024'}.issubset(rows) or not ('RES:918' in rows or 'RES:918:COMPILADA' in rows):
-  print('INDEX_DIAGNOSTIC '+canon({'rows':len(p.rows),'accepted':len(rows),'sample':[r[:3] for r in p.rows if r and re.search(r'\b(?:1024|991|918)\b',r[0])][:12]}),flush=True)
+ numbers={int(k.split(':')[1]) for k in rows}
+ if not set(range(918,1025)).issubset(numbers) or numbers!=set(range(918,max(numbers,default=918)+1)) or len(rows)!=len(numbers):
+  print('INDEX_DIAGNOSTIC '+canon({'rows':len(p.rows),'accepted':len(rows),'missing':sorted(set(range(918,1025))-numbers),'sample':[r[:3] for r in p.rows if r and re.search(r'\b(?:1024|991|918)\b',r[0])][:12]}),flush=True)
   raise ValueError('INDEX_TRUNCATED')
  return rows
 def stf_archive(t):
@@ -115,7 +120,7 @@ def stf_archive(t):
 def stf_live(p):
  t=''.join(p.text)
  # Reject navigation-only or commentary pages. Current list needs an independent verified latest number.
- if 'Aplicação das Súmulas no STF' not in t:raise ValueError('IDENTITY_STF')
+ if not any(x in t for x in ('Aplicação das Súmulas no STF','Pesquisa de jurisprudência','Pesquisa de Jurisprudência')):raise ValueError('IDENTITY_STF')
  raise ValueError('CURRENT_STF_EXTRACTION_NOT_HOMOLOGATED')
 def capture(s):
  raw,mime,enc=fetch(s);k=s['kind']
@@ -171,11 +176,18 @@ def tests():
  assert impact('R82-STF-SV-2017','SV:11')==[]
  assert digest({'a':1,'b':2})==digest({'b':2,'a':1})
  assert digest({'a':1})!=digest({'a':2})
+ # A reference at the beginning of a wrapped line is not a new article.
+ synthetic='RESOLUÇÃO CONTRAN Nº 918, DE 28 DE MARÇO DE 2022\n'+'\n'.join(f'Art. {i}. Exemplo técnico de conteúdo suficientemente longo. '+('PagTesouro' if i==25 else 'cartões de débito ou crédito' if i==27 else '1º de abril de 2022' if i==40 else '')+'\nart. 280 do CTB.' for i in range(1,41))
+ assert len(articles(synthetic,'contran918'))==40
+ for bad in (synthetic.replace('Art. 16.','Art. 15.'),synthetic.replace('PagTesouro','texto antigo')):
+  try:articles(bad,'contran918')
+  except ValueError:pass
+  else:raise AssertionError('invalid 918')
  for u in ('http://www.cnmp.mp.br/','https://example.invalid/','https://x@www.cnmp.mp.br/'):
   try:safe(u)
   except ValueError:pass
   else:raise AssertionError('bad url')
- print('R82_EXPANSION_CONTRACT_PASS 14',flush=True)
+ print('R82_EXPANSION_CONTRACT_PASS (including sequence and amendment guards)',flush=True)
 if __name__=='__main__':
  tests()
  if sys.argv[1:]==['--test']:sys.exit(0)
