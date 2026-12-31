@@ -1,6 +1,7 @@
 'use strict';
 // No listener or provider credential on import. Candidate factory accepts trusted server-side dependencies.
 const crypto=require('node:crypto'),http=require('node:http'),scoring=require('./aocp.cjs'),core=require('./core.cjs');
+const security=require('./security.cjs');
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const fail=(status,code)=>Object.assign(Error(code),{status,code});
 const publicCodes={ACCESS_DENIED:403,WEEKLY_LIMIT:429,BUDGET_LIMIT:429,ALREADY_INFLIGHT:409,IDEMPOTENCY_CONFLICT:409,PROVIDER_DISABLED:503,RUBRIC_UNAPPROVED:503};
@@ -29,9 +30,10 @@ function image(x){
  const b=Buffer.from(x,'base64');if(b.toString('base64')!==x||b.length>10485760||b.length<33||!b.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'))||b.toString('ascii',12,16)!=='IHDR')throw fail(400,'INVALID_PNG');
  const w=b.readUInt32BE(16),h=b.readUInt32BE(20);if(Math.min(w,h)<300||w*h>25000000)throw fail(400,'INVALID_DIMENSIONS');return b;
 }
-function createServer({repo,verify,provider,simulation=false,legacyFixture=false}){
+function createServer({repo,verify,provider,simulation=false,legacyFixture=false,allowedOrigin=null,limits={}}){
  if(simulation!==true||provider?.mode!=='fixture-only'||typeof verify!=='function')throw Error('SIMULATION_ONLY');
  const ticketKey=crypto.randomBytes(32);
+ const preAuth=security.limiter({limit:limits.preAuth??240,windowMs:60000}),perUser=security.limiter({limit:limits.perUser??90,windowMs:60000});
  const signature=(user,key,theme,hash,lines,expiry)=>crypto.createHmac('sha256',ticketKey).update(JSON.stringify([user.id,user.sessionId,key,theme,hash,lines,expiry])).digest('hex');
  async function prepare(user,key,theme,expiry=Date.now()+300000){
    if(!uuid(user.sessionId)||!uuid(key)||typeof theme!=='string'||!/^SIMULAÇÃO [A-Z0-9 ]{1,40}$/.test(theme))throw fail(400,'INVALID_REQUEST');
@@ -42,12 +44,15 @@ function createServer({repo,verify,provider,simulation=false,legacyFixture=false
    return {bytes,hash,lines:f.lines,expiry,proof:signature(user,key,theme,hash,f.lines,expiry)};
  }
  return http.createServer({requestTimeout:15000,headersTimeout:10000},async(req,res)=>{
-  res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('X-Content-Type-Options','nosniff');
+  security.headers(res);
   const send=(s,obj)=>{res.statusCode=s;res.end(JSON.stringify(obj))};
   try{
+   const expected=allowedOrigin||'http://'+req.headers.host;
+   if(!security.originAllowed(req,expected))throw fail(403,'ORIGIN_DENIED');
+   if(!preAuth(req.socket.remoteAddress||'unknown')){res.setHeader('Retry-After','60');throw fail(429,'RATE_LIMIT')}
    const m=/^Bearer ([A-Za-z0-9._-]{1,4096})$/.exec(req.headers.authorization||'');if(!m)throw fail(401,'AUTH_REQUIRED');
    const user=await verify(m[1]);if(!uuid(user?.id))throw fail(401,'AUTH_REQUIRED');
-   const actor=user.id;if(!await repo.enabled(actor))throw fail(403,'ACCESS_DENIED');
+   const actor=user.id;if(!perUser(actor)){res.setHeader('Retry-After','60');throw fail(429,'RATE_LIMIT')}if(!await repo.enabled(actor))throw fail(403,'ACCESS_DENIED');
    if(!legacyFixture&&req.method==='GET'&&req.url==='/v1/native/session'){
     const quota=await repo.quota(actor);return send(200,{simulation:true,quota});
    }
@@ -86,7 +91,7 @@ function createServer({repo,verify,provider,simulation=false,legacyFixture=false
     const ctx=scoring.context(),{transcript,proposal}=await provider.evaluate(stored,ctx,b.theme);
     if(confirmedLines&&JSON.stringify(confirmedLines)!==JSON.stringify(transcript.lines))throw Error('TRANSCRIPT_CHANGED');
     const report=scoring.audit(transcript,proposal);
-    await repo.purge(actor,id);
+    if(!await repo.purge(actor,id))throw Error('PURGE_FAILED');
     await repo.finish(actor,id,'completed',0,report);
     return send(201,{simulation:true,jobId:id,report});
    }catch(e){
