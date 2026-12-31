@@ -2,6 +2,9 @@
 name: Nexus Integral - memoria R82
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['nexus-sentinel/R82_COMPARACAO_20261231.json']
 permissions:
   contents: read
   id-token: write
@@ -10,7 +13,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.event.head_commit.message == 'Nexus R82: varredura comparativa autorizada'))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

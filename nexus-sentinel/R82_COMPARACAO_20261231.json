@@ -1,0 +1,15 @@
+{
+  "operation": "R82_COMPARACAO_REAL",
+  "date": "2026-12-31",
+  "authorized": true,
+  "prior": "b97bfb78ee505125b880af0d4a657d2b868ee1b7",
+  "sources": [
+    "DC-02",
+    "N82-LCP",
+    "N82-BOPM",
+    "N82-STJ-SUMULAS"
+  ],
+  "baseline_documents": 4,
+  "baseline_checks": 4,
+  "schedule": false
+}
