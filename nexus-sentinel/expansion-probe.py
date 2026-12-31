@@ -129,7 +129,10 @@ def capture(s):
   start=re.search(r'RESOLUÇÃO\s+CONTRAN\s+N[º°o.]?\s*918,\s*DE\s*28\s+DE\s+MARÇO\s+DE\s+2022',t,re.I)
   if not start:raise ValueError('IDENTITY_918')
   t=t[start.start():]
-  end=re.search(r'(?im)^\s*MARCELO SAMPAIO CUNHA FILHO\s*
+  end=re.search(r'(?im)^\s*MARCELO SAMPAIO CUNHA FILHO\s*$',t)
+  if not end:raise ValueError('SIGNATURE_918')
+  return articles(t[:end.start()],'contran918')
+ return contran(p) if k=='contran' else stf_live(p)
 def impact(code,key):
  # Only explicit curricular candidates; no lexical guesses, no conclusion of legal effect.
  if code=='R82-CNMP-279' and key.startswith('ART:'):return ['#147']
