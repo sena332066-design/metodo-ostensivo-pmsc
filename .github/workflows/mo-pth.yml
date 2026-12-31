@@ -49,6 +49,9 @@ jobs:
           node tests/orbit-core.cjs
           node --check nexus-integral.js
           node nexus-sentinel/integral-panel-test.cjs
+          node tests/nexus-impact-core.cjs
+          node --check nexus-impact.js
+          node --check tests/nexus-impact-browser.cjs
           python3 -m py_compile nexus-sentinel/integral-memory-worker.py
           python3 -c "import importlib.util,sys;sys.path.insert(0,'nexus-sentinel');s=importlib.util.spec_from_file_location('p','nexus-sentinel/integral-probe.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.tests();m.mem.tests()"
       - name: Instalar navegador de teste
@@ -72,6 +75,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node nexus-command-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/nexus-juris-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/nexus-integral-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/nexus-impact-browser.cjs
           NODE_PATH="$RUNNER_TEMP/mo-pth/node_modules" node tests/acabamento-browser.cjs
 
       - uses: actions/upload-artifact@v4

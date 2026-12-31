@@ -871,6 +871,58 @@
         "motion": "Sem animação nova; mantém SMO e SVO da versão atual.",
         "integrity": "179 IDs e mapeamento jurídico preservados; nenhum registro patrimonial ou fonte existente alterado."
       }
+    },
+    {
+      "path": "nexus-impact-core.js",
+      "from": null,
+      "to": "eeed6be99e0c2e42a5e4bc45cfd79d5020111549",
+      "reason": "R82 impacto normativo: consulta recolhível por ID, triagem conservadora e metadados autenticados, sem escrita.",
+      "evidence": {
+        "unit": "Mapa de 179 IDs, 913 referências, limites de artigos, casos de falso positivo e hash de verbete.",
+        "browser": "Regressão PTH e painel em cinco cenários, larguras 320–1280 e sessão inválida.",
+        "visual": "Controles compactos com alvos de 44px e tokens existentes, sem substituir o Nexus.",
+        "motion": "Sem animação adicional; SMO e SVO preservados.",
+        "integrity": "Consulta somente leitura; nenhum dado de aulas, questões ou desempenho alterado."
+      }
+    },
+    {
+      "path": "nexus-impact.js",
+      "from": null,
+      "to": "64340e8513d7af38bd4c7a3e33ebeeaf9be05f48",
+      "reason": "R82 impacto normativo: consulta recolhível por ID, triagem conservadora e metadados autenticados, sem escrita.",
+      "evidence": {
+        "unit": "Mapa de 179 IDs, 913 referências, limites de artigos, casos de falso positivo e hash de verbete.",
+        "browser": "Regressão PTH e painel em cinco cenários, larguras 320–1280 e sessão inválida.",
+        "visual": "Controles compactos com alvos de 44px e tokens existentes, sem substituir o Nexus.",
+        "motion": "Sem animação adicional; SMO e SVO preservados.",
+        "integrity": "Consulta somente leitura; nenhum dado de aulas, questões ou desempenho alterado."
+      }
+    },
+    {
+      "path": "nexus-impact.css",
+      "from": null,
+      "to": "0d0579fc38a9768714c9eb60ae0e276ecb5c9cc5",
+      "reason": "R82 impacto normativo: consulta recolhível por ID, triagem conservadora e metadados autenticados, sem escrita.",
+      "evidence": {
+        "unit": "Mapa de 179 IDs, 913 referências, limites de artigos, casos de falso positivo e hash de verbete.",
+        "browser": "Regressão PTH e painel em cinco cenários, larguras 320–1280 e sessão inválida.",
+        "visual": "Controles compactos com alvos de 44px e tokens existentes, sem substituir o Nexus.",
+        "motion": "Sem animação adicional; SMO e SVO preservados.",
+        "integrity": "Consulta somente leitura; nenhum dado de aulas, questões ou desempenho alterado."
+      }
+    },
+    {
+      "path": "nexus.html",
+      "from": "2133edbe0824bc22d0bf2f584352380a64255a88",
+      "to": "6ec66c0ab5bdbef36cf769231fa4f9e80e5c8002",
+      "reason": "R82 impacto normativo: consulta recolhível por ID, triagem conservadora e metadados autenticados, sem escrita.",
+      "evidence": {
+        "unit": "Mapa de 179 IDs, 913 referências, limites de artigos, casos de falso positivo e hash de verbete.",
+        "browser": "Regressão PTH e painel em cinco cenários, larguras 320–1280 e sessão inválida.",
+        "visual": "Controles compactos com alvos de 44px e tokens existentes, sem substituir o Nexus.",
+        "motion": "Sem animação adicional; SMO e SVO preservados.",
+        "integrity": "Consulta somente leitura; nenhum dado de aulas, questões ou desempenho alterado."
+      }
     }
   ]
 }
