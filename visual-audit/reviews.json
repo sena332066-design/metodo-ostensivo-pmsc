@@ -832,6 +832,45 @@
         "motion": "Animações e controles de movimento preservados.",
         "integrity": "IDs, gabaritos, alternativas, registros homologados e posição de Órbita preservados."
       }
+    },
+    {
+      "path": "nexus.html",
+      "from": "2133edbe0824bc22d0bf2f584352380a64255a88",
+      "to": "6bafd36830ac9b76f7e94a7f26a8a1d35ebc6401",
+      "reason": "Nexus R82: memória jurídica complementar de leitura, recolhível e integrada sem alterar o painel vigente.",
+      "evidence": {
+        "unit": "12 estados do painel e 35 contratos de qualificação de fontes; 27 verificações SQL com rollback.",
+        "browser": "Teste R82 DOM com nove cenários, quatro larguras, lazy loading, falha, sessão e recolhimento; portão PTH obrigatório.",
+        "visual": "Preserva paleta SDO e estilos existentes; painel textual compacto e resumo de 44px.",
+        "motion": "Sem animação nova; mantém SMO e SVO da versão atual.",
+        "integrity": "179 IDs e mapeamento jurídico preservados; nenhum registro patrimonial ou fonte existente alterado."
+      }
+    },
+    {
+      "path": "nexus-integral.css",
+      "from": null,
+      "to": "bc131d1b8e22f89924296e62e51c1205c604ecc5",
+      "reason": "Nexus R82: memória jurídica complementar de leitura, recolhível e integrada sem alterar o painel vigente.",
+      "evidence": {
+        "unit": "12 estados do painel e 35 contratos de qualificação de fontes; 27 verificações SQL com rollback.",
+        "browser": "Teste R82 DOM com nove cenários, quatro larguras, lazy loading, falha, sessão e recolhimento; portão PTH obrigatório.",
+        "visual": "Preserva paleta SDO e estilos existentes; painel textual compacto e resumo de 44px.",
+        "motion": "Sem animação nova; mantém SMO e SVO da versão atual.",
+        "integrity": "179 IDs e mapeamento jurídico preservados; nenhum registro patrimonial ou fonte existente alterado."
+      }
+    },
+    {
+      "path": "nexus-integral.js",
+      "from": null,
+      "to": "7851ded9a7fc4777538d67a9fa9a80317c8bc733",
+      "reason": "Nexus R82: memória jurídica complementar de leitura, recolhível e integrada sem alterar o painel vigente.",
+      "evidence": {
+        "unit": "12 estados do painel e 35 contratos de qualificação de fontes; 27 verificações SQL com rollback.",
+        "browser": "Teste R82 DOM com nove cenários, quatro larguras, lazy loading, falha, sessão e recolhimento; portão PTH obrigatório.",
+        "visual": "Preserva paleta SDO e estilos existentes; painel textual compacto e resumo de 44px.",
+        "motion": "Sem animação nova; mantém SMO e SVO da versão atual.",
+        "integrity": "179 IDs e mapeamento jurídico preservados; nenhum registro patrimonial ou fonte existente alterado."
+      }
     }
   ]
 }
