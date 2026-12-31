@@ -1,0 +1,4 @@
+# Encerramento pré-piloto
+Conflito anterior: porta 54324 do serviço de e-mail descartável. CLI 2.39.2 lista mailpit como opção de exclusão; desabilitar e excluir esse serviço não utilizado. Não matar processo alheio. Login usa usuários sintéticos preconfirmados; não testa entrega de e-mail. 
+Servidor HTTPS privado: loopback 127.0.0.1 exclusivamente; TLS >=1.2; CA efêmera e certificado SAN localhost/127.0.0.1 gerados nos testes, validação de confiança e hostname obrigatórias; sem fallback HTTP nesse wrapper; sem chave/certificado versionado. O Supabase local mantém HTTP loopback como fixture. Não há host remoto, publicação ou certificado comercial. O host definitivo e o TLS do banco remoto permanecem pendentes. 
+Driver pg 8.23.1 e lockfile obtido do ensaio 53025146242; npm ci. Não instalar em produção. Fornecedor exclusivamente fixture, corpus vazio, portões comerciais fechados. Não ativar API nem aceitar dados reais.

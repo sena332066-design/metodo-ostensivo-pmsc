@@ -21,6 +21,10 @@ jobs:
           persist-credentials: false
       - run: node --test professor-nexus/core.test.cjs professor-nexus/aocp.test.cjs professor-nexus/calibration.test.cjs professor-nexus/consolidation.test.cjs professor-nexus/dry-pilot.test.cjs
       - run: node --check professor-nexus/interface.js && node --check oro.js
+      - run: |
+          export PN_TLS_DIR="$RUNNER_TEMP/pn-tls"
+          bash professor-nexus/tls-fixture.sh "$PN_TLS_DIR"
+          node professor-nexus/private-tls.test.cjs
       - run: node saneamento/test_bayes.cjs
       - run: node saneamento/test_paginacao.cjs
   database:
@@ -145,7 +149,17 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pn-local"
           cd "$RUNNER_TEMP/pn-local"
           "$RUNNER_TEMP/supabase" init
-          "$RUNNER_TEMP/supabase" start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api,postgres-meta
+          # Mail is not used: admin creates preconfirmed fixture users. No process on 54324 is killed.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('supabase/config.toml'); s=p.read_text()
+          s,n=re.subn(r'(?m)(^\[(?:inbucket|mailpit)\]\s*\n(?:[^\n]*\n)*?^enabled\s*=\s*)true\b',r'\g<1>false',s,count=1)
+          # CLI exclusion is authoritative; disabling config is additional defense where present.
+          p.write_text(s)
+          print('PN_MAIL_CONFIG_DISABLED',n)
+          PY
+          "$RUNNER_TEMP/supabase" start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api,postgres-meta,mailpit
       - name: Exercise real local Auth and retention
         env:
           PGHOST: 127.0.0.1
@@ -162,6 +176,8 @@ jobs:
           export PN_ANON_KEY="$ANON_KEY" PN_SERVICE_KEY="$SERVICE_ROLE_KEY"
           cd "$GITHUB_WORKSPACE"
           psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.candidate.sql -f professor-nexus/storage.candidate.sql -f professor-nexus/native.candidate.sql -f professor-nexus/retention.candidate.sql
+          export PN_TLS_DIR="$RUNNER_TEMP/pn-auth-tls"
+          bash professor-nexus/tls-fixture.sh "$PN_TLS_DIR"
           node professor-nexus/auth.local.test.cjs
       - name: Destroy disposable local stack
         if: always()
@@ -198,9 +214,9 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.candidate.sql -f professor-nexus/storage.candidate.sql -f professor-nexus/native.candidate.sql -f professor-nexus/retention.candidate.sql -f professor-nexus/pilot-role.test.sql
       - run: |
           mkdir -p "$RUNNER_TEMP/pn-driver"
+          cp professor-nexus/driver-lock/package*.json "$RUNNER_TEMP/pn-driver/"
           cd "$RUNNER_TEMP/pn-driver"
-          npm init -y
-          npm install --save-exact --ignore-scripts --no-audit --no-fund pg@8.23.1
+          npm ci --ignore-scripts --no-audit --no-fund
       - run: NODE_PATH="$RUNNER_TEMP/pn-driver/node_modules" node professor-nexus/pilot-driver.test.cjs
       - uses: actions/upload-artifact@v4
         if: always()

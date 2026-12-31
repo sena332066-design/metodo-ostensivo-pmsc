@@ -31,9 +31,10 @@ ck((await verify(x.token))?.id===x.id,'real Auth user');
 ck(await verify(x.token.slice(0,-8)+'xxxxxxxx')===null,'bad signature');
 ck(await verify(key)===null,'anon key not session');
 ck(await verify(service)===null,'service not session');
-const app=createServer({repo,verify,provider:f.provider(),simulation:true});
-await new Promise(r=>app.listen(0,'127.0.0.1',r));const endpoint='http://127.0.0.1:'+app.address().port;
-async function call(t,path,body,method=body?'POST':'GET'){const r=await fetch(endpoint+path,{method,headers:{...(t?{Authorization:'Bearer '+t}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,data:await r.json()}}
+const fs=require('node:fs'),https=require('node:https'),{startPrivate}=require('./private-tls.cjs');
+const dir=process.env.PN_TLS_DIR;if(!dir)throw Error('TLS_REQUIRED');
+const ca=fs.readFileSync(dir+'/ca.crt'),host=await startPrivate({repo,verify,key:fs.readFileSync(dir+'/server.key'),cert:fs.readFileSync(dir+'/server.crt')});const endpoint=host.origin;
+async function call(t,path,body,method=body?'POST':'GET'){return new Promise((resolve,reject)=>{const q=https.request(endpoint+path,{ca,method,headers:{...(t?{Authorization:'Bearer '+t}:{}),...(body?{'Content-Type':'application/json'}:{})}},r=>{let data='';r.on('data',b=>data+=b);r.on('end',()=>{try{resolve({status:r.statusCode,data:JSON.parse(data)})}catch(e){reject(e)}})});q.on('error',reject);q.end(body?JSON.stringify(body):undefined)})}
 try{
 ck((await call(null,'/v1/native/session')).status===401,'no token');
 ck((await call(unlisted.token,'/v1/native/session')).status===403,'unlisted');
@@ -69,5 +70,5 @@ ck((await call(x.token,'/v1/history')).status===401,'revoked endpoint');
 ck(q("select count(*) from professor_nexus.private_images")==='0','no residual image');
 ck(q("select spent_microusd from professor_nexus.settings")==='0','no cost');
 console.log('PN_SUPABASE_REAL_PASS '+n+' checks: local Supabase Auth, genuine sessions, module authorization, correction, retention, erasure, revocation, zero cost');
-}finally{await new Promise(r=>app.close(r))}
+}finally{await host.close()}
 })().catch(e=>{console.error(e.message);process.exitCode=1});
