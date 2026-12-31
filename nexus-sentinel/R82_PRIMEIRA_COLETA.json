@@ -3,13 +3,11 @@
   "operation": "R82_PRIMEIRA_COLETA",
   "trigger": "promocao_explicita_unica",
   "sources": [
-    "DC-02",
-    "N82-LCP",
-    "N82-BOPM",
-    "N82-STJ-SUMULAS"
+    "DC-02"
   ],
   "schedule": false,
   "gate": "c06399d1c4163e95b072f82907591878221a8ecf",
-  "attempt": 2,
-  "reason": "Primeiro workflow rejeitado antes do job; nenhuma coleta."
+  "attempt": 3,
+  "reason": "3 referências persistidas e replay verificado; recuperação isolada DC-02 após timeout anterior ao teste negativo de autenticação. Payload negativo mínimo.",
+  "prior_run": 52957062762
 }

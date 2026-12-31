@@ -75,21 +75,26 @@ def offline(directory):
     print("R82_ARTIFACT_CONTRACT_PASS "+json.dumps({"sources":4,"records":total,"checks":17}),flush=True)
 def main():
     if len(sys.argv)==3 and sys.argv[1]=="--offline":offline(sys.argv[2]);return
-    if sys.argv[1:]!=["--live"]:raise SystemExit("Explicit mode required")
+    args=sys.argv[1:]
+    if args==["--live"]: selected=CODES
+    elif len(args)==3 and args[:2]==["--live","--source"] and args[2] in CODES: selected={args[2]}
+    else:raise SystemExit("Explicit mode required")
     if os.environ.get("GITHUB_REF")!="refs/heads/main" or os.environ.get("GITHUB_WORKFLOW_REF")!="sena332066-design/metodo-ostensivo-pmsc/.github/workflows/nexus-integral-memory.yml@refs/heads/main":raise SystemExit("OFFICIAL_WORKFLOW_REQUIRED")
     probe.tests();mem.tests()
     specs=[s for s in probe.SPECS if s["code"] in CODES];assert len(specs)==4
+    # Authentication is checked before body parsing. Do not send a large
+    # document to a request intentionally rejected without reading its body.
+    for t in (None,"not.a.token"):
+        try:send({},t)
+        except HTTPError as e:
+            if e.code!=401:raise
+        else:raise RuntimeError("unauthorized accepted")
+    print("R82_AUTH_PASS 2",flush=True)
     failed=[]
-    for i,s in enumerate(specs):
+    for s in specs:
+        if s["code"] not in selected:continue
         try:
             payload=collect(s)
-            if i==0:
-                for t in (None,"not.a.token"):
-                    try:send(payload,t)
-                    except HTTPError as e:
-                        if e.code!=401:raise
-                    else:raise RuntimeError("unauthorized accepted")
-                print("R82_AUTH_PASS 2",flush=True)
             if submit(payload)["status"]=="FALHA":failed.append(s["code"])
         except Exception as e:
             print("R82_INGEST_FAILURE",s["code"],type(e).__name__,flush=True);failed.append(s["code"])
