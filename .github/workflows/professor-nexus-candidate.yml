@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --test professor-nexus/core.test.cjs
+      - run: node --test professor-nexus/core.test.cjs professor-nexus/aocp.test.cjs
       - run: node --check professor-nexus/interface.js && node --check oro.js
   database:
     runs-on: ubuntu-latest
@@ -48,6 +48,8 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.candidate.sql
       - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.test.sql
       - run: node professor-nexus/schema.concurrent.cjs
+      - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/storage.candidate.sql
+      - run: node professor-nexus/server.integration.cjs
   interface:
     runs-on: ubuntu-latest
     timeout-minutes: 12
