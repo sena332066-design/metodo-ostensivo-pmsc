@@ -99,8 +99,10 @@ jobs:
           "$RUNNER_TEMP/mo-pn/node_modules/.bin/playwright-core" install --with-deps chromium
       - run: NODE_PATH="$RUNNER_TEMP/mo-pn/node_modules" node professor-nexus/browser.test.cjs
       - run: NODE_PATH="$RUNNER_TEMP/mo-pn/node_modules" node visual-audit/metrics-browser.cjs
-      - run: NODE_PATH="$RUNNER_TEMP/mo-pn/node_modules" node tests/settings-browser.cjs
+      - if: always()
+        run: NODE_PATH="$RUNNER_TEMP/mo-pn/node_modules" node tests/settings-browser.cjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: pn-candidate-evidence
           path: |
@@ -109,6 +111,7 @@ jobs:
             oro.html
             oro.js
             .github/workflows/professor-nexus-candidate.yml
+            visual-audit/metrics-browser.cjs
           retention-days: 14
   source-evidence:
     if: false # one-time sources already archived; no recurring retrieval

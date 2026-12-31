@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),{chromium}=require('playwright-core');
 const src=fs.readFileSync('app.js','utf8'),slice=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b));
-const c={fmt:n=>String(n),pct:n=>n===null?'Não aferido':n+'%',color:p=>p===null?'muted':p===100?'green':p>=95?'yellow':'red',status:p=>p===null?'Não aferido':'Abaixo da meta'};
+const c={legacyKeys:new Map(),fmt:n=>String(n),pct:n=>n===null?'Não aferido':n+'%',color:p=>p===null?'muted':p===100?'green':p>=95?'yellow':'red',status:p=>p===null?'Não aferido':'Abaixo da meta'};
 vm.createContext(c);vm.runInContext(slice('function metrics(s)','function quick('),c);
 const fixtures={
  index:'<main id="screen">'+c.metrics({r:8,q:76,a:41,e:35})+c.progress({a:41,q:76,p:53.95})+'<section class="card"><div class="grid four"><div class="metric" data-svo-tone="green"><label>Acertos</label><strong>6042</strong></div><div class="metric" data-svo-tone="muted"><label>Desempenho</label><strong>Não aferido</strong></div></div></section>'+c.progress({a:0,q:10,p:0})+'</main>',
