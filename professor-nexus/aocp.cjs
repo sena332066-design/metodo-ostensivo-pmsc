@@ -1,12 +1,12 @@
 'use strict';
-const {createHash}=require('node:crypto'),core=require('./core.cjs'),source=require('./sources/pmsc-oct27.json');
+const {createHash}=require('node:crypto'),core=require('./core.cjs'),source=require('./sources/pmsc-dec03.json');
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const requireOk=(v,m)=>{if(!v)throw Error(m)};
-const rubricId='pmsc-002-2026-oct27-sim',version=1;
+const rubricId='pmsc-002-2026-dec03-sim',version=1;
 const sourceHash=sha(JSON.stringify(source));
 const ids=['tema','coesao','coerencia','estrutura'];
 function context(){
- requireOk(source.status==='verified_historical_only'&&source.liveApproved===false,'SOURCE_STATE');
+ requireOk(source.status==='verified_official_item11'&&source.liveApproved===false,'SOURCE_STATE');
  return {id:rubricId,version,sourceId:source.id,derivedRecordSha256:sourceHash,sourceStatus:source.status,max:20,criteria:source.criteria.slice()};
 }
 function audit(t,proposal){
@@ -27,7 +27,7 @@ function audit(t,proposal){
  // Exact rational in hundredths; no provider total or invented per-criterion weight.
  const numerator=Math.max(0,(proposal.ncCents-20*short)*tl-100*ne);
  const denominator=100*tl, total=numerator/denominator;
- return {kind:'estimate',simulation:true,official:false,rubricId,rubricVersion:version,max:20,total,nc:proposal.ncCents/100,ne,tl,missingLinePenalty:short*.2,exact:{numerator,denominator},display:total.toFixed(2),thresholdRaw: numerator>=10*denominator,criteria:proposal.content.map(({id,feedback})=>({id,feedback})),errors:proposal.errors.map(({occurrence,category,line,start,end,quote,reason})=>({occurrence,category,line,start,end,quote,reason})),source:context(),warning:'SIMULAÇÃO — regra histórica; NC não calibrada; arredondamento apenas visual; não é nota oficial.'};
+ return {kind:'estimate',simulation:true,official:false,rubricId,rubricVersion:version,max:20,total,nc:proposal.ncCents/100,ne,tl,missingLinePenalty:short*.2,exact:{numerator,denominator},display:total.toFixed(2),thresholdRaw: numerator>=10*denominator,criteria:proposal.content.map(({id,feedback})=>({id,feedback})),errors:proposal.errors.map(({occurrence,category,line,start,end,quote,reason})=>({occurrence,category,line,start,end,quote,reason})),source:context(),warning:'SIMULAÇÃO — regra documental de 03/12/2026; NC não calibrada; arredondamento apenas visual; não é nota oficial.'};
 }
 function evolution(reports){
  const vals=reports.filter(r=>r?.simulation===true&&r.rubricId===rubricId&&r.rubricVersion===version&&r.max===20&&Number.isFinite(r.total)&&r.total>=0&&r.total<=20).map(r=>r.total);

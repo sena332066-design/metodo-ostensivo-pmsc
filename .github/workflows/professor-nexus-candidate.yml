@@ -71,3 +71,17 @@ jobs:
             oro.js
             .github/workflows/professor-nexus-candidate.yml
           retention-days: 14
+  source-evidence:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/professor-nexus-fundacao'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 professor-nexus/capture-sources.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pn-source-evidence
+          path: pn-source-evidence/
+          retention-days: 14

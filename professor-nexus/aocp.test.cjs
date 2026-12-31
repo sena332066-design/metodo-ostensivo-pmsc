@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),test=require('node:test'),s=require('./aocp.cjs'),f=require('./fixture.cjs');
 const clone=()=>structuredClone(f.proposal);
-test('NC/NE/TL fórmula de outubro, 20 pontos',()=>{const r=s.audit(f.transcript,clone());assert.equal(r.total,15.95);assert.equal(r.ne,1);assert.equal(r.tl,20);assert.equal(r.nc,16);assert.equal(r.official,false);assert.equal(r.simulation,true)});
+test('NC/NE/TL fórmula do edital consolidado, 20 pontos',()=>{const r=s.audit(f.transcript,clone());assert.equal(r.total,15.95);assert.equal(r.ne,1);assert.equal(r.tl,20);assert.equal(r.nc,16);assert.equal(r.official,false);assert.equal(r.simulation,true)});
 test('20 linhas, NC máxima sem erros',()=>{const p=clone();p.ncCents=2000;p.errors=[];assert.equal(s.audit(f.transcript,p).total,20)});
 test('penalidade 0,20 por linha faltante',()=>{const t=structuredClone(f.transcript);t.lines=t.lines.slice(0,18);const p=clone();p.errors=[];assert.equal(s.audit(t,p).total,15.6)});
 test('piso zero',()=>{const p=clone();p.ncCents=0;assert.equal(s.audit(f.transcript,p).total,0)});
@@ -16,4 +16,4 @@ test('repetição de intervalo não conta duas vezes',()=>{const p=clone();p.err
 test('repetição de ID bloqueada',()=>{const p=clone();p.errors.push({...p.errors[0],line:2,start:0,end:5,quote:'Linha'});assert.throws(()=>s.audit(f.transcript,p),/INVALID_OCCURRENCE/)});
 test('sem pesos oficiais fictícios',()=>{const p=clone();p.content[1].id='tema';assert.throws(()=>s.audit(f.transcript,p),/INVALID_CONTENT/)});
 test('histórico separa simulado e oficial',()=>{const r=s.audit(f.transcript,clone());assert.equal(s.evolution([r,{...r,simulation:false},{...r,rubricVersion:2}]).sample,1)});
-test('fonte histórica impede ativação',()=>{assert.equal(s.context().sourceStatus,'verified_historical_only');assert.equal(require('./sources/pmsc-oct27.json').liveApproved,false)});
+test('fonte oficial verificada não libera ativação comercial',()=>{assert.equal(s.context().sourceStatus,'verified_official_item11');assert.equal(require('./sources/pmsc-dec03.json').liveApproved,false)});
