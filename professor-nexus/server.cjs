@@ -4,8 +4,8 @@ const crypto=require('node:crypto'),http=require('node:http'),scoring=require('.
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const fail=(status,code)=>Object.assign(Error(code),{status,code});
 const publicCodes={ACCESS_DENIED:403,WEEKLY_LIMIT:429,BUDGET_LIMIT:429,ALREADY_INFLIGHT:409,IDEMPOTENCY_CONFLICT:409,PROVIDER_DISABLED:503,RUBRIC_UNAPPROVED:503};
-function authSupabase({url,key,sessionActive,fetcher=fetch}){
- const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password||u.pathname!=='/'||u.search||u.hash||!key||typeof sessionActive!=='function')throw Error('AUTH_CONFIG');
+function authSupabase({url,key,sessionActive,fetcher=fetch,allowLocalFixture=false}){
+ const u=new URL(url);if((u.protocol!=='https:'&&!(allowLocalFixture===true&&u.origin==='http://127.0.0.1:54321'))||u.username||u.password||u.pathname!=='/'||u.search||u.hash||!key||typeof sessionActive!=='function')throw Error('AUTH_CONFIG');
  return async token=>{
   try{
    const parts=token.split('.');if(parts.length!==3)return null;

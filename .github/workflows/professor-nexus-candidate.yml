@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --test professor-nexus/core.test.cjs professor-nexus/aocp.test.cjs
+      - run: node --test professor-nexus/core.test.cjs professor-nexus/aocp.test.cjs professor-nexus/calibration.test.cjs
       - run: node --check professor-nexus/interface.js && node --check oro.js
       - run: node saneamento/test_bayes.cjs
       - run: node saneamento/test_paginacao.cjs
@@ -127,3 +127,46 @@ jobs:
           name: pn-source-evidence
           path: pn-source-evidence/
           retention-days: 14
+  auth-local:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/professor-nexus-fundacao'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned CLI and launch disposable stack
+        run: |
+          curl -fsSL --retry 2 https://github.com/supabase/cli/releases/download/v2.39.2/supabase_linux_amd64.tar.gz -o "$RUNNER_TEMP/supabase.tgz"
+          tar -xzf "$RUNNER_TEMP/supabase.tgz" -C "$RUNNER_TEMP" supabase
+          "$RUNNER_TEMP/supabase" --version
+          "$RUNNER_TEMP/supabase" init --help
+          "$RUNNER_TEMP/supabase" start --help
+          mkdir -p "$RUNNER_TEMP/pn-local"
+          cd "$RUNNER_TEMP/pn-local"
+          "$RUNNER_TEMP/supabase" init
+          "$RUNNER_TEMP/supabase" start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api,postgres-meta
+      - name: Exercise real local Auth and retention
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: 54322
+          PGUSER: postgres
+          PGDATABASE: postgres
+          PGPASSWORD: postgres
+        run: |
+          cd "$RUNNER_TEMP/pn-local"
+          "$RUNNER_TEMP/supabase" status -o env > "$RUNNER_TEMP/pn-env"
+          set -a
+          source "$RUNNER_TEMP/pn-env"
+          set +a
+          export PN_ANON_KEY="$ANON_KEY" PN_SERVICE_KEY="$SERVICE_ROLE_KEY"
+          cd "$GITHUB_WORKSPACE"
+          psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.candidate.sql -f professor-nexus/storage.candidate.sql -f professor-nexus/native.candidate.sql -f professor-nexus/retention.candidate.sql
+          node professor-nexus/auth.local.test.cjs
+      - name: Destroy disposable local stack
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/pn-local" ]; then
+            cd "$RUNNER_TEMP/pn-local"
+            "$RUNNER_TEMP/supabase" stop --no-backup
+          fi
