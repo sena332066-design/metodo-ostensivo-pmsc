@@ -69,7 +69,7 @@ def articles(t,kind):
  else:
   if not re.search(r'RESOLUÇÃO\s+CONTRAN\s+N[º°o.]?\s*918,\s*DE\s*28\s+DE\s+MARÇO\s+DE\s+2022',t[:4000],re.I):raise ValueError('IDENTITY_918')
   required=set(range(1,41))
- matches=list(re.finditer(r'(?m)^\s*Art\.\s*(\d{1,3})(?:\s*[-–]\s*([A-Z]))?(?=[º°. \t])',t))
+ matches=list(re.finditer(r'(?m)^\s*Art\.?\s*(\d{1,3})(?:\s*[-–]\s*([A-Z]))?(?=[º°. \t])',t))
  keys=[m[1]+('-'+m[2].upper() if m[2] else '') for m in matches]
  if [int(m[1]) for m in matches]!=sorted(required) or len(keys)!=len(set(keys)):
   print('ARTICLE_DIAGNOSTIC '+canon({'kind':kind,'observed':keys,'missing':sorted(required-{int(m[1]) for m in matches})}),flush=True)
@@ -100,7 +100,12 @@ def contran(p):
   if k in rows and rows[k]!=v:raise ValueError('CONFLICTING_RESOLUTION')
   rows[k]=v
  numbers={int(k.split(':')[1]) for k in rows}
- if not set(range(918,1025)).issubset(numbers) or numbers!=set(range(918,max(numbers,default=918)+1)) or len(rows)!=len(numbers):
+ expected=set(range(918,max(numbers,default=918)+1))
+ # 982 is absent from the official index observed 31/12/2026; not a revocation.
+ # If a row for 982 exists, parsing failure must not be silently accepted.
+ gap982=not any(r and re.match(r'^982(?!\d)',r[0]) for r in p.rows)
+ allowed_gap={982} if gap982 else set()
+ if max(numbers,default=918)<1033 or not (expected-numbers).issubset(allowed_gap) or len(rows)!=len(numbers):
   print('INDEX_DIAGNOSTIC '+canon({'rows':len(p.rows),'accepted':len(rows),'missing':sorted(set(range(918,1025))-numbers),'sample':[r[:3] for r in p.rows if r and re.search(r'\b(?:1024|991|918)\b',r[0])][:12]}),flush=True)
   raise ValueError('INDEX_TRUNCATED')
  return rows
@@ -160,9 +165,16 @@ def qualify(s):
   return {'code':s['code'],'state':'QUALIFIED_HISTORICAL' if s['kind']=='stf_archive' else 'QUALIFIED_CONTENT_CANDIDATE','count':len(a),'hash':snap['hash'],'mapped':sum(bool(x['ids']) for x in records),'ids':sorted({i for x in records for i in x['ids']}),'metadata':records}
  except Exception as e:return {'code':s['code'],'state':'PENDING','error':type(e).__name__+':'+str(e)[:160]}
 def tests():
- fixture=''.join('<tr><td>'+str(i)+'</td><td>01.01.26</td><td>02.01.26</td><td>Exemplo exclusivamente técnico sem efeito normativo.</td><td>nota</td></tr>' for i in range(918,1025))
+ fixture=''.join('<tr><td>'+str(i)+'</td><td>01.01.26</td><td>02.01.26</td><td>Exemplo exclusivamente técnico sem efeito normativo.</td><td>nota</td></tr>' for i in range(918,1034))
  p=html(('<table>'+fixture+'</table>').encode(),'utf-8')
- assert len(contran(p))==107
+ assert len(contran(p))==116
+ gap=re.sub(r'<tr><td>982</td>.*?</tr>','',fixture)
+ assert len(contran(html(('<table>'+gap+'</table>').encode(),'utf-8')))==115
+ for invalid in (fixture.replace('<td>983</td>','<td>983 inválido</td>').replace('Exemplo exclusivamente técnico','Exemplo exclusivamente técnico'),re.sub(r'<tr><td>983</td>.*?</tr>','',fixture)):
+  if invalid==fixture or '983 inválido' in invalid:continue
+  try:contran(html(('<table>'+invalid+'</table>').encode(),'utf-8'))
+  except ValueError:pass
+  else:raise AssertionError('unexplained gap')
  compiled=fixture.replace('<td>918</td>','<td>918 Compilada Integral</td>')
  assert 'RES:918:COMPILADA' in contran(html(('<table>'+compiled+'</table>').encode(),'utf-8'))
  assert 'RES:918' not in contran(html(('<table>'+compiled+'</table>').encode(),'utf-8'))
@@ -179,6 +191,7 @@ def tests():
  # A reference at the beginning of a wrapped line is not a new article.
  synthetic='RESOLUÇÃO CONTRAN Nº 918, DE 28 DE MARÇO DE 2022\n'+'\n'.join(f'Art. {i}. Exemplo técnico de conteúdo suficientemente longo. '+('PagTesouro' if i==25 else 'cartões de débito ou crédito' if i==27 else '1º de abril de 2022' if i==40 else '')+'\nart. 280 do CTB.' for i in range(1,41))
  assert len(articles(synthetic,'contran918'))==40
+ assert len(articles(synthetic.replace('Art. 30.','Art 30.'),'contran918'))==40
  for bad in (synthetic.replace('Art. 16.','Art. 15.'),synthetic.replace('PagTesouro','texto antigo')):
   try:articles(bad,'contran918')
   except ValueError:pass
