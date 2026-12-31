@@ -50,6 +50,41 @@ jobs:
       - run: node professor-nexus/schema.concurrent.cjs
       - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/storage.candidate.sql
       - run: node professor-nexus/server.integration.cjs
+  native-flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      pg:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: pn_fixture
+          POSTGRES_DB: pn_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pn_fixture"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: pn_fixture
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGDATABASE: pn_fixture
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role bypassrls;'
+      - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.candidate.sql -f professor-nexus/storage.candidate.sql -f professor-nexus/native.candidate.sql
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/mo-pn" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-pn/node_modules/.bin/playwright-core" install --with-deps chromium
+      - run: NODE_PATH="$RUNNER_TEMP/mo-pn/node_modules" node professor-nexus/native.browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pn-native-evidence
+          path: pn-evidence/
+          retention-days: 14
   interface:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -72,7 +107,7 @@ jobs:
             .github/workflows/professor-nexus-candidate.yml
           retention-days: 14
   source-evidence:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/professor-nexus-fundacao'
+    if: false # one-time sources already archived; no recurring retrieval
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

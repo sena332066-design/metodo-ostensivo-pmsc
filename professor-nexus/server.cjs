@@ -1,6 +1,6 @@
 'use strict';
 // No listener or provider credential on import. Candidate factory accepts trusted server-side dependencies.
-const http=require('node:http'),scoring=require('./aocp.cjs'),core=require('./core.cjs');
+const crypto=require('node:crypto'),http=require('node:http'),scoring=require('./aocp.cjs'),core=require('./core.cjs');
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const fail=(status,code)=>Object.assign(Error(code),{status,code});
 const publicCodes={ACCESS_DENIED:403,WEEKLY_LIMIT:429,BUDGET_LIMIT:429,ALREADY_INFLIGHT:409,IDEMPOTENCY_CONFLICT:409,PROVIDER_DISABLED:503,RUBRIC_UNAPPROVED:503};
@@ -14,7 +14,7 @@ function authSupabase({url,key,sessionActive,fetcher=fetch}){
    const r=await fetcher(u.origin+'/auth/v1/user',{method:'GET',redirect:'error',headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)});
    if(!r.ok)return null;const user=await r.json();
    if(user.id!==p.sub||user.is_anonymous!==false||!(await sessionActive(p.sub,p.session_id)))return null;
-   return {id:user.id};
+   return {id:user.id,sessionId:p.session_id};
   }catch{return null}
  };
 }
@@ -29,19 +29,49 @@ function image(x){
  const b=Buffer.from(x,'base64');if(b.toString('base64')!==x||b.length>10485760||b.length<33||!b.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'))||b.toString('ascii',12,16)!=='IHDR')throw fail(400,'INVALID_PNG');
  const w=b.readUInt32BE(16),h=b.readUInt32BE(20);if(Math.min(w,h)<300||w*h>25000000)throw fail(400,'INVALID_DIMENSIONS');return b;
 }
-function createServer({repo,verify,provider,simulation=false}){
+function createServer({repo,verify,provider,simulation=false,legacyFixture=false}){
  if(simulation!==true||provider?.mode!=='fixture-only'||typeof verify!=='function')throw Error('SIMULATION_ONLY');
- return http.createServer(async(req,res)=>{
+ const ticketKey=crypto.randomBytes(32);
+ const signature=(user,key,theme,hash,lines,expiry)=>crypto.createHmac('sha256',ticketKey).update(JSON.stringify([user.id,user.sessionId,key,theme,hash,lines,expiry])).digest('hex');
+ async function prepare(user,key,theme,expiry=Date.now()+300000){
+   if(!uuid(user.sessionId)||!uuid(key)||typeof theme!=='string'||!/^SIMULAÇÃO [A-Z0-9 ]{1,40}$/.test(theme))throw fail(400,'INVALID_REQUEST');
+   const f=await provider.preview(theme);
+   const bytes=image(f.bytes.toString('base64')),hash=scoring.sha(bytes);
+   if(!provider.accepts(hash,theme))throw fail(422,'FIXTURE_ONLY');
+   core.transcript({confirmed:true,lines:f.lines});
+   return {bytes,hash,lines:f.lines,expiry,proof:signature(user,key,theme,hash,f.lines,expiry)};
+ }
+ return http.createServer({requestTimeout:15000,headersTimeout:10000},async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('X-Content-Type-Options','nosniff');
   const send=(s,obj)=>{res.statusCode=s;res.end(JSON.stringify(obj))};
   try{
    const m=/^Bearer ([A-Za-z0-9._-]{1,4096})$/.exec(req.headers.authorization||'');if(!m)throw fail(401,'AUTH_REQUIRED');
    const user=await verify(m[1]);if(!uuid(user?.id))throw fail(401,'AUTH_REQUIRED');
    const actor=user.id;if(!await repo.enabled(actor))throw fail(403,'ACCESS_DENIED');
+   if(!legacyFixture&&req.method==='GET'&&req.url==='/v1/native/session'){
+    const quota=await repo.quota(actor);return send(200,{simulation:true,quota});
+   }
+   if(!legacyFixture&&req.method==='POST'&&req.url==='/v1/native/prepare'){
+    const b=await body(req,4096);if(!exactKeys(b,['requestKey','theme']))throw fail(400,'INVALID_REQUEST');
+    const p=await prepare(user,b.requestKey,b.theme);
+    return send(200,{simulation:true,lines:p.lines,expiry:p.expiry,proof:p.proof,imageBase64:p.bytes.toString('base64'),notice:'Transcrição sintética pré-definida. Não é OCR.'});
+   }
+   if(!legacyFixture&&req.method==='DELETE'&&/^\/v1\/history\/[0-9a-f-]{36}$/i.test(req.url)){
+    const id=req.url.split('/').at(-1);if(!uuid(id)||!await repo.erase(actor,id))throw fail(404,'NOT_FOUND');
+    return send(200,{simulation:true,erased:true});
+   }
    if(req.method==='GET'&&req.url==='/v1/history'){const items=await repo.history(actor);return send(200,{simulation:true,items,evolution:scoring.evolution(items.map(x=>x.report))})}
    if(req.method!=='POST'||req.url!=='/v1/corrections')throw fail(404,'NOT_FOUND');
-   const b=await body(req);if(!exactKeys(b,['requestKey','imageBase64','theme'])||!uuid(b.requestKey)||typeof b.theme!=='string'||!b.theme.trim()||b.theme.length>300)throw fail(400,'INVALID_REQUEST');
-   const bytes=image(b.imageBase64),hash=scoring.sha(bytes);
+   const b=await body(req,legacyFixture?15000000:4096);let bytes,hash,confirmedLines=null;
+   if(legacyFixture){
+    if(!exactKeys(b,['requestKey','imageBase64','theme'])||!uuid(b.requestKey)||typeof b.theme!=='string'||!b.theme.trim()||b.theme.length>300)throw fail(400,'INVALID_REQUEST');
+    bytes=image(b.imageBase64);hash=scoring.sha(bytes);
+   }else{
+    if(!exactKeys(b,['requestKey','theme','expiry','proof','confirmed'])||b.confirmed!==true||!Number.isSafeInteger(b.expiry)||b.expiry<Date.now()||b.expiry>Date.now()+300000||typeof b.proof!=='string'||!/^([a-f0-9]{64})$/.test(b.proof))throw fail(400,'CONFIRMATION_REQUIRED');
+    const p=await prepare(user,b.requestKey,b.theme,b.expiry);
+    if(!crypto.timingSafeEqual(Buffer.from(b.proof,'hex'),Buffer.from(p.proof,'hex')))throw fail(400,'CONFIRMATION_INVALID');
+    bytes=p.bytes;hash=p.hash;confirmedLines=p.lines;
+   }
    // Only allow exact, server-owned synthetic fixture. No student text or image enters this candidate.
    if(!provider.accepts(hash,b.theme))throw fail(422,'FIXTURE_ONLY');
    const fp=core.fingerprint({imageSha:hash,rubricId:scoring.rubricId,rubricVersion:scoring.version,theme:b.theme});
@@ -54,6 +84,7 @@ function createServer({repo,verify,provider,simulation=false}){
     if(!await repo.put(actor,id,bytes,'image/png'))throw Error('STORE_FAILED');
     const stored=await repo.read(actor,id);if(!stored||scoring.sha(stored)!==hash)throw Error('STORE_INTEGRITY');
     const ctx=scoring.context(),{transcript,proposal}=await provider.evaluate(stored,ctx,b.theme);
+    if(confirmedLines&&JSON.stringify(confirmedLines)!==JSON.stringify(transcript.lines))throw Error('TRANSCRIPT_CHANGED');
     const report=scoring.audit(transcript,proposal);
     await repo.purge(actor,id);
     await repo.finish(actor,id,'completed',0,report);

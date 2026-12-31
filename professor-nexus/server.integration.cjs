@@ -36,8 +36,8 @@ async function main(){
  ck(query("select count(*) from pg_tables where schemaname='professor_nexus' and rowsecurity",false)==='6','RLS six tables');
  ck(query("select has_table_privilege('authenticated','professor_nexus.private_images','SELECT') or has_table_privilege('anon','professor_nexus.private_images','SELECT')",false)==='f','private image grants');
  ck(query("select has_function_privilege('authenticated','professor_nexus.image_read(uuid,uuid)','EXECUTE')",false)==='f','no client image RPC');
- const app=createServer({repo,verify,provider:f.provider(),simulation:true});
- const bad=createServer({repo,verify,provider:f.provider({bad:true}),simulation:true});
+ const app=createServer({repo,verify,provider:f.provider(),simulation:true,legacyFixture:true});
+ const bad=createServer({repo,verify,provider:f.provider({bad:true}),simulation:true,legacyFixture:true});
  const launch=async server=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));return 'http://127.0.0.1:'+server.address().port};
  const url=await launch(app),urlBad=await launch(bad);
  const payload=(i,theme='SIMULAÇÃO '+i)=>({requestKey:uid(1000+i),imageBase64:f.bytes.toString('base64'),theme});
