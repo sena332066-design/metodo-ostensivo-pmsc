@@ -1,7 +1,7 @@
 'use strict';
 // No listener or provider credential on import. Candidate factory accepts trusted server-side dependencies.
 const crypto=require('node:crypto'),http=require('node:http'),scoring=require('./aocp.cjs'),core=require('./core.cjs');
-const security=require('./security.cjs');
+const security=require('./security.cjs'),{normalizePng}=require('./png-safe.cjs');
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const fail=(status,code)=>Object.assign(Error(code),{status,code});
 const publicCodes={ACCESS_DENIED:403,WEEKLY_LIMIT:429,BUDGET_LIMIT:429,ALREADY_INFLIGHT:409,IDEMPOTENCY_CONFLICT:409,PROVIDER_DISABLED:503,RUBRIC_UNAPPROVED:503};
@@ -28,7 +28,7 @@ function exactKeys(x,keys){return x&&typeof x==='object'&&!Array.isArray(x)&&Obj
 function image(x){
  if(typeof x!=='string'||x.length>13981016||!(/^[A-Za-z0-9+/]+={0,2}$/.test(x))||x.length%4)throw fail(400,'INVALID_IMAGE');
  const b=Buffer.from(x,'base64');if(b.toString('base64')!==x||b.length>10485760||b.length<33||!b.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'))||b.toString('ascii',12,16)!=='IHDR')throw fail(400,'INVALID_PNG');
- const w=b.readUInt32BE(16),h=b.readUInt32BE(20);if(Math.min(w,h)<300||w*h>25000000)throw fail(400,'INVALID_DIMENSIONS');return b;
+ const w=b.readUInt32BE(16),h=b.readUInt32BE(20);if(Math.min(w,h)<300||w*h>25000000)throw fail(400,'INVALID_DIMENSIONS');try{normalizePng(b)}catch{throw fail(400,'INVALID_PNG')}return b;
 }
 function createServer({repo,verify,provider,simulation=false,legacyFixture=false,allowedOrigin=null,limits={}}){
  if(simulation!==true||provider?.mode!=='fixture-only'||typeof verify!=='function')throw Error('SIMULATION_ONLY');

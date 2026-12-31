@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --test professor-nexus/core.test.cjs professor-nexus/aocp.test.cjs professor-nexus/calibration.test.cjs professor-nexus/consolidation.test.cjs
+      - run: node --test professor-nexus/core.test.cjs professor-nexus/aocp.test.cjs professor-nexus/calibration.test.cjs professor-nexus/consolidation.test.cjs professor-nexus/dry-pilot.test.cjs
       - run: node --check professor-nexus/interface.js && node --check oro.js
       - run: node saneamento/test_bayes.cjs
       - run: node saneamento/test_paginacao.cjs
@@ -170,3 +170,43 @@ jobs:
             cd "$RUNNER_TEMP/pn-local"
             "$RUNNER_TEMP/supabase" stop --no-backup
           fi
+  dry-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      pg:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: pn_fixture
+          POSTGRES_DB: pn_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pn_fixture"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGDATABASE: pn_fixture
+      PGPASSWORD: pn_fixture
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role bypassrls;'
+      - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.candidate.sql -f professor-nexus/storage.candidate.sql -f professor-nexus/native.candidate.sql -f professor-nexus/retention.candidate.sql -f professor-nexus/pilot-role.test.sql
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pn-driver"
+          cd "$RUNNER_TEMP/pn-driver"
+          npm init -y
+          npm install --save-exact --ignore-scripts --no-audit --no-fund pg@8.23.1
+      - run: NODE_PATH="$RUNNER_TEMP/pn-driver/node_modules" node professor-nexus/pilot-driver.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pn-driver-lock
+          path: |
+            ${{ runner.temp }}/pn-driver/package.json
+            ${{ runner.temp }}/pn-driver/package-lock.json
+          retention-days: 14

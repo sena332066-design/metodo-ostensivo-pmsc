@@ -1,0 +1,29 @@
+{
+  "status": "empty_pending_human_references",
+  "releaseAuthorized": false,
+  "developmentSlots": 10,
+  "holdoutSlots": 10,
+  "comparisonsMax": 5,
+  "rows": [],
+  "requiredFields": [
+    "id",
+    "authorGroup",
+    "themeGroup",
+    "split",
+    "imageSha256",
+    "referenceTranscriptSha256",
+    "rubricVersion",
+    "human1",
+    "human2",
+    "adjudicated",
+    "humanFinal",
+    "consentOrLawfulBasisRecord"
+  ],
+  "rules": [
+    "No real essay, reference score or consent invented.",
+    "Disjoint author/theme groups between development and holdout; keep holdout sealed.",
+    "Two independent reviewers; adjudicate disagreements before model evaluation.",
+    "Remove names and identifying marks; use consent or validated lawful basis.",
+    "At least 30 near-cutoff samples for commercial validation; individual pilot cannot meet that target."
+  ]
+}
