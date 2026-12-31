@@ -1,0 +1,65 @@
+name: Professor Nexus - fundacao isolada
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'professor-nexus/**'
+      - 'oro.html'
+      - 'oro.js'
+      - '.github/workflows/professor-nexus-candidate.yml'
+  push:
+    branches: [professor-nexus-fundacao]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test professor-nexus/core.test.cjs
+      - run: node --check professor-nexus/interface.js && node --check oro.js
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      pg:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: pn_fixture
+          POSTGRES_DB: pn_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pn_fixture"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: pn_fixture
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGDATABASE: pn_fixture
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role bypassrls;'
+      - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.candidate.sql
+      - run: psql -v ON_ERROR_STOP=1 -f professor-nexus/schema.test.sql
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/mo-pn" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-pn/node_modules/.bin/playwright-core" install --with-deps chromium
+      - run: NODE_PATH="$RUNNER_TEMP/mo-pn/node_modules" node professor-nexus/browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pn-candidate-evidence
+          path: pn-evidence/
+          retention-days: 14

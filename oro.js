@@ -45,6 +45,7 @@ function det(tit,itens){
 }
 function painel(){
  root.append(topo());
+ if(window.MO_PN)window.MO_PN.mount(root);
  var tl=0,f;for(f=1;f<=NF;f++)tl+=cont(f);
  var pct=Math.round(tl/(N*NF)*100),nd=0;
  A.forEach(function(a){if(disp(a.id))nd++});
@@ -108,7 +109,7 @@ function painel(){
   'O XP só vem de conclusão de leitura: uma concessão por aula e por fase. Reler fora disso não dá XP.',
   'A fase seguinte só abre quando todas as aulas da anterior estiverem lidas.',
   'Sem metas diárias, sem ranking, sem perda de XP por inatividade e sem cronômetro obrigatório.',
-  'Não há exercício, quiz nem correção. Confirmar a leitura é só um registro de progresso.',
+  'O curso de leitura não contém exercícios ou quizzes. O Professor Nexus é uma área separada e não concede XP de leitura.',
   'XP e medalhas mostram progresso de leitura, não domínio da redação.',
   'Seu progresso fica salvo neste aparelho. O XP do ORO ainda não soma nas Graduações.'
  ]),det('Para o autor das aulas',[
@@ -184,6 +185,6 @@ function leitor(){
  }
  root.append(ft);
 }
-function paint(){root.replaceChildren();if(st.view==='leitor'&&st.aula)leitor();else painel()}
+function paint(){window.MO_PN?.dispose();root.replaceChildren();if(st.view==='leitor'&&st.aula)leitor();else painel()}
 paint();
 })();
