@@ -1,0 +1,931 @@
+{
+  "revision": "OSC-008-POS-AUDITORIA-20261231",
+  "mapping": [
+    {
+      "id": "2a6144e8-f420-42c1-96ae-311369d6c28c",
+      "slot": "A1",
+      "oldfp": "9b78fbcf5d12523e",
+      "newfp": "9b78fbcf5d12523e",
+      "qhash": "67eab2d7c84ed9974d45c61ec7b965d0",
+      "gab": 2,
+      "tac": "T008-A01",
+      "tacGab": 0
+    },
+    {
+      "id": "a55257c1-0e81-409b-820a-3d983872d894",
+      "slot": "A2",
+      "oldfp": "bf4636ccd174e273",
+      "newfp": "bf4636ccd174e273",
+      "qhash": "df57d92ea9c01187f26d23c27ae3b7fb",
+      "gab": 3,
+      "tac": "T008-A02",
+      "tacGab": 1
+    },
+    {
+      "id": "4887caf0-245d-44b3-9dff-316fb3ef34ed",
+      "slot": "A3",
+      "oldfp": "4057710f1b70ed70",
+      "newfp": "4057710f1b70ed70",
+      "qhash": "98ca25bdfb756440de0448d8d65552ef",
+      "gab": 1,
+      "tac": "T008-A03",
+      "tacGab": 2
+    },
+    {
+      "id": "fe032ff9-2b3c-4b13-ac88-ac99a9f13481",
+      "slot": "A4",
+      "oldfp": "95c34768bf5cc229",
+      "newfp": "95c34768bf5cc229",
+      "qhash": "56bbf082e899763fdd0589e0683d0e8a",
+      "gab": 1,
+      "tac": "T008-A04",
+      "tacGab": 2
+    },
+    {
+      "id": "4896cd3e-044f-4a34-b471-d2d1128e9068",
+      "slot": "A5",
+      "oldfp": "7b15dfb533399aec",
+      "newfp": "7b15dfb533399aec",
+      "qhash": "66c7a6bbad2a5a495e119a0e8a35dd9e",
+      "gab": 3,
+      "tac": "T008-A05",
+      "tacGab": 3
+    },
+    {
+      "id": "0c258ab7-9b09-435f-b5dc-f33f3512aefb",
+      "slot": "A6",
+      "oldfp": "786b68cf6f7b8e8b",
+      "newfp": "786b68cf6f7b8e8b",
+      "qhash": "38d6680e00a029c29795d68814d2daf3",
+      "gab": 3,
+      "tac": "T008-A06",
+      "tacGab": 3
+    },
+    {
+      "id": "eec75900-6c35-484d-8126-2cbee53b46f6",
+      "slot": "A7",
+      "oldfp": "951435181292586e",
+      "newfp": "951435181292586e",
+      "qhash": "841156418d72fb0b1defc0f5f6158e8b",
+      "gab": 0,
+      "tac": "T008-A07",
+      "tacGab": 3
+    },
+    {
+      "id": "3a26081d-fe12-49e5-ade3-6223aeb8b87a",
+      "slot": "A8",
+      "oldfp": "eaba309db8405e60",
+      "newfp": "eaba309db8405e60",
+      "qhash": "d271808a170df95e758e3e36c4af3f32",
+      "gab": 4,
+      "tac": "T008-A08",
+      "tacGab": 0
+    },
+    {
+      "id": "fad2d3f5-a67f-44b8-a0c5-8da8a77a007c",
+      "slot": "A9",
+      "oldfp": "10090b32ee6dc6fd",
+      "newfp": "10090b32ee6dc6fd",
+      "qhash": "0a290557c43b54fd91210f81c2308825",
+      "gab": 2,
+      "tac": "T008-A09",
+      "tacGab": 0
+    },
+    {
+      "id": "e562967c-4c3d-46d5-9c17-a2a2eb649c05",
+      "slot": "A10",
+      "oldfp": "f8aeb8735a9f1da7",
+      "newfp": "f8aeb8735a9f1da7",
+      "qhash": "9ed181716ae743a5c15f871028165215",
+      "gab": 0,
+      "tac": "T008-A10",
+      "tacGab": 1
+    },
+    {
+      "id": "35663673-e3cd-4ca1-b4f7-9f0cc20dbfd5",
+      "slot": "A11",
+      "oldfp": "c29485b880a54454",
+      "newfp": "c29485b880a54454",
+      "qhash": "4ec32eb9db61b171121a78861b03f086",
+      "gab": 1,
+      "tac": "T008-A11",
+      "tacGab": 3
+    },
+    {
+      "id": "5b39f394-e68d-4a7b-b93a-cfdf2d54f250",
+      "slot": "A12",
+      "oldfp": "b5ce9c36159a458d",
+      "newfp": "b5ce9c36159a458d",
+      "qhash": "6c24c67417edcd200d912e1fe77bd02e",
+      "gab": 1,
+      "tac": "T008-A12",
+      "tacGab": 0
+    },
+    {
+      "id": "ad398dc6-cdb3-4d61-8d83-ee5655f0d02a",
+      "slot": "A13",
+      "oldfp": "91c0cc2ad5c2fa7e",
+      "newfp": "91c0cc2ad5c2fa7e",
+      "qhash": "f9dbc9ef554809fb0dbf449814a3f8ab",
+      "gab": 2,
+      "tac": "T008-A13",
+      "tacGab": 2
+    },
+    {
+      "id": "efe02514-e39d-4149-9021-8fa8c2ff2472",
+      "slot": "A14",
+      "oldfp": "cd840b4d2f8d9bfb",
+      "newfp": "cd840b4d2f8d9bfb",
+      "qhash": "770dc0dfd02058a08e1306c4816bbc38",
+      "gab": 3,
+      "tac": "T008-A14",
+      "tacGab": 1
+    },
+    {
+      "id": "2a8bcb87-3640-4bb0-bbf9-d0d0e70ecf80",
+      "slot": "A15",
+      "oldfp": "8de2dfa9f8d77373",
+      "newfp": "8de2dfa9f8d77373",
+      "qhash": "7621b208cebab517cf5a72e8a4d645b2",
+      "gab": 4,
+      "tac": "T008-A15",
+      "tacGab": 3
+    },
+    {
+      "id": "baef2ed8-3ca1-4022-be4f-867ead1eba4d",
+      "slot": "A16",
+      "oldfp": "2b41a057068cf0a1",
+      "newfp": "2b41a057068cf0a1",
+      "qhash": "720188d04fc60502487c6092beb738c3",
+      "gab": 1,
+      "tac": "T008-A16",
+      "tacGab": 1
+    },
+    {
+      "id": "e0901f52-3e71-4d42-b990-2f9c2d1ddec2",
+      "slot": "A17",
+      "oldfp": "a828c269f202c051",
+      "newfp": "a828c269f202c051",
+      "qhash": "0d637b9db47dc24c327a614b7e298018",
+      "gab": 4,
+      "tac": "T008-A17",
+      "tacGab": 0
+    },
+    {
+      "id": "0afed440-46d3-44ed-b1f6-4df6af2c3e26",
+      "slot": "A18",
+      "oldfp": "d39a5a4fe1a14e0a",
+      "newfp": "d39a5a4fe1a14e0a",
+      "qhash": "08f0f1476e631015853ebe2aa581bc2f",
+      "gab": 0,
+      "tac": "T008-A18",
+      "tacGab": 3
+    },
+    {
+      "id": "8e0749a4-7d82-4369-bebe-06e53d9aa50c",
+      "slot": "A19",
+      "oldfp": "9d9628173db486be",
+      "newfp": "9d9628173db486be",
+      "qhash": "9e24e2784b0446d7bcf4de003f8abdca",
+      "gab": 3,
+      "tac": "T008-A19",
+      "tacGab": 2
+    },
+    {
+      "id": "517d6701-cb88-40fd-addd-71f69f3552f7",
+      "slot": "A20",
+      "oldfp": "7954852d12994887",
+      "newfp": "7954852d12994887",
+      "qhash": "bc7f22698d880c7ed0f38fc6f6a3957e",
+      "gab": 4,
+      "tac": "T008-A20",
+      "tacGab": 2
+    },
+    {
+      "id": "23f7f8dc-7dfe-4220-bff3-9ea2e66253df",
+      "slot": "A21",
+      "oldfp": "86f122bfcb6a7366",
+      "newfp": "86f122bfcb6a7366",
+      "qhash": "70543255033490431d274dce860f487e",
+      "gab": 2,
+      "tac": "T008-A21",
+      "tacGab": 1
+    },
+    {
+      "id": "fc913d90-7223-4ad1-a13f-8a05ca427775",
+      "slot": "A22",
+      "oldfp": "7c4c823da36e7b55",
+      "newfp": "7c4c823da36e7b55",
+      "qhash": "13ce0498213ef29828bb841ec133cccb",
+      "gab": 1,
+      "tac": "T008-A22",
+      "tacGab": 2
+    },
+    {
+      "id": "7e4d35e6-d6f8-4ddb-8338-861b1f87b0d0",
+      "slot": "A23",
+      "oldfp": "66ac521ad746737a",
+      "newfp": "66ac521ad746737a",
+      "qhash": "dac831350cdcec04c5ac974d4284d99e",
+      "gab": 4,
+      "tac": "T008-A23",
+      "tacGab": 1
+    },
+    {
+      "id": "bb492263-c7b1-40f1-a722-375a590f42f8",
+      "slot": "A24",
+      "oldfp": "cd2119998ed6a664",
+      "newfp": "cd2119998ed6a664",
+      "qhash": "d3fbcdca41b637b93a13d8f8e69a1682",
+      "gab": 2,
+      "tac": "T008-A24",
+      "tacGab": 3
+    },
+    {
+      "id": "a3152384-afad-4128-9e1c-5d926a51f384",
+      "slot": "A25",
+      "oldfp": "ceab634ae398637c",
+      "newfp": "ceab634ae398637c",
+      "qhash": "6e73cf0e27d6ad65bfd9d87dea04fb41",
+      "gab": 3,
+      "tac": "T008-A25",
+      "tacGab": 1
+    },
+    {
+      "id": "becc5ab6-ba5d-4d99-987c-3e65b042411f",
+      "slot": "A26",
+      "oldfp": "b8460f2a5a4252f6",
+      "newfp": "b8460f2a5a4252f6",
+      "qhash": "1bd1175f5738d33d11940525f818d4b5",
+      "gab": 2,
+      "tac": "T008-A26",
+      "tacGab": 3
+    },
+    {
+      "id": "b345041f-504b-4218-b1b1-1bff69d3bf55",
+      "slot": "A27",
+      "oldfp": "2a3232cabcc0e425",
+      "newfp": "2a3232cabcc0e425",
+      "qhash": "50da8f311e38108ed8c762918cec2801",
+      "gab": 4,
+      "tac": "T008-A27",
+      "tacGab": 2
+    },
+    {
+      "id": "e0a66d51-24c1-495c-ab9c-501391040f74",
+      "slot": "A28",
+      "oldfp": "7f7cf7a47fc39bea",
+      "newfp": "f852d1463f43474d",
+      "qhash": "6ae69e874d0e4a21a3d57aae3e3f6ea6",
+      "gab": 0,
+      "tac": "T008-A28",
+      "tacGab": 3
+    },
+    {
+      "id": "19268fba-baca-4f2c-aa62-c6d16701afee",
+      "slot": "A29",
+      "oldfp": "5657cc28ba74c481",
+      "newfp": "5657cc28ba74c481",
+      "qhash": "767ab98d37a6b2f0b9c16a5a61ae41dc",
+      "gab": 0,
+      "tac": "T008-A29",
+      "tacGab": 2
+    },
+    {
+      "id": "78617d5b-54e4-418d-afde-b85202c1c79c",
+      "slot": "A30",
+      "oldfp": "714aa1491df0222e",
+      "newfp": "714aa1491df0222e",
+      "qhash": "a46e545a4adc64f221af91f1e944cd56",
+      "gab": 0,
+      "tac": "T008-A30",
+      "tacGab": 1
+    },
+    {
+      "id": "8f85fd7b-f1ac-4a65-b400-d2e5fe336e90",
+      "slot": "B1",
+      "oldfp": "421a663be51e8ce4",
+      "newfp": "421a663be51e8ce4",
+      "qhash": "4d4fcc88cff34b26af30401b41986892",
+      "gab": 4,
+      "tac": "T008-B01",
+      "tacGab": 1
+    },
+    {
+      "id": "3df0f0a9-ce1d-44b9-b06b-aa241ce3453d",
+      "slot": "B2",
+      "oldfp": "e8e85a152d8267be",
+      "newfp": "e8e85a152d8267be",
+      "qhash": "d3ac7d1b752531f24eace4b4e1a51cb2",
+      "gab": 2,
+      "tac": "T008-B02",
+      "tacGab": 2
+    },
+    {
+      "id": "2bed90bf-bbb7-432e-9ebc-e932ea308bd3",
+      "slot": "B3",
+      "oldfp": "bfc5a08e167d486e",
+      "newfp": "bfc5a08e167d486e",
+      "qhash": "79ac7db8ee06f12ac898a6c47c1a55a6",
+      "gab": 0,
+      "tac": "T008-B03",
+      "tacGab": 0
+    },
+    {
+      "id": "c0eb350e-b792-469a-af4d-39d3ab5415af",
+      "slot": "B4",
+      "oldfp": "b78ac2eadd6dedaa",
+      "newfp": "b78ac2eadd6dedaa",
+      "qhash": "d23492e2c54c52a5cda8e4b87d4e4dda",
+      "gab": 1,
+      "tac": "T008-B04",
+      "tacGab": 1
+    },
+    {
+      "id": "f629184c-df7e-468e-a7c7-9d05f457e58e",
+      "slot": "B5",
+      "oldfp": "56adb7008375498a",
+      "newfp": "fedac1a77a78ddc6",
+      "qhash": "8d0d199907445bb24af58bf34ec433f1",
+      "gab": 4,
+      "tac": "T008-B05",
+      "tacGab": 3
+    },
+    {
+      "id": "f93fa82c-9ae4-4bc8-9f7f-2da7df1ad1d1",
+      "slot": "B6",
+      "oldfp": "540c64d53c95acc6",
+      "newfp": "540c64d53c95acc6",
+      "qhash": "95f19164946b8d5880ec267cd037a83d",
+      "gab": 0,
+      "tac": "T008-B06",
+      "tacGab": 2
+    },
+    {
+      "id": "886e3531-a04a-4c6f-b770-c9264d41cd95",
+      "slot": "B7",
+      "oldfp": "821267914f8867cf",
+      "newfp": "821267914f8867cf",
+      "qhash": "6db529553c043be50544b0cd6583d979",
+      "gab": 1,
+      "tac": "T008-B07",
+      "tacGab": 2
+    },
+    {
+      "id": "19aa4575-2e83-422d-a617-119a55cc19ee",
+      "slot": "B8",
+      "oldfp": "71a1090c4f57abb6",
+      "newfp": "71a1090c4f57abb6",
+      "qhash": "6b692b7550d6aabdbfbf389ec34d6cd4",
+      "gab": 3,
+      "tac": "T008-B08",
+      "tacGab": 2
+    },
+    {
+      "id": "050e7bce-6f70-4df3-9ae0-3aca421ebf57",
+      "slot": "B9",
+      "oldfp": "ebabc3dbf3097ac7",
+      "newfp": "ebabc3dbf3097ac7",
+      "qhash": "7561bd70249145355706becf5593f95e",
+      "gab": 1,
+      "tac": "T008-B09",
+      "tacGab": 0
+    },
+    {
+      "id": "1f5a29bc-d9ae-4dcd-999c-f1c24533c9ce",
+      "slot": "B10",
+      "oldfp": "0a6d2b0ef4f5f5bf",
+      "newfp": "0a6d2b0ef4f5f5bf",
+      "qhash": "64aef45f14e8024995169fe7a59104d4",
+      "gab": 4,
+      "tac": "T008-B10",
+      "tacGab": 3
+    },
+    {
+      "id": "8d3fecfe-7dee-4682-82b7-b1c6763bd7ba",
+      "slot": "B11",
+      "oldfp": "1c4c127dbe8ac038",
+      "newfp": "1c4c127dbe8ac038",
+      "qhash": "0c6890e3aa6ce38ccccd8dc687be69e2",
+      "gab": 4,
+      "tac": "T008-B11",
+      "tacGab": 2
+    },
+    {
+      "id": "f78f20dc-779e-42c6-9e32-7deaac75bd49",
+      "slot": "B12",
+      "oldfp": "6c19a3a975ee328f",
+      "newfp": "6c19a3a975ee328f",
+      "qhash": "1206732b3ad5845dbce646741df33e61",
+      "gab": 1,
+      "tac": "T008-B12",
+      "tacGab": 2
+    },
+    {
+      "id": "9f7224e8-5086-472f-9453-80abed321fbb",
+      "slot": "B13",
+      "oldfp": "07595ea660685da0",
+      "newfp": "07595ea660685da0",
+      "qhash": "b8f388c12e8994cf689bcdcc680bb195",
+      "gab": 2,
+      "tac": "T008-B13",
+      "tacGab": 2
+    },
+    {
+      "id": "584e9ec1-2a26-4621-83c3-ec0778cbd811",
+      "slot": "B14",
+      "oldfp": "20d3499f7a487dd5",
+      "newfp": "20d3499f7a487dd5",
+      "qhash": "24e8b1b048e6dd87b3483cf5afbcafa4",
+      "gab": 2,
+      "tac": "T008-B14",
+      "tacGab": 3
+    },
+    {
+      "id": "ee7b2f65-bd50-4e14-8018-a45d7b298fb0",
+      "slot": "B15",
+      "oldfp": "bbfbee0ef293711a",
+      "newfp": "bbfbee0ef293711a",
+      "qhash": "9dce895b91c83defb55a66c31ff3d190",
+      "gab": 2,
+      "tac": "T008-B15",
+      "tacGab": 3
+    },
+    {
+      "id": "e68561a4-2146-4758-9bab-67206be77912",
+      "slot": "B16",
+      "oldfp": "63ae41e556edda01",
+      "newfp": "63ae41e556edda01",
+      "qhash": "5e67e9aee54c0c2c2bbed8583b66bb1e",
+      "gab": 4,
+      "tac": "T008-B16",
+      "tacGab": 0
+    },
+    {
+      "id": "2039b2d9-3db0-43bf-a0bb-6fa9728c1b07",
+      "slot": "B17",
+      "oldfp": "92ff3e0cad5c00b3",
+      "newfp": "92ff3e0cad5c00b3",
+      "qhash": "1e5e8626e7b0af96074674bc54254727",
+      "gab": 3,
+      "tac": "T008-B17",
+      "tacGab": 1
+    },
+    {
+      "id": "f34aa29a-4b6f-4fce-8112-207e3e76a0fd",
+      "slot": "B18",
+      "oldfp": "87af3a029e97fd16",
+      "newfp": "87af3a029e97fd16",
+      "qhash": "7132bc1bf1443139f482247f5946e2f3",
+      "gab": 4,
+      "tac": "T008-B18",
+      "tacGab": 1
+    },
+    {
+      "id": "a99f8c17-072d-49b4-90f5-2f17fec7e723",
+      "slot": "B19",
+      "oldfp": "d8cfcc1fc5aa40ed",
+      "newfp": "d8cfcc1fc5aa40ed",
+      "qhash": "6011177f99a4183c481df44ccbb50fa8",
+      "gab": 3,
+      "tac": "T008-B19",
+      "tacGab": 3
+    },
+    {
+      "id": "b71410e7-c9c5-4b24-9f39-254c18bc641d",
+      "slot": "B20",
+      "oldfp": "396b88d0547dfd42",
+      "newfp": "396b88d0547dfd42",
+      "qhash": "66ceed7f711a3eedce1cbe1ccb211adb",
+      "gab": 1,
+      "tac": "T008-B20",
+      "tacGab": 1
+    },
+    {
+      "id": "a66e7c57-f1fe-412e-bf28-b7bc9fadb3af",
+      "slot": "B21",
+      "oldfp": "aae08d41adc756f2",
+      "newfp": "aae08d41adc756f2",
+      "qhash": "8423fec47ae69c01e5b635739d886274",
+      "gab": 3,
+      "tac": "T008-B21",
+      "tacGab": 3
+    },
+    {
+      "id": "f5e86df5-c297-4eb8-abab-7882341b93d8",
+      "slot": "B22",
+      "oldfp": "9f64d2ad5655c446",
+      "newfp": "9f64d2ad5655c446",
+      "qhash": "3360c07f7795194f438c0bd8f035445d",
+      "gab": 0,
+      "tac": "T008-B22",
+      "tacGab": 0
+    },
+    {
+      "id": "e1bb1ff7-61ba-47d4-9a53-d7222e16e205",
+      "slot": "B23",
+      "oldfp": "763ae3464b8b7a20",
+      "newfp": "763ae3464b8b7a20",
+      "qhash": "d3002eea2242cf8e7d9faf2fce24a73c",
+      "gab": 2,
+      "tac": "T008-B23",
+      "tacGab": 0
+    },
+    {
+      "id": "56222d20-7859-4243-94c1-7c93fe110b87",
+      "slot": "B24",
+      "oldfp": "815d53e40d6b36a1",
+      "newfp": "815d53e40d6b36a1",
+      "qhash": "9e8bda3cc7085d65e2bbf20798f87169",
+      "gab": 3,
+      "tac": "T008-B24",
+      "tacGab": 0
+    },
+    {
+      "id": "affe870d-48e8-46bc-92f1-5d38f223a613",
+      "slot": "B25",
+      "oldfp": "83282c2477e5930d",
+      "newfp": "83282c2477e5930d",
+      "qhash": "aa58f1c2185a0cda179c6832e6cae688",
+      "gab": 3,
+      "tac": "T008-B25",
+      "tacGab": 0
+    },
+    {
+      "id": "3c260639-364a-4225-9f4f-b79af7b55e76",
+      "slot": "B26",
+      "oldfp": "17655d54321595d7",
+      "newfp": "17655d54321595d7",
+      "qhash": "73e153bc138f78eb7051cb0f63a7276f",
+      "gab": 0,
+      "tac": "T008-B26",
+      "tacGab": 0
+    },
+    {
+      "id": "5fa377ab-f285-4291-8e81-2e5fddb2845e",
+      "slot": "B27",
+      "oldfp": "630b3ba75e6e4697",
+      "newfp": "630b3ba75e6e4697",
+      "qhash": "5c146c8a8247b04e555018e75c53382a",
+      "gab": 0,
+      "tac": "T008-B27",
+      "tacGab": 1
+    },
+    {
+      "id": "b9de4c55-5fb3-4ea8-8c8c-f36edd2c97d8",
+      "slot": "B28",
+      "oldfp": "f0b1ec86f94eb4b0",
+      "newfp": "f0b1ec86f94eb4b0",
+      "qhash": "adbaec2db50977a4e379e1e168b2ca8d",
+      "gab": 1,
+      "tac": "T008-B28",
+      "tacGab": 3
+    },
+    {
+      "id": "8ec8f2b1-c5f3-4cbf-bd62-51d602d69969",
+      "slot": "B29",
+      "oldfp": "d7b6f272af166a43",
+      "newfp": "d7b6f272af166a43",
+      "qhash": "48f2502e21fd6e9eeb2c98a2b99d82c9",
+      "gab": 2,
+      "tac": "T008-B29",
+      "tacGab": 3
+    },
+    {
+      "id": "da166d4f-e3e0-466f-9351-1ca2ab1f1a68",
+      "slot": "B30",
+      "oldfp": "2cc336c266b47a89",
+      "newfp": "2cc336c266b47a89",
+      "qhash": "0be20d5b185e8a82349715df4d960bc7",
+      "gab": 0,
+      "tac": "T008-B30",
+      "tacGab": 1
+    },
+    {
+      "id": "4045887e-2a4a-44f3-a921-791da45597ce",
+      "slot": "C1",
+      "oldfp": "0d774fe09bf7ffc4",
+      "newfp": "0d774fe09bf7ffc4",
+      "qhash": "d60807478e2638e1b389aac01b3b28d4",
+      "gab": 3,
+      "tac": "T008-C01",
+      "tacGab": 0
+    },
+    {
+      "id": "b1c4f011-eee2-40ec-a3ef-aa1f18a60854",
+      "slot": "C2",
+      "oldfp": "95023712c1860d7f",
+      "newfp": "95023712c1860d7f",
+      "qhash": "b2595e464e9c11e740ab380c2c6015d3",
+      "gab": 2,
+      "tac": "T008-C02",
+      "tacGab": 3
+    },
+    {
+      "id": "78ab873e-70fa-4277-9944-ad7c6376bd76",
+      "slot": "C3",
+      "oldfp": "34bed8c3d6a805a7",
+      "newfp": "34bed8c3d6a805a7",
+      "qhash": "ba826d555ec7286922c201de856d9f98",
+      "gab": 0,
+      "tac": "T008-C03",
+      "tacGab": 0
+    },
+    {
+      "id": "de38c91b-5296-4009-9cde-b3f9f70b47e9",
+      "slot": "C4",
+      "oldfp": "3d7709678a30e4eb",
+      "newfp": "3d7709678a30e4eb",
+      "qhash": "ebf5af5e6522f77b4a115789f6fe0cc6",
+      "gab": 2,
+      "tac": "T008-C04",
+      "tacGab": 0
+    },
+    {
+      "id": "e7c6ebe2-1d5b-4f9e-b959-bb7d237c1146",
+      "slot": "C5",
+      "oldfp": "f37eeb980f809a0d",
+      "newfp": "f37eeb980f809a0d",
+      "qhash": "dc5c4b6f12e1bd74141db6f94fb7ad93",
+      "gab": 0,
+      "tac": "T008-C05",
+      "tacGab": 2
+    },
+    {
+      "id": "53940385-7378-43df-b8f4-8595620c83e1",
+      "slot": "C6",
+      "oldfp": "d887a552721239c9",
+      "newfp": "d887a552721239c9",
+      "qhash": "6a8462aac34a66818444f776b73322b8",
+      "gab": 2,
+      "tac": "T008-C06",
+      "tacGab": 2
+    },
+    {
+      "id": "0a62aeb7-6ef9-41dc-afcc-2591fbc1283a",
+      "slot": "C7",
+      "oldfp": "17e19ee7c3e72cbe",
+      "newfp": "17e19ee7c3e72cbe",
+      "qhash": "b93c4ae59b6e03c2d31342f98d012491",
+      "gab": 4,
+      "tac": "T008-C07",
+      "tacGab": 1
+    },
+    {
+      "id": "1739700e-6467-419a-84ed-a842d2db00e8",
+      "slot": "C8",
+      "oldfp": "a73640e448747d79",
+      "newfp": "a73640e448747d79",
+      "qhash": "5a87b3489867c94ac67c4a442bfdc071",
+      "gab": 4,
+      "tac": "T008-C08",
+      "tacGab": 3
+    },
+    {
+      "id": "4664f583-03d9-41d0-ac48-1b33afc0066c",
+      "slot": "C9",
+      "oldfp": "abbea19aa05c2801",
+      "newfp": "abbea19aa05c2801",
+      "qhash": "06994e6619d55edc806162cc612fc787",
+      "gab": 3,
+      "tac": "T008-C09",
+      "tacGab": 2
+    },
+    {
+      "id": "24607717-f269-46aa-b45d-588c60655de9",
+      "slot": "C10",
+      "oldfp": "55326d6e8a3ba340",
+      "newfp": "55326d6e8a3ba340",
+      "qhash": "ced653e67f8bed676edce73609fe16ed",
+      "gab": 2,
+      "tac": "T008-C10",
+      "tacGab": 2
+    },
+    {
+      "id": "76258b22-1eb6-4c20-8dfa-da8fb8edc41d",
+      "slot": "C11",
+      "oldfp": "5c93ff1bad65b8e0",
+      "newfp": "5c93ff1bad65b8e0",
+      "qhash": "b2791119d112ecf98daa141c0795960c",
+      "gab": 1,
+      "tac": "T008-C11",
+      "tacGab": 1
+    },
+    {
+      "id": "2498fa55-816b-4649-9693-ea095f887acf",
+      "slot": "C12",
+      "oldfp": "f468d8556a5fe32b",
+      "newfp": "f468d8556a5fe32b",
+      "qhash": "0a16a9042635b46b5c667e152e9c7fcb",
+      "gab": 3,
+      "tac": "T008-C12",
+      "tacGab": 1
+    },
+    {
+      "id": "758de9a6-44eb-46a2-9c4b-8ffa0945edef",
+      "slot": "C13",
+      "oldfp": "57f06b0b4a9ad124",
+      "newfp": "57f06b0b4a9ad124",
+      "qhash": "c313b8482d3628435620daf3a88a510c",
+      "gab": 0,
+      "tac": "T008-C13",
+      "tacGab": 0
+    },
+    {
+      "id": "cd7889bd-5892-4cd8-890e-71af75ba0d12",
+      "slot": "C14",
+      "oldfp": "2e8ac705b52f85ce",
+      "newfp": "2e8ac705b52f85ce",
+      "qhash": "2dbaef932cae39ea86b116e1d34e1eb9",
+      "gab": 4,
+      "tac": "T008-C14",
+      "tacGab": 2
+    },
+    {
+      "id": "91690b07-8f88-41a5-8f55-6b8691a6e01a",
+      "slot": "C15",
+      "oldfp": "8012faa1988ed0c1",
+      "newfp": "8012faa1988ed0c1",
+      "qhash": "4660105384764f7d93d49c77b2d211ac",
+      "gab": 0,
+      "tac": "T008-C15",
+      "tacGab": 3
+    },
+    {
+      "id": "9f708ff1-d2fe-43c7-a834-ea93917fad9b",
+      "slot": "C16",
+      "oldfp": "7c492245e6208513",
+      "newfp": "7c492245e6208513",
+      "qhash": "497ae57f2aafe1283aba0d43252b073b",
+      "gab": 3,
+      "tac": "T008-C16",
+      "tacGab": 1
+    },
+    {
+      "id": "3e213c78-43d1-4ea4-8af2-31031971f9ce",
+      "slot": "C17",
+      "oldfp": "e81ae9367c56926e",
+      "newfp": "e81ae9367c56926e",
+      "qhash": "16217fa03b70b857464fe025543f9803",
+      "gab": 3,
+      "tac": "T008-C17",
+      "tacGab": 0
+    },
+    {
+      "id": "51c7433e-58c8-4dd2-a851-2d4bed34bbf4",
+      "slot": "C18",
+      "oldfp": "c94aa70d9557d5a4",
+      "newfp": "c94aa70d9557d5a4",
+      "qhash": "690f37311d542ce016f7302c4e819f4b",
+      "gab": 1,
+      "tac": "T008-C18",
+      "tacGab": 1
+    },
+    {
+      "id": "0610136d-535c-434c-b45e-ca6d4316f2d8",
+      "slot": "C19",
+      "oldfp": "3c5b70371b80b8c8",
+      "newfp": "3c5b70371b80b8c8",
+      "qhash": "f5b3210891e7575e746fc49ce002a954",
+      "gab": 2,
+      "tac": "T008-C19",
+      "tacGab": 0
+    },
+    {
+      "id": "baf9b9fe-7b87-43fb-83f6-41ad14079cdf",
+      "slot": "C20",
+      "oldfp": "17e32fe26db84271",
+      "newfp": "17e32fe26db84271",
+      "qhash": "3fd07dc258b2b27e3bb87a7fe06f1813",
+      "gab": 2,
+      "tac": "T008-C20",
+      "tacGab": 2
+    },
+    {
+      "id": "d032eee8-4d65-4900-87fb-8f4c9d840e76",
+      "slot": "C21",
+      "oldfp": "ad5e96407174c3de",
+      "newfp": "ad5e96407174c3de",
+      "qhash": "fd2af93b45b99da47b7fa83185480d61",
+      "gab": 4,
+      "tac": "T008-C21",
+      "tacGab": 2
+    },
+    {
+      "id": "07b24969-e655-46bc-b850-14e9f5de957a",
+      "slot": "C22",
+      "oldfp": "8b871651d2867b88",
+      "newfp": "8b871651d2867b88",
+      "qhash": "d3a0c5217c5be3c074e7997ebbf3f742",
+      "gab": 1,
+      "tac": "T008-C22",
+      "tacGab": 3
+    },
+    {
+      "id": "83e500d2-54e8-4000-982b-df2d9d29f549",
+      "slot": "C23",
+      "oldfp": "bc3ead1a15c16837",
+      "newfp": "bc3ead1a15c16837",
+      "qhash": "680efc1880b8029c81b3c0214ff104a1",
+      "gab": 3,
+      "tac": "T008-C23",
+      "tacGab": 1
+    },
+    {
+      "id": "f5df5546-6b08-4832-bde2-b0405957146f",
+      "slot": "C24",
+      "oldfp": "83c4b9a0fc1fe80c",
+      "newfp": "83c4b9a0fc1fe80c",
+      "qhash": "7bde013675e8e4a49dc39b4696b1310c",
+      "gab": 4,
+      "tac": "T008-C24",
+      "tacGab": 3
+    },
+    {
+      "id": "90e3d3cf-6dc3-4af6-b586-0c650e47a4d6",
+      "slot": "C25",
+      "oldfp": "93f93ad27ac8cf3b",
+      "newfp": "93f93ad27ac8cf3b",
+      "qhash": "78a1af72704d9b73f6cd1156432ecfc1",
+      "gab": 1,
+      "tac": "T008-C25",
+      "tacGab": 1
+    },
+    {
+      "id": "4af1279a-0dcf-494a-8784-7fcda35943a1",
+      "slot": "C26",
+      "oldfp": "06f21064c65c320f",
+      "newfp": "06f21064c65c320f",
+      "qhash": "b921fd10c74e4a14348f9407d4d22eca",
+      "gab": 1,
+      "tac": "T008-C26",
+      "tacGab": 0
+    },
+    {
+      "id": "58b10e16-a0fd-4427-8928-cabb82db495d",
+      "slot": "C27",
+      "oldfp": "64d8d8cc2caaf14a",
+      "newfp": "64d8d8cc2caaf14a",
+      "qhash": "ade09b75135f91734fcff1e58188839c",
+      "gab": 1,
+      "tac": "T008-C27",
+      "tacGab": 0
+    },
+    {
+      "id": "658738ca-e44e-4e98-a77a-f1584a2e3a44",
+      "slot": "C28",
+      "oldfp": "fbd7813033584e06",
+      "newfp": "fbd7813033584e06",
+      "qhash": "c0fb6b977f7662211f1f5ae518685ca5",
+      "gab": 0,
+      "tac": "T008-C28",
+      "tacGab": 0
+    },
+    {
+      "id": "19d7a7ed-71b8-4069-b92d-398dd2bb5dae",
+      "slot": "C29",
+      "oldfp": "be10ceb3b4d1d836",
+      "newfp": "be10ceb3b4d1d836",
+      "qhash": "6e31570415a8216b9112730555f44615",
+      "gab": 4,
+      "tac": "T008-C29",
+      "tacGab": 1
+    },
+    {
+      "id": "450408c8-c184-488d-99ce-0bba37428e82",
+      "slot": "C30",
+      "oldfp": "a54109197fe09176",
+      "newfp": "a54109197fe09176",
+      "qhash": "fbe2510f611e460d6f1c1d5f5f4d3801",
+      "gab": 0,
+      "tac": "T008-C30",
+      "tacGab": 0
+    }
+  ],
+  "changedTAC": [
+    "A1",
+    "A9",
+    "A19",
+    "A20",
+    "A21",
+    "A22",
+    "A28",
+    "B1",
+    "B5",
+    "B11",
+    "B13",
+    "B14",
+    "C6",
+    "C10",
+    "C12",
+    "C15",
+    "C17"
+  ],
+  "changedNC": [
+    "B4",
+    "B18",
+    "B24",
+    "C3",
+    "C30"
+  ]
+}
