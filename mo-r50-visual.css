@@ -15,20 +15,13 @@ body.holo-preview #nav button .glyph{flex:none!important}
 @media(max-width:700px){body.holo-preview #nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}body.holo-preview #nav button{flex-direction:column!important;justify-content:center!important;text-align:center!important;padding:5px 4px!important;gap:4px!important;min-height:60px!important;font-size:11px!important}body.holo-preview #app>aside{gap:var(--sdo-gap-standard,8px)!important}.mo-brand-slogan{font-size:9px}}
 @media(max-width:350px){body.holo-preview #nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 /* Títulos de página apenas: não ocultar seções, metadados ou enunciados de aula. */
-body.holo-preview .ta-head .ta-title,body.holo-preview .holo-intro .holo-title,body.holo-preview #gp .gp-title,body.holo-preview #mp .mp-title,body.holo-preview #oq .oq-head h1,body.holo-preview .oro-title:not(.oro-t2),body #nx.nx .nx-brief h1{
+body.holo-preview .ta-head .ta-title,body.holo-preview .holo-intro .holo-title,body.holo-preview #gp .gp-title,body.holo-preview #mp .mp-title,body.holo-preview #oq .oq-head h1,body.holo-preview .oro-title:not(.oro-t2){
  font-family:'Saira Stencil One','Arial Black',sans-serif!important;font-weight:400!important;font-size:clamp(24px,4.5vw,36px)!important;line-height:1.15!important;letter-spacing:.035em!important;text-transform:uppercase!important;margin:0!important;text-shadow:none!important;color:var(--mo-ink,#F3F5F7)!important;overflow-wrap:normal!important;word-break:normal!important;
  background-image:linear-gradient(90deg,var(--mo-ink,#F3F5F7) 0%,var(--mo-ink,#F3F5F7) 72%,var(--mo-warm,#FFB74D) 100%)!important;background-size:100% 100%!important;background-position:0 0!important;background-repeat:no-repeat!important;animation:none!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;width:fit-content;max-width:100%
 }
 .holo-preview .holo-intro{padding-top:0!important}
 body.holo-preview #gp .gp-head .eyebrow,body.holo-preview #mp .mp-head .eyebrow,body.holo-preview #oq .oq-head .eyebrow{display:none!important}
-@media(max-width:700px){body.holo-preview .ta-head .ta-title,body.holo-preview .holo-intro .holo-title,body.holo-preview #gp .gp-title,body.holo-preview #mp .mp-title,body.holo-preview #oq .oq-head h1,body.holo-preview .oro-title:not(.oro-t2),body #nx.nx .nx-brief h1{font-size:clamp(23px,6.7vw,30px)!important}}
-/* Nexus: aumentar a figura sem desalinhar as duas camadas vetoriais. */
-body #nx.nx .nx-hero{grid-template-columns:minmax(220px,340px) minmax(0,1fr)!important;gap:clamp(18px,3vw,36px)!important;padding:18px!important}
-body #nx.nx #nxAndroid.nx-figure{max-width:340px!important;width:100%!important}
-body #nx.nx .nx-brief{width:100%;min-width:0}
-body #nx.nx .nx-command-controls{width:100%;min-width:0;gap:12px}
-body #nx.nx .nx-scan-btn{width:100%!important;min-height:56px!important;font-size:var(--sdo-type-answer,16px)!important}
-@media(max-width:640px){body #nx.nx .nx-hero{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:12px!important}body #nx.nx #nxAndroid.nx-figure{max-width:min(72vw,248px)!important}body #nx.nx .nx-brief h1{margin-inline:auto!important}body #nx.nx .nx-scan-btn{min-height:52px!important}}
+@media(max-width:700px){body.holo-preview .ta-head .ta-title,body.holo-preview .holo-intro .holo-title,body.holo-preview #gp .gp-title,body.holo-preview #mp .mp-title,body.holo-preview #oq .oq-head h1,body.holo-preview .oro-title:not(.oro-t2){font-size:clamp(23px,6.7vw,30px)!important}}
 /* Órbita: somente interação cosmética; transformação orbital permanece no motor. */
 .mco-solar .sol-core-sweep{display:none!important}
 .mco-solar .sol-core-orbit{stroke:var(--mo-tech-text,#6CB9B9)!important;opacity:.48!important}

@@ -923,6 +923,513 @@
         "motion": "Sem animação adicional; SMO e SVO preservados.",
         "integrity": "Consulta somente leitura; nenhum dado de aulas, questões ou desempenho alterado."
       }
+    },
+    {
+      "path": "index.html",
+      "from": "6235f2c2005027bdf42ef24632b6ff0105a3f253",
+      "to": "13891eb68649a65b2fdad515a4a669a3fd5b8c34",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "mo-azul-v16.css",
+      "from": "7d3d26e1e2a9ad46effd705d55dc0f0976e9b4ad",
+      "to": "802b88675127d177bff54216b5ba48fe169a85a3",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "mo-fold.css",
+      "from": "164dbae0d547b663db775f41da258cff1d59951a",
+      "to": "3ebfda90ee0dfa259e6450356b9ddee477a349ef",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "mo-fold.js",
+      "from": "f32e7e32c3e1dd54f4dec53b4138b42f4aa0e629",
+      "to": "0b7aad15187ed37f05da58c109b72c111ea8685e",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "mo-identidade.css",
+      "from": "f547938cbf85cebd3ab8def48dd1ad373928cdf8",
+      "to": "b6827baa6934f3e5e8b967c481dc378ab5d72951",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "mo-r50-visual.css",
+      "from": "a6152d3573b323a6808d50480923883f9f9a42ac",
+      "to": "a0e56c765bb9e4e6a874e480666cae35341b5335",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "mo-smo.js",
+      "from": "f5d4cb43a47492958b36cc72398b7226744a806f",
+      "to": "662872252821cdbe3d8f92731b7c54656e263056",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "mo-svo.css",
+      "from": null,
+      "to": "a3dd714e30451a3f206f4cbc0d2487b0d29d0144",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nav-embed.js",
+      "from": "892823002704336ba167a792cec752e0ce9efe47",
+      "to": "ea7ce28f604d4cd6c55ca09fd7a683260e99ca86",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nav-ordem.js",
+      "from": "e5c6bce272aeff1f0480a0eeb6be487b89e807da",
+      "to": "8467cff7472d5898494446a28f107ee5789e84aa",
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-calmo.css",
+      "from": "9aced2bf63ba7f4d44390d23f595a15a761d936d",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-calmo.js",
+      "from": "fcdcf6919d97939345b636ab4a2a24c5936d9a7d",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-command.css",
+      "from": "7b980b4af17083b982865ce14c0c9aa735c5ff89",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-feed.css",
+      "from": "0e2eea3cd92837778b9f5848e492d5a1dc560df0",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-feed.js",
+      "from": "3a28d506f994bbfec43f5f1e6cf7e356d9ed849c",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-fx.css",
+      "from": "ffbcbdae9634f99c1a84ca1782d56e03ad7e7eff",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-fx.js",
+      "from": "f219da0f419b69e8b0c38d97133dfae8dc56e4a7",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-historico.js",
+      "from": "df315a1fc2ee288a96e829f06ad928769fd94cbe",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-impact-core.js",
+      "from": null,
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-impact.css",
+      "from": null,
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-impact.js",
+      "from": null,
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-integral.css",
+      "from": null,
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-integral.js",
+      "from": null,
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-juris.css",
+      "from": "8cea6108248f87056108d354200856e95e0c2626",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-juris.js",
+      "from": "aaf86844476b127e64aef1534d8e668af23e98b3",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-legislativo.js",
+      "from": "9cf65a19c62fb42936d2e0cc8bf8d01d6b421f1d",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-menu.js",
+      "from": "8883dda0d77ea8226e95136b3b047fa87df0fb8c",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-normas.js",
+      "from": "423f78c1b6a2c9671dfb3e81adacb828f40ee3bd",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-operacional.css",
+      "from": "2f078b1dec8c8d8bb0810f0b78929a461e21d2a3",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-policial-cabeca.svg",
+      "from": "f6fafaedd3ea003337d6747a59f49e04b2dec69a",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-policial.svg",
+      "from": "6ed8b6bc4df1897a4ad4787b5918baddc69bedb8",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-robo2.css",
+      "from": "3d8b11792bf6b97ac56d4de79bcc14bdb950e0ea",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-robo2.js",
+      "from": "9c9834e156fc92d87149e0f0d4bb1f75107340c9",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-robo3.css",
+      "from": "4bddc8ae70eac9de42693977b0b05db8a9f19f6d",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-robo3.js",
+      "from": "a5369fd155fd48959f593d39710152db2745f46c",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus-sentinel.css",
+      "from": "6515e874bf875027dd825ec803e29112e7b242aa",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus.css",
+      "from": "184a6f1ac2077dea49475a3a59c6efbc4a2ea0ce",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus.html",
+      "from": "2133edbe0824bc22d0bf2f584352380a64255a88",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
+    },
+    {
+      "path": "nexus.js",
+      "from": "7f515fecf2c1144170d90e298dc5342901e46682",
+      "to": null,
+      "reason": "MO V: retirada autorizada do Nexus Normas; eliminar rota, recurso exclusivo ou seletor residual, preservando os demais módulos.",
+      "evidence": {
+        "unit": "Cópia local: SVO_BUNDLES_PASS 20; sintaxe JS aprovada; verificação de referências ativas.",
+        "browser": "Candidata: Chromium local bloqueou servidor; homologação remota ainda não aferida nesta revisão.",
+        "visual": "Alteração seletiva de dependências Nexus; sem redesign dos demais módulos; avaliação visual pendente.",
+        "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
+        "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
+      }
     }
   ]
 }
