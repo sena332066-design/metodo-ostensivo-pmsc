@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "releaseAuthorized": false,
+  "provider": "fixture-only",
+  "openaiEnabled": false,
+  "required": [
+    {
+      "id": "G01",
+      "status": "local_verified",
+      "requirement": "Supabase Auth no host final e revogação"
+    },
+    {
+      "id": "G02",
+      "status": "candidate_only",
+      "requirement": "TLS, rate limit distribuído, driver e credenciais de privilégio mínimo"
+    },
+    {
+      "id": "G03",
+      "status": "blocked",
+      "requirement": "OCR real, revisão da transcrição e calibração cega"
+    },
+    {
+      "id": "G04",
+      "status": "blocked",
+      "requirement": "GPT-6.2 Sol preferencial; conta MO, API, preço, limites e reconciliação ainda não autorizados"
+    },
+    {
+      "id": "G05",
+      "status": "blocked",
+      "requirement": "LGPD, contratos, retenção de logs/backups e direitos"
+    },
+    {
+      "id": "G06",
+      "status": "blocked",
+      "requirement": "PTH/OCO integral, dispositivos físicos e aprovação explícita"
+    }
+  ],
+  "preferredModel": "gpt-6.2-sol",
+  "individualMode": "manual_chatgpt_handoff",
+  "commercialAccount": "separate_mo_organization_pending"
+}

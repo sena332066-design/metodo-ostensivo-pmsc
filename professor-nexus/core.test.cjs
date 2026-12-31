@@ -1,0 +1,28 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),c=require('./core.cjs');
+const r={id:'fixture',version:1,approved:true,board:'SINTÉTICA',edict:'NÃO OFICIAL',max:100,criteria:[{id:'c1',max:60,sourceId:'s1'},{id:'c2',max:40,sourceId:'s2'}]},s=[{id:'s1',approved:true,sha256:'a'.repeat(64),locator:'fixture 1'},{id:'s2',approved:true,sha256:'b'.repeat(64),locator:'fixture 2'}],t={confirmed:true,lines:[{number:1,text:'Os problemas exige atenção.',uncertain:false}]};
+const d={occurrence:'o1',category:'concordancia',line:1,start:13,end:18,quote:'exige',points:5,sourceId:'s1',reason:'Exemplo sintético.'};
+const report={rubricId:'fixture',rubricVersion:1,total:95,criteria:[{id:'c1',score:55,feedback:'Exemplo',deductions:[d]},{id:'c2',score:40,feedback:'Exemplo',deductions:[]}]};
+const clone=x=>structuredClone(x);
+test('M01: exige confirmação',()=>a.throws(()=>c.transcript({...t,confirmed:false})));
+test('M01: ilegível não é erro',()=>a.throws(()=>c.transcript({...t,lines:[{...t.lines[0],uncertain:true}]})));
+test('M01: sequência de linhas',()=>a.throws(()=>c.transcript({...t,lines:[{...t.lines[0],number:2}]})));
+test('M02: rubrica homologada',()=>a.throws(()=>c.rubric({...r,approved:false},s)));
+test('M02: fonte homologada',()=>a.throws(()=>c.rubric(r,[{...s[0],approved:false},s[1]])));
+test('M02: escala íntegra',()=>a.throws(()=>c.rubric({...r,max:101},s)));
+test('M02: referências',()=>a.equal(c.sourceContext(r,s).length,2));
+test('M03/M04: cálculo válido',()=>{const v=c.audit(r,s,t,report);a.equal(v.total,95);a.equal(v.kind,'estimate');a.equal(v.deductions.length,1)});
+test('M04: total inventado',()=>a.throws(()=>c.audit(r,s,t,{...report,total:100})));
+test('M04: nota não conciliada',()=>{let v=clone(report);v.criteria[0].score=56;a.throws(()=>c.audit(r,s,t,v))});
+test('M04: trecho não comprovado',()=>{let v=clone(report);v.criteria[0].deductions[0].quote='erro';a.throws(()=>c.audit(r,s,t,v))});
+test('M04: fonte fora do critério',()=>{let v=clone(report);v.criteria[0].deductions[0].sourceId='s2';a.throws(()=>c.audit(r,s,t,v))});
+test('M04: desconto duplicado',()=>{let v=clone(report);v.criteria[0].deductions.push({...d,occurrence:'o2'});v.criteria[0].score=50;v.total=90;a.throws(()=>c.audit(r,s,t,v))});
+test('M04: rubrica divergente',()=>a.throws(()=>c.audit(r,s,t,{...report,rubricVersion:2})));
+test('M04: cobertura incompleta',()=>a.throws(()=>c.audit(r,s,t,{...report,criteria:[report.criteria[0]]})));
+test('M04: limite de desconto',()=>{let v=clone(report);v.criteria[0].deductions[0].points=61;a.throws(()=>c.audit(r,s,t,v))});
+test('M05: não mistura escalas e versões',()=>{let v=c.audit(r,s,t,report),g=c.evolution([v,{...v,total:96},{...v,rubricVersion:2}]);a.equal(g.length,2);a.equal(g[0].delta,1);a.equal(g[1].delta,null)});
+test('M06: impressão digital estável',()=>{let v={imageSha:'c'.repeat(64),rubricId:'fixture',rubricVersion:1,theme:'Tema'};a.equal(c.fingerprint(v),c.fingerprint({...v,theme:' Tema '}));a.notEqual(c.fingerprint(v),c.fingerprint({...v,rubricVersion:2}))});
+test('M06: fornecedor bloqueado',()=>a.throws(()=>c.candidateProvider(),/PROVIDER_DISABLED/));
+test('M01: quadro oficial exato',()=>a.equal(crypto.createHash('sha256').update(fs.readFileSync(__dirname+'/assets/poster.jpg')).digest('hex'),'f7b1dc2ca865938eeb941d4263a092071a8f68635de05560ea9df48b08cd8045'));
+
+for(const [file,hash] of [['professor-nexus-30fps.mp4','9ce6e17870c3f04d76ee557cb5819c9079ae41393c89a8600b333dbae1951c6f'],['professor-nexus-60fps.mp4','217743f948b1306efdc7ed2d8dd404f4005b7eddd600aeb8ec3b6e07fef5526c']])test('M01: mídia íntegra '+file,()=>a.equal(crypto.createHash('sha256').update(fs.readFileSync(__dirname+'/assets/'+file)).digest('hex'),hash));

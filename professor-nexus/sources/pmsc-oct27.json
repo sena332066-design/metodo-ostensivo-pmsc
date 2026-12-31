@@ -1,0 +1,61 @@
+{
+  "id": "pmsc-002-2026-oct27",
+  "edition": "002/CCP/2026 — CFP, consolidado até 27/10/2026",
+  "board": "Instituto AOCP",
+  "status": "verified_historical_only",
+  "liveApproved": false,
+  "reviewed": "2026-12-31",
+  "url": "https://www.pm.sc.gov.br/uploads/concursos/concursos-para-soldados-da-pmsc/edital-n-002ccp2026-concurso-publico-destinado-ao-ingresso-de-candidatos-no-curso-de-formacao-de-pracas-cfp-da-policia-militar-de-santa-catarina-pmsc/edital-de-concurso-publico-n-002ccp2026-cfp-abertura-retificado-23102026-retificado-27102026-3885.pdf",
+  "locators": [
+    "p. 10–11, 11.2–11.5",
+    "p. 11, 11.6–11.15"
+  ],
+  "criteria": [
+    "Tema e desenvolvimento argumentativo",
+    "Coesão",
+    "Coerência",
+    "Estrutura dissertativo-argumentativa"
+  ],
+  "errorCategories": [
+    "ortografia",
+    "morfossintaxe",
+    "pontuacao"
+  ],
+  "max": 20,
+  "pass": 10,
+  "minLines": 20,
+  "maxLines": 30,
+  "missingLinePenalty": 0.2,
+  "formula": "NPR = NC - NE/TL",
+  "limitations": [
+    "Terceira retificação e consolidação de 03/12/2026 constam do índice, mas não foram recuperadas nesta sessão.",
+    "Não há pesos isolados de NC no trecho verificado; não atribuir pesos como oficiais.",
+    "Espelhos e grade detalhada de corretores não recuperados.",
+    "Arredondamento e casos de linhas ambíguas dependem de esclarecimento. Exibir estimativa e cálculo bruto.",
+    "Sem arquivo PDF original baixado: hash do registro derivado, não do documento oficial."
+  ],
+  "inventory": [
+    {
+      "kind": "official_index",
+      "url": "https://servicos.pm.sc.gov.br/concursos/concursos-para-soldados-da-pmsc/edital-n-002ccp2026-concurso-publico-destinado-ao-ingresso-de-candidatos-no-curso-de-formacao-de-pracas-cfp-da-policia-militar-de-santa-catarina-pmsc?sort=status",
+      "status": "verified_listing_through_30_dec"
+    },
+    {
+      "kind": "official_board_announcement",
+      "url": "https://noticias.institutoaocp.org.br/blog/concurso-publico-da-pmsc-oferta-500-vagas-para-soldado/",
+      "status": "verified_context_not_rubric"
+    },
+    {
+      "kind": "consolidated_03_dec",
+      "status": "listed_not_retrieved"
+    },
+    {
+      "kind": "third_amendment_03_dec",
+      "status": "listed_not_retrieved"
+    },
+    {
+      "kind": "official_correction_mirror",
+      "status": "pending_not_retrieved"
+    }
+  ]
+}

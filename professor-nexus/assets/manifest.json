@@ -1,0 +1,22 @@
+{
+  "original": {
+    "name": "professor-nexus-master-120fps.mp4",
+    "sha256": "a9a3daf5e40288052baf7eaafb3bbe439c3d6cbf4551faf8d5de52bd00422a21",
+    "location": "Caixa-Preta"
+  },
+  "optimized": [
+    {
+      "name": "professor-nexus-60fps.mp4",
+      "sha256": "217743f948b1306efdc7ed2d8dd404f4005b7eddd600aeb8ec3b6e07fef5526c"
+    },
+    {
+      "name": "professor-nexus-30fps.mp4",
+      "sha256": "9ce6e17870c3f04d76ee557cb5819c9079ae41393c89a8600b333dbae1951c6f"
+    }
+  ],
+  "repository": "poster.jpg 960x720 e MP4 de 60/30 FPS instalados; matriz 120 FPS no arquivo",
+  "poster": {
+    "name": "poster.jpg",
+    "sha256": "f7b1dc2ca865938eeb941d4263a092071a8f68635de05560ea9df48b08cd8045"
+  }
+}

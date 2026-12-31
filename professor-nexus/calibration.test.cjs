@@ -1,0 +1,13 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),{evaluate}=require('./calibration.cjs');
+const row=(i,h=10,m=10)=>({id:'s'+i,split:'holdout',adjudicated:true,human:h,model:m,criticalOcrErrors:0,referenceChars:100});
+test('empty dataset not calibrated',()=>{const x=evaluate([]);a.equal(x.numericalGate,false);a.equal(x.metrics.mae,null)});
+test('synthetic perfect cannot release',()=>{const x=evaluate(Array.from({length:100},(_,i)=>row(i)));a.equal(x.numericalGate,true);a.equal(x.releaseAuthorized,false)});
+test('bias and MAE',()=>{const x=evaluate([row(1,12,14),row(2,12,11)]);a.equal(x.metrics.mae,1.5);a.equal(x.metrics.bias,.5)});
+test('threshold errors',()=>{const x=evaluate([row(1,10,9),row(2,9,10)]);a.equal(x.metrics.classificationError,1);a.equal(x.metrics.nearCutoffError,1)});
+test('duplicates rejected',()=>a.throws(()=>evaluate([row(1),row(1)])));
+test('unadjudicated rejected',()=>a.throws(()=>evaluate([{...row(1),adjudicated:false}])));
+test('training leakage split rejected',()=>a.throws(()=>evaluate([{...row(1),split:'development'}])));
+test('out of range rejected',()=>a.throws(()=>evaluate([row(1,21,9)])));
+test('OCR denominator and errors',()=>a.equal(evaluate([{...row(1),criticalOcrErrors:3}]).metrics.criticalOcrError,.03));
+test('real numerical gate still requires human review',()=>a.equal(evaluate(Array.from({length:100},(_,i)=>row(i)),{synthetic:false}).releaseAuthorized,false));

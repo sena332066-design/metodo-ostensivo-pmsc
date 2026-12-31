@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "preferredModel": "GPT-6.2 Sol",
+  "futureApiModel": "gpt-6.2-sol",
+  "individual": {
+    "mode": "manual_chatgpt_handoff",
+    "account": "personal_existing",
+    "automaticConnection": false,
+    "apiEnabled": false,
+    "appQuota": null,
+    "subjectToChatGPTLimits": true,
+    "allowPersonalCredentialsInMO": false,
+    "reportImport": "manual_review_only",
+    "prompt": "Professor Nexus — PILOTO INDIVIDUAL. Tema: [informar]. Anexo: fotografia da minha redação. Etapa 1: transcreva literalmente as linhas numeradas, sem corrigir, indicando trechos ilegíveis. Aguarde minha confirmação. Etapa 2: somente após confirmação, avalie pelo edital PMSC 002/CCP/2026 consolidado em 03/12/2026, item 11; consulte a fonte oficial arquivada ou solicite sua apresentação se indisponível. NC global até 20, NE/TL, desconto de linhas conforme edital; não invente pesos internos, evidências ou nota oficial. Apresente nota estimada, erros fundamentados por linha, critérios de conteúdo e plano de melhoria. Sinalize incertezas e hipóteses de nota zero para revisão. Identifique o resultado como experimental, não calibrado. Não credite XP, questões, revisões ou franquia no MO; não importe automaticamente."
+  },
+  "commercial": {
+    "mode": "separate_mo_api_organization",
+    "authorized": false,
+    "apiEnabled": false,
+    "credentials": "server_only_future",
+    "studentWeeklyLimit": 3,
+    "adminPedagogicalLimit": null,
+    "budgetAuthorizedMicrousd": 0
+  },
+  "releaseAuthorized": false
+}

@@ -1430,6 +1430,32 @@
         "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
         "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
       }
+    },
+    {
+      "path": "oro.html",
+      "from": "6d70c1d9fb322ddbb4f8538b087a5b2bbdfb03ea",
+      "to": "acebdcebdfe3649b968d29f6c64db8931f22bcf2",
+      "reason": "Professor Nexus: integração candidata restrita ao painel ORO, sem IA, sem publicação.",
+      "evidence": {
+        "unit": "Contratos e validações propostos na suíte PN; execução CI pendente.",
+        "browser": "Teste real de ORO candidato no Chromium incluído; resultado ainda pendente.",
+        "visual": "Quadro real da matriz oficial, painel colapsável e estilos isolados; avaliação física pendente.",
+        "motion": "Sem autoplay ou movimento artificial; poster oficial; vídeo integral a instalar.",
+        "integrity": "Sem escrita no banco produtivo, sem XP ou alteração de matriz; revisão por hash."
+      }
+    },
+    {
+      "path": "oro.js",
+      "from": "fd2485f1e85dbc50b012af7b42d59638ed80a66c",
+      "to": "b971cbee0592e71cab9344567a0a0a75762b7740",
+      "reason": "Professor Nexus: integração candidata restrita ao painel ORO, sem IA, sem publicação.",
+      "evidence": {
+        "unit": "Contratos e validações propostos na suíte PN; execução CI pendente.",
+        "browser": "Teste real de ORO candidato no Chromium incluído; resultado ainda pendente.",
+        "visual": "Quadro real da matriz oficial, painel colapsável e estilos isolados; avaliação física pendente.",
+        "motion": "Sem autoplay ou movimento artificial; poster oficial; vídeo integral a instalar.",
+        "integrity": "Sem escrita no banco produtivo, sem XP ou alteração de matriz; revisão por hash."
+      }
     }
   ]
 }
