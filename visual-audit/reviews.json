@@ -780,6 +780,58 @@
         "motion": "Sem alteração de animação, trilhas ou SMO.",
         "integrity": "179 IDs e ordem preservados; 360 entradas NC/TAC anteriores iguais; livro-razão permanece imutável."
       }
+    },
+    {
+      "path": "mo-nc-catalog.js",
+      "from": "8a3c6ee01c29cb05f0a70f782661fd92e9c898c9",
+      "to": "2dc4ac9cf6e8d738c2a8dda4a42564336e5984e5",
+      "reason": "OSC #008: revisão gramatical de TACs, correlação verbal explícita, sincronização de duas fontes e cinco grupos de distratores.",
+      "evidence": {
+        "unit": "Teste dedicado mantém 450 entradas e 360 anteriores; valida 2 fingerprints e gabaritos.",
+        "browser": "Regressão PTH obrigatória antes da promoção; mudança editorial sem novos componentes.",
+        "visual": "Textos dos enunciados refinados; nenhum CSS ou geometria modificado.",
+        "motion": "Animações e controles de movimento preservados.",
+        "integrity": "IDs, gabaritos, alternativas, registros homologados e posição de Órbita preservados."
+      }
+    },
+    {
+      "path": "mo-tac.js",
+      "from": "77adae1e6adde2417bdbe6af99901aaa8c89d9ad",
+      "to": "2fabfd058bfc474502dab19a5b19e8aed5a5ed98",
+      "reason": "OSC #008: revisão gramatical de TACs, correlação verbal explícita, sincronização de duas fontes e cinco grupos de distratores.",
+      "evidence": {
+        "unit": "Teste dedicado mantém 450 entradas e 360 anteriores; valida 2 fingerprints e gabaritos.",
+        "browser": "Regressão PTH obrigatória antes da promoção; mudança editorial sem novos componentes.",
+        "visual": "Textos dos enunciados refinados; nenhum CSS ou geometria modificado.",
+        "motion": "Animações e controles de movimento preservados.",
+        "integrity": "IDs, gabaritos, alternativas, registros homologados e posição de Órbita preservados."
+      }
+    },
+    {
+      "path": "ostensivas.html",
+      "from": "480ecf202783fa3433b6d8cf53f10976d4ee7e27",
+      "to": "0e71ba29b3aa03eb921be826c8714b0733a0182f",
+      "reason": "OSC #008: revisão gramatical de TACs, correlação verbal explícita, sincronização de duas fontes e cinco grupos de distratores.",
+      "evidence": {
+        "unit": "Teste dedicado mantém 450 entradas e 360 anteriores; valida 2 fingerprints e gabaritos.",
+        "browser": "Regressão PTH obrigatória antes da promoção; mudança editorial sem novos componentes.",
+        "visual": "Textos dos enunciados refinados; nenhum CSS ou geometria modificado.",
+        "motion": "Animações e controles de movimento preservados.",
+        "integrity": "IDs, gabaritos, alternativas, registros homologados e posição de Órbita preservados."
+      }
+    },
+    {
+      "path": "mapa.html",
+      "from": "0772894ce32deb79402b0dc03f560996d8f636d6",
+      "to": "ff0003145cd67b68be8d1584b772089f8cc5cebb",
+      "reason": "OSC #008: revisão gramatical de TACs, correlação verbal explícita, sincronização de duas fontes e cinco grupos de distratores.",
+      "evidence": {
+        "unit": "Teste dedicado mantém 450 entradas e 360 anteriores; valida 2 fingerprints e gabaritos.",
+        "browser": "Regressão PTH obrigatória antes da promoção; mudança editorial sem novos componentes.",
+        "visual": "Textos dos enunciados refinados; nenhum CSS ou geometria modificado.",
+        "motion": "Animações e controles de movimento preservados.",
+        "integrity": "IDs, gabaritos, alternativas, registros homologados e posição de Órbita preservados."
+      }
     }
   ]
 }
