@@ -1,0 +1,32 @@
+[
+  {
+    "code": "R82-CNMP-279",
+    "url": "https://www.cnmp.mp.br/portal/images/CALJ/resolucoes/Resoluo-279-de-2023.pdf",
+    "kind": "cnmp",
+    "scope": "texto publicado, artigos 1–18; ficha oficial separada; não presumir consolidação"
+  },
+  {
+    "code": "R82-CONTRAN-INDICE",
+    "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes-contran",
+    "kind": "contran",
+    "scope": "índice de atos recentes; ementas e observações; não texto integral"
+  },
+  {
+    "code": "R82-CONTRAN-918",
+    "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes2/Resoluo918.compilada.pdf",
+    "kind": "contran918",
+    "scope": "edição compilada disponibilizada; verificar alterações posteriores"
+  },
+  {
+    "code": "R82-STF-SV",
+    "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26",
+    "kind": "stf_live",
+    "scope": "enunciados atuais; somente qualificar se sequência e texto íntegros"
+  },
+  {
+    "code": "R82-STF-SV-2017",
+    "url": "https://www.stf.jus.br/arquivo/cms/jurisprudenciaSumulaNaJurisprudencia/anexo/Livro_Sumulas_Vinculantes_2_edicao.pdf",
+    "kind": "stf_archive",
+    "scope": "edição histórica 2017 até SV 56; não substitui fonte corrente"
+  }
+]
