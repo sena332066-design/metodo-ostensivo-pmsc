@@ -5,3 +5,6 @@ Autorização expressa do proprietário. Estado V33, 710 XP, 726 questões ativa
 
 ### Portões aprovados
 Candidata PTH c06399d1c4163e95b072f82907591878221a8ecf. Runs 52956427451, 52956427407, 52956427352 success. R82_DOM_PASS 84 / 9 cenários. OIDC edge nexus-integral-memory V1 implantado, identidade exata do repositório/workflow/main; primeira ingestão disparada pela promoção explícita do marcador R82_PRIMEIRA_COLETA.json. Sem cron, sem ampliação de fontes. Resultado da ingestão ainda não comprovado neste registro.
+
+### Primeira ingestão concluída 31/12/2026
+Pages e SVO da promoção corretiva 415c95a464d16bfcf1a212e1d7304cd08c584860: success. Run 52957062762: BOPM 20, LCP 1 e STJ 676 persistidos e replay verificado; CE sem escrita por TimeoutError antes do teste negativo. A recuperação isolada em 7dbed7ddbdfc41658c838282ee99701076864819 (run 52957391808 success) reduziu o corpo dos testes negativos, confirmou 2 rejeições 401, CE 216 e replay. Quatro baselines, 913 registros documentais, hashes coincidentes com a referência candidata anterior, sem duplicação. Não equivalem a 913 leis nem a declaração de vigência. Gatilho temporário de promoção retirado; workflow_dispatch manual em main, sem cron novo. Próxima macro: comparação real posterior, revisão de impacto por ID e expansão qualificada de STF/CNMP/CONTRAN, sem alterações pedagógicas automáticas.

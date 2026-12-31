@@ -1,10 +1,7 @@
-# Manual dispatch; one controlled initial promotion event, no schedule.
+# R82: manual-only after initial references verified. No recurring schedule.
 name: Nexus Integral - memoria R82
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['nexus-sentinel/R82_PRIMEIRA_COLETA.json']
 permissions:
   contents: read
   id-token: write
@@ -13,9 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: >-
-      github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && github.event.head_commit.message == 'Nexus R82: primeira coleta autorizada'))
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -24,9 +19,5 @@ jobs:
           persist-credentials: false
       - name: Validar sintaxe
         run: python3 -m py_compile nexus-sentinel/integral-memory-worker.py
-      - name: Recuperar somente CE na promocao controlada
-        if: github.event_name == 'push'
-        run: python3 nexus-sentinel/integral-memory-worker.py --live --source DC-02
       - name: Coleta manual completa
-        if: github.event_name == 'workflow_dispatch'
         run: python3 nexus-sentinel/integral-memory-worker.py --live
