@@ -1430,6 +1430,45 @@
         "motion": "Retirada somente de animações e seletores Nexus; controles e Órbita preservados no código.",
         "integrity": "Comparação de blobs da main com candidata; nenhuma escrita pedagógica e nenhum resultado novo creditado."
       }
+    },
+    {
+      "path": "aulas-nativas.js",
+      "from": "7861adce5bebb93b3fda3e9d9782f8a40b5941c2",
+      "to": "d6bef8a055c2357cb093ef4cf22a27a20ed19077",
+      "reason": "PVO teórico-visual: suporte compartilhado e restrito a 13 ilustrações autorais, com cache coordenado.",
+      "evidence": {
+        "unit": "Bateria isolada anterior: 216/216; novo gate HTTP real em CI obrigatório antes de produção.",
+        "browser": "Chromium isolado em 320/360/390/1280; 216/216 com CSS parcial. Sem teste produtivo ainda.",
+        "visual": "Inspeção dos 13 SVGs e prévias 390px no lote revisado. Verificação com CSS integral prevista no gate.",
+        "motion": "Nenhuma animação nova; ensaio com prefers-reduced-motion, sem aferição física.",
+        "integrity": "Auditoria anterior: 17/17 hashes protegidos antes/depois; nenhum lançamento de estudo; aulas privadas não incluídas no Git."
+      }
+    },
+    {
+      "path": "mo-estudo-visual.css",
+      "from": "aa0a5570abc51516ad0c0bd3e9075410fb7ad89b",
+      "to": "3f88d686e85db07e7045c99d30e0bbeb94435d76",
+      "reason": "PVO teórico-visual: suporte compartilhado e restrito a 13 ilustrações autorais, com cache coordenado.",
+      "evidence": {
+        "unit": "Bateria isolada anterior: 216/216; novo gate HTTP real em CI obrigatório antes de produção.",
+        "browser": "Chromium isolado em 320/360/390/1280; 216/216 com CSS parcial. Sem teste produtivo ainda.",
+        "visual": "Inspeção dos 13 SVGs e prévias 390px no lote revisado. Verificação com CSS integral prevista no gate.",
+        "motion": "Nenhuma animação nova; ensaio com prefers-reduced-motion, sem aferição física.",
+        "integrity": "Auditoria anterior: 17/17 hashes protegidos antes/depois; nenhum lançamento de estudo; aulas privadas não incluídas no Git."
+      }
+    },
+    {
+      "path": "index.html",
+      "from": "6235f2c2005027bdf42ef24632b6ff0105a3f253",
+      "to": "c63999b05ce1cc138e523a65e07314a0a6d8bec0",
+      "reason": "PVO teórico-visual: suporte compartilhado e restrito a 13 ilustrações autorais, com cache coordenado.",
+      "evidence": {
+        "unit": "Bateria isolada anterior: 216/216; novo gate HTTP real em CI obrigatório antes de produção.",
+        "browser": "Chromium isolado em 320/360/390/1280; 216/216 com CSS parcial. Sem teste produtivo ainda.",
+        "visual": "Inspeção dos 13 SVGs e prévias 390px no lote revisado. Verificação com CSS integral prevista no gate.",
+        "motion": "Nenhuma animação nova; ensaio com prefers-reduced-motion, sem aferição física.",
+        "integrity": "Auditoria anterior: 17/17 hashes protegidos antes/depois; nenhum lançamento de estudo; aulas privadas não incluídas no Git."
+      }
     }
   ]
 }

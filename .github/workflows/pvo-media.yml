@@ -1,0 +1,38 @@
+name: PVO - Portao de midias e producao
+on:
+  push:
+    branches: [pvo-teorico-visual, main]
+    paths:
+      - 'aulas-nativas.js'
+      - 'mo-estudo-visual.css'
+      - 'index.html'
+      - 'aulas-media/**'
+      - 'visual-audit/pvo-media.cjs'
+      - 'visual-audit/reviews.json'
+      - '.github/workflows/pvo-media.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: node visual-audit/check.cjs && node visual-audit/bundles.cjs && node visual-audit/orv-check.cjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/mo-pvo" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          "$RUNNER_TEMP/mo-pvo/node_modules/.bin/playwright-core" install --with-deps chromium
+      - run: NODE_PATH="$RUNNER_TEMP/mo-pvo/node_modules" node visual-audit/pvo-media.cjs
+  live:
+    if: github.ref == 'refs/heads/main'
+    needs: browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node visual-audit/pvo-media.cjs --live
