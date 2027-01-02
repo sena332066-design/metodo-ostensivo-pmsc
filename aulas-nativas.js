@@ -2,14 +2,22 @@
 (function(){
 'use strict';
 let active=null;
-const allowed=new Set(['P','H2','H3','H4','STRONG','B','EM','I','DIV','SECTION','UL','OL','LI','BLOCKQUOTE','A','BR','TABLE','THEAD','TBODY','TR','TH','TD']);
+const allowed=new Set(['P','H2','H3','H4','STRONG','B','EM','I','DIV','SECTION','UL','OL','LI','BLOCKQUOTE','A','BR','TABLE','THEAD','TBODY','TR','TH','TD','FIGURE','FIGCAPTION','IMG']);
 const origins=new Set(['https://planalto.gov.br','https://www.planalto.gov.br','https://www2.camara.leg.br','https://normas.leg.br']);
+const mediaBase=new URL('./',document.currentScript?.src||document.baseURI);
 function safeBody(html){
  const src=document.createElement('template'),f=document.createDocumentFragment();src.innerHTML=String(html);
  function copy(n,to){
   if(n.nodeType===3){to.append(document.createTextNode(n.textContent));return}
   if(n.nodeType!==1||n.namespaceURI!=='http://www.w3.org/1999/xhtml'||!allowed.has(n.tagName))return;
   const x=document.createElement(n.tagName.toLowerCase());
+  if(n.tagName==='IMG'){
+   const path=n.getAttribute('src')||'',alt=(n.getAttribute('alt')||'').trim(),w=Number(n.getAttribute('width')),h=Number(n.getAttribute('height'));
+   if(!/^aulas-media\/[0-9]{3}-v[0-9]+-[a-z0-9-]{1,60}\.(?:svg|png|webp|jpg|jpeg)$/.test(path)||!alt||alt.length>500||!Number.isInteger(w)||!Number.isInteger(h)||w<100||w>1600||h<100||h>1600){if(alt)to.append(document.createTextNode(alt.slice(0,500)));return}
+   const u=new URL(path,mediaBase);if(u.origin!==mediaBase.origin||!u.pathname.startsWith(mediaBase.pathname+'aulas-media/')){to.append(document.createTextNode(alt));return}
+   x.alt=alt;x.width=w;x.height=h;x.loading='lazy';x.decoding='async';x.referrerPolicy='no-referrer';x.className='mo-lesson-image';
+   x.addEventListener('error',()=>{const fallback=document.createElement('p');fallback.className='oro-note';fallback.textContent='Ilustração indisponível: '+alt;x.replaceWith(fallback)},{once:true});x.src=u.href;to.append(x);return;
+  }
   const classes=String(n.className||'').split(/\s+/).filter(c=>['oro-reading-card','oro-reading-summary','oro-note'].includes(c));if(classes.length)x.className=classes.join(' ');
   if(n.tagName==='A'){try{const u=new URL(n.getAttribute('href'));if(origins.has(u.origin)&&!u.username&&!u.password){x.href=u.href;x.target='_blank';x.rel='noopener noreferrer'}}catch{}}
   Array.from(n.childNodes).forEach(k=>copy(k,x));to.append(x);

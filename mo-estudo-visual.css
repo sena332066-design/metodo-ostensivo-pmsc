@@ -90,3 +90,8 @@ body.holo-preview dialog.mo-native-reader[data-pvo="standard"] .mo-reader-toolba
 .mo-native-reader .mo-reader-restart{flex:none;min-width:var(--sdo-touch-min,44px);min-height:var(--sdo-touch-min,44px);padding:4px 8px;border:1px solid var(--mo-edge-hi,#43818B);border-radius:var(--sdo-radius-option,8px);background:var(--mo-raised,#104957);color:var(--mo-warm,#FFB74D);font:600 12px/1.2 system-ui;cursor:pointer}
 .mo-native-reader .mo-reader-restart:focus-visible{outline:2px solid var(--mo-warm,#FFB74D);outline-offset:2px}
 .mo-native-reader .mo-reader-progress{gap:6px;padding:2px 10px 4px}
+
+/* PVO teórico-visual: mídia editorial local, responsiva, sem animações. */
+.mo-native-reader .oro-leitura figure{margin:1.25em 0 1.5em;padding:clamp(8px,2.5vw,14px);border:1px solid #43818B;border-radius:12px;background:#0B3C49;min-width:0;max-width:100%;box-sizing:border-box}
+.mo-native-reader .oro-leitura .mo-lesson-image{display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:6px;background:#072B35}
+.mo-native-reader .oro-leitura figcaption{margin-top:.65em;font-size:.85em;line-height:1.6;color:#BED0D5;overflow-wrap:anywhere}
